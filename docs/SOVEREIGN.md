@@ -124,3 +124,65 @@ the brake off is a choice made after seeing what it costs; neither can validate 
 paper desk is built, the risk engine's 0.25% for an unvalidated rule stands, and the rules sell short (bitcoin
 included) and use leverage. Trend following in bitcoin and ether could be judged again only on days not yet seen: at
 XTS-1's net Sharpe (1.13 a year), a forward record would need about seven years to reach t 3.
+
+## The second edition (2026-11-28)
+
+The owner sent two files on 2026-11-28 with no message beside them: a "master trading system handoff" and a "Claude
+handoff specification" (`research/external/sovereign/v2/`, stored as sent). They carry the same code: the first
+edition's engines with PanicTrim (shorts halved after a 2.5-sigma five-day fall), lower "eval" settings, TITAN-ULTRA
+(12- and 28-day windows) in place of SOVEREIGN-TITAN-7, and a rolling five-tranche average said to fix a
+window-invariance bug. They ask for the code, its tests, an MT5 connector, a scheduler, a kill-switch daemon,
+Telegram alerts, a two-week demo soak test on a rented Windows VPS, and then up to three prop-firm challenges.
+
+| Step | Where |
+|---|---|
+| The bars to 2026-11-27 | `scripts/sovereign_data.py`, branch `sovereign-data` (run 46198933925, commit 590e689) |
+| The replay, with the first red team's accounting imported unchanged | `scripts/sovereign_v2_redteam.py` |
+| Its checklist and its harness on built markets (14 tests), and mutants, all killed | `tests/unit/test_sovereign_v2.py`, `scripts/mutation_audit.py` (`sov-v2-`) |
+| The results | `research/results/SOVEREIGN-v2-redteam.json` and `.md` |
+
+1. **The code does what it says.** No look-ahead in any rule; window invariance holds exactly, 120 bars against
+   252, on built markets and at 76 days of the real path; no weight above its cap; the shield's steps as stated.
+2. **The "fix" fixed nothing.** The first edition's ring already averaged the last five tranches: over 5,175 days
+   the second edition returns its weights to 2e-16, and both editions are window-invariant.
+3. **Its last year and its printed weights reproduce.** The weights it prints for 2026-11-30 match to the fourth
+   decimal, every one short. Over the last 252 days to 2026-11-20, on closes, SOVEREIGN-TITAN-MAX makes +$86,878
+   (funded; the handoff +$82,238) and +$72,838 (eval; +$65,504), TITAN-ULTRA +$96,513 (funded; +$97,384), and the
+   handoff's 187 starts fail none on closes, as it says.
+4. **The years before it do not.** On daily bars SOVEREIGN-TITAN-MAX (funded) makes -$3,021 in 2008-2013 (the handoff
+   +$75,369), +$5,186 in 2014-2019 (+$31,271) and -$7,321 in 2024-2025 (+$7,996); TITAN-ULTRA (funded) -$10,789 in
+   2008-2013 (+$77,982). The second edition reprints the first edition's regime figures unchanged, and those came
+   from bars of 12 to 15 days (the first edition's caveat 1). One account from 2008-01-04 to 2026-11-20 makes
+   +$29,561 to +$126,093 at 8 bps, t 0.62 to 1.75; the brake holds it at half size or less on 89% to 97% of days, and
+   the live layer stops every rule for good in 2008.
+5. **The firm's rules on the day's extremes.** In the last year every challenge failure falls on two days:
+   2026-01-30 (silver -28.5% at the close, -34.5% at its low) and, in the funded settings, 2026-04-08 (oil -9.8% and
+   -14.5%). SOVEREIGN-TITAN-MAX (eval) closed 2026-01-30 at -3.74%, inside the handoff's strict buffer, but was down
+   about 4.4% with silver at its low and up to 5.67% with every fund at its worst: 35 of the 187 starts fail on the
+   day's extremes. From every 21st day since 2008, a funded year breaks the firm's rules in 49% of starts for both
+   TITAN rules in their funded settings, 20% for SOVEREIGN-TITAN-MAX (eval), 26% for TITAN-ULTRA (eval) and
+   SEC-TSMOM-4 (funded); phase 1 (+8%) is passed before a breach in 58% to 67% of starts for the TITAN rules, with a
+   median of 86 to 115 days, not the handoff's 22 to 29.
+6. **PanicTrim** was chosen after the squeeze of 2026-11-23, by the handoff's own account. Over 2008-2026 it changed
+   a weight on 88 or 89 days and helps no rule clearly; on one continuous account it costs SOVEREIGN-TITAN-MAX (funded)
+   about $48,500. The handoff's own table shows it lowering the 19-year sum it headlines, while the code always
+   applies it.
+7. **The short guards** are read on each day's tranche, so a held short outlives them by up to four days: from 2008,
+   SOVEREIGN-TITAN-MAX held a short on 34 to 149 days per fund while the 90-day guard said no. SEC-TSMOM-4 has no
+   guard at all.
+8. **The live week** (2026-11-23 to 2026-11-27): every rule lost 2.4% to 3.5% in four sessions, most of it on
+   Monday's rebound; the handoff reports -2.9% to -4.2%.
+
+### What follows
+
+- **Not validated, so not eligible for DEMO or live trading,** and not sized above what the risk engine allows an
+  unvalidated rule. Its eval settings were chosen on the last year's starts and PanicTrim on 2026-11-23: the data
+  they are scored on.
+- **No MT5 connector, scheduler, daemon or alert is built for it, and no paper desk.** The arithmetic of 2026-11-24
+  stands: over nineteen years of daily bars no rule reaches t 2, and a forward record at that strength would take
+  many years to say anything. A two-week demo soak test can show that orders are placed, not that the rules earn;
+  the VPS and the challenges it leads to are spending, the owner's to decide, and on this evidence they are not
+  recommended. The one validated rule, TRND-1, already has a demo path (the cTrader desk), waiting for its secrets
+  and the owner's word.
+- **The rules sell short, bitcoin included, and use leverage** (the owner's Islamic condition asks for this to be
+  said): the weights for 2026-11-30 are all short.
