@@ -657,6 +657,15 @@ written in the lab's rule language on a panel it holds.
 |---|---|
 | Loss-aversion capitulation at perpetual funding resets: long the three largest USDT-M perpetuals at the next reset when funding is at or below its trailing year's 1st percentile and the price is below its 30-day VWAP | It trades the perpetuals themselves, with leverage and funding at every reset, and the owner's condition admits Binance perpetuals as information only. Bought on spot instead, it is SQZ-1's sign (buy while the shorts are crowded), which FAILED on 2026-11-15: crowded shorts were mostly right (-1.52% a week against the seasoned market, 1,248 entries, t -1.94). Its mechanism contradicts the bias it names: loss aversion, in the disposition effect, keeps holders in their losing positions rather than making them cut (Shefrin and Statman 1985; Odean 1998, cited from memory, not re-read here), and at that funding the longs pay little or are paid at the reset, so the reset gives them no cost to escape. Its exit is two rules joined by "or", one of them undefined ("after a 5-day loss if funding does not mean-revert"), and the lab's panels are daily, not eight-hourly: the inbox takes a rule as written or refuses it |
 
+**Checked on 2026-11-28, 20:05 UTC (the edge hunt), and dropped before building.** The session was down from
+about 14:00 UTC on 26 November to 19:47 UTC on 28 November, so the cycles due in that time did not run; this one
+stands for them. No experiment running or waiting for a stage, so the cycle invented one. It is in
+`research/inventions.jsonl`.
+
+| Idea | Why it was dropped |
+|---|---|
+| BUF-1: the US 500 on buffer ETFs' reset days | Buffer ETFs must roll their option packages on fixed days, and their dealers re-hedge; the category held about $68bn to $87bn in 2025, and the largest reset found (Innovator, 1 October 2024, 30 funds) rolled about $2.5bn and was reported as smooth (search results only). The re-hedge, at most about $1bn against several hundred billion dollars of S&P 500 futures a day, is about 2.5 to 5 bp by the square-root rule, so t 3.0 would need 3,600 to 14,400 reset days at some 24 a year. The days are the turn of the month and the third Friday, both closed here; half the trades would be short; US 500 daily bars since 2018 are read |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
