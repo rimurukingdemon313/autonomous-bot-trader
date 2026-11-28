@@ -648,6 +648,15 @@ for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
 |---|---|
 | EFS-1: ether around the Ethereum Foundation's own sales | Its sales follow a treasury rule, quarterly and split, 0.08% to 0.25% of a day's volume, and ether was on average 1.3% higher a week after them (search results, a reported study); a handful a year would need about 6% each for t 3.0, on ether's daily history that is read |
 
+**Checked on 2026-11-28, 20:03 UTC (the idea engine's sixth survivor), and dropped before building.** The engine
+queued it on 28 November (00:04 UTC) after its critic and its power gate, at the Sharpe ratio its proposer claimed
+(1.4, with no source: "none: a new idea"). Checked against the record and the owner's conditions, it cannot be
+written in the lab's rule language on a panel it holds.
+
+| Idea | Why it was dropped |
+|---|---|
+| Loss-aversion capitulation at perpetual funding resets: long the three largest USDT-M perpetuals at the next reset when funding is at or below its trailing year's 1st percentile and the price is below its 30-day VWAP | It trades the perpetuals themselves, with leverage and funding at every reset, and the owner's condition admits Binance perpetuals as information only. Bought on spot instead, it is SQZ-1's sign (buy while the shorts are crowded), which FAILED on 2026-11-15: crowded shorts were mostly right (-1.52% a week against the seasoned market, 1,248 entries, t -1.94). Its mechanism contradicts the bias it names: loss aversion, in the disposition effect, keeps holders in their losing positions rather than making them cut (Shefrin and Statman 1985; Odean 1998, cited from memory, not re-read here), and at that funding the longs pay little or are paid at the reset, so the reset gives them no cost to escape. Its exit is two rules joined by "or", one of them undefined ("after a 5-day loss if funding does not mean-revert"), and the lab's panels are daily, not eight-hourly: the inbox takes a rule as written or refuses it |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
