@@ -702,6 +702,14 @@ dropped on 2026-11-06, one event a year). It is in `research/inventions.jsonl`.
 |---|---|
 | DOR-1: bitcoin after long-dormant coins move | Old coins are seen moving before they are sold, but moves are also reshuffles, migrations and thefts, and analysts read them both ways; no rigorous study was found. The largest case, 80,009 BTC sold through Galaxy in July 2025 (about $9bn), dipped bitcoin 3% to 4% for a day and left the week flat (search results only). A few large moves a year cannot reach t 3.0 against a week's noise near 8%. Bitcoin's daily history is read; a sale after a move is a short |
 
+**Checked on 2026-11-29, 13:49 UTC (the edge hunt), and dropped before building.** No experiment running or waiting
+for a stage, so the cycle invented one (the Southbound flows themselves were set aside first, unrecorded: AHP-1 and
+SGC-1 cover them). It is in `research/inventions.jsonl`.
+
+| Idea | Why it was dropped |
+|---|---|
+| IPL-1: the Hong Kong index while a mega IPO's subscription money is locked | Subscribers' cash is tied up and HIBOR jumps (HKMA, 2026: about 7 bp per multiple of the Aggregate Balance subscribed; Xiaomi, Budweiser, Nongfu Spring), but the money changes banks rather than leaving, FINI cut the settlement from T+5 to T+2 in November 2023 and calmed HIBOR since, and no study of the index was found (search results only). A handful of such IPOs a year, through an indirect channel, cannot reach t 3.0; the index's daily history is read; the window is a short |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
