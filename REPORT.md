@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-11-29 12:00 UTC**, run 1258, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
+Updated **2026-11-29 13:00 UTC**, run 1259, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-11-29 12:00 UTC**, run 1258, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 52.67
+- days: 52.71
 - run_coverage: 0.9945
 - closed_positions: 291
 - open_positions: 1
-- utilisation: 0.2521
+- utilisation: 0.2519
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.0131
-- book_excess_pct: -3.162
-- ann_excess_deployed_pct: -87.268
-- ann_excess_deployed_costs_x1.5_pct: -156.411
-- ann_excess_deployed_costs_x2_pct: -225.554
+- book_pnl_pct: -3.0101
+- book_excess_pct: -3.159
+- ann_excess_deployed_pct: -87.159
+- ann_excess_deployed_costs_x1.5_pct: -156.28
+- ann_excess_deployed_costs_x2_pct: -225.401
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -3.5877
+- book_excess_without_best_coin_pct: -3.5848
 - max_dd_pct: 3.0131
-- t_excess_daily: -4.764
+- t_excess_daily: -4.76
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | mexc | gate | 2026-11-29 04:00 | 25.1% | 2.3 | -5.3 | 17.0 | **-20.0** |
+| BTW | mexc | gate | 2026-11-29 04:00 | 25.1% | 3.0 | -0.0 | 17.0 | **-14.0** |
 
 ## Closed positions (291)
 
@@ -78,6 +78,5 @@ Updated **2026-11-29 12:00 UTC**, run 1258, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | mexc | gate | 26.9% | 116.7% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
