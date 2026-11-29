@@ -694,6 +694,14 @@ for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
 |---|---|
 | OSP-1: crude oil after Saudi Aramco's monthly official selling prices | Term buyers must take the price or cut their nominations, and the change can signal a fight for market share. But the Asian prices follow cash Dubai and Oman, and Reuters and Platts survey refiners before every announcement and usually forecast its direction from Dubai's backwardation (trade press, search results only); no study of a price effect was found. About 200 announcements since 2010 would each need near 1% for t 3.0, after a direction mostly known in advance. WTI's daily history is read; half the trades short |
 
+**Checked on 2026-11-29, 10:49 UTC (the edge hunt), and dropped before building.** No experiment running or waiting
+for a stage, so the cycle invented one (gold through Ramadan was set aside first, unrecorded: the Ramadan effect was
+dropped on 2026-11-06, one event a year). It is in `research/inventions.jsonl`.
+
+| Idea | Why it was dropped |
+|---|---|
+| DOR-1: bitcoin after long-dormant coins move | Old coins are seen moving before they are sold, but moves are also reshuffles, migrations and thefts, and analysts read them both ways; no rigorous study was found. The largest case, 80,009 BTC sold through Galaxy in July 2025 (about $9bn), dipped bitcoin 3% to 4% for a day and left the week flat (search results only). A few large moves a year cannot reach t 3.0 against a week's noise near 8%. Bitcoin's daily history is read; a sale after a move is a short |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
