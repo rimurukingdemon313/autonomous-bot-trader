@@ -2,11 +2,11 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و3 فحص قبل البناء رفض 3 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و1 فحص قبل البناء رفض 1 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-11-28 22:50 UTC from the committed record · research-report-1.1.0
+Generated 2026-11-29 01:49 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-11-28, UTC)
+## Today (2026-11-29, UTC)
 
 **New hypotheses registered** (each preregistered before any data was read):
 
@@ -18,9 +18,7 @@ Generated 2026-11-28 22:50 UTC from the committed record · research-report-1.1.
 
 **Ideas checked and dropped before building** (no test spent; the reasons are in `research/QUEUE.md`):
 
-- Checked on 2026-11-28, 20:03 UTC (the idea engine's sixth survivor), and dropped before building: Loss-aversion capitulation at perpetual funding resets: long the three largest USDT-M perpetuals at the next reset when funding is at or below its trailing year's 1st percentile and the price is below its 30-day VWAP.
-- Checked on 2026-11-28, 20:05 UTC (the edge hunt), and dropped before building: BUF-1: the US 500 on buffer ETFs' reset days.
-- Checked on 2026-11-28, 22:50 UTC (the edge hunt), and dropped before building: SBH-1: crude oil around shale producers' borrowing-base redeterminations.
+- Checked on 2026-11-29, 01:49 UTC (the edge hunt), and dropped before building: EDC-1: bitcoin after a bankruptcy estate's cash payout to its creditors.
 
 ## Cumulative (since the registry began)
 
@@ -28,7 +26,7 @@ Generated 2026-11-28 22:50 UTC from the committed record · research-report-1.1.
 |---|---|
 | Hypotheses registered | 97 |
 | Verdicts | 87: ABANDONED 2, FAILED 74, INCONCLUSIVE 1, PASSED 10 |
-| Ideas dropped before building (no test spent) | 137 in the tables of 63 dated checks, on 14 days |
+| Ideas dropped before building (no test spent) | 138 in the tables of 64 dated checks, on 15 days |
 | Status of every judged hypothesis (the edge classification) | PROMISING 4, REJECTED 153, UNCERTAIN 5, VALIDATED 1 |
 | Evidence files that still match their verdict | 67 of 67 checked |
 | Specs whose hash is missing from their preregistration | none |

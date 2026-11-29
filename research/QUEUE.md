@@ -673,6 +673,13 @@ for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
 |---|---|
 | SBH-1: crude oil around shale producers' borrowing-base redeterminations | Lenders redetermine the borrowing bases each spring and autumn and can require a minimum hedge ratio, but the surveys show hedging moving slowly from season to season, with relief provisions in use in autumn 2024, through swaps, collars and puts with banks; the research finds a slow premium tied to producers' default risk, not a dated effect (search results only). Two seasons a year, about 34 since 2010: each would need near 5% for t 3.0. The hedges land along the strip, not the front month a CFD follows; short before each window; WTI's daily history is read |
 
+**Checked on 2026-11-29, 01:49 UTC (the edge hunt), and dropped before building.** No experiment running or waiting
+for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
+
+| Idea | Why it was dropped |
+|---|---|
+| EDC-1: bitcoin after a bankruptcy estate's cash payout to its creditors | The mirror of GSZ-1: dollars paid on dated days to people who held crypto. The FTX trust has paid about $10bn in five waves since February 2025, each announced weeks ahead; a 2024 forecast (K33) that half the recipients might buy is an opinion, and no measured effect was found (search results only). Fewer than ten such payouts exist in all: each would need about a week's full standard deviation, near 8%, for t 3.0. Bitcoin's daily history is read. Long only, no leverage |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
