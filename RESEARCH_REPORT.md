@@ -2,11 +2,11 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و2 فحص قبل البناء رفض 2 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و4 فحص قبل البناء رفض 4 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-11-28 22:30 UTC from the committed record · research-report-1.1.0
+Generated 2026-11-29 13:49 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-11-28, UTC)
+## Today (2026-11-29, UTC)
 
 **New hypotheses registered** (each preregistered before any data was read):
 
@@ -18,8 +18,10 @@ Generated 2026-11-28 22:30 UTC from the committed record · research-report-1.1.
 
 **Ideas checked and dropped before building** (no test spent; the reasons are in `research/QUEUE.md`):
 
-- Checked on 2026-11-28, 20:03 UTC (the idea engine's sixth survivor), and dropped before building: Loss-aversion capitulation at perpetual funding resets: long the three largest USDT-M perpetuals at the next reset when funding is at or below its trailing year's 1st percentile and the price is below its 30-day VWAP.
-- Checked on 2026-11-28, 20:05 UTC (the edge hunt), and dropped before building: BUF-1: the US 500 on buffer ETFs' reset days.
+- Checked on 2026-11-29, 01:49 UTC (the edge hunt), and dropped before building: EDC-1: bitcoin after a bankruptcy estate's cash payout to its creditors.
+- Checked on 2026-11-29, 04:49 UTC (the edge hunt), and dropped before building: HKP-1: the Hong Kong index while the HKMA defends the peg.
+- Checked on 2026-11-29, 07:48 UTC (the edge hunt), and dropped before building: OSP-1: crude oil after Saudi Aramco's monthly official selling prices.
+- Checked on 2026-11-29, 10:49 UTC (the edge hunt), and dropped before building: DOR-1: bitcoin after long-dormant coins move.
 
 ## Cumulative (since the registry began)
 
@@ -27,7 +29,7 @@ Generated 2026-11-28 22:30 UTC from the committed record · research-report-1.1.
 |---|---|
 | Hypotheses registered | 97 |
 | Verdicts | 87: ABANDONED 2, FAILED 74, INCONCLUSIVE 1, PASSED 10 |
-| Ideas dropped before building (no test spent) | 136 in the tables of 62 dated checks, on 14 days |
+| Ideas dropped before building (no test spent) | 141 in the tables of 67 dated checks, on 15 days |
 | Status of every judged hypothesis (the edge classification) | PROMISING 4, REJECTED 153, UNCERTAIN 5, VALIDATED 1 |
 | Evidence files that still match their verdict | 67 of 67 checked |
 | Specs whose hash is missing from their preregistration | none |
@@ -36,16 +38,16 @@ Generated 2026-11-28 22:30 UTC from the committed record · research-report-1.1.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-11-28 00:04 UTC, OK
-- Last successful idea step: 2026-11-28 00:04 UTC
+- Last cycle: 2026-11-29 13:49 UTC, OK
+- Last successful idea step: 2026-11-29 13:49 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 56 ideas: DROPPED_POWER 16, QUEUED_FOR_BUILD 6, REJECTED_BY_CRITIC 34
+- All time: 59 ideas: DROPPED_POWER 16, QUEUED_FOR_BUILD 6, REJECTED_BY_CRITIC 37
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Loss-Aversion Capitulation at Perpetual Funding Resets (crypto-binance-usdtm, swing). at its claimed strength it expects t 3.429 against 3.0 (passes 67% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS. Flagged for the loop to check: needs_overnight_financing.
-- **REJECTED_BY_CRITIC**: Regulatory Short-Disclosure Hedging Diffusion into Index Futures (equity-index-forward, intraday). There is no such data. The SEC does not publish short positions: Form SH was a temporary 2008 emergency rule and was discontinued, and the EU/UK net-short regimes disclose individual equity positions, not the dealer hedging flow in S&P 500 and Nasdaq-100 futures that the rule needs. The claimed 'SEC short-disclosure reports, 2020-2026' do not exist, and even if they did, a single stock's disclosed short would not map to an index-futures entry. (critic: particle-ai/particle-1:free) Class: INSUFFICIENT_DATA.
-- **REJECTED_BY_CRITIC**: Volatility-Linked Dealer Gamma Hedging Shock in Crypto Perpetuals (crypto-binance-usdtm, intraday). The mechanism does not fix a sign or a channel. Dealer gamma hedging is a two-sided flow whose direction depends on the dealers' net delta, and crypto options open interest is small next to the perpetual market it is said to move; nothing connects 'IV rank above 80' to a fall in the perp. The funding condition (within 25 bp of its 90-day low, i.e. shorts crowded and paying) points the opposite way from the short the rule takes, so the trade is shorting into the crowded side on a story that does not explain why. No economic link survives scrutiny. (critic: particle-ai/particle-1:free) Class: NO_MECHANISM.
+- **REJECTED_BY_CRITIC**: Sector ETF earnings-spillover drift (us-etf-broad-daily, swing). The claimed net Sharpe of 0.6 is not supported by the cited peer-firm evidence and lacks an ETF-level test. (critic: recursive/flint-v1.0:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Crypto options-expiry pinning (crypto-binance-spot, swing). The pinning mechanism rests on dealer gamma hedging that was previously rejected as lacking a mechanism; the specific strike rule does not provide an independent mechanism. (critic: recursive/flint-v1.0:free) Class: NO_MECHANISM.
+- **REJECTED_BY_CRITIC**: US tariff announcements and EM FX (em-fx-daily, swing). No supporting evidence is cited and the claimed net Sharpe of 0.6 is unsupported. (critic: recursive/flint-v1.0:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
