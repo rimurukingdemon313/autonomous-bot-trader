@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-11-29 16:00 UTC**, run 1262, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
+Updated **2026-11-29 17:00 UTC**, run 1263, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-11-29 16:00 UTC**, run 1262, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 52.83
+- days: 52.88
 - run_coverage: 0.9945
 - closed_positions: 292
 - open_positions: 1
-- utilisation: 0.2517
+- utilisation: 0.2515
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.0386
-- book_excess_pct: -3.1877
-- ann_excess_deployed_pct: -87.839
-- ann_excess_deployed_costs_x1.5_pct: -157.108
-- ann_excess_deployed_costs_x2_pct: -226.376
+- book_pnl_pct: -3.0428
+- book_excess_pct: -3.192
+- ann_excess_deployed_pct: -87.93
+- ann_excess_deployed_costs_x1.5_pct: -157.177
+- ann_excess_deployed_costs_x2_pct: -226.424
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -3.6135
-- max_dd_pct: 3.0386
-- t_excess_daily: -4.797
+- book_excess_without_best_coin_pct: -3.6178
+- max_dd_pct: 3.0428
+- t_excess_daily: -4.802
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | mexc | gate | 2026-11-29 04:00 | 25.1% | 3.0 | 34.4 | 17.0 | **20.4** |
+| BTW | mexc | gate | 2026-11-29 04:00 | 25.1% | 3.0 | 25.9 | 17.0 | **11.9** |
 
 ## Closed positions (292)
 
