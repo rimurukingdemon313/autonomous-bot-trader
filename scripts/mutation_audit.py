@@ -1673,6 +1673,9 @@ MUTANTS = [
     ('sov-v2-no-panic', 'the switch really turns PanicTrim off', 'scripts/sovereign_v2_redteam.py', '            self.M._apply_panic_trim = lambda weights, *a, **k: weights', '            pass', ['tests/unit/test_sovereign_v2.py']),
     ('sov-v2-guard-bar', "each sector's guard is read at its own bar (equity -5%, metals 0%)", 'scripts/sovereign_v2_redteam.py', '        bar = -0.05 if sec == "EQUITY" else 0.0', '        bar = 0.0 if sec == "EQUITY" else -0.05', ['tests/unit/test_sovereign_v2.py']),
     ('sov-v2-cap-mult', "each rule's caps at its own registry multiplier", 'scripts/sovereign_v2_redteam.py', '        return 0.90 if mode == "eval" else 0.95', '        return 0.95', ['tests/unit/test_sovereign_v2.py']),
+    ('sov-v2-book-final-day', 'a session enters the record only once its UTC day is over', 'scripts/sovereign_v2_book.py', '    done = [d for d in days if d < today]', '    done = [d for d in days if d <= today]', ['tests/unit/test_sovereign_v2_book.py']),
+    ('sov-v2-book-bitcoin-bar', 'a session bitcoin has no bar of its own for waits', 'scripts/sovereign_v2_book.py', '        if px["live"]["IBIT"][-1] or last == start:', '        if True:', ['tests/unit/test_sovereign_v2_book.py']),
+    ('sov-v2-book-mt5-names', "the report names the markets as the package's MT5 map does", 'scripts/sovereign_v2_book.py', '        w = ", ".join(f"{SYMBOL.get(a, a)} {v:+.4f}" for a, v in sorted(r["next_weights"].items())) or "flat"', '        w = ", ".join(f"{a} {v:+.4f}" for a, v in sorted(r["next_weights"].items())) or "flat"', ['tests/unit/test_sovereign_v2_book.py']),
 ]
 
 

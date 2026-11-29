@@ -30,7 +30,10 @@ code block and that equivalence.
   short, bitcoin included, and the weights it prints for 2026-11-30 are all short; their sum can exceed the equity.
 - **Execution.** No MT5 connector, scheduler, daemon or alert is built for these rules: they are unvalidated, and
   the red team below found the handoff's long-run figures do not hold on daily bars. The reasons are in
-  `docs/SOVEREIGN.md` (its last section).
+  `docs/SOVEREIGN.md`.
+- **The forward record (from 2026-11-29, on the owner's word to watch only these rules):** the six settings at
+  their own weights from the close of 2026-11-27, measured and never traded (`scripts/sovereign_v2_book.py`, branch
+  `sovereign-v2-book-data`).
 
 The replay on real daily bars is `scripts/sovereign_v2_redteam.py`, with the first red team's accounting
 (`scripts/sovereign_redteam.py`, unchanged); its results are `research/results/SOVEREIGN-v2-redteam.md` and `.json`.

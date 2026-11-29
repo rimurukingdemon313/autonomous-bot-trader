@@ -186,3 +186,35 @@ Telegram alerts, a two-week demo soak test on a rented Windows VPS, and then up 
   and the owner's word.
 - **The rules sell short, bitcoin included, and use leverage** (the owner's Islamic condition asks for this to be
   said): the weights for 2026-11-30 are all short.
+
+## Only the new rules (the owner, 2026-11-29)
+
+The owner wrote on 2026-11-29: leave the old strategies and look only at the new ones they sent. From then on the
+work and the reports are about the second edition's three rules in their two settings; the edge hunt's routine is
+paused (it can be switched back on), and the older paper desks keep running by themselves, their ledgers never
+reset, without being reported.
+
+**Year by year, 2020 to 2026-11-27** (`scripts/sovereign_v2_yearly.py`, `research/results/SOVEREIGN-v2-yearly.json`):
+one fresh $200,000 account per calendar year, on the package's seven markets with bitcoin itself in IBIT's place (its
+handoff maps IBIT to BTCUSD), 8 bps, the package's own shield. Descriptive, on read data.
+
+| Rule (setting) | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Sum, 8 bps | Sum, 16 bps |
+|---|---|---|---|---|---|---|---|---|---|
+| SOVEREIGN-TITAN-MAX (eval) | +103,406 | +23,854 | -6,748 | -4,423 | +4,859 | +18,674 | +60,419 | +200,041 | +158,816 |
+| SOVEREIGN-TITAN-MAX (funded) | +70,999 | +29,518 | -12,320 | -2,980 | -16 | +2,936 | +75,889 | +164,026 | +121,784 |
+| TITAN-ULTRA (eval) | +95,950 | +18,082 | -5,800 | -7,110 | +5,921 | +13,208 | +66,109 | +186,360 | +147,180 |
+| TITAN-ULTRA (funded) | +82,688 | +25,207 | -10,166 | -2,286 | +8,054 | +287 | +84,008 | +187,792 | +90,389 |
+| SEC-TSMOM-4 (eval) | +105,256 | +17,804 | -3,830 | -6,702 | -369 | +2,486 | +37,480 | +152,125 | +110,868 |
+| SEC-TSMOM-4 (funded) | +105,103 | +20,612 | -1,956 | -6,146 | -75 | -8,954 | +42,546 | +151,130 | +128,579 |
+
+Most of it is 2020 and 2026. An account started on 1 January breaks a firm's rules on the day's adverse extremes in
+five of the seven years (six for both TITAN rules in their funded settings): March 2020, 2021-01-11, 2022-03-09,
+2025-04-09 and 2026-01-30, and 2024-03-05 for those two.
+
+**The forward record** (`scripts/sovereign_v2_book.py`, `.github/workflows/sovereign-v2-book.yml`, branch
+`sovereign-v2-book-data`): the six settings at their own weights from the close of 2026-11-27, $200,000 each, booked
+the morning after each session once bitcoin's UTC day is over. MEASURED, NEVER TRADED: no order, no broker, no
+account, no money; nothing in it is sized by the risk engine, because nothing is traded. Its tests on built markets
+(8) and three mutants, all killed: `tests/unit/test_sovereign_v2_book.py`, `scripts/mutation_audit.py`
+(`sov-v2-book-`). It is the only fresh evidence these rules can get, and it is slow: a few weeks say nothing, which
+the reports will say.

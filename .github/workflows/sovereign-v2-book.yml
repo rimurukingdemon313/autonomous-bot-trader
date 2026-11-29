@@ -1,0 +1,61 @@
+# The forward paper record of the owner's new rules (SOVEREIGN second edition, 2026-11-28): its three rules in both
+# settings, at their own weights, from the close of 2026-11-27 (scripts/sovereign_v2_book.py). MEASURED, NEVER
+# TRADED: no account, no key, no order, no model call, no paid service. It fetches the bars itself on GitHub's runner
+# (the price hosts are not reachable from the research director's session), recomputes the whole record from the same
+# start, and writes REPORT.md, book.json and equity.csv to the sovereign-v2-book-data branch and nothing else; main
+# is not touched. It runs after the UTC day is over (bitcoin's bar for a US session's day is that UTC day's close), on
+# the mornings after each weekday session, in three slots because GitHub's schedule is best-effort.
+name: SOVEREIGN v2 book (the owner's new rules on paper, measured, never traded)
+on:
+  schedule:
+    - cron: "41 0 * * 2-6"
+    - cron: "11 4 * * 2-6"
+    - cron: "41 8 * * 2-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sovereign-v2-book
+  cancel-in-progress: false
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Fetch the bars (a failed fetch is retried)
+        run: |
+          set -o pipefail
+          for SET in core extra; do
+            ok=0
+            for i in 1 2 3; do
+              if python scripts/sovereign_data.py --out fetched --set "$SET" 2>&1 | tee -a data.log; then ok=1; break; fi
+              echo "attempt $i for $SET failed"; sleep $((i * 30))
+            done
+            test "$ok" = 1
+          done
+          test -f fetched/history/manifest.json && test -f fetched/history_extra/manifest.json
+      - name: The record
+        run: python -B scripts/sovereign_v2_book.py fetched/history fetched/history_extra out
+      - name: Publish to sovereign-v2-book-data
+        run: |
+          git config user.name "sovereign-v2-book"; git config user.email "sovereign-v2-book@users.noreply.github.com"
+          if git fetch -q origin sovereign-v2-book-data; then
+            git worktree add -q pub FETCH_HEAD
+          else
+            git worktree add -q --detach pub
+            (cd pub && git checkout -q --orphan sovereign-v2-book-data && git rm -rq --cached . && git clean -fdxq)
+          fi
+          cp out/REPORT.md out/book.json out/equity.csv pub/
+          cd pub
+          git add REPORT.md book.json equity.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "sovereign v2 book $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/sovereign-v2-book-data && exit 0; sleep $((i * 15)); done
+          exit 1
