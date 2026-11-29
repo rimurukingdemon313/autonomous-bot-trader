@@ -2,9 +2,9 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و2 فحص قبل البناء رفض 2 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و3 فحص قبل البناء رفض 3 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-11-29 04:49 UTC from the committed record · research-report-1.1.0
+Generated 2026-11-29 07:48 UTC from the committed record · research-report-1.1.0
 
 ## Today (2026-11-29, UTC)
 
@@ -20,6 +20,7 @@ Generated 2026-11-29 04:49 UTC from the committed record · research-report-1.1.
 
 - Checked on 2026-11-29, 01:49 UTC (the edge hunt), and dropped before building: EDC-1: bitcoin after a bankruptcy estate's cash payout to its creditors.
 - Checked on 2026-11-29, 04:49 UTC (the edge hunt), and dropped before building: HKP-1: the Hong Kong index while the HKMA defends the peg.
+- Checked on 2026-11-29, 07:48 UTC (the edge hunt), and dropped before building: OSP-1: crude oil after Saudi Aramco's monthly official selling prices.
 
 ## Cumulative (since the registry began)
 
@@ -27,7 +28,7 @@ Generated 2026-11-29 04:49 UTC from the committed record · research-report-1.1.
 |---|---|
 | Hypotheses registered | 97 |
 | Verdicts | 87: ABANDONED 2, FAILED 74, INCONCLUSIVE 1, PASSED 10 |
-| Ideas dropped before building (no test spent) | 139 in the tables of 65 dated checks, on 15 days |
+| Ideas dropped before building (no test spent) | 140 in the tables of 66 dated checks, on 15 days |
 | Status of every judged hypothesis (the edge classification) | PROMISING 4, REJECTED 153, UNCERTAIN 5, VALIDATED 1 |
 | Evidence files that still match their verdict | 67 of 67 checked |
 | Specs whose hash is missing from their preregistration | none |

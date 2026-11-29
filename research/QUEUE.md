@@ -687,6 +687,13 @@ for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
 |---|---|
 | HKP-1: the Hong Kong index while the HKMA defends the peg | At either edge of the band the HKMA must buy or sell Hong Kong dollars, and the banks' Aggregate Balance and HIBOR move with it: 41 weak-side triggers in 2022, 8 in 2023, 12 in 2025 (the HKMA's reports; search results only). Its reports also put the strong side down to equity-related buying, so the stocks drive the triggers more than they follow them; no study of the index around them was found. Perhaps six independent episodes since 2018: each would need about a month's full standard deviation for t 3.0. The index's daily history is read; the weak side is a short |
 
+**Checked on 2026-11-29, 07:48 UTC (the edge hunt), and dropped before building.** No experiment running or waiting
+for a stage, so the cycle invented one. It is in `research/inventions.jsonl`.
+
+| Idea | Why it was dropped |
+|---|---|
+| OSP-1: crude oil after Saudi Aramco's monthly official selling prices | Term buyers must take the price or cut their nominations, and the change can signal a fight for market share. But the Asian prices follow cash Dubai and Oman, and Reuters and Platts survey refiners before every announcement and usually forecast its direction from Dubai's backwardation (trade press, search results only); no study of a price effect was found. About 200 announcements since 2010 would each need near 1% for t 3.0, after a direction mostly known in advance. WTI's daily history is read; half the trades short |
+
 **The cadence from 2026-11-09, 13:30 UTC.** The published ideas for these instruments are exhausted, and hourly
 searches were repeating dropped families. The check-ins now run twice a day, at 11:26 and 23:26 UTC. The second
 follows the trend desk's nightly session, so each report carries its real net. Each still takes one research step.
