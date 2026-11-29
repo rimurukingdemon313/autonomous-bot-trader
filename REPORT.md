@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-11-29 12:42 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-29 07:41 UTC · decision system `dual_ai`
+Updated 2026-11-29 12:57 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-29 07:41 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: AUDUSD لا صفقة (ما انسألوا: قاعدة منعت قبلها).
+- آخر قرار: USDCHF لا صفقة (ما انسألوا: قاعدة منعت قبلها).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف ما ينقرى هسه من $95.00.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
 
@@ -71,8 +71,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (9228 so far)
+## Latest decisions, NO TRADE included (9230 so far)
 
+- 11-29 12:45 USDCHF NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2265 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 113098s old [data: latest bar closed 2265 minutes ago]
+- 11-29 12:45 USDCAD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2205 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 53088s old [data: latest bar closed 2205 minutes ago]
 - 11-29 12:30 AUDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2190 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 50419s old [data: latest bar closed 2190 minutes ago]
 - 11-29 12:30 USDJPY NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2250 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 112197s old [data: latest bar closed 2250 minutes ago]
 - 11-29 12:15 GBPUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2235 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 38841s old [data: latest bar closed 2235 minutes ago]
@@ -83,8 +85,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 11-29 11:45 EURJPY NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2205 minutes ago; STALE_DATA: quote is 109493s old; STALE_DATA: last closed bar is 2205 minutes old [data: latest bar closed 2205 minutes ago]
 - 11-29 11:30 EURGBP NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2190 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 133339s old [data: latest bar closed 2190 minutes ago]
 - 11-29 11:30 NZDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2130 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 46814s old [data: latest bar closed 2130 minutes ago]
-- 11-29 11:15 USDCHF NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2175 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 107697s old [data: latest bar closed 2175 minutes ago]
-- 11-29 11:15 USDCAD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2115 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 47687s old [data: latest bar closed 2115 minutes ago]
 
 ## Open paper positions
 
@@ -138,6 +138,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 11-29 12:45 | USDCHF | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
+| 11-29 12:45 | USDCAD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-29 12:30 | AUDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-29 12:30 | USDJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-29 12:15 | GBPUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
@@ -148,8 +150,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 11-29 11:45 | EURJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-29 11:30 | EURGBP | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-29 11:30 | NZDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 11-29 11:15 | USDCHF | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 11-29 11:15 | USDCAD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
