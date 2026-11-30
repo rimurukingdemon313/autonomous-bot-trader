@@ -1,6 +1,7 @@
 """The forward paper record of the owner's new rules: SOVEREIGN's second edition (research/external/sovereign/v2/,
-2026-11-28), SOVEREIGN-TITAN-MAX, TITAN-ULTRA and SEC-TSMOM-4, each in its eval and its funded setting, at their own
-weights, from the close of 2026-11-27 on. The owner asked on 2026-11-29 to leave the old strategies and watch only
+2026-11-28), SOVEREIGN-TITAN-MAX, TITAN-ULTRA and SEC-TSMOM-4, each in its eval and its funded setting, and from
+2026-11-30 HYDRA-3-ENGINE (research/external/hydra/) in its two modes, as given, all at their own weights, from the
+close of 2026-11-27 on. The owner asked on 2026-11-29 to leave the old strategies and watch only
 these.
 
     python3 -B scripts/sovereign_v2_book.py <history_dir> <history_extra_dir> <out_dir> [--today YYYY-MM-DD]
@@ -33,11 +34,16 @@ from scripts import sovereign_everything as ev  # noqa: E402
 from scripts import sovereign_redteam as rt  # noqa: E402
 from scripts.sovereign_data import EXTRA, file_name  # noqa: E402
 
-VERSION = "sovereign-v2-book-1.0.0"
+VERSION = "sovereign-v2-book-1.1.0"  # 1.1.0, 2026-11-30: HYDRA-3-ENGINE added, as given
 PKG = Path(__file__).resolve().parents[1] / "research" / "external" / "sovereign" / "v2" / "sovereign_top3_suite.py"
 START = "2026-11-27"  # the last close the handoff's own figures used
 NAMES = ("SOVEREIGN-TITAN-MAX", "TITAN-ULTRA", "SEC-TSMOM-4")
 RULES = tuple((n, m) for n in NAMES for m in ("eval", "funded"))
+#: HYDRA-3-ENGINE (the owner's handoff of 2026-11-30, research/external/hydra/): its two modes, as given. Its code has no
+#: shield of its own, so its weights pass to the book unchanged.
+HYDRA_PKG = Path(__file__).resolve().parents[1] / "research" / "external" / "hydra" / "hydra_3_engine.py"
+HYDRA_RULES = (("HYDRA-3-PRO", "pro"), ("HYDRA-3-STRICT", "strict"))
+AS_GIVEN = "as given, no shield"
 COST_BP = 8.0
 LABEL = "PAPER RECORD · MEASURED · NEVER TRADED · NOT REAL MONEY"
 #: the package's own DEFAULT_MT5_SYMBOL_MAP (its master handoff), so the report names what the owner's account trades;
@@ -48,6 +54,17 @@ SYMBOL = {"QQQ": "NAS100", "SPY": "US500", "IWM": "US2000", "GLD": "XAUUSD", "SL
 
 def key(name: str, mode: str) -> str:
     return f"{name} ({mode})"
+
+
+def keys() -> list[str]:
+    """Every setting the record keeps, in its order: the second edition's six, then HYDRA's two."""
+    return [key(n, m) for n, m in RULES] + [key(n, AS_GIVEN) for n, _ in HYDRA_RULES]
+
+
+def _no_shield():
+    import types
+    return types.SimpleNamespace(apply_prop_shield=lambda weights, current_drawdown=0.0, intraday_pnl_pct=0.0:
+                                 dict(weights))
 
 
 def last_complete_day(days: list[str], today: str) -> str | None:
@@ -78,17 +95,21 @@ def build(raw_core: dict, raw_extra: dict, today: str, pkg: Path = PKG, start: s
     out = {"version": VERSION, "label": LABEL, "start": start, "last": days[i1], "today": today,
            "sessions": i1 - i0, "capital": rt.CAPITAL, "cost_bp": COST_BP, "assets": assets,
            "bitcoin_waiting": waiting, "rules": {}}
-    for name, mode in RULES:
-        W = ev.weights_of(lambda name=name, mode=mode: M.STRATEGY_REGISTRY[name](risk_mode=mode), px, assets)
-        book = rt.replay(M, W, px, assets, i0, i1, COST_BP)
+    H = rt.load_package(str(HYDRA_PKG))
+    plain = _no_shield()
+    settings = [(key(n, m), M, lambda n=n, m=m: M.STRATEGY_REGISTRY[n](risk_mode=m)) for n, m in RULES]
+    settings += [(key(n, AS_GIVEN), plain, lambda m=m: H.make_hydra_3_engine(m)) for n, m in HYDRA_RULES]
+    for k, A, factory in settings:
+        W = ev.weights_of(factory, px, assets)
+        book = rt.replay(A, W, px, assets, i0, i1, COST_BP)
         rows = [{k: r[k] for k in ("day", "equity", "start", "worst_eq", "ret", "cost", "gross", "net", "short")}
                 for r in book["rows"]]
         eq = book["rows"][-1]["equity"] if rows else rt.CAPITAL
         peak = max([rt.CAPITAL] + [r["equity"] for r in rows])
-        target = M.apply_prop_shield({a: float(W[i1, j]) for j, a in enumerate(assets)},
+        target = A.apply_prop_shield({a: float(W[i1, j]) for j, a in enumerate(assets)},
                                      current_drawdown=max(eq / peak - 1.0, -0.08))
         s = rt.summary(book) if rows else None
-        out["rules"][key(name, mode)] = {
+        out["rules"][k] = {
             "rows": rows,
             "equity": eq,
             "net_since_start": eq - rt.CAPITAL,
@@ -103,9 +124,10 @@ def build(raw_core: dict, raw_extra: dict, today: str, pkg: Path = PKG, start: s
 
 def report(B: dict, generated: str) -> str:
     money = lambda x: f"${x:,.2f}" if x >= 0 else f"-${-x:,.2f}"  # noqa: E731
-    lines = [f"# SOVEREIGN, second edition · the owner's new rules on paper · {B['label']}", "",
-             "**بالعربي:** هذا سجل ورقي للاستراتيجيات الجديدة بس (SOVEREIGN-TITAN-MAX وTITAN-ULTRA وSEC-TSMOM-4، "
-             "كل وحدة بوضع eval وfunded)، بأوزانها نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. "
+    lines = [f"# The owner's new rules on paper · {B['label']}", "",
+             "**بالعربي:** هذا سجل ورقي للاستراتيجيات الجديدة بس: SOVEREIGN-TITAN-MAX وTITAN-ULTRA وSEC-TSMOM-4، "
+             "كل وحدة بوضع eval وfunded، ووياها HYDRA-3-PRO وHYDRA-3-STRICT مثل ما وصلت (بلا فرامل)، بأوزانها "
+             "نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. "
              f"يبدأ من إغلاق {B['start']}، وكل حساب يبدأ بـ$200,000.", "",
              f"Updated {generated} · {B['version']} · start {B['start']} · last final session {B['last']} · "
              f"sessions booked: {B['sessions']}", ""]

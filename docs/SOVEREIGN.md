@@ -218,3 +218,31 @@ account, no money; nothing in it is sized by the risk engine, because nothing is
 (8) and three mutants, all killed: `tests/unit/test_sovereign_v2_book.py`, `scripts/mutation_audit.py`
 (`sov-v2-book-`). It is the only fresh evidence these rules can get, and it is slow: a few weeks say nothing, which
 the reports will say.
+
+## HYDRA-3-ENGINE (the owner, 2026-11-30)
+
+The owner sent one more handoff on 2026-11-30, HYDRA-3-ENGINE in two modes (pro and strict), made to mend the two
+faults the year-by-year audit above found, and asked for it to be run through that same audit. It is stored as sent
+in `research/external/hydra/` (the README there has the hashes, the full tables and every breach day); the replay is
+`scripts/hydra_yearly.py`, its results `research/results/HYDRA-yearly.json`, its tests `tests/unit/test_hydra.py`.
+
+- **It is in-sample by construction**: it was designed after its author saw these years, so they cannot judge it.
+  Its code has no PanicTrim, although its text says Engine 1 keeps it, and no shield: it is replayed as given and,
+  like for like, inside the second edition's shield.
+- **Year by year, 2020 to 2026-11-27, 8 bps**: HYDRA-3-PRO +$272,146 as given, +$182,487 in the shield;
+  HYDRA-3-STRICT +$245,189 and +$171,902; SOVEREIGN-TITAN-MAX +$200,041 (eval) and +$164,024 (funded). At 16 bps:
+  +$232,481, +$165,986, +$207,677, +$143,504, against +$158,815 and +$121,785.
+- **Clean on the closes and the day's extremes**: 3 of 7 years (pro) and 4 of 7 (strict), against 2 and 1 for
+  SOVEREIGN-TITAN-MAX. Neither mode is clean in 2022, 2025 or 2026: 2022-03-09 and 2025-04-09 break the 5% rule
+  even on the close, 2026-11-23 at the extremes. As given, 2022 also breaks the 10% rule (a fall of 24.3% and 23.1%).
+- **2022-2025**: in the shield, -$15,687 (pro) and -$19,109 (strict), worse than SOVEREIGN-TITAN-MAX's +$12,362
+  (eval) and -$12,381 (funded); as given, +$8,891 and +$4,044, better than funded only.
+- **Its own figures do not reproduce**: on IBIT itself and the red team's five periods, it is not profitable in all
+  five in the shield, and as given it falls 26% and 32% on the closes.
+- **It sells short, bitcoin included, and uses leverage**: some short position on 85% of days since 2020, and
+  weights adding up to more than the equity on 58% of them (pro) and 48% (strict); its weights for 2026-11-30 are
+  all short.
+- **The forward record** holds its two modes, as given, beside the second edition's six settings from
+  `sovereign-v2-book-1.1.0`, all from the close of 2026-11-27: eight books, never added together, measured and never
+  traded. Its new guard has a mutant (`sov-v2-book-hydra-as-given`), and so does the audit's counter (`hydra-`), all
+  killed.

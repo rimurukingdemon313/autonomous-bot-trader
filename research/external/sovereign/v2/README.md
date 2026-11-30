@@ -31,7 +31,8 @@ code block and that equivalence.
 - **Execution.** No MT5 connector, scheduler, daemon or alert is built for these rules: they are unvalidated, and
   the red team below found the handoff's long-run figures do not hold on daily bars. The reasons are in
   `docs/SOVEREIGN.md`.
-- **The forward record (from 2026-11-29, on the owner's word to watch only these rules):** the six settings at
+- **The forward record (from 2026-11-29, on the owner's word to watch only these rules; from 2026-11-30 it also
+  holds HYDRA-3-ENGINE's two modes, `../../hydra/README.md`):** the six settings at
   their own weights from the close of 2026-11-27, measured and never traded (`scripts/sovereign_v2_book.py`, branch
   `sovereign-v2-book-data`).
 

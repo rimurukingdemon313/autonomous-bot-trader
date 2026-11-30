@@ -47,7 +47,7 @@ def test_nothing_is_booked_while_the_first_session_after_the_start_is_still_runn
     for r in B["rules"].values():
         assert r["rows"] == [] and r["equity"] == rt.CAPITAL and r["last_session"] is None and r["firm"] is None
     assert "No session after the start yet" in bk.report(B, "t")
-    assert set(B["rules"]) == {bk.key(n, m) for n, m in bk.RULES} and len(B["rules"]) == 6
+    assert list(B["rules"]) == bk.keys() and len(B["rules"]) == 8
 
 
 def test_a_session_enters_only_after_its_utc_day_is_over():
@@ -73,7 +73,16 @@ def test_the_record_is_the_red_team_replay_of_the_package_s_own_weights_entry_ch
         w0 = M.apply_prop_shield({a: float(W[i0, j]) for j, a in enumerate(assets)}, current_drawdown=0.0)
         assert r["rows"][0]["cost"] == pytest.approx(sum(abs(v) for v in w0.values()) * 8e-4)
         moved += r["equity"] != rt.CAPITAL
-    assert moved == 6  # the built market made every setting trade
+    H = rt.load_package(str(bk.HYDRA_PKG))
+    for name, mode in bk.HYDRA_RULES:  # as given: no shield, the engine's weights pass unchanged
+        W = ev.weights_of(lambda mode=mode: H.make_hydra_3_engine(mode), px, assets)
+        book = rt.replay(bk._no_shield(), W, px, assets, i0, len(px["days"]) - 1, 8.0)
+        r = B["rules"][bk.key(name, bk.AS_GIVEN)]
+        assert r["equity"] == book["rows"][-1]["equity"] and len(r["rows"]) == 29
+        assert r["rows"][0]["cost"] == pytest.approx(float(np.abs(W[i0]).sum()) * 8e-4)
+        assert r["next_weights"] == {a: float(W[-1, j]) for j, a in enumerate(assets) if W[-1, j]}
+        moved += r["equity"] != rt.CAPITAL
+    assert moved == 8  # the built market made every setting trade
 
 
 def test_a_session_bitcoin_has_no_bar_of_its_own_for_waits_for_the_next_run():
@@ -95,8 +104,8 @@ def test_the_report_labels_the_record_and_never_adds_the_settings():
     days, raw, raw_x = _market()
     text = bk.report(bk.build(raw, raw_x, today=days[130], start=days[120]), "2026-03-02 00:41 UTC")
     assert "NEVER TRADED" in text and "never added together" in text and "short sale" in text
-    assert sum(line.startswith("| SOVEREIGN-TITAN-MAX") or line.startswith("| TITAN-ULTRA")
-               or line.startswith("| SEC-TSMOM-4") for line in text.splitlines()) == 6
+    assert sum(line.startswith(("| SOVEREIGN-TITAN-MAX", "| TITAN-ULTRA", "| SEC-TSMOM-4", "| HYDRA-3-"))
+               for line in text.splitlines()) == 8
     assert "Total" not in text and "total" not in text
 
 
