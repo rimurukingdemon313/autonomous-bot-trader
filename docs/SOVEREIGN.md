@@ -275,3 +275,21 @@ TITAN-ULTRA (eval). SEC-TSMOM-4 came fourth.
     is the highest, with a smaller fall.
   - **Challenges:** about one in four challenges fails, from any start.
   - **Deflated Sharpe:** 0.96, 0.86 and 0.81 against 13 trials.
+
+## HYDRA-V2 (the owner, 2026-11-30)
+
+The owner sent HYDRA-V2, rewritten after reading the best three's truth audit, and waived their halal condition.
+- **The change:** equities, metals and bitcoin go long-only (cash in a downtrend), oil and TLT trade both ways, and
+  the caps are tighter.
+- **Where it lives:** stored as sent in `research/external/hydra-v2/`. TLT is fetched through the frozen fetcher on
+  GitHub's runner. The audit is `scripts/hydra_v2_truth.py`, with results in `research/results/HYDRA-V2-truth.md`
+  and `.json`. SOV3-F is untouched.
+- **In-sample results**, on the same days as HYDRA-3-STRICT:
+  - **Profit, one account from 2008:** +$2.00M (safe) and +$3.03M (pro), against +$1.41M; Sharpe ratio 1.14 and
+    1.13, against 0.81.
+  - **Worst fall:** 17% and 20%, against 30%.
+  - **Clean years, 2020-2026:** 7 and 6, against 4.
+  - **Challenges passed:** 85% and 83%, against 72%.
+- **Where the gain comes from:** cash in downtrends. TLT adds nothing, and bitcoin is still the largest source.
+- **Status:** in-sample by construction, so it is not evidence. Its weights for 2026-11-30 are almost all cash: oil
+  short, a little TLT long.

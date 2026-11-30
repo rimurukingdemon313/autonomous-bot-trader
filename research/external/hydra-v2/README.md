@@ -29,3 +29,14 @@ that only oil and TLT are ever sold short, and that its caps and its 3-sigma gua
 - **SOV3-F is untouched.** TLT is fetched by `scripts/hydra_v2_data.py`, which calls the SOVEREIGN fetcher unchanged
   (that file is frozen by SOV3-F), on GitHub's runner (`.github/workflows/hydra-v2-data.yml`, branch `hydra-v2-data`).
 - **Execution.** No MT5 connector, VPS, demo or challenge is built or bought for it.
+
+## What the audit found (`research/results/HYDRA-V2-truth.md`)
+
+On the years it was designed on, it beats everything tested here.
+- **Profit:** +$2.00M (safe) and +$3.03M (pro) in one account from 2008, at a Sharpe ratio of 1.14 and 1.13.
+- **Prop-firm rules:** all seven 2020-2026 years are clean in the safe mode, and six in the pro mode.
+- **Challenges:** 85% and 83% pass from any start.
+
+Its gain comes from holding cash instead of the shorts that lost in this sample. TLT adds nothing: the Sharpe ratio
+without it is 1.20. Bitcoin is still the largest single source. In-sample by construction, it is not evidence: its
+test can only be forward.
