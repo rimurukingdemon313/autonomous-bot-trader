@@ -246,3 +246,32 @@ in `research/external/hydra/` (the README there has the hashes, the full tables 
   `sovereign-v2-book-1.1.0`, all from the close of 2026-11-27: eight books, never added together, measured and never
   traded. Its new guard has a mutant (`sov-v2-book-hydra-as-given`), and so does the audit's counter (`hydra-`), all
   killed.
+
+## The best three, tested (the owner, 2026-11-30)
+
+The owner asked for the best three to be taken and tested for what they really are. They were chosen by a rule
+fixed before any new test: one setting per distinct rule, ranked by the years clean on a firm's rules in the
+2020-2026 audit, ties broken by net at 16 bps. The result is HYDRA-3-STRICT as given, SOVEREIGN-TITAN-MAX (eval) and
+TITAN-ULTRA (eval). SEC-TSMOM-4 came fourth.
+
+- **The only test that can validate them is forward: SOV3-F** (`research/preregistrations/SOV3-F.md`,
+  `scripts/sov3f.py`). It was registered on 2026-11-30 at 04:36 UTC, before its first session closed, and is judged
+  once on or after 2027-12-02, on the sessions from 2026-11-30 to 2027-11-30, as the forward record books them.
+  - **Gates for each rule:** complete; net above zero at 8 and at 16 bps; no breach of a firm's 5% daily or 10%
+    total rule on the day's extremes.
+  - **Frozen:** the spec, the record's code and both packages are frozen by hash, and the judge refuses earlier
+    data or an earlier day.
+  - **Why forward:** no sealed set fits them, and every year they were replayed on existed when they were designed.
+- **The truth on every bar already read** (`scripts/sov3_truth.py`, `research/results/SOV3-truth.md` and `.json`),
+  descriptive, 2008 to 2026-11-27, one account each, bitcoin itself from 2014:
+  - **Directions:** better than random ones (none of 1,000 random-direction versions earned as much), but not
+    better than always being long at the same sizes.
+  - **Shorts:** the short side lost over nineteen years; only short oil paid. The weights for 2026-11-30 are all
+    short.
+  - **Bitcoin:** long bitcoin is the largest single source. Without it, the TITAN rules make about $110k each in
+    nineteen years at t 1.6.
+  - **The shield:** it takes the TITAN rules from about $1.5M-$1.7M to about $0.3M, and roughly halves their falls.
+  - **Simple rules:** holding SPY, equal weight and textbook momentum make $1.2M-$2.0M. HYDRA's Sharpe ratio, 0.81,
+    is the highest, with a smaller fall.
+  - **Challenges:** about one in four challenges fails, from any start.
+  - **Deflated Sharpe:** 0.96, 0.86 and 0.81 against 13 trials.

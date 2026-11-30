@@ -1684,6 +1684,9 @@ MUTANTS = [
     ('sov3f-too-late', 'SOV3-F is never registered once its first session is over', 'scripts/sov3f.py', '    if now.date() > FORWARD[0]:', '    if False:', ['tests/unit/test_sov3f.py::test_nothing_is_registered_once_the_first_forward_session_is_over']),
     ('sov3f-firm-gate', "a firm-rule breach fails the rule's SOV3-F verdict", 'scripts/sov3f.py', '"firm_rules": r8["firm"] is not None and r8["firm"]["first_failure"] is None}', '"firm_rules": r8["firm"] is not None}', ['tests/unit/test_sov3f.py::test_a_clean_year_passes_and_each_gate_fails_alone']),
     ('sov3f-complete', 'a missing session fails the rule', 'scripts/sov3f.py', 'days == want and b8["last"]', 'b8["last"]', ['tests/unit/test_sov3f.py::test_a_clean_year_passes_and_each_gate_fails_alone']),
+    ('sov3-truth-tsmom-past', 'the textbook momentum reads no future bar', 'scripts/sov3_truth.py', 'C[t, j] / C[t - look, j] - 1.0) / len(ok)', 'C[min(t + 1, len(C) - 1), j] / C[t - look, j] - 1.0) / len(ok)', ['tests/unit/test_sov3_truth.py::test_the_textbook_momentum_reads_no_future_bar']),
+    ('sov3-truth-attribution-shield', "the attribution holds the weights the shield left", 'scripts/sov3_truth.py', 'current_drawdown=max(eq / peak - 1.0, -0.08))', 'current_drawdown=0.0)', ['tests/unit/test_sov3_truth.py::test_the_attribution_adds_up_to_the_replay_s_own_account_with_and_without_the_shield']),
+    ('sov3-truth-placebo-sizes', "the placebo keeps the rule's own sizes", 'scripts/sov3_truth.py', 'b = rt.replay(A, W * s, px, assets, i0, i1, COST)', 'b = rt.replay(A, np.abs(W) * s * 0.0 + W * s * 0.0, px, assets, i0, i1, COST)', ['tests/unit/test_sov3_truth.py::test_the_placebo_is_reproducible_and_tells_foresight_from_random_directions']),
 ]
 
 
