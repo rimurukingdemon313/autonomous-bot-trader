@@ -1687,6 +1687,8 @@ MUTANTS = [
     ('sov3-truth-tsmom-past', 'the textbook momentum reads no future bar', 'scripts/sov3_truth.py', 'C[t, j] / C[t - look, j] - 1.0) / len(ok)', 'C[min(t + 1, len(C) - 1), j] / C[t - look, j] - 1.0) / len(ok)', ['tests/unit/test_sov3_truth.py::test_the_textbook_momentum_reads_no_future_bar']),
     ('sov3-truth-attribution-shield', "the attribution holds the weights the shield left", 'scripts/sov3_truth.py', 'current_drawdown=max(eq / peak - 1.0, -0.08))', 'current_drawdown=0.0)', ['tests/unit/test_sov3_truth.py::test_the_attribution_adds_up_to_the_replay_s_own_account_with_and_without_the_shield']),
     ('sov3-truth-placebo-sizes', "the placebo keeps the rule's own sizes", 'scripts/sov3_truth.py', 'b = rt.replay(A, W * s, px, assets, i0, i1, COST)', 'b = rt.replay(A, np.abs(W) * s * 0.0 + W * s * 0.0, px, assets, i0, i1, COST)', ['tests/unit/test_sov3_truth.py::test_the_placebo_is_reproducible_and_tells_foresight_from_random_directions']),
+    ('hydra-v2-long-only', 'HYDRA-V2 never sells equities, metals or bitcoin short', 'research/external/hydra-v2/hydra_v2.py', 'SHORTABLE_SECTORS = {"ENERGY", "BONDS"}', 'SHORTABLE_SECTORS = {"ENERGY", "BONDS", "EQUITY", "CRYPTO"}', ['tests/unit/test_hydra_v2.py::test_only_oil_and_tlt_are_ever_sold_short']),
+    ('hydra-v2-guard', "HYDRA-V2's 3-sigma guard scales the book down", 'research/external/hydra-v2/hydra_v2.py', '            if est_3sig > max_corr_3sig:', '            if False:', ['tests/unit/test_hydra_v2.py::test_the_caps_and_the_three_sigma_guard_hold_in_both_modes']),
 ]
 
 
