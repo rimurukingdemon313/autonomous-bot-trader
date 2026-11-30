@@ -293,3 +293,8 @@ The owner sent HYDRA-V2, rewritten after reading the best three's truth audit, a
 - **Where the gain comes from:** cash in downtrends. TLT adds nothing, and bitcoin is still the largest source.
 - **Status:** in-sample by construction, so it is not evidence. Its weights for 2026-11-30 are almost all cash: oil
   short, a little TLT long.
+- **Its test is HV2-F** (`research/preregistrations/HV2-F.md`, `scripts/hv2f.py`). It was registered on 2026-11-30
+  at 07:28 UTC, before its first session closed, and is judged once on or after 2027-12-02. The gates are SOV3-F's,
+  for each mode, on the sessions from 2026-11-30 to 2027-11-30. Its own forward record runs beside the second
+  edition's, which is frozen by SOV3-F: `scripts/hydra_v2_book.py`, `.github/workflows/hydra-v2-book.yml`, branch
+  `hydra-v2-book-data`. Measured, never traded.

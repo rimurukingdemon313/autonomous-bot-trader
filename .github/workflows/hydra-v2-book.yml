@@ -1,0 +1,63 @@
+# The forward paper record of the owner's HYDRA-V2 (research/external/hydra-v2/, 2026-11-30): both modes as given,
+# at their own weights, on the seven SOVEREIGN markets and TLT, from the close of 2026-11-27
+# (scripts/hydra_v2_book.py). It is HV2-F's record (research/preregistrations/HV2-F.md). MEASURED, NEVER TRADED: no
+# account, no key, no order, no model call, no paid service. It fetches the bars itself on GitHub's runner and
+# recomputes the whole record from the same start. It writes REPORT.md, book.json and equity.csv to the
+# hydra-v2-book-data branch and nothing else; main is not touched. It runs on the mornings after each weekday
+# session, once the UTC day is over, in three slots because GitHub's schedule is best-effort.
+name: HYDRA-V2 book (the owner's HYDRA-V2 on paper, measured, never traded)
+on:
+  schedule:
+    - cron: "47 0 * * 2-6"
+    - cron: "17 4 * * 2-6"
+    - cron: "47 8 * * 2-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hydra-v2-book
+  cancel-in-progress: false
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Fetch the bars (a failed fetch is retried)
+        run: |
+          set -o pipefail
+          for STEP in core extra tlt; do
+            ok=0
+            for i in 1 2 3; do
+              if [ "$STEP" = tlt ]; then cmd="python scripts/hydra_v2_data.py --out fetched";
+              else cmd="python scripts/sovereign_data.py --out fetched --set $STEP"; fi
+              if $cmd 2>&1 | tee -a data.log; then ok=1; break; fi
+              echo "attempt $i for $STEP failed"; sleep $((i * 30))
+            done
+            test "$ok" = 1
+          done
+          for d in history history_extra history_tlt; do test -f "fetched/$d/manifest.json"; done
+      - name: The record
+        run: python -B scripts/hydra_v2_book.py fetched/history fetched/history_extra fetched/history_tlt out
+      - name: Publish to hydra-v2-book-data
+        run: |
+          git config user.name "hydra-v2-book"; git config user.email "hydra-v2-book@users.noreply.github.com"
+          if git fetch -q origin hydra-v2-book-data; then
+            git worktree add -q pub FETCH_HEAD
+          else
+            git worktree add -q --detach pub
+            (cd pub && git checkout -q --orphan hydra-v2-book-data && git rm -rq --cached . && git clean -fdxq)
+          fi
+          cp out/REPORT.md out/book.json out/equity.csv pub/
+          cd pub
+          git add REPORT.md book.json equity.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "hydra v2 book $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/hydra-v2-book-data && exit 0; sleep $((i * 15)); done
+          exit 1

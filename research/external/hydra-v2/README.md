@@ -28,7 +28,10 @@ that only oil and TLT are ever sold short, and that its caps and its 3-sigma gua
   leverage are allowed.
 - **SOV3-F is untouched.** TLT is fetched by `scripts/hydra_v2_data.py`, which calls the SOVEREIGN fetcher unchanged
   (that file is frozen by SOV3-F), on GitHub's runner (`.github/workflows/hydra-v2-data.yml`, branch `hydra-v2-data`).
-- **Execution.** No MT5 connector, VPS, demo or challenge is built or bought for it.
+- **Execution.** No MT5 connector, VPS, demo or challenge is built or bought for it. Its two modes, as given, have
+  their own forward paper record from the close of 2026-11-27 (`scripts/hydra_v2_book.py`, branch
+  `hydra-v2-book-data`), measured and never traded. That record is HV2-F's (`research/preregistrations/HV2-F.md`),
+  registered on 2026-11-30 before its first session closed and judged once on or after 2027-12-02.
 
 ## What the audit found (`research/results/HYDRA-V2-truth.md`)
 
