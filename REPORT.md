@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-11-30 01:29 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-30 00:28 UTC · decision system `dual_ai`
+Updated 2026-11-30 01:44 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-30 00:28 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: EURGBP لا صفقة (اتفقوا بس مو الاثنين واثقين 65 أو أكثر).
+- آخر قرار: GBPJPY لا صفقة (ما انسألوا: قاعدة منعت قبلها).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - آلة الزمن لآخر اتفاق (EURGBP، 10000 إعادة): الهدف أول 49%، الستوب أول 51%، ولا واحد 0%: يميل للستوب.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
@@ -72,8 +72,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (9330 so far)
+## Latest decisions, NO TRADE included (9332 so far)
 
+- 11-30 01:30 GBPJPY NO_TRADE: risk engine: news (High-impact release JPY BOJ Gov Ueda Speaks 26 min ago: no new position from 30 min before to 30 min after): the model was not consulted
+- 11-30 01:30 EURJPY NO_TRADE: risk engine: news (High-impact release JPY BOJ Gov Ueda Speaks 26 min ago: no new position from 30 min before to 30 min after): the model was not consulted
 - 11-30 01:21 EURGBP NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 55, Trader 2 56): no trade unless both are that sure; followed forward in shadow, not traded
 - 11-30 01:15 NZDUSD NO_TRADE: both traders chose BUY, but not both at 65 or more (Trader 1 46, Trader 2 49): no trade unless both are that sure; followed forward in shadow, not traded
 - 11-30 01:03 USDCHF NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 52, Trader 2 56): no trade unless both are that sure; followed forward in shadow, not traded
@@ -84,8 +86,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 11-30 00:30 EURUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2970 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2970 minutes old [data: latest bar closed 2970 minutes ago]
 - 11-30 00:15 EURGBP NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2955 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2955 minutes old [data: latest bar closed 2955 minutes ago]
 - 11-30 00:15 NZDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2895 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2895 minutes old [data: latest bar closed 2895 minutes ago]
-- 11-30 00:00 USDCHF NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2940 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2940 minutes old [data: latest bar closed 2940 minutes ago]
-- 11-30 00:00 USDCAD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 2880 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2880 minutes old [data: latest bar closed 2880 minutes ago]
 
 ## Open paper positions
 
@@ -139,6 +139,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 11-30 01:30 | GBPJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
+| 11-30 01:30 | EURJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-30 01:21 | EURGBP | SELL 55 | SELL 56 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 49% / S 51% / - 0%: leans toward the stop |
 | 11-30 01:15 | NZDUSD | BUY 46 | BUY 49 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 42% / S 58% / - 0%: leans toward the stop |
 | 11-30 01:03 | USDCHF | SELL 52 | SELL 56 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 47% / S 53% / - 0%: leans toward the stop |
@@ -149,8 +151,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 11-30 00:30 | EURUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-30 00:15 | EURGBP | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 11-30 00:15 | NZDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 11-30 00:00 | USDCHF | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 11-30 00:00 | USDCAD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
