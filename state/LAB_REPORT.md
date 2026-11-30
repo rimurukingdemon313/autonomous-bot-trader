@@ -4,13 +4,11 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-11-30 02:41 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 72
+Updated 2026-11-30 14:26 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 73
 
 ## This cycle
 
-| Task | Result |
-|---|---|
-| `sources:2026-W49` | **DONE** · {"new": 51, "query": "cross-asset lead-lag return predictability trading costs", "by_origin": {"arxiv": 28, "openalex": 23}} |
+No task ran: nothing was due, or nothing could run yet (see the queue).
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -150,11 +148,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-11-28T22:14 | 0.7 | 0 | 0 |
 | 2026-11-29T02:00 | 1.0 | 0 | 0 |
 | 2026-11-29T12:34 | 0.9 | 0 | 0 |
 | 2026-11-29T18:40 | 0.8 | 0 | 0 |
 | 2026-11-29T22:15 | 0.9 | 0 | 0 |
 | 2026-11-30T02:41 | 2.0 | 1 | 0 |
+| 2026-11-30T14:26 | 0.6 | 0 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
