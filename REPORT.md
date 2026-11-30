@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-11-30 07:00 UTC**, run 1277, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
+Updated **2026-11-30 08:00 UTC**, run 1278, version `radar-1.0.0`. State from: cache. Quotes this hour: 2384.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,31 +17,31 @@ Updated **2026-11-30 07:00 UTC**, run 1277, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 53.46
-- run_coverage: 0.9945
+- days: 53.5
+- run_coverage: 0.9946
 - closed_positions: 300
 - open_positions: 5
-- utilisation: 0.2527
+- utilisation: 0.2529
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.1809
-- book_excess_pct: -3.3661
-- ann_excess_deployed_pct: -91.403
-- ann_excess_deployed_costs_x1.5_pct: -162.453
-- ann_excess_deployed_costs_x2_pct: -233.502
+- book_pnl_pct: -3.1974
+- book_excess_pct: -3.3828
+- ann_excess_deployed_pct: -91.716
+- ann_excess_deployed_costs_x1.5_pct: -162.656
+- ann_excess_deployed_costs_x2_pct: -233.595
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -3.7918
+- book_excess_without_best_coin_pct: -3.8086
 - max_dd_pct: 3.2287
-- t_excess_daily: -4.94
+- t_excess_daily: -4.964
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| EVAA | mexc | gate | 2026-11-30 02:00 | 34.9% | 7.1 | 58.4 | 17.0 | **48.5** |
-| SOXS | gate | mexc | 2026-11-30 02:00 | 28.6% | 4.4 | -5.0 | 17.0 | **-17.6** |
-| BTW | mexc | gate | 2026-11-30 03:00 | 28.2% | 2.4 | -6.5 | 17.0 | **-21.2** |
-| SOXL | mexc | gate | 2026-11-30 04:00 | 25.3% | 1.2 | 2.6 | 17.0 | **-13.2** |
-| WLFI | mexc | gate | 2026-11-30 06:00 | 25.9% | 1.3 | 21.6 | 17.0 | **5.8** |
+| EVAA | mexc | gate | 2026-11-30 02:00 | 34.9% | 9.3 | 32.4 | 17.0 | **24.7** |
+| SOXS | gate | mexc | 2026-11-30 02:00 | 28.6% | 4.9 | 4.4 | 17.0 | **-7.7** |
+| BTW | mexc | gate | 2026-11-30 03:00 | 28.2% | 2.7 | -14.6 | 17.0 | **-28.9** |
+| SOXL | mexc | gate | 2026-11-30 04:00 | 25.3% | 1.3 | -2.6 | 17.0 | **-18.3** |
+| WLFI | mexc | gate | 2026-11-30 06:00 | 25.9% | 1.7 | 14.7 | 17.0 | **-0.6** |
 
 ## Closed positions (300)
 
@@ -82,9 +82,8 @@ Updated **2026-11-30 07:00 UTC**, run 1277, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| EVAA | mexc | gate | 44.2% | 170.9% |
-| SOXS | gate | mexc | 30.9% | 60.2% |
-| BTW | mexc | gate | 30.5% | 38.1% |
-| WLFI | mexc | gate | 26.7% | 83.1% |
+| EVAA | mexc | gate | 47.1% | 217.5% |
+| BTW | mexc | gate | 30.6% | 26.1% |
+| SOXS | gate | mexc | 30.0% | 35.0% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
