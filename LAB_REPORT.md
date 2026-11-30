@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-11-29 22:15 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 71
+Updated 2026-11-30 02:41 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 72
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `sources:2026-W49` | **DONE** · {"new": 51, "query": "cross-asset lead-lag return predictability trading costs", "by_origin": {"arxiv": 28, "openalex": 23}} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 9 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 10 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -120,20 +122,20 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 
 ## The research-source database
 
-171 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
+222 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
 
 | Published | Source | Title |
 |---|---|---|
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.26466v1) | Bond yield dynamics: a multi-country multi-horizon string model |
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.26119v1) | Feasible sub-replicating portfolios for basket options via the block rearrangement algorithm |
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.25860v1) | Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225 |
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.25762v1) | Trading Before a Committed Rebalance |
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.25732v1) | Auto-Alpha: A Framework for Autonomous Factor Research |
-| 2026-11-19 | [arxiv](http://arxiv.org/abs/2611.25344v1) | Quantum Calibration of Local-Volatility Surfaces from Sparse Option Quotes |
-| 2026-11-18 | [arxiv](http://arxiv.org/abs/2611.24912v1) | Stock bubbles in limited participation models with power utilities |
-| 2026-11-18 | [arxiv](http://arxiv.org/abs/2611.24845v1) | Vibe-Trading: Towards Agent-Native Trading |
-| 2026-11-18 | [arxiv](http://arxiv.org/abs/2611.24266v1) | Sensitivity analysis in real options studies: systematic review and recommendations |
-| 2026-11-18 | [arxiv](http://arxiv.org/abs/2611.24028v1) | Algorithmic Market Making Can Lead to Rough Volatility Through the Order Book |
+| 2026-11-26 | [arxiv](http://arxiv.org/abs/2611.35557v1) | Fourier-Block CTMC Pricing of American Futures Options under Jump-Diffusion Models |
+| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.35157v1) | Multifractal Flexibly Detrended Fluctuation Analysis as Feature Engineering for Attention-Augmented LSTM Commodity Price Forecasting |
+| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.34209v1) | Graph-Informed Deep Factor Model for Statistical Arbitrage |
+| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.34171v1) | Rank-size analysis of optimal portfolio weights with a reverse-engineering application |
+| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32790v1) | Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality |
+| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32769v1) | Large-Scale Streaming Portfolio Optimization with Pauli Correlation Encoding |
+| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32638v1) | Semivariance and Semivolatility in Portfolio Selection: A Unified Framework for Downside-Risk Portfolio Models |
+| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.31626v1) | A Kernel Framework for Linear Operator Equations |
+| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.31190v1) | Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL |
+| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.30982v1) | Design an Algorithmic Stablecoin based on a Predictive PID Controller |
 
 ## Data on file
 
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-11-28T18:14 | 0.8 | 0 | 0 |
 | 2026-11-28T22:14 | 0.7 | 0 | 0 |
 | 2026-11-29T02:00 | 1.0 | 0 | 0 |
 | 2026-11-29T12:34 | 0.9 | 0 | 0 |
 | 2026-11-29T18:40 | 0.8 | 0 | 0 |
 | 2026-11-29T22:15 | 0.9 | 0 | 0 |
+| 2026-11-30T02:41 | 2.0 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.

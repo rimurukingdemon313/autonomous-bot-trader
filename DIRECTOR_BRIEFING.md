@@ -1,6 +1,6 @@
 # The research director's briefing
 
-Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-11-29 22:15 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
+Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-11-30 02:41 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
 
 ## 1. Results waiting for a review
 
@@ -66,20 +66,20 @@ The map covers one declared space only: each ranking a cross-sectional book may 
 
 ## 6. Sources
 
-171 on file; 171 are UNREAD (a title and an abstract are not a finding). The newest:
+222 on file; 222 are UNREAD (a title and an abstract are not a finding). The newest:
 
-- 2026-11-19 · Bond yield dynamics: a multi-country multi-horizon string model (http://arxiv.org/abs/2611.26466v1)
-- 2026-11-19 · Feasible sub-replicating portfolios for basket options via the block rearrangement algorithm (http://arxiv.org/abs/2611.26119v1)
-- 2026-11-19 · Neckpinches in a Positively Curved Market: Ricci Flow with Surgery on the Nikkei-225 (http://arxiv.org/abs/2611.25860v1)
-- 2026-11-19 · Trading Before a Committed Rebalance (http://arxiv.org/abs/2611.25762v1)
-- 2026-11-19 · Auto-Alpha: A Framework for Autonomous Factor Research (http://arxiv.org/abs/2611.25732v1)
-- 2026-11-19 · Quantum Calibration of Local-Volatility Surfaces from Sparse Option Quotes (http://arxiv.org/abs/2611.25344v1)
-- 2026-11-18 · Stock bubbles in limited participation models with power utilities (http://arxiv.org/abs/2611.24912v1)
-- 2026-11-18 · Vibe-Trading: Towards Agent-Native Trading (http://arxiv.org/abs/2611.24845v1)
-- 2026-11-18 · Sensitivity analysis in real options studies: systematic review and recommendations (http://arxiv.org/abs/2611.24266v1)
-- 2026-11-18 · Algorithmic Market Making Can Lead to Rough Volatility Through the Order Book (http://arxiv.org/abs/2611.24028v1)
-- 2026-11-18 · When Price Charts Rhyme: Historical Visual Retrieval for Stock Return Prediction (http://arxiv.org/abs/2611.23723v1)
-- 2026-11-17 · Spectral Pricing of Corridor Products under Layered Local Volatility (http://arxiv.org/abs/2611.23587v1)
+- 2026-11-26 · Fourier-Block CTMC Pricing of American Futures Options under Jump-Diffusion Models (http://arxiv.org/abs/2611.35557v1)
+- 2026-11-25 · Multifractal Flexibly Detrended Fluctuation Analysis as Feature Engineering for Attention-Augmented LSTM Commodity Price Forecasting (http://arxiv.org/abs/2611.35157v1)
+- 2026-11-25 · Graph-Informed Deep Factor Model for Statistical Arbitrage (http://arxiv.org/abs/2611.34209v1)
+- 2026-11-25 · Rank-size analysis of optimal portfolio weights with a reverse-engineering application (http://arxiv.org/abs/2611.34171v1)
+- 2026-11-24 · Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (http://arxiv.org/abs/2611.32790v1)
+- 2026-11-24 · Large-Scale Streaming Portfolio Optimization with Pauli Correlation Encoding (http://arxiv.org/abs/2611.32769v1)
+- 2026-11-24 · Semivariance and Semivolatility in Portfolio Selection: A Unified Framework for Downside-Risk Portfolio Models (http://arxiv.org/abs/2611.32638v1)
+- 2026-11-23 · A Kernel Framework for Linear Operator Equations (http://arxiv.org/abs/2611.31626v1)
+- 2026-11-23 · Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL (http://arxiv.org/abs/2611.31190v1)
+- 2026-11-23 · Design an Algorithmic Stablecoin based on a Predictive PID Controller (http://arxiv.org/abs/2611.30982v1)
+- 2026-11-23 · Critical step size of stochastic gradient descent for a linear neuron: an exact solution and the role of the input spectrum (http://arxiv.org/abs/2611.30880v1)
+- 2026-11-23 · Cleaning correlation matrices with external information: the Maximum Variance estimator (http://arxiv.org/abs/2611.30843v3)
 
 ## 7. How a hypothesis is submitted
 
