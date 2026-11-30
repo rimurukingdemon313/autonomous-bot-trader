@@ -1680,6 +1680,10 @@ MUTANTS = [
     ('hydra-total-rule', 'the total rule is 10% of the starting balance', 'scripts/hydra_yearly.py', '        total = [r["day"] for r in book["rows"] if r[low] <= 0.9 * cap]', '        total = [r["day"] for r in book["rows"] if r[low] <= 0.85 * cap]', ['tests/unit/test_hydra.py']),
     ('hydra-no-shield', 'with no shield the weights pass unchanged', 'scripts/hydra_yearly.py', '    return types.SimpleNamespace(apply_prop_shield=lambda weights, current_drawdown=0.0, intraday_pnl_pct=0.0:\n                                 dict(weights))', '    return types.SimpleNamespace(apply_prop_shield=lambda weights, current_drawdown=0.0, intraday_pnl_pct=0.0:\n                                 {a: w * 0.5 for a, w in weights.items()})', ['tests/unit/test_hydra.py']),
     ('sov-v2-book-hydra-as-given', "HYDRA's book takes its weights as given, with no shield", 'scripts/sovereign_v2_book.py', '    settings += [(key(n, AS_GIVEN), plain, lambda m=m: H.make_hydra_3_engine(m)) for n, m in HYDRA_RULES]', '    settings += [(key(n, AS_GIVEN), M, lambda m=m: H.make_hydra_3_engine(m)) for n, m in HYDRA_RULES]', ['tests/unit/test_sovereign_v2_book.py']),
+    ('sov3f-not-before', 'SOV3-F is never judged before 2027-12-02', 'scripts/sov3f.py', '    if now.date() < JUDGE_FROM:', '    if False:', ['tests/unit/test_sov3f.py::test_nothing_is_judged_before_the_last_session_is_final']),
+    ('sov3f-too-late', 'SOV3-F is never registered once its first session is over', 'scripts/sov3f.py', '    if now.date() > FORWARD[0]:', '    if False:', ['tests/unit/test_sov3f.py::test_nothing_is_registered_once_the_first_forward_session_is_over']),
+    ('sov3f-firm-gate', "a firm-rule breach fails the rule's SOV3-F verdict", 'scripts/sov3f.py', '"firm_rules": r8["firm"] is not None and r8["firm"]["first_failure"] is None}', '"firm_rules": r8["firm"] is not None}', ['tests/unit/test_sov3f.py::test_a_clean_year_passes_and_each_gate_fails_alone']),
+    ('sov3f-complete', 'a missing session fails the rule', 'scripts/sov3f.py', 'days == want and b8["last"]', 'b8["last"]', ['tests/unit/test_sov3f.py::test_a_clean_year_passes_and_each_gate_fails_alone']),
 ]
 
 
