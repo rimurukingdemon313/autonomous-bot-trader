@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-01 02:22 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-30 22:51 UTC · decision system `dual_ai`
+Updated 2026-12-01 02:37 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-11-30 22:51 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: AUDUSD لا صفقة (اتفقوا بس مو الاثنين واثقين 65 أو أكثر).
+- آخر قرار: USDCHF لا صفقة (TRADER2_UNAVAILABLE).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - آلة الزمن لآخر اتفاق (AUDUSD، 10000 إعادة): الهدف أول 59%، الستوب أول 41%، ولا واحد 0%: يميل للهدف.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
@@ -72,8 +72,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (9526 so far)
+## Latest decisions, NO TRADE included (9528 so far)
 
+- 12-01 02:31 USDCHF NO_TRADE: Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model particle-ai/particle-1:free is resting (rate_limited) for 223 s more; no other model stands in for it): nobody stands in for it, 
+- 12-01 02:30 USDCAD NO_TRADE: Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider
 - 12-01 02:17 AUDUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 55): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-01 02:15 USDJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 58): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-01 02:02 GBPUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded
@@ -84,8 +86,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-01 01:30 EURJPY NO_TRADE: the traders disagree (Trader 1 SELL 52, Trader 2 BUY 55): no trade unless both choose the same side; the debate (baidu/ernie-5.5-flash-preview:free) would have chosen SELL: followed forward in shadow,
 - 12-01 01:17 EURGBP NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 52, Trader 2 55): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-01 01:15 NZDUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 47, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
-- 12-01 01:01 USDCHF NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 52, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
-- 12-01 01:00 USDCAD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
 
 ## Open paper positions
 
@@ -119,7 +119,7 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 
 ## Dual AI desk (two OpenRouter traders: free, or the paid trial while it runs; a trade only when they agree, both at 65 or more)
 
-OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `particle-ai/particle-1:free` · debate `baidu/ernie-5.5-flash-preview:free` · calls today 30/900
+OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `particle-ai/particle-1:free` · debate `recursive/flint-v1.0:free` · calls today 36/900
 
 Paid trial `senior-2026-11-04` (2026-11-02T15:00:00Z to 2026-12-01T00:00:00Z): not active · the senior `anthropic/claude-opus-5.5` (paid only) · spent $8.60 of $95.00, today $0.00 of $7.50 (the key's own reading)
 
@@ -139,6 +139,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-01 02:31 | USDCHF | SELL 55 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
+| 12-01 02:30 | USDCAD | BUY 45 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-01 02:17 | AUDUSD | SELL 45 | SELL 55 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 59% / S 41% / - 0%: leans toward the target |
 | 12-01 02:15 | USDJPY | SELL 45 | SELL 58 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 44% / S 56% / - 0%: close to break-even |
 | 12-01 02:02 | GBPUSD | SELL 45 | SELL 53 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 33% / S 67% / - 0%: close to break-even |
@@ -149,8 +151,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-01 01:30 | EURJPY | SELL 52 | BUY 55 | SELL | -  | DISAGREE | NO_TRADE | - | - |
 | 12-01 01:17 | EURGBP | SELL 52 | SELL 55 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 46% / S 54% / - 0%: leans toward the stop |
 | 12-01 01:15 | NZDUSD | SELL 47 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 49% / S 51% / - 0%: close to break-even |
-| 12-01 01:01 | USDCHF | SELL 52 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 50% / S 50% / - 0%: close to break-even |
-| 12-01 01:00 | USDCAD | SELL 45 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 48% / S 52% / - 0%: close to break-even |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
