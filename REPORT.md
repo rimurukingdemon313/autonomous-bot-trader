@@ -10,8 +10,8 @@
 | Equity | $200,000 (P/L $0); balance $200,000 |
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
-| Last session | 2026-11-27; next rebalance about 2026-12-15 |
-| Updated | 2026-11-28T15:51:15.338430+00:00 |
+| Last session | 2026-11-30; next rebalance about 2026-12-15 |
+| Updated | 2026-12-01T11:13:45.693293+00:00 |
 
 ## Positions
 
