@@ -276,7 +276,7 @@
     "judged_tests": 2,
     "next_bar_t": 2.394,
     "recent_bar_t": 3.0,
-    "recent_tests": 0,
+    "recent_tests": 2,
     "tests": 2
    },
    "index-cfd-intraday": {
@@ -316,7 +316,7 @@
     "judged_tests": 3,
     "next_bar_t": 2.4977,
     "recent_bar_t": 3.0,
-    "recent_tests": 0,
+    "recent_tests": 3,
     "tests": 3
    },
    "stablecoin-pairs-weekend": {
@@ -462,25 +462,25 @@
   "trials": 99,
   "verdicts": 87
  },
- "day": "2026-11-30",
+ "day": "2026-12-01",
  "engine": {
   "built": [],
   "by_decision": {
-   "DROPPED_POWER": 16,
+   "DROPPED_POWER": 19,
    "QUEUED_FOR_BUILD": 6,
    "REJECTED_BY_CRITIC": 40
   },
   "integrity": {
-   "at": "2026-11-30T16:16:09.663427+00:00",
-   "cycle": "2026-11-30",
+   "at": "2026-12-01T06:56:57.806146+00:00",
+   "cycle": "2026-12-01",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-11-30T16:16:09.663427+00:00",
-   "cycle": "2026-11-30",
+   "at": "2026-12-01T06:56:57.806146+00:00",
+   "cycle": "2026-12-01",
    "detail": {
     "attempts": [
      {
@@ -489,22 +489,22 @@
       "status": "OK"
      },
      {
-      "model": "recursive/flint-v1.0:free",
+      "model": "baidu/ernie-5.5-flash-preview:free",
       "role": "critic",
       "status": "OK"
      }
     ],
     "ideas": [
-     "c2ca14fd2ef2af4a50ac",
-     "e09e8f0b2e8a0bc8afdf",
-     "e29bcf2734b0e2d828ba"
+     "ef865bb7f87bb576a6b2",
+     "7129545c752918eba085",
+     "44050d3ce29d6bbc8f66"
     ]
    },
    "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-11-30T16:16:09.663427+00:00",
+  "last_ok": "2026-12-01T06:56:57.806146+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -725,99 +725,141 @@
   ],
   "today": [
    {
-    "at": "2026-11-30T16:16:09.663427+00:00",
+    "at": "2026-12-01T06:56:57.806146+00:00",
     "claimed_sharpe_annual": 0.8,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.0:free",
-    "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0, and the evidence does not support such an effect.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-11-30",
-    "data_source": "FRED ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2); daily EM FX CFD quotes from the broker.",
-    "decision": "REJECTED_BY_CRITIC",
+    "critic": "baidu/ernie-5.5-flash-preview:free",
+    "critic_category": null,
+    "critic_reason": "No listed rejection reason applies; the broad country-ETF book is a breadth version that addresses the prior power concern, and the rule is testable on daily ETF prices.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-01",
+    "data_source": "Yahoo Finance / ETF daily prices",
+    "decision": "DROPPED_POWER",
     "duplicate_of": null,
-    "evidence": "Gilchrist & Zakraj\u0161ek (2012, American Economic Review): credit spreads predict economic activity and excess returns; no direct EM FX test.",
-    "fingerprint": "c2ca14fd2ef2af4a50ac",
+    "evidence": "Li & Yu (2012, Journal of Financial Economics) find 52-week high momentum; George & Hwang (2004) show anchoring. ANC-1 was dropped for lack of power on a single index at a monthly horizon.",
+    "fingerprint": "ef865bb7f87bb576a6b2",
     "horizon": "swing",
-    "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "US high-yield credit spread widening signals dollar funding stress and tighter global credit. EM sovereigns and corporates that borrow in dollars are slow to hedge, and local investors react with delay, so EM currencies depreciate over the following days rather than instantly. The diffusion is gradual because EM FX liquidity is thin and central banks smooth moves.",
-    "mechanism_class": "cross-asset linkage",
-    "needs_short_or_leverage": "Needs short selling (short EM FX versus USD); no leverage required.",
-    "power": null,
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Retail investors anchor on the 52-week high and are reluctant to buy at new highs, while institutions underreact to fundamental news. The resulting underreaction means country ETFs near their 52-week high outperform those far below over the next month. Retail investors who sell winners too early and fail to buy at new highs are the persistent losers; limited arbitrage in country ETFs keeps the effect alive.",
+    "mechanism_class": "behavioural bias",
+    "needs_short_or_leverage": "Needs short selling for the bottom quintile; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.8,
+     "expected_t": 1.789,
+     "p_pass": 0.113,
+     "plan": {
+      "independent_instruments_needed": 3,
+      "ways": [
+       "about 14 years of fresh data at the claimed strength, against the 5 it has",
+       "or the same mechanism on about 3 independent instruments over those 5 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 14.1
+     },
+     "years": 5
+    },
     "proposer": "particle-ai/particle-1:free",
-    "rule": "At each daily close t, compute the 5-day change in FRED series BAMLH0A0HYM2: OAS_t minus OAS_{t-5}. If the change is greater than +50 bp and OAS_t is above 500 bp, enter at the next day's open a short equal-notional position in each of USD/MXN, USD/BRL, USD/ZAR, USD/TRY, USD/IDR, USD/INR, USD/PHP and USD/COP (short EM FX = long USD/XXX). If the change is less than -50 bp, enter the opposite long equal-notional EM FX basket. Hold 10 trading days, exit at the close of the tenth day, or close and reverse if the opposite signal occurs first. No look-ahead: signal uses only data available at close t and trades at t+1 open.",
+    "rule": "At each month-end close, compute each country ETF's 52-week high proximity = price / 52-week high. Rank all ETFs. Long the top quintile, short the bottom quintile, equal-weight. Hold for one month. Enter at next day's open. Exit at next month-end close. Spans 20-30 country ETFs as one book.",
     "source": "engine",
-    "title": "US high-yield credit spread diffusion into an eight-currency EM FX book",
+    "title": "52-week-high anchoring in a broad country-ETF book",
+    "universe": "new:country-etfs",
+    "version": "research-engine-1.2.0",
+    "why": "even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book",
+    "why_new": "ANC-1 was dropped for lack of power ONLY. This version answers that lack by testing the same anchoring mechanism on 20-30 country ETFs as one book, giving many times the data.",
+    "years_of_fresh_data": 5
+   },
+   {
+    "at": "2026-12-01T06:56:57.806146+00:00",
+    "claimed_sharpe_annual": 0.8,
+    "conditions_flag": null,
+    "critic": "baidu/ernie-5.5-flash-preview:free",
+    "critic_category": null,
+    "critic_reason": "No listed rejection reason applies; the PBOC fixing signal has a stated policy mechanism and can be tested with dated public fixing data and EM FX prices.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-01",
+    "data_source": "PBOC daily fixing; Bloomberg/Refinitiv EM FX prices",
+    "decision": "DROPPED_POWER",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "7129545c752918eba085",
+    "horizon": "swing",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "The PBOC's daily fixing includes a countercyclical factor. When the fixing is stronger than the market-implied rate, it signals policy support for the currency. This creates predictable pressure on Asian EM currencies and commodity currencies over the next days. Traders who fight the PBOC or underreact to the signal lose; the PBOC uses the fixing as a policy tool and the market cannot fully anticipate the countercyclical adjustment.",
+    "mechanism_class": "macro and policy",
+    "needs_short_or_leverage": "Needs short selling for the short leg; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.8,
+     "expected_t": 1.789,
+     "p_pass": 0.113,
+     "plan": {
+      "independent_instruments_needed": 3,
+      "ways": [
+       "about 14 years of fresh data at the claimed strength, against the 5 it has",
+       "or the same mechanism on about 3 independent instruments over those 5 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 14.1
+     },
+     "years": 5
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "Each trading day at the PBOC fixing (09:15 Beijing), compute fixing surprise = actual CNY/USD fixing minus model-implied fixing (previous USD/CNY close adjusted for overnight moves in a currency basket). If surprise is in the top quintile of its trailing 1-year distribution (stronger CNY), go long an equal-weight basket of KRW, TWD, SGD, MYR, THB, IDR, PHP, INR vs USD for 5 trading days; if bottom quintile, go short. Enter at the next available FX price after the fixing. Exit after 5 days. Spans 8 EM currencies as one book.",
+    "source": "engine",
+    "title": "PBOC fixing bias in an eight-currency EM FX book",
     "universe": "em-fx-daily",
     "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0, and the evidence does not support such an effect.",
-    "why_new": "The lab dropped a 4-currency, 10-year version of this family for lack of power only. This version uses 8 liquid EM FX CFDs over 20 fresh years as one book, doubling both breadth and years and answering the power lack.",
-    "years_of_fresh_data": 20
+    "why": "even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book",
+    "why_new": "Not tested here; uses the PBOC's daily fixing as a policy signal across an eight-currency EM FX book, a new data source and market for this lab.",
+    "years_of_fresh_data": 5
    },
    {
-    "at": "2026-11-30T16:16:09.663427+00:00",
-    "claimed_sharpe_annual": 0.8,
+    "at": "2026-12-01T06:56:57.806146+00:00",
+    "claimed_sharpe_annual": 0.7,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.0:free",
-    "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0; prior hedging-pressure evidence does not support the claimed magnitude.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-11-30",
-    "data_source": "CFTC Commitments of Traders disaggregated futures-only reports; daily commodity CFD quotes from the broker.",
-    "decision": "REJECTED_BY_CRITIC",
+    "critic": "baidu/ernie-5.5-flash-preview:free",
+    "critic_category": null,
+    "critic_reason": "No listed rejection reason applies; the large-cap/small-cap country-ETF lead-lag rule has a stated information-diffusion mechanism and is testable without look-ahead.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-01",
+    "data_source": "Yahoo Finance / ETF daily prices",
+    "decision": "DROPPED_POWER",
     "duplicate_of": null,
-    "evidence": "Hirshleifer (1988, Journal of Finance); de Roon, Nijman & Veld (2000, Journal of Finance): hedging pressure predicts cross-sectional futures returns.",
-    "fingerprint": "e09e8f0b2e8a0bc8afdf",
+    "evidence": "Lo & MacKinlay (1990) document lead-lag from large to small stocks; no direct test on country ETF pairs.",
+    "fingerprint": "44050d3ce29d6bbc8f66",
     "horizon": "swing",
-    "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "Commercial hedgers such as producers and consumers must transfer price risk to speculators. When commercial net short positioning is extreme, futures are cheap and expected returns are high; when commercial net long positioning is extreme, expected returns are low. The premium persists because hedgers are contractually or operationally forced to hedge and speculators require compensation for bearing the risk.",
-    "mechanism_class": "risk premium",
-    "needs_short_or_leverage": "Needs short selling for the bottom-ranked commodities; no leverage required.",
-    "power": null,
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Information about a country's macro fundamentals is first incorporated into large, liquid stocks; small-cap stocks react with a lag because of lower analyst coverage and retail attention. This creates predictable cross-sectional returns: when a country's large-cap ETF outperforms its small-cap ETF, the small-cap ETF catches up over the next weeks. Retail investors in small caps who react late are the persistent losers; limited arbitrage and attention constraints keep the lag alive.",
+    "mechanism_class": "information diffusion",
+    "needs_short_or_leverage": "Needs short selling for the large-cap leg; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.7,
+     "expected_t": 1.565,
+     "p_pass": 0.076,
+     "plan": {
+      "independent_instruments_needed": 4,
+      "ways": [
+       "about 18 years of fresh data at the claimed strength, against the 5 it has",
+       "or the same mechanism on about 4 independent instruments over those 5 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 18.4
+     },
+     "years": 5
+    },
     "proposer": "particle-ai/particle-1:free",
-    "rule": "Each Friday after the CFTC Commitments of Traders disaggregated report is released, use the Tuesday commercial net position divided by open interest for WTI, Brent, natural gas, heating oil, gasoline, gold, silver and copper. Rank the eight commodities. At the next Monday open, go long equal notional in the three with the most commercial net short positioning and short equal notional in the three with the most commercial net long positioning. Hold one week and rebalance at the following Monday open. No look-ahead: the COT report is released Friday for Tuesday positions and trades are placed at the next Monday open.",
+    "rule": "For each country with a large-cap and small-cap ETF, compute the 20-day return spread (large-cap minus small-cap). If the spread is above its trailing 1-year 80th percentile, go long the small-cap ETF and short the large-cap ETF; if below the 20th percentile, reverse. Hold for 20 trading days. Equal-weight across all pairs. Enter at next day's open. Exit after 20 days. Spans 10 country pairs as one book.",
     "source": "engine",
-    "title": "Commodity hedging-pressure risk premium across eight energy and metals CFDs",
-    "universe": "new:commodity-cfd-basket",
+    "title": "Large-cap to small-cap country-ETF lead-lag",
+    "universe": "new:country-etf-pairs",
     "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0; prior hedging-pressure evidence does not support the claimed magnitude.",
-    "why_new": "The lab dropped 4-instrument commodity hedging-pressure versions for lack of power only. This version uses 8 energy and metals CFDs over 15 fresh years as one book, doubling breadth and answering the power lack.",
-    "years_of_fresh_data": 15
-   },
-   {
-    "at": "2026-11-30T16:16:09.663427+00:00",
-    "claimed_sharpe_annual": 0.9,
-    "conditions_flag": null,
-    "critic": "recursive/flint-v1.0:free",
-    "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 0.9, below the 1.0 threshold that cannot reach a bar near 3.0; the evidence from lockup studies does not support the claimed effect size.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-11-30",
-    "data_source": "SEC EDGAR IPO prospectuses for lockup expiry dates; Yahoo Finance daily prices for IPO stocks; broker CFD quotes.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "Field & Hanka (2001, Journal of Finance): lockup expirations show negative abnormal returns around expiry.",
-    "fingerprint": "e29bcf2734b0e2d828ba",
-    "horizon": "swing",
-    "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "Insiders and early investors are contractually locked up after an IPO. At lockup expiry they are forced to sell for diversification and liquidity, creating predictable temporary price pressure that reverses after the selling completes. The flow persists because lockup dates are fixed in the prospectus and insiders cannot pre-sell.",
-    "mechanism_class": "forced flows",
-    "needs_short_or_leverage": "Needs short selling; no leverage required.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "For every US IPO with a lockup expiry date, short an equal-notional position in the stock at the open 5 trading days before the expiry date and cover at the close 5 trading days after the expiry date. Maintain equal notional across all IPOs currently inside their window. No look-ahead: lockup dates are taken from the IPO prospectus and entries use only the next open after the date is known.",
-    "source": "engine",
-    "title": "IPO lockup-expiry forced selling across a broad US IPO book",
-    "universe": "new:us-ipo-basket",
-    "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 0.9, below the 1.0 threshold that cannot reach a bar near 3.0; the evidence from lockup studies does not support the claimed effect size.",
-    "why_new": "The lab dropped a 2-instrument, 9-year IPO lockup version for lack of power only. This version uses roughly 40 IPOs a year over 12 fresh years as one book, answering the power lack through breadth.",
-    "years_of_fresh_data": 12
+    "why": "even at its claimed strength it expects t 1.565 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 4 independent instruments over those 5 years, tested as one book",
+    "why_new": "Not tested here; daily lead-lag between large-cap and small-cap country ETFs as one book, a new market and mechanism for this lab.",
+    "years_of_fresh_data": 5
    }
   ],
-  "total": 62
+  "total": 65
  },
- "generated": "2026-11-30T16:16:09.663427+00:00",
+ "generated": "2026-12-01T06:56:57.806146+00:00",
  "recent_verdicts": [
   {
    "evidence": {
@@ -1134,38 +1176,7 @@
  },
  "today": {
   "dropped_before_building": [],
-  "registered": [
-   {
-    "hypothesis": "do the owner's three best new rules, unchanged, earn a positive net return at 8 and at 16 bps without breaking a prop firm's 5% daily or 10% total rule on the day's adverse extremes, over the year of sessions after 2026-11-27, which did not exist when they were designed?",
-    "id": "SOV3-F",
-    "preregistration": "research/preregistrations/SOV3-F.md",
-    "tests": 3,
-    "title": "SOV3-F: the owner's three best new rules forward, 2026-11-30..2027-11-30",
-    "uses": [
-     {
-      "end": "2027-12-01",
-      "role": "judge",
-      "start": "2026-11-30",
-      "universe": "sovereign-7-forward"
-     }
-    ]
-   },
-   {
-    "hypothesis": "does HYDRA-V2, unchanged, in each of its two modes, earn a positive net return at 8 and at 16 bps without breaking a prop firm's 5% daily or 10% total rule on the day's adverse extremes, over the year of sessions after 2026-11-27, which did not exist when it was designed?",
-    "id": "HV2-F",
-    "preregistration": "research/preregistrations/HV2-F.md",
-    "tests": 2,
-    "title": "HV2-F: the owner's HYDRA-V2 forward, both modes, 2026-11-30..2027-11-30",
-    "uses": [
-     {
-      "end": "2027-12-01",
-      "role": "judge",
-      "start": "2026-11-30",
-      "universe": "hydra-v2-8-forward"
-     }
-    ]
-   }
-  ],
+  "registered": [],
   "verdicts": []
  },
  "version": "research-report-1.1.0"

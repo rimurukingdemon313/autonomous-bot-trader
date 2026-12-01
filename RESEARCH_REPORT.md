@@ -2,16 +2,17 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 2 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و0 فحص قبل البناء رفض 0 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-11-30 16:16 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-01 06:56 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-11-30, UTC)
+## Today (2026-12-01, UTC)
+
+Nothing new today: no idea checked, no test registered, no verdict.
 
 **New hypotheses registered** (each preregistered before any data was read):
 
-- **SOV3-F**: SOV3-F: the owner's three best new rules forward, 2026-11-30..2027-11-30. do the owner's three best new rules, unchanged, earn a positive net return at 8 and at 16 bps without breaking a prop firm's 5% daily or 10% total rule on the day's adverse extremes, over the year of sessions after 2026-11-27, which did not exist when they were designed? (`research/preregistrations/SOV3-F.md`, 3 tests counted)
-- **HV2-F**: HV2-F: the owner's HYDRA-V2 forward, both modes, 2026-11-30..2027-11-30. does HYDRA-V2, unchanged, in each of its two modes, earn a positive net return at 8 and at 16 bps without breaking a prop firm's 5% daily or 10% total rule on the day's adverse extremes, over the year of sessions after 2026-11-27, which did not exist when it was designed? (`research/preregistrations/HV2-F.md`, 2 tests counted)
+- none
 
 **Verdicts recorded** (each judged once):
 
@@ -36,16 +37,16 @@ Generated 2026-11-30 16:16 UTC from the committed record · research-report-1.1.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-11-30 16:16 UTC, OK
-- Last successful idea step: 2026-11-30 16:16 UTC
+- Last cycle: 2026-12-01 06:56 UTC, OK
+- Last successful idea step: 2026-12-01 06:56 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 62 ideas: DROPPED_POWER 16, QUEUED_FOR_BUILD 6, REJECTED_BY_CRITIC 40
+- All time: 65 ideas: DROPPED_POWER 19, QUEUED_FOR_BUILD 6, REJECTED_BY_CRITIC 40
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: US high-yield credit spread diffusion into an eight-currency EM FX book (em-fx-daily, swing). Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0, and the evidence does not support such an effect. (critic: recursive/flint-v1.0:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: Commodity hedging-pressure risk premium across eight energy and metals CFDs (new:commodity-cfd-basket, swing). Claims a net Sharpe of 0.8, below the 1.0 threshold that cannot reach a bar near 3.0; prior hedging-pressure evidence does not support the claimed magnitude. (critic: recursive/flint-v1.0:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: IPO lockup-expiry forced selling across a broad US IPO book (new:us-ipo-basket, swing). Claims a net Sharpe of 0.9, below the 1.0 threshold that cannot reach a bar near 3.0; the evidence from lockup studies does not support the claimed effect size. (critic: recursive/flint-v1.0:free) Class: IMPLAUSIBLE_CLAIM.
+- **DROPPED_POWER**: 52-week-high anchoring in a broad country-ETF book (new:country-etfs, swing). even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: PBOC fixing bias in an eight-currency EM FX book (em-fx-daily, swing). even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Large-cap to small-cap country-ETF lead-lag (new:country-etf-pairs, swing). even at its claimed strength it expects t 1.565 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 4 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -107,13 +108,13 @@ Bonferroni over every test already counted on the rows a new test would read, an
 | crypto-spot-high-funding | 3 | 0 | 2.498 | 3 | 3.000 |
 | equity-index-forward | 3 | 0 | 2.498 | 3 | 3.000 |
 | equity-index-monthly | 3 | 0 | 2.498 | 2 | 3.000 |
-| sovereign-7-forward | 3 | 0 | 2.498 | 0 | 3.000 |
+| sovereign-7-forward | 3 | 0 | 2.498 | 3 | 3.000 |
 | stablecoin-pairs-weekend | 3 | 0 | 2.498 | 3 | 3.000 |
 | crypto-spot-korean-premium | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-liquidation-falls | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-spot-led-rallies | 2 | 0 | 2.394 | 2 | 3.000 |
 | equity-index-b | 2 | 0 | 2.394 | 2 | 3.000 |
-| hydra-v2-8-forward | 2 | 0 | 2.394 | 0 | 3.000 |
+| hydra-v2-8-forward | 2 | 0 | 2.394 | 2 | 3.000 |
 | us-treasury-daily | 2 | 0 | 2.394 | 0 | 3.000 |
 | us-vol-etp | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-perp-new-listings | 1 | 0 | 2.241 | 1 | 3.000 |
