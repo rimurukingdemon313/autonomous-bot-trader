@@ -462,29 +462,29 @@
   "trials": 99,
   "verdicts": 87
  },
- "day": "2026-12-01",
+ "day": "2026-12-02",
  "engine": {
   "built": [],
   "by_decision": {
-   "DROPPED_POWER": 19,
-   "QUEUED_FOR_BUILD": 6,
+   "DROPPED_POWER": 20,
+   "QUEUED_FOR_BUILD": 8,
    "REJECTED_BY_CRITIC": 40
   },
   "integrity": {
-   "at": "2026-12-01T23:15:00.555237+00:00",
-   "cycle": "2026-12-01",
+   "at": "2026-12-02T13:56:22.529781+00:00",
+   "cycle": "2026-12-02",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-01T06:56:57.806146+00:00",
-   "cycle": "2026-12-01",
+   "at": "2026-12-02T13:56:22.529781+00:00",
+   "cycle": "2026-12-02",
    "detail": {
     "attempts": [
      {
-      "model": "particle-ai/particle-1:free",
+      "model": "recursive/flint-v1.0:free",
       "role": "researcher",
       "status": "OK"
      },
@@ -495,16 +495,16 @@
      }
     ],
     "ideas": [
-     "ef865bb7f87bb576a6b2",
-     "7129545c752918eba085",
-     "44050d3ce29d6bbc8f66"
+     "2de39906d79b43e443eb",
+     "8c493eded7b3d447ed55",
+     "43801e285ca2fde74a6f"
     ]
    },
    "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-01T06:56:57.806146+00:00",
+  "last_ok": "2026-12-02T13:56:22.529781+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -721,145 +721,201 @@
     "why": "at its claimed strength it expects t 3.429 against 3.0 (passes 67% of the time); the claim must be verified at its source before it is built",
     "why_new": "Tests loss aversion after prior unrealized losses at funding resets, a behavioural mechanism not covered by the extreme-funding crowding tests already run.",
     "years_of_fresh_data": 6.0
+   },
+   {
+    "at": "2026-12-02T13:56:22.529781+00:00",
+    "claimed_sharpe_annual": 1.2,
+    "conditions_flag": null,
+    "critic": "baidu/ernie-5.5-flash-preview:free",
+    "critic_category": null,
+    "critic_reason": "No rejection reason applies: this is a new four-instrument, 14-year version of a family dropped only for lack of power, with a stated forced-flow mechanism and COT/futures data that can be obtained.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-02",
+    "data_source": "CFTC COT trend positioning plus daily commodity futures/CFD closes; paper-only.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "CFTC COT positioning data; no prior test of this exact CTA shock on four independent commodity instruments as one book.",
+    "fingerprint": "2de39906d79b43e443eb",
+    "horizon": "position",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "When CTAs and leveraged commodity funds de-risk by reducing long exposure, forced selling into dealer and investor liquidity creates transient price pressure; the subsequent forced covering may overshoot as positioning crowds.",
+    "mechanism_class": "forced flows",
+    "needs_short_or_leverage": "Yes, needs short selling; no leverage.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 1.2,
+     "expected_t": 4.49,
+     "p_pass": 0.932,
+     "years": 14
+    },
+    "proposer": "recursive/flint-v1.0:free",
+    "rule": "On the daily close, if CTA trend positioning in commodity futures is at or above its trailing 75th percentile, enter short on a cointegrated four-commodity basket (crude, gold, copper, wheat) as one book; exit when CTA positioning percentile falls to or below its 25th percentile or after 20 trading days, whichever first. Sizing-free fixed risk unit, no look-ahead.",
+    "source": "engine",
+    "title": "CTA commodity de-risking shock as a forced-flow short in a four-commodity book",
+    "universe": "new:cta-commodity",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 4.49 against 3.0 (passes 93% of the time); the claim must be verified at its source before it is built",
+    "why_new": "This version answers the prior lack of power by testing the same forced-flow mechanism on four independent commodity instruments as one book and using 14 fresh years of daily data, rather than the smaller or already-read samples.",
+    "years_of_fresh_data": 14
+   },
+   {
+    "at": "2026-12-02T13:56:22.529781+00:00",
+    "claimed_sharpe_annual": 1.0,
+    "conditions_flag": null,
+    "critic": "baidu/ernie-5.5-flash-preview:free",
+    "critic_category": null,
+    "critic_reason": "No rejection reason applies: it answers the prior lack-of-power version with an eight-currency EM FX book and 36 fresh years; short selling is allowed and no prohibited financing condition is required.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-02",
+    "data_source": "ICE BofA high-yield CDS index and daily EM local currency FX closes; paper-only.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "ICE BofA CDS spread data; no prior test of this diffusion into an eight-currency EM FX book.",
+    "fingerprint": "8c493eded7b3d447ed55",
+    "horizon": "position",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "A widening of the US high-yield credit default swap spread signals forced or risk-driven selling pressure in global risk assets; EM local currency FX may underreact because the transmission is intermediated through global risk pricing.",
+    "mechanism_class": "risk premium",
+    "needs_short_or_leverage": "Yes, needs short selling; no leverage.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 1.0,
+     "expected_t": 6.0,
+     "p_pass": 0.999,
+     "years": 36
+    },
+    "proposer": "recursive/flint-v1.0:free",
+    "rule": "When the ICE BofA US high-yield CDS index spread widens by more than 2 standard deviations versus its trailing 60-day median, enter short on an equally weighted basket of eight liquid EM local currency FX pairs as one book; exit when the spread reverts to within 1 standard deviation of its trailing 60-day median or after 60 days. Sizing-free fixed risk unit, no look-ahead.",
+    "source": "engine",
+    "title": "US high-yield credit spread diffusion into an eight-currency EM FX book",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 6.0 against 3.0 (passes 100% of the time); the claim must be verified at its source before it is built",
+    "why_new": "This version answers the prior lack of power by using an eight-currency EM FX book and 36 fresh years of data, versus the smaller or already-read samples.",
+    "years_of_fresh_data": 36
    }
   ],
   "today": [
    {
-    "at": "2026-12-01T06:56:57.806146+00:00",
-    "claimed_sharpe_annual": 0.8,
+    "at": "2026-12-02T13:56:22.529781+00:00",
+    "claimed_sharpe_annual": 1.2,
     "conditions_flag": null,
     "critic": "baidu/ernie-5.5-flash-preview:free",
     "critic_category": null,
-    "critic_reason": "No listed rejection reason applies; the broad country-ETF book is a breadth version that addresses the prior power concern, and the rule is testable on daily ETF prices.",
+    "critic_reason": "No rejection reason applies: this is a new four-instrument, 14-year version of a family dropped only for lack of power, with a stated forced-flow mechanism and COT/futures data that can be obtained.",
     "critic_verdict": "PASS",
-    "cycle": "2026-12-01",
-    "data_source": "Yahoo Finance / ETF daily prices",
-    "decision": "DROPPED_POWER",
+    "cycle": "2026-12-02",
+    "data_source": "CFTC COT trend positioning plus daily commodity futures/CFD closes; paper-only.",
+    "decision": "QUEUED_FOR_BUILD",
     "duplicate_of": null,
-    "evidence": "Li & Yu (2012, Journal of Financial Economics) find 52-week high momentum; George & Hwang (2004) show anchoring. ANC-1 was dropped for lack of power on a single index at a monthly horizon.",
-    "fingerprint": "ef865bb7f87bb576a6b2",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Retail investors anchor on the 52-week high and are reluctant to buy at new highs, while institutions underreact to fundamental news. The resulting underreaction means country ETFs near their 52-week high outperform those far below over the next month. Retail investors who sell winners too early and fail to buy at new highs are the persistent losers; limited arbitrage in country ETFs keeps the effect alive.",
-    "mechanism_class": "behavioural bias",
-    "needs_short_or_leverage": "Needs short selling for the bottom quintile; no leverage required.",
+    "evidence": "CFTC COT positioning data; no prior test of this exact CTA shock on four independent commodity instruments as one book.",
+    "fingerprint": "2de39906d79b43e443eb",
+    "horizon": "position",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "When CTAs and leveraged commodity funds de-risk by reducing long exposure, forced selling into dealer and investor liquidity creates transient price pressure; the subsequent forced covering may overshoot as positioning crowds.",
+    "mechanism_class": "forced flows",
+    "needs_short_or_leverage": "Yes, needs short selling; no leverage.",
     "power": {
      "bar": 3.0,
-     "claimed_sharpe": 0.8,
-     "expected_t": 1.789,
-     "p_pass": 0.113,
-     "plan": {
-      "independent_instruments_needed": 3,
-      "ways": [
-       "about 14 years of fresh data at the claimed strength, against the 5 it has",
-       "or the same mechanism on about 3 independent instruments over those 5 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 14.1
-     },
-     "years": 5
+     "claimed_sharpe": 1.2,
+     "expected_t": 4.49,
+     "p_pass": 0.932,
+     "years": 14
     },
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At each month-end close, compute each country ETF's 52-week high proximity = price / 52-week high. Rank all ETFs. Long the top quintile, short the bottom quintile, equal-weight. Hold for one month. Enter at next day's open. Exit at next month-end close. Spans 20-30 country ETFs as one book.",
+    "proposer": "recursive/flint-v1.0:free",
+    "rule": "On the daily close, if CTA trend positioning in commodity futures is at or above its trailing 75th percentile, enter short on a cointegrated four-commodity basket (crude, gold, copper, wheat) as one book; exit when CTA positioning percentile falls to or below its 25th percentile or after 20 trading days, whichever first. Sizing-free fixed risk unit, no look-ahead.",
     "source": "engine",
-    "title": "52-week-high anchoring in a broad country-ETF book",
-    "universe": "new:country-etfs",
+    "title": "CTA commodity de-risking shock as a forced-flow short in a four-commodity book",
+    "universe": "new:cta-commodity",
     "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book",
-    "why_new": "ANC-1 was dropped for lack of power ONLY. This version answers that lack by testing the same anchoring mechanism on 20-30 country ETFs as one book, giving many times the data.",
-    "years_of_fresh_data": 5
+    "why": "at its claimed strength it expects t 4.49 against 3.0 (passes 93% of the time); the claim must be verified at its source before it is built",
+    "why_new": "This version answers the prior lack of power by testing the same forced-flow mechanism on four independent commodity instruments as one book and using 14 fresh years of daily data, rather than the smaller or already-read samples.",
+    "years_of_fresh_data": 14
    },
    {
-    "at": "2026-12-01T06:56:57.806146+00:00",
-    "claimed_sharpe_annual": 0.8,
+    "at": "2026-12-02T13:56:22.529781+00:00",
+    "claimed_sharpe_annual": 1.0,
     "conditions_flag": null,
     "critic": "baidu/ernie-5.5-flash-preview:free",
     "critic_category": null,
-    "critic_reason": "No listed rejection reason applies; the PBOC fixing signal has a stated policy mechanism and can be tested with dated public fixing data and EM FX prices.",
+    "critic_reason": "No rejection reason applies: it answers the prior lack-of-power version with an eight-currency EM FX book and 36 fresh years; short selling is allowed and no prohibited financing condition is required.",
     "critic_verdict": "PASS",
-    "cycle": "2026-12-01",
-    "data_source": "PBOC daily fixing; Bloomberg/Refinitiv EM FX prices",
-    "decision": "DROPPED_POWER",
+    "cycle": "2026-12-02",
+    "data_source": "ICE BofA high-yield CDS index and daily EM local currency FX closes; paper-only.",
+    "decision": "QUEUED_FOR_BUILD",
     "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "7129545c752918eba085",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "The PBOC's daily fixing includes a countercyclical factor. When the fixing is stronger than the market-implied rate, it signals policy support for the currency. This creates predictable pressure on Asian EM currencies and commodity currencies over the next days. Traders who fight the PBOC or underreact to the signal lose; the PBOC uses the fixing as a policy tool and the market cannot fully anticipate the countercyclical adjustment.",
-    "mechanism_class": "macro and policy",
-    "needs_short_or_leverage": "Needs short selling for the short leg; no leverage required.",
+    "evidence": "ICE BofA CDS spread data; no prior test of this diffusion into an eight-currency EM FX book.",
+    "fingerprint": "8c493eded7b3d447ed55",
+    "horizon": "position",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "A widening of the US high-yield credit default swap spread signals forced or risk-driven selling pressure in global risk assets; EM local currency FX may underreact because the transmission is intermediated through global risk pricing.",
+    "mechanism_class": "risk premium",
+    "needs_short_or_leverage": "Yes, needs short selling; no leverage.",
     "power": {
      "bar": 3.0,
-     "claimed_sharpe": 0.8,
-     "expected_t": 1.789,
-     "p_pass": 0.113,
-     "plan": {
-      "independent_instruments_needed": 3,
-      "ways": [
-       "about 14 years of fresh data at the claimed strength, against the 5 it has",
-       "or the same mechanism on about 3 independent instruments over those 5 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 14.1
-     },
-     "years": 5
+     "claimed_sharpe": 1.0,
+     "expected_t": 6.0,
+     "p_pass": 0.999,
+     "years": 36
     },
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "Each trading day at the PBOC fixing (09:15 Beijing), compute fixing surprise = actual CNY/USD fixing minus model-implied fixing (previous USD/CNY close adjusted for overnight moves in a currency basket). If surprise is in the top quintile of its trailing 1-year distribution (stronger CNY), go long an equal-weight basket of KRW, TWD, SGD, MYR, THB, IDR, PHP, INR vs USD for 5 trading days; if bottom quintile, go short. Enter at the next available FX price after the fixing. Exit after 5 days. Spans 8 EM currencies as one book.",
+    "proposer": "recursive/flint-v1.0:free",
+    "rule": "When the ICE BofA US high-yield CDS index spread widens by more than 2 standard deviations versus its trailing 60-day median, enter short on an equally weighted basket of eight liquid EM local currency FX pairs as one book; exit when the spread reverts to within 1 standard deviation of its trailing 60-day median or after 60 days. Sizing-free fixed risk unit, no look-ahead.",
     "source": "engine",
-    "title": "PBOC fixing bias in an eight-currency EM FX book",
+    "title": "US high-yield credit spread diffusion into an eight-currency EM FX book",
     "universe": "em-fx-daily",
     "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book",
-    "why_new": "Not tested here; uses the PBOC's daily fixing as a policy signal across an eight-currency EM FX book, a new data source and market for this lab.",
-    "years_of_fresh_data": 5
+    "why": "at its claimed strength it expects t 6.0 against 3.0 (passes 100% of the time); the claim must be verified at its source before it is built",
+    "why_new": "This version answers the prior lack of power by using an eight-currency EM FX book and 36 fresh years of data, versus the smaller or already-read samples.",
+    "years_of_fresh_data": 36
    },
    {
-    "at": "2026-12-01T06:56:57.806146+00:00",
-    "claimed_sharpe_annual": 0.7,
+    "at": "2026-12-02T13:56:22.529781+00:00",
+    "claimed_sharpe_annual": 0.9,
     "conditions_flag": null,
     "critic": "baidu/ernie-5.5-flash-preview:free",
     "critic_category": null,
-    "critic_reason": "No listed rejection reason applies; the large-cap/small-cap country-ETF lead-lag rule has a stated information-diffusion mechanism and is testable without look-ahead.",
+    "critic_reason": "No rejection reason applies: it answers the prior lack-of-power post-gap continuation family with 11 fresh years and a broader energy book, and no closed family or unavoidable data leakage is present.",
     "critic_verdict": "PASS",
-    "cycle": "2026-12-01",
-    "data_source": "Yahoo Finance / ETF daily prices",
+    "cycle": "2026-12-02",
+    "data_source": "EIA weekly energy inventory reports and daily energy futures/CFD closes; paper-only.",
     "decision": "DROPPED_POWER",
     "duplicate_of": null,
-    "evidence": "Lo & MacKinlay (1990) document lead-lag from large to small stocks; no direct test on country ETF pairs.",
-    "fingerprint": "44050d3ce29d6bbc8f66",
+    "evidence": "EIA inventory report data; no prior test of post-gap continuation bias on a broad energy futures book after fresh reports.",
+    "fingerprint": "43801e285ca2fde74a6f",
     "horizon": "swing",
     "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Information about a country's macro fundamentals is first incorporated into large, liquid stocks; small-cap stocks react with a lag because of lower analyst coverage and retail attention. This creates predictable cross-sectional returns: when a country's large-cap ETF outperforms its small-cap ETF, the small-cap ETF catches up over the next weeks. Retail investors in small caps who react late are the persistent losers; limited arbitrage and attention constraints keep the lag alive.",
-    "mechanism_class": "information diffusion",
-    "needs_short_or_leverage": "Needs short selling for the large-cap leg; no leverage required.",
+    "mechanism": "After large EIA inventory surprises, retail and non-specialist flow extrapolates the gap; post-gap continuation may produce a transient overreaction that reverses when the surprise is absorbed.",
+    "mechanism_class": "behavioural bias",
+    "needs_short_or_leverage": "No short selling; no leverage.",
     "power": {
      "bar": 3.0,
-     "claimed_sharpe": 0.7,
-     "expected_t": 1.565,
-     "p_pass": 0.076,
+     "claimed_sharpe": 0.9,
+     "expected_t": 2.985,
+     "p_pass": 0.494,
      "plan": {
-      "independent_instruments_needed": 4,
+      "independent_instruments_needed": 2,
       "ways": [
-       "about 18 years of fresh data at the claimed strength, against the 5 it has",
-       "or the same mechanism on about 4 independent instruments over those 5 years, tested as one book"
+       "about 11 years of fresh data at the claimed strength, against the 11 it has",
+       "or the same mechanism on about 2 independent instruments over those 11 years, tested as one book"
       ],
-      "years_of_fresh_data_needed": 18.4
+      "years_of_fresh_data_needed": 11.1
      },
-     "years": 5
+     "years": 11
     },
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "For each country with a large-cap and small-cap ETF, compute the 20-day return spread (large-cap minus small-cap). If the spread is above its trailing 1-year 80th percentile, go long the small-cap ETF and short the large-cap ETF; if below the 20th percentile, reverse. Hold for 20 trading days. Equal-weight across all pairs. Enter at next day's open. Exit after 20 days. Spans 10 country pairs as one book.",
+    "proposer": "recursive/flint-v1.0:free",
+    "rule": "After an EIA natural gas or energy inventory report, if the absolute standardized surprise exceeds 1.5 and the initial post-gap reversion exceeds 0.5 percent, fade the first 30-minute reversion; exit at the next EIA report or after 5 trading days, whichever first. Sizing-free fixed risk unit, no look-ahead.",
     "source": "engine",
-    "title": "Large-cap to small-cap country-ETF lead-lag",
-    "universe": "new:country-etf-pairs",
+    "title": "Post-gap continuation bias after EIA inventory shocks in a broad energy futures book",
+    "universe": "energy-futures-eia",
     "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.565 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 4 independent instruments over those 5 years, tested as one book",
-    "why_new": "Not tested here; daily lead-lag between large-cap and small-cap country ETFs as one book, a new market and mechanism for this lab.",
-    "years_of_fresh_data": 5
+    "why": "even at its claimed strength it expects t 2.985 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 11 years of fresh data at the claimed strength, against the 11 it has; or the same mechanism on about 2 independent instruments over those 11 years, tested as one book",
+    "why_new": "This version answers the prior lack of power by using a broader energy futures book and 11 fresh years of data, versus the smaller or already-read samples.",
+    "years_of_fresh_data": 11
    }
   ],
-  "total": 65
+  "total": 68
  },
- "generated": "2026-12-01T23:15:00.555237+00:00",
+ "generated": "2026-12-02T13:56:22.529781+00:00",
  "recent_verdicts": [
   {
    "evidence": {

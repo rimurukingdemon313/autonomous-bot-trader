@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-01 23:15 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-02 13:56 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-01, UTC)
+## Today (2026-12-02, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-01 06:56 UTC, OK
-- Last successful idea step: 2026-12-01 06:56 UTC
+- Last cycle: 2026-12-02 13:56 UTC, OK
+- Last successful idea step: 2026-12-02 13:56 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 65 ideas: DROPPED_POWER 19, QUEUED_FOR_BUILD 6, REJECTED_BY_CRITIC 40
+- All time: 68 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 8, REJECTED_BY_CRITIC 40
 
 **Today:**
 
-- **DROPPED_POWER**: 52-week-high anchoring in a broad country-ETF book (new:country-etfs, swing). even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: PBOC fixing bias in an eight-currency EM FX book (em-fx-daily, swing). even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 3 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Large-cap to small-cap country-ETF lead-lag (new:country-etf-pairs, swing). even at its claimed strength it expects t 1.565 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 4 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
+- **QUEUED_FOR_BUILD**: CTA commodity de-risking shock as a forced-flow short in a four-commodity book (new:cta-commodity, position). at its claimed strength it expects t 4.49 against 3.0 (passes 93% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: US high-yield credit spread diffusion into an eight-currency EM FX book (em-fx-daily, position). at its claimed strength it expects t 6.0 against 3.0 (passes 100% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **DROPPED_POWER**: Post-gap continuation bias after EIA inventory shocks in a broad energy futures book (energy-futures-eia, swing). even at its claimed strength it expects t 2.985 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 11 years of fresh data at the claimed strength, against the 11 it has; or the same mechanism on about 2 independent instruments over those 11 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -56,6 +56,8 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Volatility-managed global equity factor ETFs (new:global-equity-etfs; queued 2026-11-20; claimed net Sharpe 1.5 over 12 fresh years): none: a new idea
 - ETF premium/discount mean reversion across many ETFs (new:many-etfs; queued 2026-11-20; claimed net Sharpe 1.2 over 8 fresh years): none: a new idea
 - Loss-Aversion Capitulation at Perpetual Funding Resets (crypto-binance-usdtm; queued 2026-11-28; claimed net Sharpe 1.4 over 6.0 fresh years): none: a new idea
+- CTA commodity de-risking shock as a forced-flow short in a four-commodity book (new:cta-commodity; queued 2026-12-02; claimed net Sharpe 1.2 over 14 fresh years): CFTC COT positioning data; no prior test of this exact CTA shock on four independent commodity instruments as one book.
+- US high-yield credit spread diffusion into an eight-currency EM FX book (em-fx-daily; queued 2026-12-02; claimed net Sharpe 1.0 over 36 fresh years): ICE BofA CDS spread data; no prior test of this diffusion into an eight-currency EM FX book.
 
 ## Validation status
 
