@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "AUDJPY",
+   "decision": "NO_TRADE",
+   "t": 1796245225,
+   "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+   "data_flags": []
+  },
+  {
+   "symbol": "EURCHF",
+   "decision": "NO_TRADE",
+   "t": 1796245222,
+   "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+   "data_flags": []
+  },
+  {
    "symbol": "GBPJPY",
    "decision": "NO_TRADE",
    "t": 1796244378,
@@ -2698,23 +2712,9 @@
    "t": 1796231801,
    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
    "data_flags": []
-  },
-  {
-   "symbol": "EURCHF",
-   "decision": "NO_TRADE",
-   "t": 1796231718,
-   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec",
-   "data_flags": []
-  },
-  {
-   "symbol": "GBPJPY",
-   "decision": "NO_TRADE",
-   "t": 1796231371,
-   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec",
-   "data_flags": []
   }
  ],
- "decisions_total": 9825,
+ "decisions_total": 9827,
  "shift": {
   "started": "2026-12-02 19:38 UTC",
   "decision_mode": "dual_ai",
@@ -3090,83 +3090,23 @@
    }
   },
   "last_analysis": {
-   "decision_id": "a5fc5c50c16d65081a92687a",
-   "symbol": "GBPJPY",
-   "t": 1796244378,
+   "decision_id": "4ccabaf0c922929b2a5d7d0f",
+   "symbol": "AUDJPY",
+   "t": 1796245225,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
-    "rule": "TRADER2_UNAVAILABLE"
+    "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+    "rule": "NOT_ASKED"
    },
-   "models": {
-    "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "scaledown/toolcall:free"
-   },
-   "trader1": {
-    "confidence": 55,
-    "direction": "BUY",
-    "entry": 209.3325,
-    "invalidation": 208.85,
-    "liquidity": "Three bullish sweeps at 209.134; EQH liquidity above at 210.653 and 210.796; tested demand order block 208.895-209.25 below price",
-    "market_structure": "H4 up (HH+HL); H1 range with bullish BOS at 209.419 and CHoCH bullish at 209.384, last structure break bullish",
-    "momentum": "Bullish displacement 13 bars ago; price holding above mitigated bullish FVG 209.204-209.243 and above demand block high",
-    "reason": "H4 is up and H1 shows bullish BOS at 209.419 with three bullish sweeps at 209.134, while price holds above a tested demand order block at 208.895-209.25. Upside liquidity at 210.653/210.796 gives a reachable target, whereas selling would require a stop above 210.419 for little downside reward and fails the minimum reward:risk. Desk history shows H1 BUYs in high volatility lose after costs, so confidence is capped despite the structural edge. A break below 208.85, beneath today's low and the demand block, invalidates the bullish setup.",
-    "reversal_probability": 40,
-    "risk_reward": 2.74,
-    "stop_loss": 208.85,
-    "take_profit": 210.653,
-    "trend": "H4 UP; H1 RANGE (mixed swings) but recent structure breaks are bullish"
-   },
+   "models": {},
+   "trader1": null,
    "trader2": null,
    "verifier": null,
-   "chart": {
-    "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1796244378,
-    "bytes": 29813,
-    "execution_timeframe": "H1",
-    "height": 1000,
-    "higher_timeframe": "H4",
-    "last_bar_available": 1796241600,
-    "last_bar_open": 1796238000,
-    "sha256": "005ad64c44e423eb0660f7cf794a27f79247a760372dbf740a338180b81d64a4",
-    "version": "chart-render-1.0.0",
-    "width": 1280
-   },
-   "calls": [
-    {
-     "attempts": 1,
-     "cached": false,
-     "cost": 0.0,
-     "error": null,
-     "latency_ms": 48407.5,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "ok": true,
-     "provider_id": "gen-1796244381-ifUbntoINMmNMfyVU7LD",
-     "request_id": "173972af71e442688a0e67e9cae8da20",
-     "role": "vision",
-     "status": "OK",
-     "tokens": 23099,
-     "tried": []
-    },
-    {
-     "attempts": 1,
-     "cached": false,
-     "cost": null,
-     "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
-     "latency_ms": 127.5,
-     "model": "scaledown/toolcall:free",
-     "ok": false,
-     "provider_id": null,
-     "request_id": "c91f8991621644058ba0171e3e129ed8",
-     "role": "judge",
-     "status": "HTTP_400",
-     "tokens": null,
-     "tried": []
-    }
-   ],
-   "trader1_input": "image",
+   "chart": null,
+   "calls": [],
+   "trader1_input": null,
    "version": "dual-ai-1.21.0",
    "time_machine": null,
    "senior": null,
@@ -3174,6 +3114,54 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "4ccabaf0c922929b2a5d7d0f",
+    "symbol": "AUDJPY",
+    "t": 1796245225,
+    "decision": "NO_TRADE",
+    "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+     "rule": "NOT_ASKED"
+    },
+    "models": {},
+    "trader1": null,
+    "trader2": null,
+    "verifier": null,
+    "chart": null,
+    "calls": [],
+    "trader1_input": null,
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "ee1864068694a7a4725b254c",
+    "symbol": "EURCHF",
+    "t": 1796245222,
+    "decision": "NO_TRADE",
+    "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "risk engine: quiet_hours (16:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
+     "rule": "NOT_ASKED"
+    },
+    "models": {},
+    "trader1": null,
+    "trader2": null,
+    "verifier": null,
+    "chart": null,
+    "calls": [],
+    "trader1_input": null,
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "a5fc5c50c16d65081a92687a",
     "symbol": "GBPJPY",
@@ -4453,417 +4441,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "ab7a521578f52bd7cce2cdfc",
-    "symbol": "EURCHF",
-    "t": 1796239820,
-    "decision": "NO_TRADE",
-    "reason": "both traders chose BUY, but not both at 65 or more (Trader 1 55, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
-    "consensus": {
-     "agreed": "BUY",
-     "desk_confidence": 0.45,
-     "direction": null,
-     "floor": 65,
-     "levels_from": null,
-     "more_confident": "trader1",
-     "outcome": "NO_TRADE",
-     "reason": "both traders chose BUY, but not both at 65 or more (Trader 1 55, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
-     "rule": "LOW_CONFIDENCE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-     "trader2": "recursive/flint-v1.0:free"
-    },
-    "trader1": {
-     "confidence": 55,
-     "direction": "BUY",
-     "entry": 0.92059,
-     "invalidation": 0.9186,
-     "liquidity": "Buy-side liquidity at EQH 0.92353 (today's high, 2 touches) and 0.9257 (4 touches); downside EQL at 0.91428/0.91444 is distant and not threatened by the current setup.",
-     "market_structure": "H4 uptrend (HH+HL) with H1 printing successive bullish BOS breaks; price is pulling back into an untested demand order block at 0.91876\u20130.91970 after a bullish sweep of the 0.91877 lows.",
-     "momentum": "Bullish displacement and repeated H1 bullish BOS breaks support continuation; H1 close at 0.92047 holds above the demand zone despite the pullback from 0.92353.",
-     "reason": "H4 is in an uptrend with H1 bullish BOS breaks and an untested demand order block below price, making BUY the stronger side. A break below 0.9186 invalidates the thesis by destroying the demand block and recent HL. Target is today's high/EQH at 0.92353 within the 48-hour window. Desk history warns against BUYs in high vol on H1, but the current structure is bullish, so confidence is kept low.",
-     "reversal_probability": 45,
-     "risk_reward": 1.48,
-     "stop_loss": 0.9186,
-     "take_profit": 0.92353,
-     "trend": "H4 UP (HH+HL); H1 RANGE (mixed swings) but with a clear bullish bias from the structure breaks and untested demand block below price."
-    },
-    "trader2": {
-     "confidence": 45,
-     "direction": "BUY",
-     "entry": 0.92059,
-     "invalidation": 0.9186,
-     "liquidity": "Buy-side liquidity at EQH 0.92353/0.9257; demand zone 0.91876-0.91970 after bullish sweep 0.91877; downside EQL distant.",
-     "market_structure": "H4 UP (HH+HL) with H1 bullish BOS and demand hold; M5/M15 still bearish intraday.",
-     "momentum": "Bullish displacement and H1 bullish breaks; price holding above demand.",
-     "reason": "H4 is up and the H1 closed above the demand zone after a bullish sweep, favoring BUY. The desk's history flags BUY/H1/high-vol as weak, but the stop is beyond the demand low and RR is adequate. A break below 0.9186 invalidates; target is today's high within 48h.",
-     "reversal_probability": 45,
-     "risk_reward": 1.4,
-     "stop_loss": 0.9185,
-     "take_profit": 0.92353,
-     "trend": "H4 UP, H1 range with bullish bias."
-    },
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1796239820,
-     "bytes": 29947,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1796238000,
-     "last_bar_open": 1796234400,
-     "sha256": "ef0608f4e7f0124cf38607b1b204e5b849d030c628208cdf7fe57edac2b53c71",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 1,
-      "cached": false,
-      "cost": 0.0,
-      "error": null,
-      "latency_ms": 48749.9,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": true,
-      "provider_id": "gen-1796239823-s5GupGO35MgSnU9MxXcc",
-      "request_id": "942682c866994d0bb37a2b0834471689",
-      "role": "vision",
-      "status": "OK",
-      "tokens": 21978,
-      "tried": []
-     },
-     {
-      "attempts": 1,
-      "cached": false,
-      "cost": 0.0,
-      "error": null,
-      "latency_ms": 213993.7,
-      "model": "recursive/flint-v1.0:free",
-      "ok": true,
-      "provider_id": "gen-1796239872-3h0wozhvkYHgVe20cO9g",
-      "request_id": "0963bc0e25bf49f2a2e83b0cb19788c3",
-      "role": "judge",
-      "status": "OK",
-      "tokens": 29325,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": {
-     "based_on": "713 H1 bars, 2026-10-21 to 2026-12-02, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
-     "entry": 0.92059,
-     "fan": {
-      "columns": [
-       "hour",
-       "p05",
-       "p25",
-       "p50",
-       "p75",
-       "p95"
-      ],
-      "rows": [
-       [
-        2,
-        0.919063,
-        0.920119,
-        0.920462,
-        0.920799,
-        0.921311
-       ],
-       [
-        4,
-        0.918699,
-        0.919743,
-        0.92032,
-        0.920831,
-        0.921589
-       ],
-       [
-        6,
-        0.918447,
-        0.919672,
-        0.920394,
-        0.92104,
-        0.921955
-       ],
-       [
-        8,
-        0.918053,
-        0.9194,
-        0.920216,
-        0.921007,
-        0.922025
-       ],
-       [
-        10,
-        0.917863,
-        0.919272,
-        0.920171,
-        0.921012,
-        0.922154
-       ],
-       [
-        12,
-        0.917529,
-        0.919102,
-        0.920131,
-        0.921066,
-        0.922468
-       ],
-       [
-        14,
-        0.91717,
-        0.918965,
-        0.920212,
-        0.9214,
-        0.923102
-       ],
-       [
-        16,
-        0.91685,
-        0.918835,
-        0.920235,
-        0.921636,
-        0.923548
-       ],
-       [
-        18,
-        0.916541,
-        0.918728,
-        0.920285,
-        0.921829,
-        0.923913
-       ],
-       [
-        20,
-        0.916206,
-        0.918751,
-        0.920489,
-        0.92216,
-        0.924677
-       ],
-       [
-        22,
-        0.915759,
-        0.91842,
-        0.92031,
-        0.922146,
-        0.924847
-       ],
-       [
-        24,
-        0.915553,
-        0.918353,
-        0.920264,
-        0.922193,
-        0.924966
-       ],
-       [
-        26,
-        0.915254,
-        0.918105,
-        0.920064,
-        0.922045,
-        0.924868
-       ],
-       [
-        28,
-        0.915019,
-        0.917904,
-        0.919934,
-        0.92194,
-        0.924835
-       ],
-       [
-        30,
-        0.914979,
-        0.917895,
-        0.919988,
-        0.922042,
-        0.925028
-       ],
-       [
-        32,
-        0.914703,
-        0.917727,
-        0.919803,
-        0.921921,
-        0.924923
-       ],
-       [
-        34,
-        0.914566,
-        0.917676,
-        0.919768,
-        0.921916,
-        0.924871
-       ],
-       [
-        36,
-        0.914416,
-        0.917591,
-        0.919732,
-        0.921954,
-        0.924983
-       ],
-       [
-        38,
-        0.914271,
-        0.917594,
-        0.919832,
-        0.922144,
-        0.925346
-       ],
-       [
-        40,
-        0.914088,
-        0.917532,
-        0.919894,
-        0.922294,
-        0.925652
-       ],
-       [
-        42,
-        0.913836,
-        0.91749,
-        0.919894,
-        0.922365,
-        0.925915
-       ],
-       [
-        44,
-        0.913736,
-        0.917557,
-        0.920104,
-        0.922638,
-        0.926351
-       ],
-       [
-        46,
-        0.913483,
-        0.917288,
-        0.9199,
-        0.922524,
-        0.926397
-       ],
-       [
-        48,
-        0.913325,
-        0.91724,
-        0.919901,
-        0.922548,
-        0.926479
-       ]
-      ]
-     },
-     "hours": 48,
-     "mean_r": -0.3314,
-     "mean_r_after_costs": -0.4671,
-     "neither": 0.019,
-     "replays": 10000,
-     "reward_risk": 1.477,
-     "seed": 2876920341,
-     "side": "BUY",
-     "stop": 0.9186,
-     "stop_first": 0.7211,
-     "target": 0.92353,
-     "target_first": 0.2599,
-     "target_share_of_decided": 0.2649,
-     "verdict": "strongly toward the stop",
-     "version": "time-machine-1.0.0",
-     "win_rate_needed": 0.4584
-    },
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "25db0618ae8f9bd4c2c96d16",
-    "symbol": "GBPJPY",
-    "t": 1796238667,
-    "decision": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER2_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-     "trader2": "recursive/flint-v1.0:free"
-    },
-    "trader1": {
-     "confidence": 55,
-     "direction": "BUY",
-     "entry": 209.2455,
-     "invalidation": 208.85,
-     "liquidity": "Bullish sweeps of the 209.134 lows; open bearish FVG and EQH liquidity above at 209.878\u2013210.103 and 210.653/210.796",
-     "market_structure": "H4 uptrend (HH+HL); H1 mixed swings but recent bullish BOS/CHoCH breaks with price pulling back into a tested demand order block at 208.895\u2013209.25",
-     "momentum": "Bullish displacement into the recent 210.419 high, now retesting demand after the LL at 208.895",
-     "reason": "H4 is trending up with HH+HL structure while H1 shows recent bullish BOS and CHoCH breaks into a tested demand order block at 208.895\u2013209.25. Price is pulling back into this demand zone after sweeping the 209.134 lows, favoring continuation toward the prior-day high area. The desk's BUY record is weak, but those losses occurred in falling-major regimes; with H4 now up, that cause is absent. A break below the order-block low at 208.85 invalidates the setup.",
-     "reversal_probability": 40,
-     "risk_reward": 1.53,
-     "stop_loss": 208.85,
-     "take_profit": 209.85,
-     "trend": "H4 UP; H1 RANGE (mixed swings) but structure biased bullish"
-    },
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1796238667,
-     "bytes": 29911,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1796238000,
-     "last_bar_open": 1796234400,
-     "sha256": "8f439dc4e83e370a03dd831c460b5badcba812a8fa4928c554adaf6c8f7af5fc",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 1,
-      "cached": false,
-      "cost": 0.0,
-      "error": null,
-      "latency_ms": 68010.9,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": true,
-      "provider_id": "gen-1796238670-tgWcmETPy0ZdmP9q0H0V",
-      "request_id": "983732b2e66a4a79a88385e6c08d1aa4",
-      "role": "vision",
-      "status": "OK",
-      "tokens": 24412,
-      "tried": []
-     },
-     {
-      "attempts": 1,
-      "cached": false,
-      "cost": 0.0,
-      "error": null,
-      "latency_ms": 444291.1,
-      "model": "recursive/flint-v1.0:free",
-      "ok": false,
-      "provider_id": "gen-1796238738-ZQCsz6FNfSWpNa7HtaX4",
-      "request_id": "3eb7b9dc9a034996a7918bae7f9dafd6",
-      "role": "judge",
-      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-      "tokens": 32763,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -5443,12 +5020,12 @@
     "note": "since dual-ai 1.10.0 a trade is on Trader 1's levels; the same agreement on Trader 2's own levels, followed forward and never traded. difference_r > 0 would mean Trader 2's levels did better"
    },
    "low_confidence_in_shadow": {
-    "n": 1581,
+    "n": 1583,
     "sample": "adequate",
-    "win_rate": 0.398,
+    "win_rate": 0.399,
     "expectancy_r": -0.043,
-    "total_r": -67.58,
-    "profit_factor_r": 0.933,
+    "total_r": -67.46,
+    "profit_factor_r": 0.934,
     "note": "since dual-ai 1.12.0 an agreement is a trade only when both traders state 65 or more; the agreements below, followed forward as the trades they would have been, after costs. Doing better than the trades taken would mean the floor costs money"
    },
    "senior_vetoes_in_shadow": {
@@ -5561,7 +5138,7 @@
     "DISAGREE": 486,
     "LOW_CONFIDENCE": 1702,
     "MARKET_UNAVAILABLE": 887,
-    "NOT_ASKED": 5369,
+    "NOT_ASKED": 5371,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 57,
     "TRADER2_UNAVAILABLE": 499
@@ -5575,7 +5152,7 @@
    },
    "agreement_rate": 0.181,
    "decisions_with_both_traders": 2678,
-   "unavailable": 6812
+   "unavailable": 6814
   },
   "recent_trades": [
    {
@@ -6302,8 +5879,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1796244317,
+  "last_cycle": 1796245218,
   "last_cycle_error": null,
-  "cycles": 5
+  "cycles": 6
  }
 }
