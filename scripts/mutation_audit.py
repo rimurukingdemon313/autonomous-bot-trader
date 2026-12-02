@@ -1696,6 +1696,7 @@ MUTANTS = [
     ('hv2f-firm-gate', "a firm-rule breach fails the mode's HV2-F verdict", 'scripts/hv2f.py', '"firm_rules": r8["firm"] is not None and r8["firm"]["first_failure"] is None}', '"firm_rules": r8["firm"] is not None}', ['tests/unit/test_hv2f.py::test_a_clean_year_passes_and_each_gate_fails_alone']),
     ('hv2-book-final-day', 'a session is booked only once its UTC day is over', 'scripts/hydra_v2_book.py', '    last = book.last_complete_day(days_all, today)', '    last = days_all[-1]', ['tests/unit/test_hydra_v2_book.py::test_a_session_is_booked_only_once_its_utc_day_is_over']),
     ('hv2-book-own-bars', "a session waits for bitcoin's and TLT's own bars", 'scripts/hydra_v2_book.py', '        if (px["live"]["IBIT"][-1] and px["live"]["TLT"][-1]) or last == start:', '        if px["live"]["IBIT"][-1] or last == start:', ['tests/unit/test_hydra_v2_book.py::test_a_session_waits_for_bitcoin_s_and_tlt_s_own_bars']),
+    ('hydra-v3-cap', "no market takes more than a third of HYDRA-V3's daily 3-sigma budget", 'research/derived/hydra-v3/hydra_v3.py', '            out[a] = max(-limit, min(limit, w[a]))', '            out[a] = w[a]', ['tests/unit/test_hydra_v3.py::test_no_market_takes_more_than_a_third_of_the_budget_and_the_cap_binds_on_a_wild_one']),
 ]
 
 

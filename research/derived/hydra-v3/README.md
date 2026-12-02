@@ -22,3 +22,13 @@ weaknesses are left alone:
   harmful, never prove it useful. Its test is forward.
 - HYDRA-V2's own record and its sealed test (HV2-F) are untouched. So are SOV3-F and the second edition's record.
 - Nothing is built or bought for execution.
+
+## What the audit found, and the decision (`research/results/HYDRA-V3-truth.md`)
+
+On the same days and bars as HYDRA-V2, the cap takes 15% (safe) and 17% (pro) off the profit of one account from 2008
+and buys no safety:
+- the worst fall, the clean 2020-2026 years and the challenge pass rate are unchanged;
+- it binds mostly on oil, one of HYDRA-V2's best positions over these years.
+
+**Not carried forward:** no paper record and no forward test, so as not to add another chance of a lucky pass for a
+variant its own audit finds no better. HYDRA-V2 and every other record keep running, untouched.

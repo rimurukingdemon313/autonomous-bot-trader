@@ -75,3 +75,10 @@ def test_it_only_ever_shrinks_hydra_v2_s_weights():
             assert np.array_equal(W3[:20], W2[:20])  # before its volatility window, nothing differs
             if wild:
                 assert not np.array_equal(W3, W2)
+
+
+def test_its_audit_quotes_hydra_v2_s_committed_figures_as_the_reference():
+    from scripts import hydra_v3_truth as h3
+    ref = h3.reference()
+    assert round(ref["HYDRA-V2-SAFE"]["profit"]) == 1_996_927 and ref["HYDRA-V2-SAFE"]["clean_years_on_both"] == 7
+    assert round(ref["HYDRA-V2-PRO"]["profit"]) == 3_028_408 and ref["HYDRA-V2-PRO"]["challenges"]["PASS"] == 187

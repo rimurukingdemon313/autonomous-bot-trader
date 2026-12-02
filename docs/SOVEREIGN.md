@@ -298,3 +298,15 @@ The owner sent HYDRA-V2, rewritten after reading the best three's truth audit, a
   for each mode, on the sessions from 2026-11-30 to 2027-11-30. Its own forward record runs beside the second
   edition's, which is frozen by SOV3-F: `scripts/hydra_v2_book.py`, `.github/workflows/hydra-v2-book.yml`, branch
   `hydra-v2-book-data`. Measured, never traded.
+
+## HYDRA-V3: a fix tested and dropped (2026-12-02)
+
+The owner asked for the weaknesses to be fixed while every record keeps running. HYDRA-V3
+(`research/derived/hydra-v3/`) is HYDRA-V2, imported unchanged, with one change decided before any backtest of it: no
+market may take more than a third of the daily 3-sigma budget. On the same days and bars as HYDRA-V2
+(`scripts/hydra_v3_truth.py`, `research/results/HYDRA-V3-truth.md`):
+- the cap takes 15% to 17% off the profit;
+- it leaves the worst fall, the clean years and the challenge pass rate unchanged;
+- it binds mostly on oil.
+
+It is **not carried forward**: no record and no forward test. A fix the evidence does not support is not kept.
