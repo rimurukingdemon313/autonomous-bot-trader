@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-02 16:00 UTC**, run 1334, version `radar-1.0.0`. State from: cache. Quotes this hour: 2398.
+Updated **2026-12-02 17:00 UTC**, run 1335, version `radar-1.0.0`. State from: cache. Quotes this hour: 2398.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,30 +17,32 @@ Updated **2026-12-02 16:00 UTC**, run 1334, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 55.83
+- days: 55.88
 - run_coverage: 0.9948
 - closed_positions: 334
-- open_positions: 4
-- utilisation: 0.2625
+- open_positions: 6
+- utilisation: 0.2628
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7415
-- book_excess_pct: -3.9314
-- ann_excess_deployed_pct: -98.342
-- ann_excess_deployed_costs_x1.5_pct: -171.077
-- ann_excess_deployed_costs_x2_pct: -243.812
+- book_pnl_pct: -3.7679
+- book_excess_pct: -3.9747
+- ann_excess_deployed_pct: -99.311
+- ann_excess_deployed_costs_x1.5_pct: -172.382
+- ann_excess_deployed_costs_x2_pct: -245.452
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.3572
+- book_excess_without_best_coin_pct: -4.4005
 - max_dd_pct: 3.7975
-- t_excess_daily: -5.332
+- t_excess_daily: -5.356
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| FIGHT | mexc | gate | 2026-12-01 23:00 | 148.2% | 33.6 | 22.7 | 17.0 | **39.3** |
-| TRUMP | gate | hyperliquid | 2026-12-02 03:00 | 28.9% | 8.6 | 8.4 | 19.5 | **-2.5** |
-| WLFI | mexc | hyperliquid | 2026-12-02 11:00 | 62.2% | 4.8 | -25.8 | 16.5 | **-37.5** |
-| EVAA | mexc | gate | 2026-12-02 16:00 | 206.6% | 0.0 | 0.0 | 17.0 | **-17.0** |
+| FIGHT | mexc | gate | 2026-12-01 23:00 | 148.2% | 35.0 | -31.5 | 17.0 | **-13.4** |
+| TRUMP | gate | hyperliquid | 2026-12-02 03:00 | 28.9% | 9.0 | 13.0 | 19.5 | **2.4** |
+| WLFI | mexc | hyperliquid | 2026-12-02 11:00 | 62.2% | 5.8 | -3.8 | 16.5 | **-14.5** |
+| EVAA | mexc | gate | 2026-12-02 16:00 | 206.6% | 2.2 | 3.5 | 17.0 | **-11.3** |
+| MEME | hyperliquid | mexc | 2026-12-02 17:00 | 533.2% | 0.0 | 0.0 | 16.5 | **-16.5** |
+| BTW | mexc | gate | 2026-12-02 17:00 | 34.6% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (334)
 
@@ -81,9 +83,10 @@ Updated **2026-12-02 16:00 UTC**, run 1334, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| EVAA | mexc | gate | 206.6% | 247.3% |
-| FIGHT | mexc | gate | 183.8% | 143.3% |
-| WLFI | mexc | hyperliquid | 64.0% | 86.1% |
-| TRUMP | gate | hyperliquid | 35.0% | 49.3% |
+| MEME | hyperliquid | mexc | 533.2% | 193.6% |
+| EVAA | mexc | gate | 206.7% | 138.9% |
+| FIGHT | mexc | gate | 187.9% | 109.9% |
+| WLFI | mexc | hyperliquid | 65.6% | 85.3% |
+| BTW | mexc | gate | 34.6% | 25.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
