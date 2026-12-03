@@ -2,7 +2,7 @@
 
 **بالعربي:** هذا سجل ورقي للاستراتيجيات الجديدة بس: SOVEREIGN-TITAN-MAX وTITAN-ULTRA وSEC-TSMOM-4، كل وحدة بوضع eval وfunded، ووياها HYDRA-3-PRO وHYDRA-3-STRICT مثل ما وصلت (بلا فرامل)، بأوزانها نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-11-27، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-03 02:42 UTC · sovereign-v2-book-1.1.0 · start 2026-11-27 · last final session 2026-12-01 · sessions booked: 2
+Updated 2026-12-03 03:42 UTC · sovereign-v2-book-1.1.0 · start 2026-11-27 · last final session 2026-12-01 · sessions booked: 2
 
 Bitcoin has no final bar of its own for 2026-12-02 yet: those sessions wait for the next run.
 
