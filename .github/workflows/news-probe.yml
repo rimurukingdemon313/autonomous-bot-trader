@@ -1,0 +1,41 @@
+# NEWS-0: an availability probe of free daily news archives for the news study (research only). It records each
+# source's coverage (dates, counts, sizes) and never its text or values (scripts/news_probe.py), so the study can
+# choose a source before reading any of its data. No key, no paid service. It writes news-probe.json to the
+# news-probe branch and nothing else; main is not touched. Started by hand.
+name: NEWS-0 probe (news archives' coverage only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: python scripts/news_probe.py --out out
+      - name: Publish to news-probe
+        run: |
+          git config user.name "news-probe"; git config user.email "news-probe@users.noreply.github.com"
+          if git fetch -q origin news-probe; then
+            git worktree add -q pub FETCH_HEAD
+          else
+            git worktree add -q --detach pub
+            (cd pub && git checkout -q --orphan news-probe && git rm -rq --cached . && git clean -fdxq)
+          fi
+          cp out/news-probe.json pub/
+          cd pub
+          git add news-probe.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "news probe $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/news-probe && exit 0; sleep $((i * 15)); done
+          exit 1
