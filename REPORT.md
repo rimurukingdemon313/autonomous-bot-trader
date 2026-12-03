@@ -2,7 +2,9 @@
 
 **بالعربي:** سجل ورقي لـ HYDRA-V2 بالوضعين SAFE وPRO، مثل ما وصل، بأوزانه نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-11-27، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-02 22:03 UTC · hydra-v2-book-1.0.0 · start 2026-11-27 · last final session 2026-12-01 · sessions booked: 2
+Updated 2026-12-03 02:42 UTC · hydra-v2-book-1.0.0 · start 2026-11-27 · last final session 2026-12-01 · sessions booked: 2
+
+Bitcoin or TLT has no final bar of its own for 2026-12-02 yet: those sessions wait for the next run.
 
 | Mode | Equity | Net since the start | Last session | Worst fall (adverse extremes) | A firm's rules (5% a day, 10% in all) | Weights for the next session |
 |---|---|---|---|---|---|---|
