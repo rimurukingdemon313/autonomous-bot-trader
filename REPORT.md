@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-04 06:29 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-04 05:13 UTC · decision system `dual_ai`
+Updated 2026-12-04 06:44 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-04 05:13 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: GBPJPY لا صفقة (TRADER2_UNAVAILABLE).
+- آخر قرار: EURCHF لا صفقة (TRADER2_UNAVAILABLE).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - آلة الزمن لآخر اتفاق (EURJPY، 10000 إعادة): الهدف أول 29%، الستوب أول 71%، ولا واحد 0%: يميل بقوة للستوب.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
@@ -72,8 +72,9 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (10074 so far)
+## Latest decisions, NO TRADE included (10075 so far)
 
+- 12-04 06:30 EURCHF NO_TRADE: Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on
 - 12-04 06:16 GBPJPY NO_TRADE: Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error baidu/ernie-5.5-flash-preview:free is temporarily rate-limited upstream. Please retry shortly, or add your own p
 - 12-04 06:15 EURJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 47, Trader 2 41): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-04 06:02 EURGBP NO_TRADE: the traders disagree (Trader 1 BUY 45, Trader 2 SELL 40): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not trad
@@ -85,7 +86,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-04 05:19 GBPUSD NO_TRADE: the traders disagree (Trader 1 SELL 47, Trader 2 BUY 53): no trade unless both choose the same side; the debate (baidu/ernie-5.5-flash-preview:free) would have chosen SELL: followed forward in shadow,
 - 12-04 05:15 EURUSD NO_TRADE: Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on
 - 12-04 05:02 USDCHF NO_TRADE: the traders disagree (Trader 1 BUY 50, Trader 2 SELL 53): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not trad
-- 12-04 05:00 USDCAD NO_TRADE: the traders disagree (Trader 1 BUY 45, Trader 2 SELL 40): no trade unless both choose the same side; the debate (particle-ai/particle-1:free) would have chosen SELL: followed forward in shadow, not tr
 
 ## Open paper positions
 
@@ -119,7 +119,7 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 
 ## Dual AI desk (two OpenRouter traders: free, or the paid trial while it runs; a trade only when they agree, both at 65 or more)
 
-OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `recursive/flint-v1.1:free` · debate `recursive/flint-v1.1:free` · calls today 27/900
+OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `~recursive/flint-latest:free` · debate `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` · calls today 31/900
 
 Paid trial `senior-2026-11-04` (2026-11-02T15:00:00Z to 2026-12-01T00:00:00Z): not active · the senior `anthropic/claude-opus-5.5` (paid only) · spent $8.60 of $95.00, today $0.00 of $7.50 (the key's own reading)
 
@@ -139,6 +139,7 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-04 06:30 | EURCHF | SELL 50 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-04 06:16 | GBPJPY | SELL 50 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-04 06:15 | EURJPY | SELL 47 | SELL 41 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 29% / S 71% / - 0%: strongly toward the stop |
 | 12-04 06:02 | EURGBP | BUY 45 | SELL 40 | SELL | -  | DISAGREE | NO_TRADE | - | - |
@@ -150,7 +151,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-04 05:19 | GBPUSD | SELL 47 | BUY 53 | SELL | -  | DISAGREE | NO_TRADE | - | - |
 | 12-04 05:15 | EURUSD | SELL 55 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-04 05:02 | USDCHF | BUY 50 | SELL 53 | SELL | -  | DISAGREE | NO_TRADE | - | - |
-| 12-04 05:00 | USDCAD | BUY 45 | SELL 40 | SELL | -  | DISAGREE | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
