@@ -11,7 +11,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
 | Last session | 2026-12-03; next rebalance about 2026-12-15 |
-| Updated | 2026-12-04T11:17:46.983507+00:00 |
+| Updated | 2026-12-04T15:23:43.443031+00:00 |
 
 ## Positions
 
