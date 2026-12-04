@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-03 18:15 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-04 05:36 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-03, UTC)
+## Today (2026-12-04, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-03 04:23 UTC, OK
-- Last successful idea step: 2026-12-03 04:23 UTC
+- Last cycle: 2026-12-04 05:36 UTC, OK
+- Last successful idea step: 2026-12-04 05:36 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 71 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 9, REJECTED_BY_CRITIC 42
+- All time: 74 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 9, REJECTED_BY_CRITIC 45
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: ETF NAV deviation reversion (multi-asset-etf, swing). The rule requires daily ETF NAV or NAV-equivalent deviation histories against the underlying index for a 12-ETF book. The record already notes that no available feed carries the needed daily ETF NAV history, so this cannot be tested cleanly with obtainable data. (critic: baidu/ernie-5.5-flash-preview:free) Class: INSUFFICIENT_DATA.
-- **REJECTED_BY_CRITIC**: Central bank gold purchase follow-through (metals-futures-daily, swing). This does not genuinely answer the prior lack-of-power problem: it adds silver, platinum, and palladium to the book while conceding that only gold responds to central-bank purchases, so the effective sample remains one instrument. It therefore repeats the dropped central-bank gold purchase follow-through family without new power. (critic: baidu/ernie-5.5-flash-preview:free) Class: REPEATS_CLOSED_FAMILY.
-- **QUEUED_FOR_BUILD**: Volatility-managed country equity ETFs (multi-asset-etf, swing). at its claimed strength it expects t 3.0 against 3.0 (passes 50% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **REJECTED_BY_CRITIC**: Binance withdrawal-suspension local price discount (new:binance-withdrawal-suspensions, swing). Claims a net Sharpe of 1.1 per year, far below the minimum bar of 3.0 that a new test on the last five years must face; with retail CFD costs such a claim cannot reach the bar. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Coinbase listing announcement diffusion into Binance spot (new:coinbase-listing-announcements, swing). Claims a net Sharpe of 0.8 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: ADR discount when the home market is closed for a holiday (new:adr-local-holiday, swing). Claims a net Sharpe of 1.0 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
