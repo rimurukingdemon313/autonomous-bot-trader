@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-05 21:00 UTC**, run 1411, version `radar-1.0.0`. State from: cache. Quotes this hour: 2375.
+Updated **2026-12-05 22:00 UTC**, run 1412, version `radar-1.0.0`. State from: cache. Quotes this hour: 2375.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,30 +17,30 @@ Updated **2026-12-05 21:00 UTC**, run 1411, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 59.04
+- days: 59.08
 - run_coverage: 0.9951
 - closed_positions: 373
 - open_positions: 4
-- utilisation: 0.2675
+- utilisation: 0.2676
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.1859
-- book_excess_pct: -4.3881
-- ann_excess_deployed_pct: -101.828
-- ann_excess_deployed_costs_x1.5_pct: -177.094
-- ann_excess_deployed_costs_x2_pct: -252.361
+- book_pnl_pct: -4.1769
+- book_excess_pct: -4.3793
+- ann_excess_deployed_pct: -101.516
+- ann_excess_deployed_costs_x1.5_pct: -176.703
+- ann_excess_deployed_costs_x2_pct: -251.889
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.8139
+- book_excess_without_best_coin_pct: -4.8051
 - max_dd_pct: 4.528
-- t_excess_daily: -5.386
+- t_excess_daily: -5.364
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | mexc | gate | 2026-12-04 20:00 | 62.1% | 30.3 | 29.6 | 17.0 | **42.9** |
-| WLFI | gate | hyperliquid | 2026-12-05 12:00 | 50.0% | 16.9 | 4.8 | 19.5 | **2.3** |
-| PEPE | gate | mexc | 2026-12-05 13:00 | 27.7% | 5.3 | 0.7 | 17.0 | **-11.0** |
-| UAI | mexc | gate | 2026-12-05 16:00 | 54.7% | 3.6 | -16.6 | 17.0 | **-30.0** |
+| BTW | mexc | gate | 2026-12-04 20:00 | 62.1% | 30.8 | 19.7 | 17.0 | **33.5** |
+| WLFI | gate | hyperliquid | 2026-12-05 12:00 | 50.0% | 19.3 | 16.0 | 19.5 | **15.8** |
+| PEPE | gate | mexc | 2026-12-05 13:00 | 27.7% | 5.9 | 5.5 | 17.0 | **-5.6** |
+| UAI | mexc | gate | 2026-12-05 16:00 | 54.7% | 4.0 | -8.6 | 17.0 | **-21.7** |
 
 ## Closed positions (373)
 
@@ -81,8 +81,8 @@ Updated **2026-12-05 21:00 UTC**, run 1411, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | mexc | gate | 98.1% | 46.7% |
-| UAI | mexc | gate | 57.0% | 19.3% |
-| PEPE | gate | mexc | 31.2% | 61.9% |
+| BTW | mexc | gate | 98.4% | 40.6% |
+| UAI | mexc | gate | 57.6% | 46.2% |
+| PEPE | gate | mexc | 31.4% | 45.1% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
