@@ -462,27 +462,32 @@
   "trials": 99,
   "verdicts": 87
  },
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "engine": {
   "built": [],
   "by_decision": {
    "DROPPED_POWER": 20,
    "QUEUED_FOR_BUILD": 9,
-   "REJECTED_BY_CRITIC": 45
+   "REJECTED_BY_CRITIC": 48
   },
   "integrity": {
-   "at": "2026-12-04T23:17:27.556402+00:00",
-   "cycle": "2026-12-04",
+   "at": "2026-12-05T13:50:42.856387+00:00",
+   "cycle": "2026-12-05",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-04T05:36:55.783653+00:00",
-   "cycle": "2026-12-04",
+   "at": "2026-12-05T13:50:42.856387+00:00",
+   "cycle": "2026-12-05",
    "detail": {
     "attempts": [
+     {
+      "model": "particle-ai/particle-1:free",
+      "role": "researcher",
+      "status": "TIMEOUT"
+     },
      {
       "model": "recursive/flint-v1.1:free",
       "role": "researcher",
@@ -494,27 +499,32 @@
       "status": "WRONG_MODEL"
      },
      {
-      "model": "particle-ai/particle-1:free",
+      "model": "scaledown/toolcall:free",
+      "role": "researcher",
+      "status": "HTTP_400"
+     },
+     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "role": "researcher",
       "status": "OK"
      },
      {
-      "model": "recursive/flint-v1.1:free",
+      "model": "particle-ai/particle-1:free",
       "role": "critic",
       "status": "OK"
      }
     ],
     "ideas": [
-     "8fb2beedf0000be9e72d",
-     "bee995b8727400caf195",
-     "9c7776783203681464d8"
+     "1e068ba5f2fd85cadc6c",
+     "09e50f2b2b8be936af4d",
+     "447c0551adaf8373becb"
     ]
    },
    "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-04T05:36:55.783653+00:00",
+  "last_ok": "2026-12-05T13:50:42.856387+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -843,99 +853,99 @@
   ],
   "today": [
    {
-    "at": "2026-12-04T05:36:55.783653+00:00",
-    "claimed_sharpe_annual": 1.1,
+    "at": "2026-12-05T13:50:42.856387+00:00",
+    "claimed_sharpe_annual": 0.9,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
+    "critic": "particle-ai/particle-1:free",
     "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 1.1 per year, far below the minimum bar of 3.0 that a new test on the last five years must face; with retail CFD costs such a claim cannot reach the bar.",
+    "critic_reason": "The EIA same-day family was already dropped for power alone, and this version does not answer that lack: it keeps the same ~5 fresh years and counts contracts of one energy complex as if they were independent instruments, when the record's remedy was ~36 years or ~5 genuinely independent instruments. At the claimed net Sharpe of 0.9 over 5 years the test expects t of about 2 against a bar of 3.0, and it is an intraday rule on CFDs, where the record says a retail spread and slippage took the whole gross edge of every intraday family tested here (IX-2, FT-1, ID-2). A 1% stop with a 5-minute VWAP exit is also inside the noise of a report-day crude move, so the claimed net Sharpe is not credible at retail costs.",
     "critic_verdict": "REJECT",
-    "cycle": "2026-12-04",
-    "data_source": "Binance announcement API; CCXT/CoinGecko cross-venue minute prices for Binance, Coinbase, Kraken and OKX.",
+    "cycle": "2026-12-05",
+    "data_source": "EIA Weekly Petroleum Status Report (U.S. Energy Information Administration) 2017\u20112026",
     "decision": "REJECTED_BY_CRITIC",
     "duplicate_of": null,
     "evidence": "none: a new idea",
-    "fingerprint": "8fb2beedf0000be9e72d",
-    "horizon": "swing",
+    "fingerprint": "1e068ba5f2fd85cadc6c",
+    "horizon": "intraday",
     "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "When Binance suspends withdrawals for a coin, holders who want out can sell only on Binance, while cross-venue arbitrage is blocked. The local price must fall enough to pay whoever absorbs that forced supply. When withdrawals resume, arbitrageurs can move coins and the discount closes. The flow persists because exchange operational suspensions recur and local holders cannot wait.",
-    "mechanism_class": "market microstructure",
-    "needs_short_or_leverage": "No short and no leverage required; long-only spot/CFD.",
+    "mechanism": "A sudden, large positive inventory change forces leveraged long traders to liquidate, creating a rapid price drop that can be captured by short sellers.",
+    "mechanism_class": "forced flows",
+    "needs_short_or_leverage": "yes",
     "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At the first 00:00 UTC daily close after a Binance announcement that withdrawals for coin X are suspended, if Binance X/USDT is at least 1.5% below the median of Coinbase, Kraken and OKX X/USD converted to USDT at the same minute, buy X/USDT on Binance spot. Exit at the first 00:00 UTC close after Binance announces withdrawals resumed. One equal-notional position per coin; no pyramiding; skip any announcement arriving after the entry close.",
+    "proposer": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "rule": "Enter a short contract immediately after the EIA release if the inventory change exceeds 2\u202fmillion barrels and the price is above the 5\u2011minute VWAP; set a stop\u2011loss at 1\u202f% above entry; close at the end of the same day or when price returns to the 5\u2011minute VWAP, whichever happens first. Position size = 1\u202f% of account equity (fixed).",
     "source": "engine",
-    "title": "Binance withdrawal-suspension local price discount",
-    "universe": "new:binance-withdrawal-suspensions",
+    "title": "Forced liquidation after large EIA inventory surprise in energy futures",
+    "universe": "energy-futures-eia",
     "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 1.1 per year, far below the minimum bar of 3.0 that a new test on the last five years must face; with retail CFD costs such a claim cannot reach the bar.",
-    "why_new": "No test here uses exchange operational suspensions. It is a market-segmentation shock, not a price pattern, and it trades the venue where the forced seller is trapped.",
-    "years_of_fresh_data": 6.0
+    "why": "The EIA same-day family was already dropped for power alone, and this version does not answer that lack: it keeps the same ~5 fresh years and counts contracts of one energy complex as if they were independent instruments, when the record's remedy was ~36 years or ~5 genuinely independent instruments. At the claimed net Sharpe of 0.9 over 5 years the test expects t of about 2 against a bar of 3.0, and it is an intraday rule on CFDs, where the record says a retail spread and slippage took the whole gross edge of every intraday family tested here (IX-2, FT-1, ID-2). A 1% stop with a 5-minute VWAP exit is also inside the noise of a report-day crude move, so the claimed net Sharpe is not credible at retail costs.",
+    "why_new": "Uses the full 5\u2011year daily intraday series of energy futures (no prior tests) and aggregates many contracts, providing sufficient data to overcome the small per\u2011contract effect.",
+    "years_of_fresh_data": 5
    },
    {
-    "at": "2026-12-04T05:36:55.783653+00:00",
+    "at": "2026-12-05T13:50:42.856387+00:00",
+    "claimed_sharpe_annual": 1.2,
+    "conditions_flag": null,
+    "critic": "particle-ai/particle-1:free",
+    "critic_category": "repeats_closed_family",
+    "critic_reason": "This is the stablecoin-while-the-primary-market-is-shut family already tested twice (SCX-1 dev stage and SCX-1-V validation), with no new evidence: same venue, same pairs, same 2022-2026 years, only the trade construction changed from a directional position to a two-sided quote. The construction is also not a testable rule as written: a resting bid and ask cannot be replayed without order-book and fill data, so whether the quote is filled (and filled adversely) is unknowable from minute bars, and a 10 bp wide quote on pairs that normally trade at 1-2 bp would be picked off rather than earn the narrowing. Its claimed 1.2 net Sharpe over 4 years is about t 2.4 against a bar of 3.0 in any case.",
+    "critic_verdict": "REJECT",
+    "cycle": "2026-12-05",
+    "data_source": "Binance Spot API (minute\u2011level) 2022\u20112026",
+    "decision": "REJECTED_BY_CRITIC",
+    "duplicate_of": "SCX-1 / SCX-1-V: stablecoins while their primary market is shut",
+    "evidence": "none: a new idea",
+    "fingerprint": "09e50f2b2b8be936af4d",
+    "horizon": "intraday",
+    "idea_class": "REPEATS_CLOSED_FAMILY",
+    "mechanism": "When the primary market for stablecoin pairs is shut, liquidity disappears, causing widened spreads that revert on reopening; traders who provide tight liquidity can capture the narrowing.",
+    "mechanism_class": "liquidity provision",
+    "needs_short_or_leverage": "yes",
+    "power": null,
+    "proposer": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "rule": "At the opening of the Monday session, place a tight bid\u2011ask spread (mid\u2011price\u202f\u2212\u202f0.05\u202f% bid, mid\u2011price\u202f+\u202f0.05\u202f% ask) for each stablecoin pair with a fixed exposure of 0.5\u202f% of equity per pair; if the spread narrows by \u22650.1\u202f% within the first 30\u202fminutes, close the opposite leg and realize profit; otherwise close both legs at the end of the session. No look\u2011ahead uses only data up to the session open.",
+    "source": "engine",
+    "title": "Liquidity provision on stablecoin pairs during weekend market closure",
+    "universe": "stablecoin-pairs-weekend",
+    "version": "research-engine-1.2.0",
+    "why": "This is the stablecoin-while-the-primary-market-is-shut family already tested twice (SCX-1 dev stage and SCX-1-V validation), with no new evidence: same venue, same pairs, same 2022-2026 years, only the trade construction changed from a directional position to a two-sided quote. The construction is also not a testable rule as written: a resting bid and ask cannot be replayed without order-book and fill data, so whether the quote is filled (and filled adversely) is unknowable from minute bars, and a 10 bp wide quote on pairs that normally trade at 1-2 bp would be picked off rather than earn the narrowing. Its claimed 1.2 net Sharpe over 4 years is about t 2.4 against a bar of 3.0 in any case.",
+    "why_new": "Employs the entire 4\u2011year minute\u2011level spread data across all stablecoin pairs, creating many instrument instances to offset the modest per\u2011pair edge.",
+    "years_of_fresh_data": 4
+   },
+   {
+    "at": "2026-12-05T13:50:42.856387+00:00",
     "claimed_sharpe_annual": 0.8,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
+    "critic": "particle-ai/particle-1:free",
     "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 0.8 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs.",
+    "critic_reason": "The EM FX central-bank-intervention follow-through family was dropped for power alone, and this version does not supply the power it needs: it keeps the same 5 fresh years and asserts breadth across currencies without showing it, while the record already notes that few central banks publish daily intervention amounts, so the multi-currency book is the harder half. Announced quantitative purchases of a currency are a handful of events in five years, the price reaction to the announcement is immediate, and the claimed net Sharpe of 0.8 over 5 years expects t of about 1.8 against a bar of 3.0. The rule also mixes a 0.5% stop with a 0.7% target and a 5-day hold, so the stated Sharpe cannot be read off the evidence offered.",
     "critic_verdict": "REJECT",
-    "cycle": "2026-12-04",
-    "data_source": "Coinbase blog/listing announcements; Binance spot daily prices.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "Ante (2021, Finance Research Letters) found Coinbase listing announcements associated with positive abnormal returns; no study of the Binance cross-venue delay.",
-    "fingerprint": "bee995b8727400caf195",
-    "horizon": "swing",
-    "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "Coinbase's public listing announcement creates a new pool of US retail and index-linked buyers, but Binance traders see and act on the news with a delay across venues and time zones. The underreaction persists because Coinbase's listing queue is not synchronized with Binance and attention is venue-specific.",
-    "mechanism_class": "information diffusion",
-    "needs_short_or_leverage": "No short and no leverage required; long-only.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At the first 00:00 UTC close after Coinbase publicly announces that coin X will be listed, buy X/USDT on Binance spot if X's 5-day return is below +20%. Exit at the 00:00 UTC close on the announced first trading date. One equal-notional position per coin; no pyramiding; skip if the announcement is after the entry close.",
-    "source": "engine",
-    "title": "Coinbase listing announcement diffusion into Binance spot",
-    "universe": "new:coinbase-listing-announcements",
-    "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 0.8 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs.",
-    "why_new": "The lab has tested Binance new perpetual listings (NEWL-1) and cross-exchange funding, not Coinbase's listing announcements as a signal for Binance spot. This uses a different venue's scheduled information release.",
-    "years_of_fresh_data": 5.0
-   },
-   {
-    "at": "2026-12-04T05:36:55.783653+00:00",
-    "claimed_sharpe_annual": 1.0,
-    "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
-    "critic_category": "implausible_claim",
-    "critic_reason": "Claims a net Sharpe of 1.0 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-04",
-    "data_source": "Yahoo Finance ADR and local share prices; FX rates; exchange holiday calendars.",
+    "cycle": "2026-12-05",
+    "data_source": "Central bank press releases and daily FX rates from Investing.com (2022\u20112026)",
     "decision": "REJECTED_BY_CRITIC",
     "duplicate_of": null,
     "evidence": "none: a new idea",
-    "fingerprint": "9c7776783203681464d8",
+    "fingerprint": "447c0551adaf8373becb",
     "horizon": "swing",
     "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "When the home market is shut, US ADR liquidity providers cannot hedge locally and demand a discount to hold inventory. After the home market reopens, arbitrageurs can restore parity. The discount persists because scheduled home-market holidays recur and local arbitrage is blocked during them.",
-    "mechanism_class": "liquidity provision",
-    "needs_short_or_leverage": "No short and no leverage required; long-only ADR CFD.",
+    "mechanism": "A central bank\u2019s announced purchase of its own currency creates a temporary undersupply, leading to a predictable appreciation over the next few days that can be captured by a long position.",
+    "mechanism_class": "macro and policy",
+    "needs_short_or_leverage": "yes",
     "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At the US close on the last trading day before a scheduled home-market holiday, for each ADR with a home-market close and FX available, compute premium = ADR_USD / (local_price * FX) - 1. If premium < -1%, buy the ADR at the next US open; exit at the US close on the first day the home market reopens. One equal-notional position per ADR; no pyramiding.",
+    "proposer": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "rule": "When a central bank announces a quantitative currency purchase (e.g., $500\u202fmillion), open a long CFD position in the local currency at the market price immediately after the announcement, with a fixed exposure of 1\u202f% of equity; set a stop\u2011loss at 0.5\u202f% below entry; close at the end of the next trading day if the currency has appreciated by \u22650.7\u202f% relative to the pre\u2011announcement level, otherwise hold up to 5 days and then close. No future data is used.",
     "source": "engine",
-    "title": "ADR discount when the home market is closed for a holiday",
-    "universe": "new:adr-local-holiday",
+    "title": "Long position after quantified central bank intervention in emerging market FX",
+    "universe": "em-fx-daily",
     "version": "research-engine-1.2.0",
-    "why": "Claims a net Sharpe of 1.0 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs.",
-    "why_new": "No test here uses ADRs or local-holiday closures. It is an event-specific liquidity-provision shock across many ADRs, not general ETF NAV mean reversion.",
-    "years_of_fresh_data": 15.0
+    "why": "The EM FX central-bank-intervention follow-through family was dropped for power alone, and this version does not supply the power it needs: it keeps the same 5 fresh years and asserts breadth across currencies without showing it, while the record already notes that few central banks publish daily intervention amounts, so the multi-currency book is the harder half. Announced quantitative purchases of a currency are a handful of events in five years, the price reaction to the announcement is immediate, and the claimed net Sharpe of 0.8 over 5 years expects t of about 1.8 against a bar of 3.0. The rule also mixes a 0.5% stop with a 0.7% target and a 5-day hold, so the stated Sharpe cannot be read off the evidence offered.",
+    "why_new": "Leverages the full 5\u2011year daily FX series for emerging market currencies (previously untested) and aggregates across multiple currencies to increase statistical power.",
+    "years_of_fresh_data": 5
    }
   ],
-  "total": 74
+  "total": 77
  },
- "generated": "2026-12-04T23:17:27.556402+00:00",
+ "generated": "2026-12-05T13:50:42.856387+00:00",
  "recent_verdicts": [
   {
    "evidence": {

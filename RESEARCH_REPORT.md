@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-04 23:17 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-05 13:50 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-04, UTC)
+## Today (2026-12-05, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-04 05:36 UTC, OK
-- Last successful idea step: 2026-12-04 05:36 UTC
+- Last cycle: 2026-12-05 13:50 UTC, OK
+- Last successful idea step: 2026-12-05 13:50 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 74 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 9, REJECTED_BY_CRITIC 45
+- All time: 77 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 9, REJECTED_BY_CRITIC 48
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: Binance withdrawal-suspension local price discount (new:binance-withdrawal-suspensions, swing). Claims a net Sharpe of 1.1 per year, far below the minimum bar of 3.0 that a new test on the last five years must face; with retail CFD costs such a claim cannot reach the bar. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: Coinbase listing announcement diffusion into Binance spot (new:coinbase-listing-announcements, swing). Claims a net Sharpe of 0.8 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: ADR discount when the home market is closed for a holiday (new:adr-local-holiday, swing). Claims a net Sharpe of 1.0 per year, far below the minimum bar of 3.0; the claimed edge is implausibly small given the bar and the retail costs. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Forced liquidation after large EIA inventory surprise in energy futures (energy-futures-eia, intraday). The EIA same-day family was already dropped for power alone, and this version does not answer that lack: it keeps the same ~5 fresh years and counts contracts of one energy complex as if they were independent instruments, when the record's remedy was ~36 years or ~5 genuinely independent instruments. At the claimed net Sharpe of 0.9 over 5 years the test expects t of about 2 against a bar of 3.0, and it is an intraday rule on CFDs, where the record says a retail spread and slippage took the whole gross edge of every intraday family tested here (IX-2, FT-1, ID-2). A 1% stop with a 5-minute VWAP exit is also inside the noise of a report-day crude move, so the claimed net Sharpe is not credible at retail costs. (critic: particle-ai/particle-1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Liquidity provision on stablecoin pairs during weekend market closure (stablecoin-pairs-weekend, intraday). This is the stablecoin-while-the-primary-market-is-shut family already tested twice (SCX-1 dev stage and SCX-1-V validation), with no new evidence: same venue, same pairs, same 2022-2026 years, only the trade construction changed from a directional position to a two-sided quote. The construction is also not a testable rule as written: a resting bid and ask cannot be replayed without order-book and fill data, so whether the quote is filled (and filled adversely) is unknowable from minute bars, and a 10 bp wide quote on pairs that normally trade at 1-2 bp would be picked off rather than earn the narrowing. Its claimed 1.2 net Sharpe over 4 years is about t 2.4 against a bar of 3.0 in any case. (critic: particle-ai/particle-1:free) Class: REPEATS_CLOSED_FAMILY.
+- **REJECTED_BY_CRITIC**: Long position after quantified central bank intervention in emerging market FX (em-fx-daily, swing). The EM FX central-bank-intervention follow-through family was dropped for power alone, and this version does not supply the power it needs: it keeps the same 5 fresh years and asserts breadth across currencies without showing it, while the record already notes that few central banks publish daily intervention amounts, so the multi-currency book is the harder half. Announced quantitative purchases of a currency are a handful of events in five years, the price reaction to the announcement is immediate, and the claimed net Sharpe of 0.8 over 5 years expects t of about 1.8 against a bar of 3.0. The rule also mixes a 0.5% stop with a 0.7% target and a 5-day hold, so the stated Sharpe cannot be read off the evidence offered. (critic: particle-ai/particle-1:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
