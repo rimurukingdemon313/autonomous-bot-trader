@@ -2,9 +2,13 @@
 
 **PAPER ONLY · NOT REAL MONEY · NOTHING HERE IS A PROFIT CLAIM.** Written by the performance cycle on GitHub's runner (`scripts/perf_cycle.py`), with no person in the loop. It reads the paper systems' own ledgers, recomputes every figure by a second route, and changes neither system.
 
-**بالعربي:** مكتب TRND-1: الرصيد $196,752.49، المحقّق -$3,352.65، غير المحقّق +$105.15، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -4.23% من رأس ماله الورقي، 371 صفقة مسكّرة، الرابح منها 65. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
+**بالعربي:** مكتب TRND-1: الرصيد $196,752.49، المحقّق -$3,352.65، غير المحقّق +$105.15، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -4.19% من رأس ماله الورقي، 373 صفقة مسكّرة، الرابح منها 66. المطابقة: أكو رقم ما تطابق: شوف القسم المعلّم بالأسفل. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-05 09:17 UTC · perf-1.0.1 · cycles so far: 86
+Updated 2026-12-05 18:10 UTC · perf-1.0.1 · cycles so far: 87
+
+## PROBLEMS THIS CYCLE
+
+- RADAR-1: the radar's report prints this days: expected 58.88, found 58.87
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -60,62 +64,64 @@ Concentration: 2 positions, the largest 50.7% of the gross; by size that is 2.0 
 
 ## 2. RADAR-1: the funding radar's paper ledger
 
-**Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
+**NOT RECONCILED: 1 of 24 checks failed.**
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-05 09:00 UTC (58.54 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+- the radar's report prints this days: expected `58.88`, found `58.87`
+
+Marks from 2026-10-07 20:00 UTC to 2026-12-05 17:00 UTC (58.88 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
 | | In bp of N | In % of the book | On a $100,000 book (illustration) |
 |---|---|---|---|
-| **Realized** (closed positions, after every fill) | -8,448.4 | -4.2242% | -$4,224.21 |
-| **Unrealized** (open positions at their marks, entry fills paid) | -13.2 | -0.0066% | -$6.58 |
-| The book if every open position were closed now | -8,495.6 | -4.2478% | -$4,247.79 |
+| **Realized** (closed positions, after every fill) | -8,375.9 | -4.1880% | -$4,187.96 |
+| **Unrealized** (open positions at their marks, entry fills paid) | -10.0 | -0.0050% | -$4.99 |
+| The book if every open position were closed now | -8,456.4 | -4.2282% | -$4,228.20 |
 
 | | |
 |---|---|
-| Closed positions | 371: 65 won, 306 lost |
-| Win rate | 17.5% |
-| Average win / average loss | 73.2 bp / -43.2 bp |
-| Profit factor | 0.36 |
-| Mean net a position | -22.8 bp (t -5.99) |
-| Open positions | 2 of 10 slots; on average 26.7% of the capital was deployed |
-| Book P&L | -4.2308% |
-| Book excess over cash (3.875%/yr on the capital in use) | -4.4129% |
-| Annualised excess on the capital deployed | -103.6%/yr |
-| The same with costs x1.5 / x2 | -178.8% / -254.1% |
+| Closed positions | 373: 66 won, 307 lost |
+| Win rate | 17.7% |
+| Average win / average loss | 73.5 bp / -43.1 bp |
+| Profit factor | 0.37 |
+| Mean net a position | -22.5 bp (t -5.91) |
+| Open positions | 4 of 10 slots; on average 26.7% of the capital was deployed |
+| Book P&L | -4.1930% |
+| Book excess over cash (3.875%/yr on the capital in use) | -4.3945% |
+| Annualised excess on the capital deployed | -102.4%/yr |
+| The same with costs x1.5 / x2 | -178.0% / -253.6% |
 | Maximum drawdown of the book (hourly marks) | 4.5280% |
-| t of the daily excess | -5.49 |
-| Best coin, and the book's excess without it | INIT: -4.8387% |
+| t of the daily excess | -5.40 |
+| Best coin, and the book's excess without it | INIT: -4.8203% |
 
 ### Where it came from
 
-Funding received **5,191 bp**, price moves between the legs **-875 bp**, fills **-12,765 bp**: net **-8,448 bp**. A position earned 11.6 bp before costs and paid 34.4 bp: the costs are 2.96 times the gross. Half the positions were closed within 3.0 hours.
+Funding received **5,293 bp**, price moves between the legs **-836 bp**, fills **-12,833 bp**: net **-8,376 bp**. A position earned 11.9 bp before costs and paid 34.4 bp: the costs are 2.88 times the gross. Half the positions were closed within 3.0 hours.
 
 | Held for | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
 | 1 hour or less | 115 | 7 | -4,492 bp | -39.1 bp | -7.36 | 121 | -627 | 3,986 |
-| 1 to 6 hours | 135 | 25 | -3,439 bp | -25.5 bp | -3.79 | 1,688 | -505 | 4,623 |
-| 6 to 24 hours | 82 | 19 | -908 bp | -11.1 bp | -1.56 | 1,787 | 125 | 2,820 |
+| 1 to 6 hours | 136 | 26 | -3,344 bp | -24.6 bp | -3.65 | 1,785 | -472 | 4,657 |
+| 6 to 24 hours | 83 | 19 | -931 bp | -11.2 bp | -1.60 | 1,792 | 130 | 2,854 |
 | over 3 days | 5 | 2 | -38 bp | -7.7 bp | -0.71 | 168 | -31 | 176 |
 | 1 to 3 days | 34 | 12 | 429 bp | 12.6 bp | 0.69 | 1,427 | 162 | 1,160 |
 
 | Closed for | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
-| spread_reversed | 194 | 35 | -4,529 bp | -23.3 bp | -5.88 | 2,533 | -397 | 6,665 |
+| spread_reversed | 196 | 36 | -4,457 bp | -22.7 bp | -5.72 | 2,635 | -358 | 6,733 |
 | spread_decayed | 103 | 3 | -4,430 bp | -43.0 bp | -10.42 | 207 | -1,058 | 3,579 |
 | rebalance | 74 | 27 | 511 bp | 6.9 bp | 0.48 | 2,452 | 580 | 2,521 |
 
 | Known at the entry: entry spread | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
-| under 50%/yr | 220 | 27 | -6,443 bp | -29.3 bp | -11.09 | 1,499 | -339 | 7,603 |
+| under 50%/yr | 221 | 27 | -6,466 bp | -29.3 bp | -11.13 | 1,504 | -333 | 7,637 |
 | 50 to 100%/yr | 82 | 17 | -1,642 bp | -20.0 bp | -2.07 | 1,309 | -161 | 2,790 |
-| 100%/yr or more | 69 | 21 | -364 bp | -5.3 bp | -0.36 | 2,383 | -375 | 2,372 |
+| 100%/yr or more | 70 | 22 | -268 bp | -3.8 bp | -0.26 | 2,480 | -342 | 2,406 |
 
 | Known at the entry: venue pair | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
 | short mexc / long gate | 261 | 47 | -6,906 bp | -26.5 bp | -6.66 | 2,917 | -950 | 8,874 |
-| short gate / long mexc | 56 | 9 | -776 bp | -13.9 bp | -0.89 | 1,327 | -200 | 1,904 |
+| short gate / long mexc | 58 | 10 | -704 bp | -12.1 bp | -0.80 | 1,429 | -161 | 1,972 |
 | short gate / long hyperliquid | 23 | 4 | -270 bp | -11.8 bp | -1.02 | 299 | 328 | 897 |
 | short mexc / long hyperliquid | 7 | 0 | -194 bp | -27.6 bp | -3.28 | 41 | -4 | 231 |
 | short hyperliquid / long mexc | 13 | 3 | -140 bp | -10.8 bp | -0.61 | 351 | -61 | 429 |
@@ -124,7 +130,7 @@ Funding received **5,191 bp**, price moves between the legs **-875 bp**, fills *
 
 | Known at the entry: time since the coin's previous position | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
-| within 6 hours of the coin's previous exit | 252 | 46 | -5,013 bp | -19.9 bp | -3.71 | 4,046 | -400 | 8,658 |
+| within 6 hours of the coin's previous exit | 254 | 47 | -4,940 bp | -19.4 bp | -3.64 | 4,148 | -362 | 8,726 |
 | a first entry, or later | 119 | 19 | -3,436 bp | -28.9 bp | -8.56 | 1,146 | -475 | 4,107 |
 
 56 coins were traded and 50 of them lost. The five worst and the five best:
@@ -132,8 +138,8 @@ Funding received **5,191 bp**, price moves between the legs **-875 bp**, fills *
 | Coin | Positions | Won | Sum | Mean | t | Funding | Price | Costs |
 |---|---|---|---|---|---|---|---|---|
 | BTW | 28 | 4 | -1,170 bp | -41.8 bp | -8.57 | 140 | -358 | 952 |
-| EVAA | 42 | 11 | -1,080 bp | -25.7 bp | -1.40 | 924 | -576 | 1,428 |
 | AKE | 26 | 3 | -1,005 bp | -38.6 bp | -3.57 | 262 | -382 | 884 |
+| EVAA | 43 | 12 | -984 bp | -22.9 bp | -1.26 | 1,021 | -543 | 1,462 |
 | SOXL | 22 | 1 | -755 bp | -34.3 bp | -10.62 | 135 | -142 | 748 |
 | IRYS | 18 | 3 | -620 bp | -34.5 bp | -4.50 | 212 | -220 | 612 |
 | INIT | 8 | 5 | 861 bp | 107.6 bp | 1.50 | 1,020 | 132 | 291 |
@@ -142,16 +148,18 @@ Funding received **5,191 bp**, price moves between the legs **-875 bp**, fills *
 | ACE | 2 | 1 | 127 bp | 63.7 bp | 0.66 | 170 | 23 | 66 |
 | RSR | 3 | 3 | 58 bp | 19.4 bp | 1.47 | 67 | 98 | 107 |
 
-Concentration: the most traded coin (EVAA) is 11.3% of the positions; by count the book is 23.0 equal coins. Venue pairs: short mexc / long gate 262, short gate / long mexc 57, short gate / long hyperliquid 23, short hyperliquid / long mexc 13, short hyperliquid / long gate 10, short mexc / long hyperliquid 7, short dydx / long gate 1.
+Concentration: the most traded coin (EVAA) is 11.4% of the positions; by count the book is 23.0 equal coins. Venue pairs: short mexc / long gate 263, short gate / long mexc 59, short gate / long hyperliquid 24, short hyperliquid / long mexc 13, short hyperliquid / long gate 10, short mexc / long hyperliquid 7, short dydx / long gate 1.
 
 | Open now | Short / long | Opened | Entry spread | Funding | Price | Fills paid | Net at the marks | Net if closed now |
 |---|---|---|---|---|---|---|---|---|
-| BTW | mexc / gate | 2026-12-04 20:00 UTC | 62.1%/yr | 19.8 | -8.9 | 17.0 | -6.1 bp | -23.1 bp |
-| PEPE | gate / mexc | 2026-12-05 03:00 UTC | 26.3%/yr | 4.6 | 5.4 | 17.0 | -7.0 bp | -24.0 bp |
+| BTW | mexc / gate | 2026-12-04 20:00 UTC | 62.1%/yr | 28.3 | 13.7 | 17.0 | 25.0 bp | 8.0 bp |
+| WLFI | gate / hyperliquid | 2026-12-05 12:00 UTC | 50.0%/yr | 8.0 | 27.7 | 19.5 | 16.2 bp | -3.3 bp |
+| PEPE | gate / mexc | 2026-12-05 13:00 UTC | 27.7%/yr | 2.2 | -7.0 | 17.0 | -21.8 bp | -38.8 bp |
+| UAI | mexc / gate | 2026-12-05 16:00 UTC | 54.7%/yr | 2.1 | -14.5 | 17.0 | -29.3 bp | -46.3 bp |
 
 ## 3. The weakness, the hypothesis and the experiment
 
-**Largest weakness** (a class known when a position is opened, measured against the rest of the book): entry spread, *under 50%/yr*: 220 positions, mean -29.3 bp (t -11.09) against -13.3 bp for the rest (t of the difference -1.80); 3,521 bp lost beyond what the rest would have.
+**Largest weakness** (a class known when a position is opened, measured against the rest of the book): entry spread, *under 50%/yr*: 221 positions, mean -29.3 bp (t -11.13) against -12.6 bp for the rest (t of the difference -1.89); 3,689 bp lost beyond what the rest would have.
 
 **Hypothesis.** Positions opened on a trailing spread under 50%/yr do not earn their round trip. Asking twice the spread at the entry removes them; whether the entries that remain earn more than cash is what the replay measures.
 
@@ -159,21 +167,21 @@ Concentration: the most traded coin (EVAA) is 11.3% of the positions; by count t
 
 ### The replay: the radar's frozen rules and the declared variants on the same stored quotes
 
-Stored hours in hand: 727 (2026-11-04 23:00 UTC to 2026-12-05 09:00 UTC); days archived: 31; added this cycle: none.
+Stored hours in hand: 732 (2026-11-04 23:00 UTC to 2026-12-05 14:00 UTC); days archived: 31; added this cycle: none.
 
-Fidelity: the replay of the original rules reproduces 192 of the radar's 192 real positions opened in these hours to the hundredth of a basis point (192 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 191 of the radar's 195 real positions opened in these hours to the hundredth of a basis point (195 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
-Earlier part 2026-11-07 22:00 UTC to 2026-11-21 00:00 UTC; later part to 2026-12-05 10:00 UTC. Excess over cash in % of the book.
+Earlier part 2026-11-07 22:00 UTC to 2026-11-21 00:00 UTC; later part to 2026-12-05 15:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
-| `original` | nothing: the registered rules | -0.3759% | 70 | -1.7777% | 124 | 122 | -4.17 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -0.4423% | 84 | -1.7596% | 124 | 122 | -4.20 | 0.0180% | 0.06 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0964% | 36 | -0.4628% | 49 | 48 | -1.60 | 1.3149% | 4.73 |
-| `patient-exit` | exit_now_apr=-1.0 | -0.1183% | 62 | -1.6603% | 109 | 105 | -3.57 | 0.1174% | 1.54 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | 0.2629% | 41 | -0.6950% | 70 | 67 | -2.28 | 1.0826% | 6.48 |
+| `original` | nothing: the registered rules | -0.3759% | 70 | -1.8202% | 127 | 123 | -4.41 | 0.0000% | n/a |
+| `same-window` | trailing_entry_h=24 | -0.4423% | 84 | -1.8379% | 130 | 125 | -4.58 | -0.0177% | -0.06 |
+| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0964% | 36 | -0.5026% | 52 | 49 | -1.81 | 1.3177% | 4.75 |
+| `patient-exit` | exit_now_apr=-1.0 | -0.1183% | 62 | -1.6860% | 111 | 106 | -3.70 | 0.1342% | 1.58 |
+| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | 0.2629% | 41 | -0.7064% | 71 | 68 | -2.35 | 1.1138% | 6.77 |
 
-Candidate, chosen on the earlier part only: `all-three` (4 variants compared). **INCONCLUSIVE**: the later part holds 15 days and 67 closed positions: 30 and 30 are needed before anything is judged.
+Candidate, chosen on the earlier part only: `all-three` (4 variants compared). **INCONCLUSIVE**: the later part holds 15 days and 68 closed positions: 30 and 30 are needed before anything is judged.
 
 Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 no, without best coin no.
 
