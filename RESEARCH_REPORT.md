@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-05 22:43 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-06 13:59 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-05, UTC)
+## Today (2026-12-06, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,15 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-05 13:50 UTC, OK
-- Last successful idea step: 2026-12-05 13:50 UTC
+- Last cycle: 2026-12-06 13:59 UTC, OK
+- Last successful idea step: 2026-12-06 13:59 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 77 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 9, REJECTED_BY_CRITIC 48
+- All time: 79 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 10, REJECTED_BY_CRITIC 49
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: Forced liquidation after large EIA inventory surprise in energy futures (energy-futures-eia, intraday). The EIA same-day family was already dropped for power alone, and this version does not answer that lack: it keeps the same ~5 fresh years and counts contracts of one energy complex as if they were independent instruments, when the record's remedy was ~36 years or ~5 genuinely independent instruments. At the claimed net Sharpe of 0.9 over 5 years the test expects t of about 2 against a bar of 3.0, and it is an intraday rule on CFDs, where the record says a retail spread and slippage took the whole gross edge of every intraday family tested here (IX-2, FT-1, ID-2). A 1% stop with a 5-minute VWAP exit is also inside the noise of a report-day crude move, so the claimed net Sharpe is not credible at retail costs. (critic: particle-ai/particle-1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: Liquidity provision on stablecoin pairs during weekend market closure (stablecoin-pairs-weekend, intraday). This is the stablecoin-while-the-primary-market-is-shut family already tested twice (SCX-1 dev stage and SCX-1-V validation), with no new evidence: same venue, same pairs, same 2022-2026 years, only the trade construction changed from a directional position to a two-sided quote. The construction is also not a testable rule as written: a resting bid and ask cannot be replayed without order-book and fill data, so whether the quote is filled (and filled adversely) is unknowable from minute bars, and a 10 bp wide quote on pairs that normally trade at 1-2 bp would be picked off rather than earn the narrowing. Its claimed 1.2 net Sharpe over 4 years is about t 2.4 against a bar of 3.0 in any case. (critic: particle-ai/particle-1:free) Class: REPEATS_CLOSED_FAMILY.
-- **REJECTED_BY_CRITIC**: Long position after quantified central bank intervention in emerging market FX (em-fx-daily, swing). The EM FX central-bank-intervention follow-through family was dropped for power alone, and this version does not supply the power it needs: it keeps the same 5 fresh years and asserts breadth across currencies without showing it, while the record already notes that few central banks publish daily intervention amounts, so the multi-currency book is the harder half. Announced quantitative purchases of a currency are a handful of events in five years, the price reaction to the announcement is immediate, and the claimed net Sharpe of 0.8 over 5 years expects t of about 1.8 against a bar of 3.0. The rule also mixes a 0.5% stop with a 0.7% target and a 5-day hold, so the stated Sharpe cannot be read off the evidence offered. (critic: particle-ai/particle-1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Rule 201 short-sale circuit-breaker rebound in a broad US single-stock CFD book (new:us-single-stock-cfd-daily, swing). The premise is factually wrong: Rule 201 (the alternative uptick rule) does not bar covered short selling for the rest of the day and the next day. It only forbids executing a short sale at or below the national best bid in that window, so a seller who wants out can still hit the bid one tick up, and no marginal seller is 'forced out by regulation'. What the short-sale-constraint literature actually documents for such triggers is temporary overpricing that later reverses — the opposite sign to the long rebound claimed here. A rule built on a misreading of the regulation has no mechanism left once anyone reads the rule text. (critic: particle-ai/particle-1:free) Class: NO_MECHANISM.
+- **QUEUED_FOR_BUILD**: Baltic Dry freight shocks and Asian export index CFDs (equity-index-daily, swing). at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -59,6 +58,7 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - CTA commodity de-risking shock as a forced-flow short in a four-commodity book (new:cta-commodity; queued 2026-12-02; claimed net Sharpe 1.2 over 14 fresh years): CFTC COT positioning data; no prior test of this exact CTA shock on four independent commodity instruments as one book.
 - US high-yield credit spread diffusion into an eight-currency EM FX book (em-fx-daily; queued 2026-12-02; claimed net Sharpe 1.0 over 36 fresh years): ICE BofA CDS spread data; no prior test of this diffusion into an eight-currency EM FX book.
 - Volatility-managed country equity ETFs (multi-asset-etf; queued 2026-12-03; claimed net Sharpe 1.0 over 9 fresh years): none: a new idea
+- Baltic Dry freight shocks and Asian export index CFDs (equity-index-daily; queued 2026-12-06; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
 
 ## Validation status
 
