@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-06 09:00 UTC**, run 1423, version `radar-1.0.0`. State from: cache. Quotes this hour: 1264.
+Updated **2026-12-06 10:00 UTC**, run 1424, version `radar-1.0.0`. State from: cache. Quotes this hour: 2375.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -8,7 +8,7 @@ Updated **2026-12-06 09:00 UTC**, run 1423, version `radar-1.0.0`. State from: c
 |---|---|
 | hyperliquid | ok |
 | gate | ok |
-| mexc | ERROR: KeyError: 'data' |
+| mexc | ok |
 | dydx | ok |
 
 ## Forward test RADAR-1
@@ -17,28 +17,28 @@ Updated **2026-12-06 09:00 UTC**, run 1423, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 59.54
+- days: 59.58
 - run_coverage: 0.9951
 - closed_positions: 378
 - open_positions: 2
 - utilisation: 0.2683
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.0863
-- book_excess_pct: -4.2723
-- ann_excess_deployed_pct: -97.972
-- ann_excess_deployed_costs_x1.5_pct: -172.936
-- ann_excess_deployed_costs_x2_pct: -247.901
+- book_pnl_pct: -4.0867
+- book_excess_pct: -4.2728
+- ann_excess_deployed_pct: -97.932
+- ann_excess_deployed_costs_x1.5_pct: -172.857
+- ann_excess_deployed_costs_x2_pct: -247.782
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.698
+- book_excess_without_best_coin_pct: -4.6985
 - max_dd_pct: 4.528
-- t_excess_daily: -5.152
+- t_excess_daily: -5.153
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| UAI | mexc | gate | 2026-12-05 16:00 | 54.7% | 7.3 | 6.1 | 17.0 | **-3.6** |
-| PEPE | gate | mexc | 2026-12-06 06:00 | 25.5% | 0.5 | 14.3 | 17.0 | **-2.2** |
+| UAI | mexc | gate | 2026-12-05 16:00 | 54.7% | 7.5 | -1.2 | 17.0 | **-10.7** |
+| PEPE | gate | mexc | 2026-12-06 06:00 | 25.5% | 1.2 | 20.0 | 17.0 | **4.2** |
 
 ## Closed positions (378)
 
