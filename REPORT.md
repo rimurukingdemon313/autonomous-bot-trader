@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-06 08:00 UTC**, run 1422, version `radar-1.0.0`. State from: cache. Quotes this hour: 2375.
+Updated **2026-12-06 09:00 UTC**, run 1423, version `radar-1.0.0`. State from: cache. Quotes this hour: 1264.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -8,7 +8,7 @@ Updated **2026-12-06 08:00 UTC**, run 1422, version `radar-1.0.0`. State from: c
 |---|---|
 | hyperliquid | ok |
 | gate | ok |
-| mexc | ok |
+| mexc | ERROR: KeyError: 'data' |
 | dydx | ok |
 
 ## Forward test RADAR-1
@@ -17,17 +17,17 @@ Updated **2026-12-06 08:00 UTC**, run 1422, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 59.5
+- days: 59.54
 - run_coverage: 0.9951
 - closed_positions: 378
 - open_positions: 2
-- utilisation: 0.2684
+- utilisation: 0.2683
 - rf_apr_pct_declared: 3.875
 - book_pnl_pct: -4.0863
-- book_excess_pct: -4.2722
-- ann_excess_deployed_pct: -98.021
-- ann_excess_deployed_costs_x1.5_pct: -173.025
-- ann_excess_deployed_costs_x2_pct: -248.028
+- book_excess_pct: -4.2723
+- ann_excess_deployed_pct: -97.972
+- ann_excess_deployed_costs_x1.5_pct: -172.936
+- ann_excess_deployed_costs_x2_pct: -247.901
 - best_coin: INIT
 - book_excess_without_best_coin_pct: -4.698
 - max_dd_pct: 4.528
