@@ -2,13 +2,11 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 1 انحكمت (0 نجحت)، و0 فحص قبل البناء رفض 0 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-06 22:48 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-07 16:25 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-06, UTC)
-
-Nothing new today: no idea checked, no test registered, no verdict.
+## Today (2026-12-07, UTC)
 
 **New hypotheses registered** (each preregistered before any data was read):
 
@@ -16,7 +14,7 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 **Verdicts recorded** (each judged once):
 
-- none
+- **RADAR-1: FAILED**. Evidence: `—`; matches its verdict: —
 
 **Ideas checked and dropped before building** (no test spent; the reasons are in `research/QUEUE.md`):
 
@@ -27,7 +25,7 @@ Nothing new today: no idea checked, no test registered, no verdict.
 | | |
 |---|---|
 | Hypotheses registered | 99 |
-| Verdicts | 87: ABANDONED 2, FAILED 74, INCONCLUSIVE 1, PASSED 10 |
+| Verdicts | 88: ABANDONED 2, FAILED 75, INCONCLUSIVE 1, PASSED 10 |
 | Ideas dropped before building (no test spent) | 142 in the tables of 68 dated checks, on 15 days |
 | Status of every judged hypothesis (the edge classification) | PROMISING 4, REJECTED 153, UNCERTAIN 5, VALIDATED 1 |
 | Evidence files that still match their verdict | 67 of 67 checked |
@@ -37,15 +35,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-06 13:59 UTC, OK
+- Last cycle: 2026-12-07 16:25 UTC, FAILED (the proposer gave no usable answer (NO_FREE_MODEL: no FREE researcher model other than recursive/flint-v1.1:free, ~recursive/flint-latest:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, scaledown/toolcall:free))
 - Last successful idea step: 2026-12-06 13:59 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 79 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 10, REJECTED_BY_CRITIC 49
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: Rule 201 short-sale circuit-breaker rebound in a broad US single-stock CFD book (new:us-single-stock-cfd-daily, swing). The premise is factually wrong: Rule 201 (the alternative uptick rule) does not bar covered short selling for the rest of the day and the next day. It only forbids executing a short sale at or below the national best bid in that window, so a seller who wants out can still hit the bid one tick up, and no marginal seller is 'forced out by regulation'. What the short-sale-constraint literature actually documents for such triggers is temporary overpricing that later reverses — the opposite sign to the long rebound claimed here. A rule built on a misreading of the regulation has no mechanism left once anyone reads the rule text. (critic: particle-ai/particle-1:free) Class: NO_MECHANISM.
-- **QUEUED_FOR_BUILD**: Baltic Dry freight shocks and Asian export index CFDs (equity-index-daily, swing). at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -80,7 +77,6 @@ Every judged hypothesis not rejected, as the edge classification states it. Only
 **Forward tests running, each judged once at its preregistered end** (nothing is concluded before):
 
 - TOM-F (registered 2026-10-04; data to an open end (see its preregistration)): TOM-F: two TOM variants for forward data only
-- RADAR-1 (registered 2026-10-07; data to 2027-02-15): RADAR-1: live cross-venue funding radar, paper forward test
 - TRND-F (registered 2026-11-06; data to 2029-12-01): TRND-F: TRND-1's rule forward, 2026-12..2029-11
 - SOV3-F (registered 2026-11-30; data to 2027-12-01): SOV3-F: the owner's three best new rules forward, 2026-11-30..2027-11-30
 - HV2-F (registered 2026-11-30; data to 2027-12-01): HV2-F: the owner's HYDRA-V2 forward, both modes, 2026-11-30..2027-11-30
@@ -131,6 +127,7 @@ The sealed holdout: fx-majors from 2017-01-01 (sealed 2026-09-26). It is opened 
 
 | Recorded | Hypothesis | Verdict | Preregistration | Spec hash quoted | Evidence file | Matches |
 |---|---|---|---|---|---|---|
+| 2026-12-07 | RADAR-1 | FAILED | `research/preregistrations/RADAR-1.md` | — | — | — |
 | 2026-11-22 | KRP-1 | FAILED | `research/preregistrations/KRP-1.md` | yes | `research/knowledge/KRP-1.json` | yes |
 | 2026-11-22 | SCX-1-V | FAILED | `research/preregistrations/SCX-1.md` | yes | `research/knowledge/SCX-1-V.json` | yes |
 | 2026-11-22 | SCX-1 | PASSED | `research/preregistrations/SCX-1.md` | yes | `research/knowledge/SCX-1.json` | yes |
@@ -155,6 +152,5 @@ The sealed holdout: fx-majors from 2017-01-01 (sealed 2026-09-26). It is opened 
 | 2026-11-06 | TRND-1 | PASSED | `research/preregistrations/TRND-1.md` | yes | `research/knowledge/TRND-1.json` | yes |
 | 2026-11-05 | RBL-1 | FAILED | `research/preregistrations/RBL-1.md` | yes | `research/knowledge/RBL-1.json` | yes |
 | 2026-11-05 | TME-1 | FAILED | `research/preregistrations/TME-1.md` | yes | `research/knowledge/TME-1.json` | yes |
-| 2026-11-05 | TSY-1 | FAILED | `research/preregistrations/TSY-1.md` | yes | `research/knowledge/TSY-1.json` | yes |
 
 **Matches**: the evidence file's own hash equals the one recorded with its verdict; where none was recorded, the file names the spec (and code) hashes registered before the test. Every verdict is in `research/registry.jsonl`. Each program's command and frozen spec are in its preregistration, and the program refuses to judge if its spec or code no longer match the hashes recorded at registration.

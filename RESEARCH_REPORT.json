@@ -362,7 +362,7 @@
   },
   "by_verdict": {
    "ABANDONED": 2,
-   "FAILED": 74,
+   "FAILED": 75,
    "INCONCLUSIVE": 1,
    "PASSED": 10
   },
@@ -430,13 +430,6 @@
     "title": "TOM-F: two TOM variants for forward data only"
    },
    {
-    "id": "RADAR-1",
-    "judge_until": "2027-02-15",
-    "kind": "forward",
-    "registered": "2026-10-07",
-    "title": "RADAR-1: live cross-venue funding radar, paper forward test"
-   },
-   {
     "id": "TRND-F",
     "judge_until": "2029-12-01",
     "kind": "forward",
@@ -460,9 +453,9 @@
   ],
   "spec_not_quoted": [],
   "trials": 99,
-  "verdicts": 87
+  "verdicts": 88
  },
- "day": "2026-12-06",
+ "day": "2026-12-07",
  "engine": {
   "built": [],
   "by_decision": {
@@ -471,45 +464,48 @@
    "REJECTED_BY_CRITIC": 49
   },
   "integrity": {
-   "at": "2026-12-06T22:48:08.792335+00:00",
-   "cycle": "2026-12-06",
+   "at": "2026-12-07T16:25:42.497150+00:00",
+   "cycle": "2026-12-07",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-06T13:59:18.825018+00:00",
-   "cycle": "2026-12-06",
+   "at": "2026-12-07T16:25:42.497150+00:00",
+   "cycle": "2026-12-07",
    "detail": {
     "attempts": [
-     {
-      "model": "particle-ai/particle-1:free",
-      "role": "researcher",
-      "status": "TIMEOUT"
-     },
      {
       "model": "recursive/flint-v1.1:free",
       "role": "researcher",
       "status": "TIMEOUT"
      },
      {
-      "model": "baidu/ernie-5.5-flash-preview:free",
+      "model": "~recursive/flint-latest:free",
       "role": "researcher",
-      "status": "OK"
+      "status": "WRONG_MODEL"
      },
      {
-      "model": "particle-ai/particle-1:free",
-      "role": "critic",
-      "status": "OK"
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "role": "researcher",
+      "status": "TIMEOUT"
+     },
+     {
+      "model": "scaledown/toolcall:free",
+      "role": "researcher",
+      "status": "HTTP_400"
+     },
+     {
+      "model": null,
+      "role": "researcher",
+      "status": "NO_FREE_MODEL"
      }
     ],
-    "ideas": [
-     "de0f304c141c26d6b0ff",
-     "cb13b03086b5fa36f956"
-    ]
+    "ideas": [],
+    "why": "FAILED: the proposer gave no usable answer (NO_FREE_MODEL: no FREE researcher model other than recursive/flint-v1.1:free, ~recursive/flint-latest:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, scaledown/toolcall:free)"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -876,78 +872,23 @@
     "years_of_fresh_data": 20
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-06T13:59:18.825018+00:00",
-    "claimed_sharpe_annual": 0.8,
-    "conditions_flag": null,
-    "critic": "particle-ai/particle-1:free",
-    "critic_category": "no_mechanism",
-    "critic_reason": "The premise is factually wrong: Rule 201 (the alternative uptick rule) does not bar covered short selling for the rest of the day and the next day. It only forbids executing a short sale at or below the national best bid in that window, so a seller who wants out can still hit the bid one tick up, and no marginal seller is 'forced out by regulation'. What the short-sale-constraint literature actually documents for such triggers is temporary overpricing that later reverses \u2014 the opposite sign to the long rebound claimed here. A rule built on a misreading of the regulation has no mechanism left once anyone reads the rule text.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-06",
-    "data_source": "SEC Rule 201 daily short-sale circuit-breaker lists and exchange notices; Yahoo Finance daily OHLC for US stocks; retail CFD quotes for the same names.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "de0f304c141c26d6b0ff",
-    "horizon": "swing",
-    "idea_class": "NO_MECHANISM",
-    "mechanism": "When a US stock falls 10% in a day, SEC Rule 201 bars covered short selling for the remainder of that day and the next day. The marginal seller is forced out by regulation. If the decline was liquidity-driven rather than information-driven, price rebounds over the next few sessions. The rule persists because it is automatic and brokers must enforce it.",
-    "mechanism_class": "structural or regulatory",
-    "needs_short_or_leverage": "No; long-only and no leverage.",
-    "power": null,
-    "proposer": "baidu/ernie-5.5-flash-preview:free",
-    "rule": "At 16:00 ET each trading day, take the public list of US stocks that triggered Rule 201 that day. Buy one unit of each available US single-stock CFD on that list at the next day's 09:30 ET open and sell at the close after five trading days. If the list is empty, hold nothing. Use only the prior day's public trigger list; no same-day look-ahead.",
-    "source": "engine",
-    "title": "Rule 201 short-sale circuit-breaker rebound in a broad US single-stock CFD book",
-    "universe": "new:us-single-stock-cfd-daily",
-    "version": "research-engine-1.2.0",
-    "why": "The premise is factually wrong: Rule 201 (the alternative uptick rule) does not bar covered short selling for the rest of the day and the next day. It only forbids executing a short sale at or below the national best bid in that window, so a seller who wants out can still hit the bid one tick up, and no marginal seller is 'forced out by regulation'. What the short-sale-constraint literature actually documents for such triggers is temporary overpricing that later reverses \u2014 the opposite sign to the long rebound claimed here. A rule built on a misreading of the regulation has no mechanism left once anyone reads the rule text.",
-    "why_new": "The lab has never used SEC Rule 201 trigger lists or a broad US single-stock CFD book. The mechanism is a regulatory short-sale constraint, not a chart pattern, and the book spans many names so the test has cross-sectional power.",
-    "years_of_fresh_data": 14
-   },
-   {
-    "at": "2026-12-06T13:59:18.825018+00:00",
-    "claimed_sharpe_annual": 0.7,
-    "conditions_flag": null,
-    "critic": "particle-ai/particle-1:free",
-    "critic_category": null,
-    "critic_reason": "A genuine cross-asset information-diffusion mechanism with published support (freight-rate changes as a predictor of equity returns), a public daily data source with decades of history, and a six-index book traded as one unit, which is the breadth the record says is needed. The short leg is allowed and no financing is required, so it goes to the statistics to judge power and costs.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-06",
-    "data_source": "Baltic Exchange Baltic Dry Index daily closes; Yahoo Finance daily closes for the six Asian equity index CFDs.",
-    "decision": "QUEUED_FOR_BUILD",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "cb13b03086b5fa36f956",
-    "horizon": "swing",
-    "idea_class": "UNTESTED_HYPOTHESIS",
-    "mechanism": "The Baltic Dry Index is built from actual dry-bulk ship bookings and rises before global industrial demand is fully reflected in export-oriented Asian equity indices. Index investors and CFD traders underreact because freight rates are outside their usual data set. The slower information diffusion leaves a short-lived drift after large freight shocks.",
-    "mechanism_class": "cross-asset linkage",
-    "needs_short_or_leverage": "Yes; the negative-z leg needs short selling. No leverage is required.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.7,
-     "expected_t": 3.13,
-     "p_pass": 0.552,
-     "years": 20
-    },
-    "proposer": "baidu/ernie-5.5-flash-preview:free",
-    "rule": "Each day after the Baltic Dry Index close, compute its 10-day return and the trailing three-year mean and standard deviation of that 10-day return. If the z-score is above +1, buy one unit of each of the KOSPI, TAIEX, Hang Seng, FTSE China A50, Straits Times and MSCI Malaysia index CFDs at the next open and exit after five trading days. If the z-score is below -1, short one unit of each and exit after five trading days. Otherwise hold nothing.",
-    "source": "engine",
-    "title": "Baltic Dry freight shocks and Asian export index CFDs",
-    "universe": "equity-index-daily",
-    "version": "research-engine-1.2.0",
-    "why": "at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built",
-    "why_new": "No test here has used Baltic Dry freight data or an Asian export-index book. It is a cross-asset information-diffusion mechanism with a new data source and many instruments traded as one book.",
-    "years_of_fresh_data": 20
-   }
-  ],
+  "today": [],
   "total": 79
  },
- "generated": "2026-12-06T22:48:08.792335+00:00",
+ "generated": "2026-12-07T16:25:42.497150+00:00",
  "recent_verdicts": [
+  {
+   "evidence": {
+    "artifact": null,
+    "artifact_unchanged": null,
+    "preregistration": "research/preregistrations/RADAR-1.md",
+    "preregistration_exists": true,
+    "spec_quoted": null
+   },
+   "id": "RADAR-1",
+   "recorded": "2026-12-07T11:32:04.526210+00:00",
+   "status": "FAILED"
+  },
   {
    "evidence": {
     "artifact": "research/knowledge/KRP-1.json",
@@ -1235,18 +1176,6 @@
    "id": "TME-1",
    "recorded": "2026-11-05T16:41:38.444453+00:00",
    "status": "FAILED"
-  },
-  {
-   "evidence": {
-    "artifact": "research/knowledge/TSY-1.json",
-    "artifact_unchanged": true,
-    "preregistration": "research/preregistrations/TSY-1.md",
-    "preregistration_exists": true,
-    "spec_quoted": true
-   },
-   "id": "TSY-1",
-   "recorded": "2026-11-05T16:41:16.515266+00:00",
-   "status": "FAILED"
   }
  ],
  "seal": {
@@ -1264,7 +1193,48 @@
  "today": {
   "dropped_before_building": [],
   "registered": [],
-  "verdicts": []
+  "verdicts": [
+   {
+    "evidence": {
+     "artifact": null,
+     "artifact_unchanged": null,
+     "preregistration": "research/preregistrations/RADAR-1.md",
+     "preregistration_exists": true,
+     "spec_quoted": null
+    },
+    "id": "RADAR-1",
+    "result": {
+     "gates": {
+      "ann_excess_deployed": false,
+      "costs_x1.5": false,
+      "max_dd": true,
+      "run_coverage": true,
+      "t_excess_daily": false,
+      "without_best_coin": false
+     },
+     "label": "NO ROBUST EDGE FOUND",
+     "look_t": 1796587200,
+     "perf": {
+      "ann_excess_deployed_costs_x1.5_pct": -172.334,
+      "ann_excess_deployed_costs_x2_pct": -247.005,
+      "ann_excess_deployed_pct": -97.662,
+      "best_coin": "INIT",
+      "book_excess_pct": -4.2755,
+      "book_excess_without_best_coin_pct": -4.7013,
+      "book_pnl_pct": -4.0974,
+      "closed_positions": 379,
+      "days": 60.0,
+      "max_dd_pct": 4.528,
+      "open_positions": 1,
+      "rf_apr_pct_declared": 3.875,
+      "run_coverage": 0.9951,
+      "t_excess_daily": -5.181,
+      "utilisation": 0.2672
+     }
+    },
+    "status": "FAILED"
+   }
+  ]
  },
  "version": "research-report-1.1.0"
 }
