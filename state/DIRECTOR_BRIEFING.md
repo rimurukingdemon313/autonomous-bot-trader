@@ -1,6 +1,6 @@
 # The research director's briefing
 
-Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-06 22:28 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
+Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-07 02:29 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
 
 ## 1. Results waiting for a review
 
@@ -66,20 +66,20 @@ The map covers one declared space only: each ranking a cross-sectional book may 
 
 ## 6. Sources
 
-222 on file; 222 are UNREAD (a title and an abstract are not a finding). The newest:
+298 on file; 298 are UNREAD (a title and an abstract are not a finding). The newest:
 
-- 2026-11-26 · Fourier-Block CTMC Pricing of American Futures Options under Jump-Diffusion Models (http://arxiv.org/abs/2611.35557v1)
-- 2026-11-25 · Multifractal Flexibly Detrended Fluctuation Analysis as Feature Engineering for Attention-Augmented LSTM Commodity Price Forecasting (http://arxiv.org/abs/2611.35157v1)
-- 2026-11-25 · Graph-Informed Deep Factor Model for Statistical Arbitrage (http://arxiv.org/abs/2611.34209v1)
-- 2026-11-25 · Rank-size analysis of optimal portfolio weights with a reverse-engineering application (http://arxiv.org/abs/2611.34171v1)
-- 2026-11-24 · Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality (http://arxiv.org/abs/2611.32790v1)
-- 2026-11-24 · Large-Scale Streaming Portfolio Optimization with Pauli Correlation Encoding (http://arxiv.org/abs/2611.32769v1)
-- 2026-11-24 · Semivariance and Semivolatility in Portfolio Selection: A Unified Framework for Downside-Risk Portfolio Models (http://arxiv.org/abs/2611.32638v1)
-- 2026-11-23 · A Kernel Framework for Linear Operator Equations (http://arxiv.org/abs/2611.31626v1)
-- 2026-11-23 · Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL (http://arxiv.org/abs/2611.31190v1)
-- 2026-11-23 · Design an Algorithmic Stablecoin based on a Predictive PID Controller (http://arxiv.org/abs/2611.30982v1)
-- 2026-11-23 · Critical step size of stochastic gradient descent for a linear neuron: an exact solution and the role of the input spectrum (http://arxiv.org/abs/2611.30880v1)
-- 2026-11-23 · Cleaning correlation matrices with external information: the Maximum Variance estimator (http://arxiv.org/abs/2611.30843v3)
+- 2026-12-04 · Nonlinear range accruals under time-dependent local volatility (http://arxiv.org/abs/2612.06837v1)
+- 2026-12-03 · Chopper: A Merchant-Level Payment Transformer for Credit Card Fraud Detection (http://arxiv.org/abs/2612.06476v1)
+- 2026-12-03 · The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets (http://arxiv.org/abs/2612.05866v1)
+- 2026-12-03 · Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting (http://arxiv.org/abs/2612.05357v1)
+- 2026-12-03 · Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100 (http://arxiv.org/abs/2612.04972v1)
+- 2026-12-02 · Reinforcement Learning of Active Weights for Portfolio Optimization (http://arxiv.org/abs/2612.04137v1)
+- 2026-12-02 · Diffusion of the correlation matrix of stock returns: empirical patterns and a model driven by the volatility of risk factors (http://arxiv.org/abs/2612.04096v1)
+- 2026-12-02 · Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts (http://arxiv.org/abs/2612.04031v1)
+- 2026-12-02 · VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting (http://arxiv.org/abs/2612.03947v1)
+- 2026-12-02 · Geometry-Adapted Spectral Pricing of Two-Asset Knockout Options (http://arxiv.org/abs/2612.03885v1)
+- 2026-12-02 · From Forecast Error to Trading Outcomes: A Chronological Decision-Layer Evaluation of Frozen Models in Hourly Bitcoin (http://arxiv.org/abs/2612.03609v1)
+- 2026-12-02 · Scaling Past Memorization (http://arxiv.org/abs/2612.03106v1)
 
 ## 7. How a hypothesis is submitted
 

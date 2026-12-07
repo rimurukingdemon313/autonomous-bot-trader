@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-06 22:28 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 96
+Updated 2026-12-07 02:29 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 97
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `sources:2026-W50` | **DONE** · {"new": 76, "query": "regime switching hidden Markov trading strategy out-of-sample transaction costs", "by_origin": {"arxiv": 51, "openalex": 25}} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 11 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 12 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -120,20 +122,20 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 
 ## The research-source database
 
-222 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
+298 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
 
 | Published | Source | Title |
 |---|---|---|
-| 2026-11-26 | [arxiv](http://arxiv.org/abs/2611.35557v1) | Fourier-Block CTMC Pricing of American Futures Options under Jump-Diffusion Models |
-| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.35157v1) | Multifractal Flexibly Detrended Fluctuation Analysis as Feature Engineering for Attention-Augmented LSTM Commodity Price Forecasting |
-| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.34209v1) | Graph-Informed Deep Factor Model for Statistical Arbitrage |
-| 2026-11-25 | [arxiv](http://arxiv.org/abs/2611.34171v1) | Rank-size analysis of optimal portfolio weights with a reverse-engineering application |
-| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32790v1) | Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality |
-| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32769v1) | Large-Scale Streaming Portfolio Optimization with Pauli Correlation Encoding |
-| 2026-11-24 | [arxiv](http://arxiv.org/abs/2611.32638v1) | Semivariance and Semivolatility in Portfolio Selection: A Unified Framework for Downside-Risk Portfolio Models |
-| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.31626v1) | A Kernel Framework for Linear Operator Equations |
-| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.31190v1) | Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL |
-| 2026-11-23 | [arxiv](http://arxiv.org/abs/2611.30982v1) | Design an Algorithmic Stablecoin based on a Predictive PID Controller |
+| 2026-12-04 | [arxiv](http://arxiv.org/abs/2612.06837v1) | Nonlinear range accruals under time-dependent local volatility |
+| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.06476v1) | Chopper: A Merchant-Level Payment Transformer for Credit Card Fraud Detection |
+| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.05866v1) | The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets |
+| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.05357v1) | Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting |
+| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.04972v1) | Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100 |
+| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04137v1) | Reinforcement Learning of Active Weights for Portfolio Optimization |
+| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04096v1) | Diffusion of the correlation matrix of stock returns: empirical patterns and a model driven by the volatility of risk factors |
+| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04031v1) | Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts |
+| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.03947v1) | VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting |
+| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.03885v1) | Geometry-Adapted Spectral Pricing of Two-Asset Knockout Options |
 
 ## Data on file
 
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-05T18:45 | 1.1 | 0 | 0 |
 | 2026-12-05T22:27 | 0.8 | 0 | 0 |
 | 2026-12-06T02:17 | 0.7 | 0 | 0 |
 | 2026-12-06T12:36 | 0.7 | 0 | 0 |
 | 2026-12-06T18:42 | 0.9 | 0 | 0 |
 | 2026-12-06T22:28 | 0.6 | 0 | 0 |
+| 2026-12-07T02:29 | 2.0 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
