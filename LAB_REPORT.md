@@ -4,13 +4,11 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-07 02:29 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 97
+Updated 2026-12-07 14:12 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 98
 
 ## This cycle
 
-| Task | Result |
-|---|---|
-| `sources:2026-W50` | **DONE** · {"new": 76, "query": "regime switching hidden Markov trading strategy out-of-sample transaction costs", "by_origin": {"arxiv": 51, "openalex": 25}} |
+No task ran: nothing was due, or nothing could run yet (see the queue).
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -150,11 +148,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-05T22:27 | 0.8 | 0 | 0 |
 | 2026-12-06T02:17 | 0.7 | 0 | 0 |
 | 2026-12-06T12:36 | 0.7 | 0 | 0 |
 | 2026-12-06T18:42 | 0.9 | 0 | 0 |
 | 2026-12-06T22:28 | 0.6 | 0 | 0 |
 | 2026-12-07T02:29 | 2.0 | 1 | 0 |
+| 2026-12-07T14:12 | 0.8 | 0 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
