@@ -2,11 +2,11 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و5 فحص قبل البناء رفض 5 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 97 فرضية مسجلة، 74 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 1 انحكمت (0 نجحت)، و0 فحص قبل البناء رفض 0 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-11-29 13:49 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-07 11:33 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-11-29, UTC)
+## Today (2026-12-07, UTC)
 
 **New hypotheses registered** (each preregistered before any data was read):
 
@@ -14,22 +14,18 @@ Generated 2026-11-29 13:49 UTC from the committed record · research-report-1.1.
 
 **Verdicts recorded** (each judged once):
 
-- none
+- **RADAR-1: FAILED**. Evidence: `—`; matches its verdict: —
 
 **Ideas checked and dropped before building** (no test spent; the reasons are in `research/QUEUE.md`):
 
-- Checked on 2026-11-29, 01:49 UTC (the edge hunt), and dropped before building: EDC-1: bitcoin after a bankruptcy estate's cash payout to its creditors.
-- Checked on 2026-11-29, 04:49 UTC (the edge hunt), and dropped before building: HKP-1: the Hong Kong index while the HKMA defends the peg.
-- Checked on 2026-11-29, 07:48 UTC (the edge hunt), and dropped before building: OSP-1: crude oil after Saudi Aramco's monthly official selling prices.
-- Checked on 2026-11-29, 10:49 UTC (the edge hunt), and dropped before building: DOR-1: bitcoin after long-dormant coins move.
-- Checked on 2026-11-29, 13:49 UTC (the edge hunt), and dropped before building: IPL-1: the Hong Kong index while a mega IPO's subscription money is locked.
+- none
 
 ## Cumulative (since the registry began)
 
 | | |
 |---|---|
-| Hypotheses registered | 97 |
-| Verdicts | 87: ABANDONED 2, FAILED 74, INCONCLUSIVE 1, PASSED 10 |
+| Hypotheses registered | 99 |
+| Verdicts | 88: ABANDONED 2, FAILED 75, INCONCLUSIVE 1, PASSED 10 |
 | Ideas dropped before building (no test spent) | 142 in the tables of 68 dated checks, on 15 days |
 | Status of every judged hypothesis (the edge classification) | PROMISING 4, REJECTED 153, UNCERTAIN 5, VALIDATED 1 |
 | Evidence files that still match their verdict | 67 of 67 checked |
@@ -55,8 +51,9 @@ Every judged hypothesis not rejected, as the edge classification states it. Only
 **Forward tests running, each judged once at its preregistered end** (nothing is concluded before):
 
 - TOM-F (registered 2026-10-04; data to an open end (see its preregistration)): TOM-F: two TOM variants for forward data only
-- RADAR-1 (registered 2026-10-07; data to 2027-02-15): RADAR-1: live cross-venue funding radar, paper forward test
 - TRND-F (registered 2026-11-06; data to 2029-12-01): TRND-F: TRND-1's rule forward, 2026-12..2029-11
+- SOV3-F (registered 2026-11-30; data to 2027-12-01): SOV3-F: the owner's three best new rules forward, 2026-11-30..2027-11-30
+- HV2-F (registered 2026-11-30; data to 2027-12-01): HV2-F: the owner's HYDRA-V2 forward, both modes, 2026-11-30..2027-11-30
 
 Also registered without a verdict here, and counted in every bar: archive-smc-h1 (archive record); archive-smc-h2 (archive record); archive-trend-3 (archive record); archive-reversion (archive record); archive-smc-utc-rerun (archive record); archive-edge-program-8 (archive record); TOM-D (design only).
 
@@ -84,11 +81,13 @@ Bonferroni over every test already counted on the rows a new test would read, an
 | crypto-spot-high-funding | 3 | 0 | 2.498 | 3 | 3.000 |
 | equity-index-forward | 3 | 0 | 2.498 | 3 | 3.000 |
 | equity-index-monthly | 3 | 0 | 2.498 | 2 | 3.000 |
+| sovereign-7-forward | 3 | 0 | 2.498 | 3 | 3.000 |
 | stablecoin-pairs-weekend | 3 | 0 | 2.498 | 3 | 3.000 |
 | crypto-spot-korean-premium | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-liquidation-falls | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-spot-led-rallies | 2 | 0 | 2.394 | 2 | 3.000 |
 | equity-index-b | 2 | 0 | 2.394 | 2 | 3.000 |
+| hydra-v2-8-forward | 2 | 0 | 2.394 | 2 | 3.000 |
 | us-treasury-daily | 2 | 0 | 2.394 | 0 | 3.000 |
 | us-vol-etp | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-perp-new-listings | 1 | 0 | 2.241 | 1 | 3.000 |
@@ -102,6 +101,7 @@ The sealed holdout: fx-majors from 2017-01-01 (sealed 2026-09-26). It is opened 
 
 | Recorded | Hypothesis | Verdict | Preregistration | Spec hash quoted | Evidence file | Matches |
 |---|---|---|---|---|---|---|
+| 2026-12-07 | RADAR-1 | FAILED | `research/preregistrations/RADAR-1.md` | — | — | — |
 | 2026-11-22 | KRP-1 | FAILED | `research/preregistrations/KRP-1.md` | yes | `research/knowledge/KRP-1.json` | yes |
 | 2026-11-22 | SCX-1-V | FAILED | `research/preregistrations/SCX-1.md` | yes | `research/knowledge/SCX-1-V.json` | yes |
 | 2026-11-22 | SCX-1 | PASSED | `research/preregistrations/SCX-1.md` | yes | `research/knowledge/SCX-1.json` | yes |
@@ -126,6 +126,5 @@ The sealed holdout: fx-majors from 2017-01-01 (sealed 2026-09-26). It is opened 
 | 2026-11-06 | TRND-1 | PASSED | `research/preregistrations/TRND-1.md` | yes | `research/knowledge/TRND-1.json` | yes |
 | 2026-11-05 | RBL-1 | FAILED | `research/preregistrations/RBL-1.md` | yes | `research/knowledge/RBL-1.json` | yes |
 | 2026-11-05 | TME-1 | FAILED | `research/preregistrations/TME-1.md` | yes | `research/knowledge/TME-1.json` | yes |
-| 2026-11-05 | TSY-1 | FAILED | `research/preregistrations/TSY-1.md` | yes | `research/knowledge/TSY-1.json` | yes |
 
 **Matches**: the evidence file's own hash equals the one recorded with its verdict; where none was recorded, the file names the spec (and code) hashes registered before the test. Every verdict is in `research/registry.jsonl`. Each program's command and frozen spec are in its preregistration, and the program refuses to judge if its spec or code no longer match the hashes recorded at registration.
