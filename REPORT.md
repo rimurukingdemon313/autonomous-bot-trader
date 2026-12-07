@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-06 19:00 UTC**, run 1433, version `radar-1.0.0`. State from: cache. Quotes this hour: 2375.
+Updated **2026-12-07 13:00 UTC**, run 1451, version `radar-1.0.0`. State from: cache. Quotes this hour: 2385.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -13,36 +13,48 @@ Updated **2026-12-06 19:00 UTC**, run 1433, version `radar-1.0.0`. State from: c
 
 ## Forward test RADAR-1
 
-**WAIT**: the single look is on 2026-12-06 20:00 UTC
+**FAILED** at the look of 2026-12-06 20:00 UTC, gates {'ann_excess_deployed': False, 't_excess_daily': False, 'costs_x1.5': False, 'without_best_coin': False, 'max_dd': True, 'run_coverage': True} (frozen in RADAR-1-look*.json)
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 59.96
-- run_coverage: 0.9951
-- closed_positions: 379
-- open_positions: 1
-- utilisation: 0.2673
+- days: 60.71
+- run_coverage: 0.9952
+- closed_positions: 388
+- open_positions: 4
+- utilisation: 0.2665
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.0987
-- book_excess_pct: -4.2768
-- ann_excess_deployed_pct: -97.718
-- ann_excess_deployed_costs_x1.5_pct: -172.409
-- ann_excess_deployed_costs_x2_pct: -247.1
+- book_pnl_pct: -4.2264
+- book_excess_pct: -4.4312
+- ann_excess_deployed_pct: -100.382
+- ann_excess_deployed_costs_x1.5_pct: -176.729
+- ann_excess_deployed_costs_x2_pct: -253.076
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.7026
+- book_excess_without_best_coin_pct: -4.857
 - max_dd_pct: 4.528
-- t_excess_daily: -5.184
+- t_excess_daily: -5.332
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate | mexc | 2026-12-06 06:00 | 25.5% | 4.2 | 8.3 | 17.0 | **-4.6** |
+| POWER | mexc | gate | 2026-12-06 22:00 | 45.3% | 22.5 | 37.4 | 17.0 | **42.8** |
+| STRK | mexc | hyperliquid | 2026-12-07 10:00 | 32.1% | 1.1 | 1.3 | 16.5 | **-14.1** |
+| EVAA | gate | mexc | 2026-12-07 13:00 | 1504.4% | 0.0 | 0.0 | 17.0 | **-17.0** |
+| BTW | mexc | gate | 2026-12-07 13:00 | 43.9% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
-## Closed positions (379)
+## Closed positions (388)
 
 | Coin | Short | Long | Days | Reason | Net bp |
 |---|---|---|---|---|---|
+| EVAA | gate | mexc | 0.0 | spread_decayed | -66.9 |
+| EVAA | gate | mexc | 0.0 | spread_decayed | -12.8 |
+| BTW | mexc | gate | 0.0 | spread_decayed | -70.7 |
+| EVAA | gate | mexc | 0.0 | spread_decayed | -13.5 |
+| PEPE | gate | mexc | 0.0 | spread_reversed | -32.6 |
+| STRK | mexc | hyperliquid | 0.0 | spread_reversed | -20.2 |
+| EVAA | gate | mexc | 0.0 | spread_decayed | 9.5 |
+| STRK | mexc | hyperliquid | 0.1 | spread_reversed | -32.7 |
+| PEPE | gate | mexc | 0.8 | spread_reversed | -14.8 |
 | UAI | mexc | gate | 0.9 | rebalance | -26.1 |
 | EVAA | gate | mexc | 0.4 | spread_reversed | 224.4 |
 | WLFI | gate | hyperliquid | 0.8 | spread_reversed | -4.5 |
@@ -64,19 +76,13 @@ Updated **2026-12-06 19:00 UTC**, run 1433, version `radar-1.0.0`. State from: c
 | EVAA | mexc | gate | 0.0 | spread_decayed | -215.5 |
 | EVAA | mexc | gate | 0.1 | spread_decayed | -26.4 |
 | EVAA | mexc | gate | 0.0 | spread_decayed | -134.1 |
-| MEME | gate | mexc | 0.1 | spread_reversed | -38.5 |
-| RIVER | gate | mexc | 0.0 | spread_reversed | -38.7 |
-| MEME | gate | mexc | 0.1 | spread_reversed | -36.8 |
-| EVAA | mexc | gate | 0.2 | spread_decayed | -240.1 |
-| PEPE | gate | mexc | 0.2 | spread_reversed | -48.0 |
-| MEME | gate | mexc | 0.1 | spread_reversed | 2.1 |
-| RIVER | gate | mexc | 0.1 | spread_reversed | -42.2 |
-| FIGHT | mexc | gate | 1.6 | rebalance | 42.3 |
-| MEME | hyperliquid | mexc | 0.1 | spread_reversed | -62.4 |
 
 ## Top opportunities this hour (passing the entry rule)
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
+| EVAA | gate | mexc | 1504.4% | 87.6% |
+| POWER | mexc | gate | 68.5% | 149.2% |
+| BTW | mexc | gate | 43.9% | 57.6% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
