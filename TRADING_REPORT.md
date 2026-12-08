@@ -2,9 +2,9 @@
 
 **PAPER TRADING · NOT REAL MONEY · NOT A BACKTEST.** TRND-1 traded by the system itself, forward from 2026-11-09, with simulated fills on each index's real daily close. Backtest and validated out-of-sample results are listed at the end and are never added to these figures.
 
-**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,752.49، يعني من البداية -$3,247.51. آخر يوم (2026-12-04) طلع +$205.83. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
+**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,646.15، يعني من البداية -$3,353.85. آخر يوم (2026-12-07) طلع -$106.34. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
 
-Updated 2026-12-05 15:55 UTC · sessions run: 39 · recorded: 39 · last: 2026-12-04 · desk-ledger-1.1.0
+Updated 2026-12-08 07:52 UTC · sessions run: 41 · recorded: 41 · last: 2026-12-07 · desk-ledger-1.1.0
 
 ## Daily
 
@@ -12,6 +12,7 @@ Each session day's closing equity less the day before's. The newest is first; ev
 
 | Day | Equity at the close | Net | Return | Worst fall in the day | Trades opened | Closed: won / lost |
 |---|---|---|---|---|---|---|
+| 2026-12-07 | $196,646.15 | -$106.34 | -0.05% | $185.96 | 0 | 0 / 0 |
 | 2026-12-04 | $196,752.49 | +$205.83 | +0.10% | $162.53 | 0 | 0 / 0 |
 | 2026-12-03 | $196,546.66 | +$16.13 | +0.01% | $137.98 | 0 | 0 / 0 |
 | 2026-12-02 | $196,530.53 | +$532.11 | +0.27% | $17.78 | 0 | 0 / 0 |
@@ -38,16 +39,16 @@ Each session day's closing equity less the day before's. The newest is first; ev
 | | |
 |---|---|
 | Starting equity | $200,000.00 |
-| Equity now | $196,752.49: -$3,247.51 (-1.62%) |
+| Equity now | $196,646.15: -$3,353.85 (-1.68%) |
 | Realized net P&L (closed trades) | -$3,352.65, from -$3,319.88 gross |
-| Unrealized P&L (open trades, at the last close) | +$105.15 |
+| Unrealized P&L (open trades, at the last close) | -$1.20 |
 | Closed trades | 2: 0 won, 2 lost |
 | Open trades | 2 |
 | Costs paid on closed trades | spread $2.96 · commission $28.98 · slippage $0.83 · financing $0.00 (swap-free) |
-| Open exposure | $47,896.03 notional, 0.24x the equity |
+| Open exposure | $47,627.01 notional, 0.24x the equity |
 | Maximum drawdown (intraday lows included) | $8,490.31 (4.22% of the peak) |
-| Below the peak now | $4,536.61 |
-| Losing days / weeks / months | 11 of 20 · 1 of 4 · 1 of 2 |
+| Below the peak now | $4,642.95 |
+| Losing days / weeks / months | 12 of 21 · 2 of 5 · 1 of 2 |
 
 ## Monthly dashboard
 
@@ -56,12 +57,12 @@ The $4,000 a month is a target, never a quota: the desk does not trade more, or 
 | Month | Starting equity | Ending equity | Net | Return | Max drawdown | Trades won / lost | Of $4,000 |
 |---|---|---|---|---|---|---|---|
 | 2026-11 | $200,000.00 | $195,624.49 | -$4,375.51 | -2.19% | $8,490.31 (4.22%) | 0 / 2 | -109.4% |
-| 2026-12 (in progress) | $195,624.49 | $196,752.49 | +$1,128.00 | +0.58% | $162.53 (0.08%) | 0 / 0 | 28.2% |
+| 2026-12 (in progress) | $195,624.49 | $196,646.15 | +$1,021.66 | +0.52% | $185.96 (0.09%) | 0 / 0 | 25.5% |
 
 ## Every losing day, week and month
 
-- **Days:** 2026-11-09 -$7.40, 2026-11-10 -$238.67, 2026-11-12 -$0.99, 2026-11-13 -$342.69, 2026-11-16 -$1,326.39, 2026-11-17 -$1,365.11, 2026-11-18 -$548.50, 2026-11-19 -$1,486.89, 2026-11-20 -$3,126.68, 2026-11-24 -$442.74, 2026-11-25 -$427.94
-- **Weeks:** 2026-W47 -$7,853.57
+- **Days:** 2026-11-09 -$7.40, 2026-11-10 -$238.67, 2026-11-12 -$0.99, 2026-11-13 -$342.69, 2026-11-16 -$1,326.39, 2026-11-17 -$1,365.11, 2026-11-18 -$548.50, 2026-11-19 -$1,486.89, 2026-11-20 -$3,126.68, 2026-11-24 -$442.74, 2026-11-25 -$427.94, 2026-12-07 -$106.34
+- **Weeks:** 2026-W47 -$7,853.57, 2026-W50 -$106.34
 - **Months:** 2026-11 -$4,375.51
 
 ## Every trade: the permanent ledger, never reset, nothing excluded
@@ -70,8 +71,8 @@ The $4,000 a month is a target, never a quota: the desk does not trade more, or 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | CLOSED | NAS100 | LONG | 2026-11-09 21:00 UTC | 2026-11-20 21:00 UTC | 27,908.47 | 24,925.93 | 0.89 | $24,837.12 | 0.124x | -$2,652.95 | $1.33 | $6.23 | $0.18 | $0.00 | **-$2,660.70** | STOP | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 28,384.85 was above the mean of its last ten month-end closes, 27,883.88 |
 | 2 | CLOSED | US500 | LONG | 2026-11-09 21:00 UTC | 2026-11-30 21:00 UTC | 7,550.29 | 7,344.38 | 3.25 | $24,536.49 | 0.123x | -$666.93 | $1.62 | $22.75 | $0.65 | $0.00 | **-$691.96** | RULE | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 7,580.07 was above the mean of its last ten month-end closes, 7,304.23 |
-| 3 | OPEN | GER40 | LONG | 2026-11-09 16:30 UTC | — | 26,268.04 | 25,916.30 | 0.84 | $24,773.82 | 0.124x | open -$320.40 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 25,818.21 was above the mean of its last ten month-end closes, 24,980.08 |
-| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,975.80 | 1.70 | $24,665.05 | 0.123x | open +$425.55 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
+| 3 | OPEN | GER40 | LONG | 2026-11-09 16:30 UTC | — | 26,268.04 | 25,798.61 | 0.84 | $24,773.82 | 0.124x | open -$426.39 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 25,818.21 was above the mean of its last ten month-end closes, 24,980.08 |
+| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,976.40 | 1.70 | $24,665.05 | 0.123x | open +$425.19 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
 
 An open trade is marked at the last close's bid, so the spread and the slippage at its entry are already in its P&L; its commission is charged, and its costs itemized, when it closes. Each closed trade's gross less its costs equals its net, as the paper broker booked it.
 
