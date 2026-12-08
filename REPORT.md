@@ -2,7 +2,7 @@
 
 **بالعربي:** سجل ورقي لـ HYDRA-V2 بالوضعين SAFE وPRO، مثل ما وصل، بأوزانه نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-11-27، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-08 15:37 UTC · hydra-v2-book-1.0.0 · start 2026-11-27 · last final session 2026-12-07 · sessions booked: 6
+Updated 2026-12-08 20:51 UTC · hydra-v2-book-1.0.0 · start 2026-11-27 · last final session 2026-12-07 · sessions booked: 6
 
 | Mode | Equity | Net since the start | Last session | Worst fall (adverse extremes) | A firm's rules (5% a day, 10% in all) | Weights for the next session |
 |---|---|---|---|---|---|---|
