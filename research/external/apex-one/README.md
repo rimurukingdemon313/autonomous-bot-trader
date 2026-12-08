@@ -28,3 +28,14 @@ By the rule fixed on 2026-12-08 at 18:29 UTC, before any of its figures was comp
 `research/external/top2/README.md`. Its bases are HYDRA-V2 in the same mode, TITAN-ULTRA (eval) and
 SOVEREIGN-TITAN-MAX (eval): the settings its own table claims to beat. It joins the forward record only if it passes
 G1, G2 and G3 against all of them.
+
+## What the audit found (`research/results/NEW-RULES-truth.md`)
+
+**Neither mode passed, so neither is carried forward.** Both are net positive from 2008 at 8, 16 and 24 bps (+$3.11M
+safe, +$4.52M pro, at 8 bps). But:
+- their Sharpe ratios (0.951 and 0.930) are below HYDRA-V2's (1.135 and 1.132);
+- they fall 36% and 41% from a peak on the day's extremes;
+- they are clean on a firm's rules in 2 and 0 of the seven years 2020-2026, against HYDRA-V2's 7 and 6.
+
+Its "0/0 breaches" for 2025-2026 is not reproduced: the code breaks the 5% daily rule on the extremes in that very
+period.

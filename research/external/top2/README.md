@@ -52,3 +52,14 @@ A setting joins the forward record, with a sealed forward test, only if it passe
 The challenges from every 21st session, the deflated Sharpe ratio, the placebo, the controls, a day's delay and
 the handoff's own figures are reported, never gates. A setting that its own audit finds no better than what is already
 followed is not carried forward: one more paper record would only add a chance of a lucky pass.
+
+## What the audit found (`research/results/NEW-RULES-truth.md`)
+
+**None of its six settings passed, so none is carried forward.** Each is net positive from 2008 at 8, 16 and 24 bps.
+HYDRA-MAX-ALPHA and TITAN-CRISIS-V2 beat their bases' Sharpe ratios; the 50/50 blend does not. But every setting
+breaks a firm's rules in more of the seven years 2020-2026 than what is already followed:
+- HYDRA-MAX-ALPHA-SAFE is clean in 5 years of 7, against HYDRA-V2-SAFE's 7;
+- the others are clean in 0 to 3 years of 7.
+
+Most of the extra profit is extra size, and bitcoin is its largest source. The handoff's printed figures are not
+reproduced by its own code on real daily bars.

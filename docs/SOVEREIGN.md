@@ -310,3 +310,21 @@ market may take more than a third of the daily 3-sigma budget. On the same days 
 - it binds mostly on oil.
 
 It is **not carried forward**: no record and no forward test. A fix the evidence does not support is not kept.
+
+## The owner's rules of 2026-12-08: audited, none carried forward
+
+On 2026-12-08 the owner sent two handoffs (`research/external/top2/`, `research/external/apex-one/`):
+HYDRA-MAX-ALPHA, TITAN-CRISIS-V2, their 50/50 blend and SOVEREIGN-APEX-ONE, each safe and pro, eight settings in all.
+Before any of their figures existed, a rule was fixed and pushed (a761ed6). A setting is carried forward only if it:
+- is net positive at 8, 16 and 24 bps;
+- beats every base's Sharpe ratio;
+- has at least as many clean 2020-2026 years on a firm's rules as every base.
+
+On 2008-2026 (`research/results/NEW-RULES-truth.md`):
+- all eight make money, more than HYDRA-V2, mostly by holding more, with bitcoin again the largest source;
+- HYDRA-MAX-ALPHA and TITAN-CRISIS-V2 beat their bases' Sharpe ratios; the blend and APEX-ONE do not;
+- none passes the firm's-rules gate. HYDRA-MAX-ALPHA-SAFE is clean in 5 years of 7, against HYDRA-V2-SAFE's 7; the
+  others are clean in 0 to 3.
+
+None is carried forward: no record, no forward test. Their replay over the record's sessions from 2026-11-30 is shown
+beside it, never counted, because the rules were written after those sessions.
