@@ -2,11 +2,13 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 0 فرضية جديدة انسجلت، 1 انحكمت (0 نجحت)، و0 فحص قبل البناء رفض 0 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-07 16:25 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-08 05:05 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-07, UTC)
+## Today (2026-12-08, UTC)
+
+Nothing new today: no idea checked, no test registered, no verdict.
 
 **New hypotheses registered** (each preregistered before any data was read):
 
@@ -14,7 +16,7 @@ Generated 2026-12-07 16:25 UTC from the committed record · research-report-1.1.
 
 **Verdicts recorded** (each judged once):
 
-- **RADAR-1: FAILED**. Evidence: `—`; matches its verdict: —
+- none
 
 **Ideas checked and dropped before building** (no test spent; the reasons are in `research/QUEUE.md`):
 
@@ -35,14 +37,16 @@ Generated 2026-12-07 16:25 UTC from the committed record · research-report-1.1.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-07 16:25 UTC, FAILED (the proposer gave no usable answer (NO_FREE_MODEL: no FREE researcher model other than recursive/flint-v1.1:free, ~recursive/flint-latest:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, scaledown/toolcall:free))
-- Last successful idea step: 2026-12-06 13:59 UTC
+- Last cycle: 2026-12-08 05:05 UTC, OK
+- Last successful idea step: 2026-12-08 05:05 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 79 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 10, REJECTED_BY_CRITIC 49
+- All time: 82 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 10, REJECTED_BY_CRITIC 52
 
 **Today:**
 
-- none
+- **REJECTED_BY_CRITIC**: EIA‑Driven Backwardation Squeeze in Energy Futures (energy-futures-eia, intraday). Claimed net Sharpe 1.8 is below the bar of 3.0 for energy-futures-eia, so the claim is implausible. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: High‑Frequency Spread Breakout in Emerging‑Market FX (em-fx-daily, intraday). Claimed net Sharpe 1.6 is below the bar of 3.0 for em-fx-daily, and the asserted mechanism has no supporting evidence. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Treasury Yield‑Driven Energy Futures Short (us-treasury-daily, intraday). Claimed net Sharpe 2.0 is below the bar of 3.0 for us-treasury-daily, so the claim is implausible. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
