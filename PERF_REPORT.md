@@ -2,23 +2,23 @@
 
 **PAPER ONLY · NOT REAL MONEY · NOTHING HERE IS A PROFIT CLAIM.** Written by the performance cycle on GitHub's runner (`scripts/perf_cycle.py`), with no person in the loop. It reads the paper systems' own ledgers, recomputes every figure by a second route, and changes neither system.
 
-**بالعربي:** مكتب TRND-1: الرصيد $196,646.15، المحقّق -$3,352.65، غير المحقّق -$1.20، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -4.38% من رأس ماله الورقي، 409 صفقة مسكّرة، الرابح منها 72. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
+**بالعربي:** مكتب TRND-1: الرصيد $196,554.22، المحقّق -$3,352.65، غير المحقّق -$93.13، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -4.38% من رأس ماله الورقي، 409 صفقة مسكّرة، الرابح منها 72. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-08 18:47 UTC · perf-1.0.1 · cycles so far: 99
+Updated 2026-12-08 22:17 UTC · perf-1.0.1 · cycles so far: 100
 
 ## 1. TRND-1: the trend desk's paper account
 
 **Reconciled: 34 of 34 checks hold.** Each compares two routes to the same figure.
 
-Last session: 2026-12-07 21:00 UTC. Paper only: no real money.
+Last session: 2026-12-08 16:30 UTC. Paper only: no real money.
 
 | | |
 |---|---|
 | Initial capital | $200,000.00 |
-| Equity now | $196,646.15 |
+| Equity now | $196,554.22 |
 | **Realized** P&L (closed trades, after every cost) | -$3,352.65 from -$3,319.88 gross |
-| **Unrealized** P&L (open trades at the last close: a valuation, not a profit) | -$1.20 |
-| Net after all costs (realized plus unrealized) | -$3,353.85 (-1.677%) |
+| **Unrealized** P&L (open trades at the last close: a valuation, not a profit) | -$93.13 |
+| Net after all costs (realized plus unrealized) | -$3,445.78 (-1.723%) |
 | Open positions | 2 |
 | Closed trades | 2: 0 won, 2 lost |
 | Win rate | 0.0% |
@@ -26,10 +26,10 @@ Last session: 2026-12-07 21:00 UTC. Paper only: no real money.
 | Profit factor | 0.00 |
 | Maximum drawdown, session closes | $8,359.66 |
 | Maximum drawdown, inside a day | $8,490.31 |
-| Below the peak now | $4,642.95 |
-| Gross exposure | $47,627.01, 0.24x the equity |
-| Loss if every stop were hit from here | $2,855.93 (limit $8,000.00) |
-| Losing days | 12 of 21 |
+| Below the peak now | $4,734.88 |
+| Gross exposure | $47,589.16, 0.24x the equity |
+| Loss if every stop were hit from here | $2,853.66 (limit $8,000.00) |
+| Losing days | 13 of 22 |
 
 Trade statistics: sample **insufficient** (2 closed). A ratio over no closed trade does not exist and is not shown as zero.
 
@@ -37,8 +37,8 @@ Trade statistics: sample **insufficient** (2 closed). A ratio over no closed tra
 
 | Index | Units | Entry | Mark | Move | Unrealized | Notional | Share of gross | Stop | Loss at the stop from here |
 |---|---|---|---|---|---|---|---|---|---|
-| GER40 | 0.84 | 26,268.04 | 25,798.61 | -1.79% | -$426.39 | $23,432.99 | 49.2% | 24,251.40 | $1,405.34 |
-| UK100 | 1.7 | 10,783.50 | 10,976.40 | 1.79% | +$425.19 | $24,194.02 | 50.8% | 10,318.29 | $1,450.60 |
+| GER40 | 0.84 | 26,268.04 | 25,758.24 | -1.94% | -$463.41 | $23,414.55 | 49.2% | 24,213.45 | $1,404.23 |
+| UK100 | 1.7 | 10,783.50 | 10,951.24 | 1.56% | +$370.28 | $24,174.61 | 50.8% | 10,294.64 | $1,449.43 |
 
 Concentration: 2 positions, the largest 50.8% of the gross; by size that is 2.0 equal positions, and by risk it is **one**: four equity indices, all long: one risk factor held four times.
 
@@ -46,8 +46,8 @@ Concentration: 2 positions, the largest 50.8% of the gross; by size that is 2.0 
 
 | | Since the start | What it is |
 |---|---|---|
-| The desk | -$3,353.85 | realized plus unrealized, after costs |
-| Cash | +$598.50 | 3.875% a year on the starting balance for 28.19 days |
+| The desk | -$3,445.78 | realized plus unrealized, after costs |
+| Cash | +$615.75 | 3.875% a year on the starting balance for 29.00 days |
 | The same indices bought and held | n/a | after an exit, holding on needs the index's later closes: not in these files |
 | The same positions at one times the account | n/a | not computable from these files |
 
@@ -56,13 +56,13 @@ Concentration: 2 positions, the largest 50.8% of the gross; by size that is 2.0 
 | Month | Days | Net | Of $4,000 |
 |---|---|---|---|
 | 2026-11 | 16 | -$4,375.51 | -109.4% |
-| 2026-12 | 5 | +$1,021.66 | 25.5% |
+| 2026-12 | 6 | +$929.73 | 23.2% |
 
 ## 2. RADAR-1: the funding radar's paper ledger
 
 **Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-08 18:00 UTC (61.92 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+Marks from 2026-10-07 20:00 UTC to 2026-12-08 22:00 UTC (62.08 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
@@ -154,19 +154,19 @@ Concentration: the most traded coin (EVAA) is 13.9% of the positions; by count t
 
 ### The replay: the radar's frozen rules and the declared variants on the same stored quotes
 
-Stored hours in hand: 807 (2026-11-04 23:00 UTC to 2026-12-08 17:00 UTC); days archived: 34; added this cycle: none.
+Stored hours in hand: 812 (2026-11-04 23:00 UTC to 2026-12-08 22:00 UTC); days archived: 34; added this cycle: none.
 
-Fidelity: the replay of the original rules reproduces 227 of the radar's 228 real positions opened in these hours to the hundredth of a basis point (228 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 228 of the radar's 228 real positions opened in these hours to the hundredth of a basis point (228 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
-Earlier part 2026-11-07 22:00 UTC to 2026-11-23 00:00 UTC; later part to 2026-12-08 18:00 UTC. Excess over cash in % of the book.
+Earlier part 2026-11-07 22:00 UTC to 2026-11-23 00:00 UTC; later part to 2026-12-08 23:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
-| `original` | nothing: the registered rules | -0.4885% | 80 | -1.8260% | 150 | 149 | -3.23 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -0.7025% | 99 | -0.1270% | 141 | 139 | -0.08 | 1.6989% | 1.17 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0442% | 40 | -0.3962% | 64 | 63 | -1.16 | 1.4297% | 4.00 |
-| `patient-exit` | exit_now_apr=-1.0 | -0.1969% | 71 | -1.6596% | 130 | 127 | -2.80 | 0.1663% | 1.95 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | 0.2181% | 47 | -0.3773% | 75 | 73 | -0.98 | 1.4486% | 4.24 |
+| `original` | nothing: the registered rules | -0.4885% | 80 | -1.8231% | 150 | 150 | -3.22 | 0.0000% | n/a |
+| `same-window` | trailing_entry_h=24 | -0.7025% | 99 | -0.1426% | 142 | 141 | -0.09 | 1.6805% | 1.18 |
+| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0442% | 40 | -0.3934% | 64 | 64 | -1.16 | 1.4297% | 4.00 |
+| `patient-exit` | exit_now_apr=-1.0 | -0.1969% | 71 | -1.6619% | 130 | 128 | -2.81 | 0.1612% | 1.88 |
+| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | 0.2181% | 47 | -0.3642% | 75 | 73 | -0.93 | 1.4590% | 4.28 |
 
 Candidate, chosen on the earlier part only: `all-three` (4 variants compared). **INCONCLUSIVE**: the later part holds 16 days and 73 closed positions: 30 and 30 are needed before anything is judged.
 
