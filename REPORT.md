@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-08 02:00 UTC**, run 1464, version `radar-1.0.0`. State from: cache. Quotes this hour: 2385.
+Updated **2026-12-08 03:00 UTC**, run 1465, version `radar-1.0.0`. State from: cache. Quotes this hour: 2385.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-08 02:00 UTC**, run 1464, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 61.25
+- days: 61.29
 - run_coverage: 0.9952
 - closed_positions: 405
 - open_positions: 1
-- utilisation: 0.2659
+- utilisation: 0.2658
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.4516
-- book_excess_pct: -4.6324
-- ann_excess_deployed_pct: -104.158
-- ann_excess_deployed_costs_x1.5_pct: -182.612
-- ann_excess_deployed_costs_x2_pct: -261.067
+- book_pnl_pct: -4.4718
+- book_excess_pct: -4.6527
+- ann_excess_deployed_pct: -104.587
+- ann_excess_deployed_costs_x1.5_pct: -183.021
+- ann_excess_deployed_costs_x2_pct: -261.455
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0582
+- book_excess_without_best_coin_pct: -5.0784
 - max_dd_pct: 4.528
-- t_excess_daily: -5.313
+- t_excess_daily: -5.344
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| POWER | mexc | gate | 2026-12-08 02:00 | 86.5% | 0.0 | 0.0 | 17.0 | **-17.0** |
+| POWER | mexc | gate | 2026-12-08 02:00 | 86.5% | 1.0 | -41.4 | 17.0 | **-57.4** |
 
 ## Closed positions (405)
 
@@ -78,6 +78,6 @@ Updated **2026-12-08 02:00 UTC**, run 1464, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| POWER | mexc | gate | 86.5% | 80.4% |
+| POWER | mexc | gate | 87.8% | 94.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
