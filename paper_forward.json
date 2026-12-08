@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPUSD",
+   "decision": "NO_TRADE",
+   "t": 1796697076,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "EURUSD",
    "decision": "NO_TRADE",
    "t": 1796697020,
@@ -2705,16 +2712,9 @@
    "t": 1796685317,
    "reason": "risk engine: quiet_hours (18:15 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "GBPUSD",
-   "decision": "NO_TRADE",
-   "t": 1796684425,
-   "reason": "risk engine: quiet_hours (18:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 10779,
+ "decisions_total": 10780,
  "shift": {
   "started": "2026-12-07 22:46 UTC",
   "decision_mode": "dual_ai",
@@ -2739,25 +2739,25 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 29,
+   "calls_today": 36,
    "last_call": {
-    "t": 1796697076,
-    "role": "judge",
-    "model": "scaledown/toolcall:free",
-    "status": "HTTP_400",
-    "ok": false,
-    "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
-    "request_id": "a35986cf5e0d4bcaa989788a65b2a0dc",
-    "provider_id": null,
+    "t": 1796698003,
+    "role": "vision",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "status": "OK",
+    "ok": true,
+    "error": null,
+    "request_id": "709175a9383c4e29ae5f5657d67207ae",
+    "provider_id": "gen-1796697925-seb6gPyvyxsCHCdY2Gek",
     "attempts": 1,
-    "latency_ms": 197.4,
+    "latency_ms": 77561.9,
     "cached": false,
-    "tokens": null,
-    "cost": null,
+    "tokens": 26819,
+    "cost": 0.0,
     "tried": []
    },
    "key": {
-    "checked": 1796696185,
+    "checked": 1796698003,
     "ok": true,
     "is_free_tier": false,
     "usage_at_start": 9.559150864,
@@ -2769,8 +2769,8 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "nvidia/nemotron-3.5-super-vl:free",
-   "judge_model": "particle-ai/particle-1:free",
-   "verifier_model": "particle-ai/particle-1:free",
+   "judge_model": "recursive/flint-v1.1:free",
+   "verifier_model": "recursive/flint-v1.1:free",
    "selection": {
     "vision": [
      {
@@ -2798,19 +2798,6 @@
       "reasoning": true,
       "family": "nvidia",
       "expires": null
-     },
-     {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
-      "score": 24.0,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "particle-ai",
-      "expires": null
      }
     ],
     "judge": [
@@ -2825,19 +2812,6 @@
       "structured": false,
       "reasoning": true,
       "family": "nvidia",
-      "expires": null
-     },
-     {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
-      "score": 0.0,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "particle-ai",
       "expires": null
      },
      {
@@ -2869,19 +2843,6 @@
     ],
     "verifier": [
      {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
-      "score": 1.0,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "particle-ai",
-      "expires": null
-     },
-     {
       "id": "recursive/flint-v1.1:free",
       "name": "Recursive: Flint 1.1 (free)",
       "score": -3.0,
@@ -2910,13 +2871,19 @@
     ],
     "free_total": 6,
     "catalog_total": 470,
-    "refreshed": 1796697079.278818,
+    "refreshed": 1796698003.135927,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
-    "cooldown": {},
+    "cooldown": {
+     "particle-ai/particle-1:free": {
+      "until": 1796699605,
+      "why": "rate_limited",
+      "in_a_row": 4
+     }
+    },
     "excluded": {
      "~recursive/flint-latest:free": "served by recursive/flint-v1.1:free, not the requested free model"
     },
@@ -2945,16 +2912,16 @@
    },
    "model_stats": {
     "nvidia/nemotron-3.5-super-vl:free": {
-     "ok": 9,
+     "ok": 11,
      "failed": 0
     },
     "particle-ai/particle-1:free": {
      "ok": 0,
-     "failed": 3
+     "failed": 4
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
-     "failed": 3
+     "failed": 4
     },
     "scaledown/toolcall:free": {
      "ok": 0,
@@ -3117,50 +3084,65 @@
     "higher_timeframe": "H4",
     "last_bar_open": 1796691600,
     "last_bar_available": 1796695200
+   },
+   "USDJPY": {
+    "t": 1796697922,
+    "decision_id": "980606258e527ff20ed68f7b",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30745,
+    "sha256": "7e6291a59047f8adfb90db524643266c145624e6ae58f5fafa87e93f30800c5f",
+    "as_of": 1796697922,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1796691600,
+    "last_bar_available": 1796695200
    }
   },
   "last_analysis": {
-   "decision_id": "08e715f37d7ca53b38978551",
-   "symbol": "EURUSD",
-   "t": 1796697020,
+   "decision_id": "678d1d34fd1f62049db68ae0",
+   "symbol": "GBPUSD",
+   "t": 1796697076,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
     "rule": "TRADER2_UNAVAILABLE"
    },
    "models": {
     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "scaledown/toolcall:free"
+    "trader2": "recursive/flint-v1.1:free"
    },
    "trader1": {
     "confidence": 55,
     "direction": "BUY",
-    "entry": 1.08664,
-    "invalidation": 1.08507,
-    "liquidity": "Recent sweep of highs at 1.08802 (6 bars ago) created near-term resistance; open bearish FVG above at 1.08873-1.0898 acts as a magnet/target, while EQH at 1.09278 is farther out.",
-    "market_structure": "H1 and H4 both UP (HH+HL); fresh bullish BOS at 1.08589, price holding above it after pulling back from the 1.08814 high into the tested demand order block at 1.08507-1.08625.",
-    "momentum": "Bullish displacement bars 16 and 14 bars ago support the upward move; current pullback is orderly into the demand block rather than a breakdown.",
-    "reason": "The long side is structurally favored with trend, BOS, and demand-zone alignment all pointing up. Historical desk losses on BUY/H1 came from trading against trend or with noise-level stops; here the stop sits beyond the order block and the target at the open bearish FVG low gives a clean 2:1 reward:risk. A break below 1.08507 invalidates the bullish setup.",
+    "entry": 1.29886,
+    "invalidation": 1.29755,
+    "liquidity": "EQH at 1.3021 (2 touches) and 1.30921 (3 touches) above; recent bearish sweeps at 1.30066",
+    "market_structure": "Bullish BOS at 1.30113, fresh HH at 1.30135, price retracing into tested demand OB 1.29816-1.29885",
+    "momentum": "Bearish displacement 15 and 12 bars ago offset by bullish displacement 16 bars ago; pullback into demand",
+    "reason": "GBPUSD trends up on both H1 and H4, with price retracing into the tested demand order block at 1.29816-1.29885 after a bullish BOS at 1.30113 and a fresh HH at 1.30135. Buying the ask enters at institutional demand in the direction of the trend, targeting the EQH and previous day high at 1.3021. Desk history shows BUYs losing in transition regimes, but that was buying into downtrends; here both timeframes align bullish and price is at structural support. A break below 1.29755 invalidates the setup by breaking the demand block and recent swing low.",
     "reversal_probability": 40,
-    "risk_reward": 2.0,
-    "stop_loss": 1.08507,
-    "take_profit": 1.08978,
-    "trend": "Aligned bullish trend on both execution and higher timeframes; last H1 structure break was bullish BOS, not bearish."
+    "risk_reward": 2.47,
+    "stop_loss": 1.29755,
+    "take_profit": 1.3021,
+    "trend": "H1 UP (HH+HL), H4 UP (HH+HL)"
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1796697020,
-    "bytes": 29686,
+    "as_of": 1796697076,
+    "bytes": 30080,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1796695200,
     "last_bar_open": 1796691600,
-    "sha256": "23519dd1ae60feec192478c2c3e759d505d120e372262ee5ed6cce04f55369f4",
+    "sha256": "e269ef0a0db38d36c23758f3f2864ff9318a74843292c6def8de0c89e092b7cd",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3170,30 +3152,35 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 52090.3,
+     "latency_ms": 89807.4,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "ok": true,
-     "provider_id": "gen-1796697024-FOAERcV0ISCvpNwgRLIO",
-     "request_id": "92910826986741e19b178e8b8669adf8",
+     "provider_id": "gen-1796697079-wWzeraifqlokHt3WV74v",
+     "request_id": "02b49048faa249c1a8b82ee406064f4d",
      "role": "vision",
      "status": "OK",
-     "tokens": 24362,
+     "tokens": 27063,
      "tried": []
     },
     {
      "attempts": 1,
      "cached": false,
-     "cost": null,
-     "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
-     "latency_ms": 197.4,
-     "model": "scaledown/toolcall:free",
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 598360.3,
+     "model": "recursive/flint-v1.1:free",
      "ok": false,
-     "provider_id": null,
-     "request_id": "a35986cf5e0d4bcaa989788a65b2a0dc",
+     "provider_id": "gen-1796697205-SPOObbDe13ZwzQsntEmb",
+     "request_id": "b4fee7a594d84160a2dac91cbf037003",
      "role": "judge",
-     "status": "HTTP_400",
-     "tokens": null,
-     "tried": []
+     "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+     "tokens": 34898,
+     "tried": [
+      {
+       "model": "particle-ai/particle-1:free",
+       "status": "RATE_LIMITED"
+      }
+     ]
     }
    ],
    "trader1_input": "image",
@@ -3204,6 +3191,95 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "678d1d34fd1f62049db68ae0",
+    "symbol": "GBPUSD",
+    "t": 1796697076,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 55,
+     "direction": "BUY",
+     "entry": 1.29886,
+     "invalidation": 1.29755,
+     "liquidity": "EQH at 1.3021 (2 touches) and 1.30921 (3 touches) above; recent bearish sweeps at 1.30066",
+     "market_structure": "Bullish BOS at 1.30113, fresh HH at 1.30135, price retracing into tested demand OB 1.29816-1.29885",
+     "momentum": "Bearish displacement 15 and 12 bars ago offset by bullish displacement 16 bars ago; pullback into demand",
+     "reason": "GBPUSD trends up on both H1 and H4, with price retracing into the tested demand order block at 1.29816-1.29885 after a bullish BOS at 1.30113 and a fresh HH at 1.30135. Buying the ask enters at institutional demand in the direction of the trend, targeting the EQH and previous day high at 1.3021. Desk history shows BUYs losing in transition regimes, but that was buying into downtrends; here both timeframes align bullish and price is at structural support. A break below 1.29755 invalidates the setup by breaking the demand block and recent swing low.",
+     "reversal_probability": 40,
+     "risk_reward": 2.47,
+     "stop_loss": 1.29755,
+     "take_profit": 1.3021,
+     "trend": "H1 UP (HH+HL), H4 UP (HH+HL)"
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1796697076,
+     "bytes": 30080,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1796695200,
+     "last_bar_open": 1796691600,
+     "sha256": "e269ef0a0db38d36c23758f3f2864ff9318a74843292c6def8de0c89e092b7cd",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 89807.4,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1796697079-wWzeraifqlokHt3WV74v",
+      "request_id": "02b49048faa249c1a8b82ee406064f4d",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 27063,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 598360.3,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": "gen-1796697205-SPOObbDe13ZwzQsntEmb",
+      "request_id": "b4fee7a594d84160a2dac91cbf037003",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 34898,
+      "tried": [
+       {
+        "model": "particle-ai/particle-1:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "08e715f37d7ca53b38978551",
     "symbol": "EURUSD",
@@ -4017,30 +4093,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "e782a7876f659217367f2266",
-    "symbol": "GBPUSD",
-    "t": 1796689822,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: quiet_hours (19:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: quiet_hours (19:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4741,7 +4793,7 @@
     "NOT_ASKED": 6021,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 58,
-    "TRADER2_UNAVAILABLE": 643
+    "TRADER2_UNAVAILABLE": 644
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4752,7 +4804,7 @@
    },
    "agreement_rate": 0.171,
    "decisions_with_both_traders": 2835,
-   "unavailable": 7609
+   "unavailable": 7610
   },
   "recent_trades": [
    {
@@ -5479,8 +5531,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1796696115,
+  "last_cycle": 1796697017,
   "last_cycle_error": null,
-  "cycles": 12
+  "cycles": 13
  }
 }
