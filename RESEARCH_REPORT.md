@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-08 16:00 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-09 01:53 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-08, UTC)
+## Today (2026-12-09, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-08 05:05 UTC, OK
-- Last successful idea step: 2026-12-08 05:05 UTC
+- Last cycle: 2026-12-09 01:53 UTC, OK
+- Last successful idea step: 2026-12-09 01:53 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 82 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 10, REJECTED_BY_CRITIC 52
+- All time: 85 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 11, REJECTED_BY_CRITIC 54
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: EIA‑Driven Backwardation Squeeze in Energy Futures (energy-futures-eia, intraday). Claimed net Sharpe 1.8 is below the bar of 3.0 for energy-futures-eia, so the claim is implausible. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: High‑Frequency Spread Breakout in Emerging‑Market FX (em-fx-daily, intraday). Claimed net Sharpe 1.6 is below the bar of 3.0 for em-fx-daily, and the asserted mechanism has no supporting evidence. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: Treasury Yield‑Driven Energy Futures Short (us-treasury-daily, intraday). Claimed net Sharpe 2.0 is below the bar of 3.0 for us-treasury-daily, so the claim is implausible. (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **QUEUED_FOR_BUILD**: Commodity hedging-pressure premium across twenty futures as one monthly book (new:commodity-futures-cot, position). at its claimed strength it expects t 3.012 against 3.0 (passes 50% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **REJECTED_BY_CRITIC**: Post-EIA inventory-surprise drift across five energy futures as one book (energy-futures-eia, swing). Universe 'energy-futures-eia' has 0 tests in the last five years, below the required bar of 3, so the hypothesis cannot be tested cleanly. (critic: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) Class: SCIENTIFICALLY_INVALID.
+- **REJECTED_BY_CRITIC**: Volatility-managed long-only country equity indices as one book (equity-index-daily, position). Universe 'equity-index-daily' has 0 tests in the last five years, below the required bar of 3, so the hypothesis cannot be tested cleanly. (critic: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) Class: SCIENTIFICALLY_INVALID.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -60,6 +60,7 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - US high-yield credit spread diffusion into an eight-currency EM FX book (em-fx-daily; queued 2026-12-02; claimed net Sharpe 1.0 over 36 fresh years): ICE BofA CDS spread data; no prior test of this diffusion into an eight-currency EM FX book.
 - Volatility-managed country equity ETFs (multi-asset-etf; queued 2026-12-03; claimed net Sharpe 1.0 over 9 fresh years): none: a new idea
 - Baltic Dry freight shocks and Asian export index CFDs (equity-index-daily; queued 2026-12-06; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
+- Commodity hedging-pressure premium across twenty futures as one monthly book (new:commodity-futures-cot; queued 2026-12-09; claimed net Sharpe 0.55 over 30 fresh years): De Roon, Nijman & Veld (2014, Journal of Financial Economics) and Basu & Miffre (2013, Journal of Banking & Finance): sorting commodity futures by hedging pressure / commercial net shortness earns a significant long-short premium, roughly 0.6-0.9 gross annual Sharpe in-sample across ~20 contracts.
 
 ## Validation status
 
