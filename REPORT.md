@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-09 02:00 UTC**, run 1488, version `radar-1.0.0`. State from: cache. Quotes this hour: 2387.
+Updated **2026-12-09 03:00 UTC**, run 1489, version `radar-1.0.0`. State from: cache. Quotes this hour: 2387.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,11 +17,11 @@ Updated **2026-12-09 02:00 UTC**, run 1488, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 62.25
+- days: 62.29
 - run_coverage: 0.9953
 - closed_positions: 409
 - open_positions: 0
-- utilisation: 0.263
+- utilisation: 0.2628
 - rf_apr_pct_declared: 3.875
 - book_pnl_pct: -4.3807
 - book_excess_pct: -4.5539
