@@ -2,9 +2,13 @@
 
 **PAPER TRADING · NOT REAL MONEY · NOT A BACKTEST.** TRND-1 traded by the system itself, forward from 2026-11-09, with simulated fills on each index's real daily close. Backtest and validated out-of-sample results are listed at the end and are never added to these figures.
 
-**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,808.35، يعني من البداية -$3,191.65. آخر يوم (2026-12-09) طلع +$254.22. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
+**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,808.35، يعني من البداية -$3,191.65. آخر يوم (2026-12-09) طلع +$254.22. بهالتشغيل صارت 1 مشكلة، مكتوبة تحت. الجلسة اللي بياناتها ناقصة ما تنطبق، وتنتظر لحد ما توصل كاملة. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
 
-Updated 2026-12-10 15:22 UTC · sessions run: 45 · recorded: 45 · last: 2026-12-09 · desk-ledger-1.1.0
+Updated 2026-12-10 23:29 UTC · sessions run: 45 · recorded: 45 · last: 2026-12-09 · desk-ledger-1.1.0
+
+**Problems this run.** A session whose data is incomplete is not applied, and nothing is filled in for it: it waits, with every session after it, for the first run that reads it complete, and is then applied in order.
+
+- GER40 2026-12-10: a price is missing, not finite or not positive ((25913.439453125, 25952.240234375, 25594.76953125, nan)): nothing from 2026-12-10 on is used
 
 ## Daily
 
