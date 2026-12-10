@@ -4,13 +4,11 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-10 00:52 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 107
+Updated 2026-12-10 05:56 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 108
 
 ## This cycle
 
-| Task | Result |
-|---|---|
-| `data:crypto_daily:2026-11` | **DONE** · {"feed": "crypto_daily", "instruments": 55, "usable_in_the_fit_rows": {"crypto-daily": 55}, "last_day": "2026-11-30", "missing_days": 95, "moves_beyond_50pct": 63, "not_served": [], "fetched_now": 97} |
+No task ran: nothing was due, or nothing could run yet (see the queue).
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -150,11 +148,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-08T14:53 | 0.7 | 0 | 0 |
 | 2026-12-08T21:55 | 0.6 | 0 | 0 |
 | 2026-12-09T01:26 | 1.1 | 0 | 0 |
 | 2026-12-09T05:40 | 0.7 | 0 | 0 |
 | 2026-12-09T17:20 | 1.0 | 0 | 0 |
 | 2026-12-10T00:52 | 38.0 | 1 | 0 |
+| 2026-12-10T05:56 | 0.7 | 0 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
