@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-09 17:20 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 106
+Updated 2026-12-10 00:52 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 107
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `data:crypto_daily:2026-11` | **DONE** · {"feed": "crypto_daily", "instruments": 55, "usable_in_the_fit_rows": {"crypto-daily": 55}, "last_day": "2026-11-30", "missing_days": 95, "moves_beyond_50pct": 63, "not_served": [], "fetched_now": 97} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 12 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 13 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -137,7 +139,7 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 
 ## Data on file
 
-- `crypto_daily`: 55 instruments, to 2026-10-31; 95 missing days in all; 62 one-day moves beyond 50% (flagged, never removed); retrieved 2026-11-12T23:38 UTC; 44 priced and funded on the last day, 10 delisted before it (their later prices make no return)
+- `crypto_daily`: 55 instruments, to 2026-11-30; 95 missing days in all; 63 one-day moves beyond 50% (flagged, never removed); retrieved 2026-12-10T00:52 UTC; 44 priced and funded on the last day, 10 delisted before it (their later prices make no return)
 - `etf_daily`: 32 instruments, to 2026-11-30; 6492 missing days in all; 8 one-day moves beyond 50% (flagged, never removed); retrieved 2026-12-01T06:05 UTC
 
 ## Alerts
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-08T07:05 | 0.7 | 0 | 0 |
 | 2026-12-08T14:53 | 0.7 | 0 | 0 |
 | 2026-12-08T21:55 | 0.6 | 0 | 0 |
 | 2026-12-09T01:26 | 1.1 | 0 | 0 |
 | 2026-12-09T05:40 | 0.7 | 0 | 0 |
 | 2026-12-09T17:20 | 1.0 | 0 | 0 |
+| 2026-12-10T00:52 | 38.0 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
