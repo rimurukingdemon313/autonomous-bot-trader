@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 99 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-09 18:31 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-10 06:17 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-09, UTC)
+## Today (2026-12-10, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-09 01:53 UTC, OK
-- Last successful idea step: 2026-12-09 01:53 UTC
+- Last cycle: 2026-12-10 06:17 UTC, OK
+- Last successful idea step: 2026-12-10 06:17 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 85 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 11, REJECTED_BY_CRITIC 54
+- All time: 88 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 11, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Commodity hedging-pressure premium across twenty futures as one monthly book (new:commodity-futures-cot, position). at its claimed strength it expects t 3.012 against 3.0 (passes 50% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **REJECTED_BY_CRITIC**: Post-EIA inventory-surprise drift across five energy futures as one book (energy-futures-eia, swing). Universe 'energy-futures-eia' has 0 tests in the last five years, below the required bar of 3, so the hypothesis cannot be tested cleanly. (critic: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) Class: SCIENTIFICALLY_INVALID.
-- **REJECTED_BY_CRITIC**: Volatility-managed long-only country equity indices as one book (equity-index-daily, position). Universe 'equity-index-daily' has 0 tests in the last five years, below the required bar of 3, so the hypothesis cannot be tested cleanly. (critic: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) Class: SCIENTIFICALLY_INVALID.
+- **REJECTED_BY_CRITIC**: Residual momentum across country equity indices as one monthly book (equity-index-daily, position). claimed_sharpe_annual of 0.6 is below 1, and a net Sharpe below about 1 cannot reach a bar near 3.0 (the equity-index-daily bar is 3.000) (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Low-volatility cross-section in commodity futures as one monthly book (new:global-commodity-futures-daily, position). The low-volatility anomaly family is already closed via LVOL-1 (low-volatility anomaly through its ETFs), which was tested and judged. (critic: recursive/flint-v1.1:free) Class: REPEATS_CLOSED_FAMILY.
+- **REJECTED_BY_CRITIC**: Fed surprise diffusion into vulnerable EM currencies as one book (em-fx-daily, position). claimed_sharpe_annual of 0.65 is below 1, and a net Sharpe below about 1 cannot reach a bar near 3.0 (the em-fx-daily bar is 3.000) (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
