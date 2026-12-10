@@ -15,7 +15,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from live import mt5_ftmo_executor as ex
-from tests.mt5_kit import PASS, FakeMT5, book
+from tests.mt5_kit import EXNESS, PASS, FakeMT5, book
 
 ROOT = Path(__file__).resolve().parents[1]
 FRI = datetime(2026, 12, 11, 15, 30, tzinfo=timezone.utc)  # Friday; the AEGIS record has booked Thursday 12-10
@@ -103,6 +103,8 @@ def test_the_window_is_15_00_to_19_30_utc_on_weekdays(tmp_path):
     ("FTMO-Demo-Live", 0, "account_info().server", True),
     ("", 0, "account_info().server", False),
     ("FTMO-Demo", None, "account_info().trade_mode", False),
+    ("Exness-MT5Real8", 0, "account_info().server", True),
+    ("Exness-MT5Trial7", 2, "account_info().trade_mode", True),
 ])
 def test_both_demo_signals_must_agree(tmp_path, server, mode, field, latched):
     mt5 = FakeMT5(server=server, mode=mode)
@@ -158,6 +160,27 @@ def test_one_account_follows_one_strategy(tmp_path):
     mt5.acc.equity = 96_000.0  # a mismatched strategy name never switches the kill switches off
     assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL (daily)")
     assert mt5.positions == []
+
+
+def test_an_exness_trial_server_is_demo_and_its_m_symbols_are_traded(tmp_path):
+    mt5 = FakeMT5(server="Exness-MT5Trial7", symbols=EXNESS)
+    r = go(mt5, tmp_path)
+    assert {s["symbol"] for s in mt5.sent} == {"USOILm"} and mt5.net("USOILm") == -3.38
+    assert any("IWM +0.0208 not traded" in n for n in r["notes"]) and any("TLT +0.1153" in n for n in r["notes"])
+
+
+def test_a_symbol_the_account_may_not_trade_is_passed_over_for_the_next_name(tmp_path):
+    mt5 = FakeMT5(symbols={"XAUUSD": (2600.0, 0.01, 1.0), "XAUUSDm": (2600.0, 0.001, 0.1)})
+    mt5.syms["XAUUSD"].trade_mode = mt5.SYMBOL_TRADE_MODE_DISABLED
+    go(mt5, tmp_path, B=book(weights={"GLD": 0.26}))  # $26,000 at $260,000 a lot: 0.10
+    assert [s["symbol"] for s in mt5.sent] == ["XAUUSDm"] and mt5.net("XAUUSDm") == 0.10
+
+
+def test_the_terminal_path_goes_to_initialize(tmp_path):
+    mt5 = FakeMT5()
+    ex.run(mt5, "AEGIS_SAFE", FRI, tmp_path, dry_run=True, fetch=lambda u: json.dumps(book()).encode(),
+           sleep=lambda s: None, out=lambda s: None, terminal=r"C:\MT5 EXNESS\terminal64.exe")
+    assert mt5.path == r"C:\MT5 EXNESS\terminal64.exe"
 
 
 # ---------- never act on a guess ----------

@@ -8,7 +8,8 @@ changes listed in live/README.md. Who decides what:
       -> MetaTrader 5 DEMO        the account it trades
 
 DEMO ONLY. Two independent signals must agree before anything can reach the broker, and missing evidence fails:
-ours, the trade server the terminal is logged in to names a demo server and nothing live; the broker's, its own
+ours, the trade server the terminal is logged in to names a demo server (FTMO's "...Demo...", Exness's
+"...Trial...") and nothing live; the broker's, its own
 account record says ACCOUNT_TRADE_MODE_DEMO. Checked when the run starts, after connecting, before orders are built
 and again before every order is sent. A contradiction latches a halt that only a person can clear.
 
@@ -42,7 +43,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.0.0"
+VERSION = "ftmo-mt5-executor-1.1.0"  # 1.1.0: Exness demo servers and symbol names
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -55,7 +56,8 @@ MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the sp
 WINDOW_UTC = (time(15, 0), time(19, 30))  # inside the US cash session in winter (14:30-21:00) and summer (13:30-20:00)
 MAX_TICK_LAG_S = 300  # a symbol whose last tick is this much older than the freshest one is treated as closed
 SETTLE_S = 600  # an order with no known outcome is left this long before the broker's positions are trusted
-LIVE_MARKERS = ("live", "real")
+DEMO_MARKERS = ("demo", "trial")  # FTMO-Demo..., Exness-MT5Trial...
+LIVE_MARKERS = ("live", "real")  # ...and never Exness-MT5Real... or anything live
 EPS = 1e-6  # dollars: a limit is reached AT its level, whatever the floating-point rounding of the level
 AMBIGUOUS_RETCODES = (10008, 10011, 10012, 10031)  # placed-not-filled, processing error, timeout, no connection
 DONE_RETCODES = (10009, 10010)  # done, done partially
@@ -70,17 +72,18 @@ STRATEGIES = {
 }
 DEFAULT_STRATEGY = "AEGIS_SAFE"
 
-# The record's market -> FTMO MT5 symbols to look for, in order. The record keeps bitcoin in its IBIT column.
-# TLT has no stand-in: a 10-year note future is not a 20-year bond fund, so a missing TLT is skipped and reported.
+# The record's market -> MT5 symbols to look for, in order: FTMO's names, then Exness Standard's ("m" suffix). The
+# first one the account has and may trade is used. The record keeps bitcoin in its IBIT column. TLT has no stand-in:
+# a 10-year note future is not a 20-year bond fund, so a missing TLT (or US2000) is skipped and reported.
 FTMO_SYMBOL_MAP = {
-    "QQQ": ("US100.cash", "NAS100", "USTEC"),
-    "SPY": ("US500.cash", "US500", "SPX500"),
-    "IWM": ("US2000.cash", "US2000"),
-    "GLD": ("XAUUSD", "GOLD"),
-    "SLV": ("XAGUSD", "SILVER"),
-    "USO": ("USOIL.cash", "USOIL", "WTI"),
+    "QQQ": ("US100.cash", "NAS100", "USTEC", "USTECm", "NAS100m"),
+    "SPY": ("US500.cash", "US500", "SPX500", "US500m"),
+    "IWM": ("US2000.cash", "US2000", "US2000m"),
+    "GLD": ("XAUUSD", "GOLD", "XAUUSDm"),
+    "SLV": ("XAGUSD", "SILVER", "XAGUSDm"),
+    "USO": ("USOIL.cash", "USOIL", "WTI", "USOILm"),
     "TLT": ("TLT",),
-    "IBIT": ("BTCUSD", "BTCUSD.cash"),
+    "IBIT": ("BTCUSD", "BTCUSD.cash", "BTCUSDm"),
 }
 # The widest spread accepted for an order that adds exposure, in basis points of the mid price. A limit, not a
 # model: closing orders are never held back by it.
@@ -212,10 +215,10 @@ def check_demo(mt5) -> object:
                          "fails, so nothing is sent")
     server, mode = getattr(acc, "server", None), getattr(acc, "trade_mode", None)
     name = server.lower() if isinstance(server, str) else ""
-    if "demo" not in name or any(m in name for m in LIVE_MARKERS):
+    if not any(m in name for m in DEMO_MARKERS) or any(m in name for m in LIVE_MARKERS):
         raise SafetyStop(f"our signal fails: account_info().server = {server!r} does not name a demo server (it must "
-                         f"contain 'demo' and none of {LIVE_MARKERS}); account_info().trade_mode = {mode!r}",
-                         latch=bool(name))
+                         f"contain one of {DEMO_MARKERS} and none of {LIVE_MARKERS}); account_info().trade_mode = "
+                         f"{mode!r}", latch=bool(name))
     if mode is None or isinstance(mode, bool) or mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
         raise SafetyStop(f"the broker's signal fails: account_info().trade_mode = {mode!r}, not "
                          f"ACCOUNT_TRADE_MODE_DEMO ({mt5.ACCOUNT_TRADE_MODE_DEMO}); account_info().server = "
@@ -267,10 +270,13 @@ def shield_scale(equity: float, initial: float) -> float:
 
 
 def resolve_symbols(mt5, assets) -> tuple[dict, list]:
+    """Each market's first symbol that the account has and does not disable for trading."""
     found, missing = {}, []
+    off = getattr(mt5, "SYMBOL_TRADE_MODE_DISABLED", 0)
     for a in assets:
         for sym in FTMO_SYMBOL_MAP.get(a, ()):
-            if mt5.symbol_info(sym) is not None:
+            info = mt5.symbol_info(sym)
+            if info is not None and getattr(info, "trade_mode", off) != off:
                 mt5.symbol_select(sym, True)
                 found[a] = sym
                 break
@@ -692,15 +698,17 @@ class Run:
 
 
 def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
-        out=print) -> dict:
-    """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either."""
+        out=print, terminal: str | None = None) -> dict:
+    """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
+    Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open."""
     if strategy not in STRATEGIES:
         raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES)} (never replaced by a default)")
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
     files = Files(root, dry_run)
-    if not mt5.initialize():
-        raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal open and logged in?")
+    if not (mt5.initialize(terminal) if terminal else mt5.initialize()):
+        raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal installed and logged in, "
+                         "with its password saved?")
     try:
         r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out)
         try:
@@ -717,13 +725,14 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="FTMO MT5 DEMO executor for one paper record")
     ap.add_argument("--strategy", default=os.environ.get("BOT_STRATEGY", DEFAULT_STRATEGY), help=str(sorted(STRATEGIES)))
     ap.add_argument("--dry-run", action="store_true", help="read everything and print the plan; send nothing")
+    ap.add_argument("--terminal", default=None, help="path to terminal64.exe, when more than one MT5 is installed")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
         return 2
     here, now = Path(__file__).resolve().parent, datetime.now(timezone.utc)
     try:
-        r = run(_mt5, a.strategy, now, here, a.dry_run)
+        r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=a.terminal)
         msg, code = r["status"], 0
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1

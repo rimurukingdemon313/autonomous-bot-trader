@@ -20,6 +20,9 @@ SYMBOLS = {
     "BTCUSD": (90000.0, 0.01, 0.01),       # $90,000 a lot
     "US10Y.cash": (110.0, 0.01, 10.0),     # a 10-year note: present so a test can show TLT never maps to it
 }
+# An Exness Standard account: the same markets with an "m" suffix, and no US2000 or TLT.
+EXNESS = {"USTECm": (20000.0, 0.01, 0.01), "US500m": (6000.0, 0.01, 0.01), "XAUUSDm": (2600.0, 0.001, 0.1),
+          "XAGUSDm": (30.0, 0.001, 5.0), "USOILm": (60.0, 0.001, 0.1), "BTCUSDm": (90000.0, 0.01, 0.01)}
 LABEL = "PAPER RECORD · MEASURED · NEVER TRADED · NOT REAL MONEY"
 WEIGHTS = {"IWM": 0.0208, "TLT": 0.1153, "USO": -0.203}
 
@@ -74,8 +77,8 @@ class FakeMT5:
                          if p.symbol == symbol and (magic is None or p.magic == magic)), 8)
 
     # ---- the API surface the executor uses ----
-    def initialize(self):
-        self.inited = True
+    def initialize(self, path=None):
+        self.inited, self.path = True, path
         return True
 
     def shutdown(self):

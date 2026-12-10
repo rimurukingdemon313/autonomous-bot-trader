@@ -1,6 +1,6 @@
-# FTMO MT5 demo executor
+# MT5 demo executor (FTMO or Exness demo)
 
-**بالعربي:** بوت يربط سجل ورقي واحد بحساب FTMO تجريبي (Demo) على MT5. يقرا أوزان السجل الورقي من GitHub،
+**بالعربي:** بوت يربط سجل ورقي واحد بحساب تجريبي (Demo) على MT5، سواء FTMO أو Exness. يقرا أوزان السجل الورقي من GitHub،
 وينفّذها على الحساب التجريبي مرة وحدة لكل جلسة، ويسجّل السبريد والتبييت الحقيقيين حتى نقارن ويّا السجل الورقي.
 يرفض أي حساب مو Demo. وإذا وصلت الخسارة 3.8% باليوم أو 8% كلياً، يسكّر كل الصفقات ويوقف.
 
@@ -17,7 +17,8 @@ below.
 ## What it does, every 15 minutes
 
 1. **Demo, from two signals.** The trade server the terminal is logged in to must name a demo server (contain
-   `demo`, and neither `live` nor `real`), and the broker's own account record must say `ACCOUNT_TRADE_MODE_DEMO`.
+   `demo` or `trial`, as FTMO's `FTMO-Demo...` and Exness's `Exness-MT5Trial...` do, and neither `live` nor `real`,
+   so `Exness-MT5Real...` is refused), and the broker's own account record must say `ACCOUNT_TRADE_MODE_DEMO`.
    Checked when the run starts, after connecting, before orders are built and before every order is sent. Missing
    evidence stops the run; a contradiction also writes a halt that only a person can clear.
 2. **Kill switches**, tighter than FTMO's own 5% and 10%:
@@ -38,15 +39,32 @@ below.
 
 An unknown name is refused, never replaced by the default. One account follows one strategy.
 
+**Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
+`US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
+`US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`). A market with no such symbol (TLT everywhere; US2000 where
+absent) is skipped and named in the log; its weight is never moved onto another market.
+
 ## Install on the Windows VPS
 
-1. MT5 open, logged in to the **FTMO Free Trial (Swing)**, **Algo Trading** on.
-2. 64-bit Python 3.11 from python.org, with *Add python.exe to PATH* ticked.
-3. Put this repository on the VPS (a `git clone`, or *Download ZIP* from GitHub and unzip).
+1. The broker's own MT5 (FTMO's, or Exness's from the Exness site), logged in to the **demo** account with *Save
+   password* ticked, **Algo Trading** on.
+2. 64-bit Python 3.11 from python.org, with *Add python.exe to PATH* ticked. Only the `MetaTrader5` package is
+   needed: the bot reads the record's weights rather than recomputing them, so yfinance, pandas and numpy are not.
+3. Git for Windows, then `git clone https://github.com/rimurukingdemon313/autonomous-bot-trader` (a ZIP download
+   works too, but then the logs cannot be synced).
 4. Double-click `live\setup_ftmo_vps.bat` (or run it with a strategy name, e.g. `setup_ftmo_vps.bat HYDRA_V2_SAFE`).
-   It installs the `MetaTrader5` package, schedules the bot every 15 minutes, and runs a **dry run** that reads the
-   account and the record, prints the plan, and sends nothing.
-5. Close the Remote Desktop window; do not sign out (the terminal must stay running).
+   It installs the `MetaTrader5` package, schedules the bot every 15 minutes, schedules the hourly log sync (when
+   Git is there; GitHub may ask to sign in once, in a browser), and runs a **dry run** that reads the account and the
+   record, prints the plan, and sends nothing.
+5. Close the Remote Desktop window; do not sign out (the tasks run while the user is logged on).
+
+**Keeping MT5 open.** Each 15-minute run connects with `MetaTrader5.initialize()`, which starts the terminal if it
+was closed; the saved password logs it back in. After a VPS restart, one Remote Desktop login starts the tasks again.
+With more than one MT5 installed, run the bot with `--terminal "C:\...\terminal64.exe"` to name the right one.
+
+**Logs on GitHub.** `live/sync_logs.py` copies the files below (never a password or an account number) to the
+`vps-logs` branch, in its own worktree (`live/_vps_logs`), and pushes that branch only: main and the paper records
+are never touched. The repository is public, so the logs are public.
 
 Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live\mt5_ftmo_executor.py --dry-run`.
 
