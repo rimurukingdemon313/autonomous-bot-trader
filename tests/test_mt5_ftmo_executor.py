@@ -1,0 +1,465 @@
+"""live/mt5_ftmo_executor.py against an in-memory MT5 demo account (tests/mt5_kit.py). Every scenario fixes a weight,
+a balance, the prices and the clock, so the orders that must or must not follow are known before the run."""
+
+from __future__ import annotations
+
+import ast
+import csv
+import hashlib
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import pytest
+
+from live import mt5_ftmo_executor as ex
+from tests.mt5_kit import PASS, FakeMT5, book
+
+ROOT = Path(__file__).resolve().parents[1]
+FRI = datetime(2026, 12, 11, 15, 30, tzinfo=timezone.utc)  # Friday; the AEGIS record has booked Thursday 12-10
+MON = datetime(2026, 12, 14, 15, 30, tzinfo=timezone.utc)
+
+
+def go(mt5, root, now=FRI, B=None, strategy="AEGIS_SAFE", dry=False, printed=None):
+    B = book() if B is None else B
+    urls = []
+
+    def fetch(url):
+        urls.append(url)
+        return json.dumps(B).encode()
+
+    r = ex.run(mt5, strategy, now, root, dry_run=dry, fetch=fetch, sleep=lambda s: None,
+               out=(printed.append if printed is not None else (lambda s: None)))
+    return r
+
+
+def started(root, initial=100_000.0, strategy="AEGIS_SAFE", **extra):
+    """The state file of an account the bot already runs on."""
+    (Path(root) / ex.FILES["state"]).write_text(json.dumps({"initial_balance": initial, "strategy": strategy,
+                                                            "version": ex.VERSION, **extra}))
+
+
+def rows(root):
+    f = Path(root) / ex.FILES["log"]
+    return list(csv.DictReader(open(f, encoding="utf-8"))) if f.exists() else []
+
+
+# ---------- the normal day ----------
+
+def test_a_fresh_session_is_traded_once_with_the_records_weights(tmp_path):
+    mt5 = FakeMT5()
+    r = go(mt5, tmp_path)
+    # $100,000 x +0.0208 = $2,080 of US2000 at $2,300 a lot -> 0.90; $100,000 x -0.203 = -$20,300 of oil at $6,000 a lot
+    assert mt5.net("US2000.cash") == 0.90 and mt5.net("USOIL.cash") == -3.38
+    assert {s["symbol"] for s in mt5.sent} == {"US2000.cash", "USOIL.cash"}
+    assert all(s["magic"] == ex.MAGIC_NUMBER for s in mt5.sent)
+    assert any("TLT +0.1153 not traded" in n for n in r["notes"])  # no stand-in: US10Y.cash is on the account
+    n = len(mt5.sent)
+    assert "already executed" in go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"]
+    assert len(mt5.sent) == n
+
+
+def test_the_record_is_read_from_its_own_data_branch(tmp_path):
+    seen = []
+    mt5 = FakeMT5()
+    ex.run(mt5, "HYDRA_V2_PRO", FRI, tmp_path,
+           fetch=lambda u: seen.append(u) or json.dumps(book(rule="HYDRA-V2-PRO", version="hydra-v2-book-1.0.0")).encode(),
+           sleep=lambda s: None, out=lambda s: None)
+    assert seen == [f"{ex.REPO_RAW}/hydra-v2-book-data/book.json"]
+    assert mt5.net("USOIL.cash") == -3.38
+
+
+def test_monday_trades_the_session_the_record_booked_on_saturday(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path, now=MON, B=book(last="2026-12-11", today="2026-12-12"))
+    assert mt5.net("USOIL.cash") == -3.38
+
+
+@pytest.mark.parametrize("B", [book(last="2026-12-09", today="2026-12-10"),  # ran before Thursday ended
+                               book(waiting=["2026-12-10"]),                   # Thursday waits for bitcoin's bar
+                               book(last="2026-12-10", today="2026-12-11")])   # on Monday, Friday is not booked
+def test_a_stale_record_holds_positions(tmp_path, B):
+    mt5 = FakeMT5()
+    now = MON if B["today"] == "2026-12-11" and not B["waiting"] else FRI
+    r = go(mt5, tmp_path, now=now, B=B)
+    assert mt5.sent == [] and "not fresh" in r["status"]
+
+
+def test_the_window_is_15_00_to_19_30_utc_on_weekdays(tmp_path):
+    at = lambda h, m, d=11: datetime(2026, 12, d, h, m, tzinfo=timezone.utc)  # noqa: E731
+    assert [ex.in_window(at(14, 59)), ex.in_window(at(15, 0)), ex.in_window(at(19, 29)), ex.in_window(at(19, 30)),
+            ex.in_window(at(16, 0, 12))] == [False, True, True, False, False]
+    mt5 = FakeMT5()
+    assert "outside" in go(mt5, tmp_path, now=at(12, 0))["status"] and mt5.sent == []
+
+
+# ---------- demo only ----------
+
+@pytest.mark.parametrize("server,mode,field,latched", [
+    ("FTMO-Server2", 0, "account_info().server", True),
+    ("FTMO-Demo", 2, "account_info().trade_mode", True),
+    ("FTMO-Demo-Live", 0, "account_info().server", True),
+    ("", 0, "account_info().server", False),
+    ("FTMO-Demo", None, "account_info().trade_mode", False),
+])
+def test_both_demo_signals_must_agree(tmp_path, server, mode, field, latched):
+    mt5 = FakeMT5(server=server, mode=mode)
+    with pytest.raises(ex.SafetyStop) as e:
+        go(mt5, tmp_path)
+    assert field in str(e.value) and mt5.sent == []
+    halt = tmp_path / ex.FILES["halt"]
+    assert halt.exists() == latched
+    if latched:
+        assert json.loads(halt.read_text())["kind"] == "guard"
+        mt5.acc.server, mt5.acc.trade_mode = "FTMO-Demo", 0  # even once it looks right, a person must clear it
+        with pytest.raises(ex.SafetyStop, match="halted"):
+            go(mt5, tmp_path)
+        assert mt5.sent == []
+
+
+def test_an_account_that_turns_live_mid_run_gets_no_further_order(tmp_path):
+    mt5 = FakeMT5()
+
+    def hook(m, req):
+        res = m.fill(req)
+        m.acc.trade_mode = m.ACCOUNT_TRADE_MODE_REAL
+        return res
+
+    mt5.hook = hook
+    with pytest.raises(ex.SafetyStop, match="trade_mode"):
+        go(mt5, tmp_path)
+    assert len(mt5.sent) == 1
+
+
+def test_allow_live_account_set_true_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(ex, "ALLOW_LIVE_ACCOUNT", True)
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="DEMO account only"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+def test_an_unknown_strategy_is_refused_not_replaced(tmp_path):
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="unknown strategy"):
+        go(mt5, tmp_path, strategy="AEGIS")
+    assert mt5.sent == [] and not mt5.inited
+
+
+def test_one_account_follows_one_strategy(tmp_path):
+    started(tmp_path, strategy="HYDRA_V2_SAFE")
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="one account follows one strategy"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+    mt5.hold("USOIL.cash", -3.0)
+    mt5.acc.equity = 96_000.0  # a mismatched strategy name never switches the kill switches off
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL (daily)")
+    assert mt5.positions == []
+
+
+# ---------- never act on a guess ----------
+
+def test_unreadable_positions_send_nothing(tmp_path):
+    mt5 = FakeMT5()
+    mt5.positions_fail = True
+    with pytest.raises(ex.SafetyStop, match="positions_get"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+def test_an_unreadable_account_sends_nothing_and_latches_nothing(tmp_path):
+    mt5 = FakeMT5()
+    mt5.account_fail = True
+    with pytest.raises(ex.SafetyStop, match="absence of evidence"):
+        go(mt5, tmp_path)
+    assert mt5.sent == [] and not (tmp_path / ex.FILES["halt"]).exists()
+
+
+def test_a_corrupt_state_file_sends_nothing(tmp_path):
+    (tmp_path / ex.FILES["state"]).write_text("{")
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="kill-switch state is unknown"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+def test_an_unreadable_halt_file_counts_as_active(tmp_path):
+    started(tmp_path)
+    (tmp_path / ex.FILES["halt"]).write_text("garbage")
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="treated as active"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+def test_a_first_run_on_an_account_with_positions_is_refused(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", 1.0, magic=0)
+    with pytest.raises(ex.SafetyStop, match="fresh demo account"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+def test_unknown_contract_value_leaves_the_symbol_alone(tmp_path):
+    mt5 = FakeMT5()
+    mt5.syms["USOIL.cash"].trade_tick_value = 0.0
+    r = go(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == 0 and mt5.net("US2000.cash") == 0.90
+    assert any("contract value unknown" in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("B,match", [
+    (book(version="hydra-v2-book-1.0.0"), "not the aegis-book-"),
+    (book(label="SOMETHING ELSE"), "PAPER RECORD"),
+    (book(weights={"USO": -1.5}), "outside"),
+    (book(weights={"USO": float("nan")}), "outside"),
+    (book(rule="SOVEREIGN-AEGIS-PRO"), "no next_weights"),
+    (dict(book(), last="yesterday"), "not a date"),
+])
+def test_the_record_must_be_the_one_expected(tmp_path, B, match):
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match=match):
+        go(mt5, tmp_path, B=B)
+    assert mt5.sent == []
+
+
+def test_persistence_failure_sends_nothing(tmp_path):
+    (tmp_path / ex.FILES["state"]).mkdir()
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+
+
+# ---------- the kill switches ----------
+
+def test_the_daily_kill_fires_3_8_percent_of_the_initial_below_the_days_reference(tmp_path):
+    mt5 = FakeMT5()
+    manual = mt5.hold("BTCUSD", 0.05, magic=0)  # someone's own trade: the kill closes it too
+    started(tmp_path)
+    go(mt5, tmp_path)
+    assert mt5.positions
+    mt5.acc.equity = 96_201.0  # the reference is $100,000: the floor is $96,200
+    go(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert not (tmp_path / ex.FILES["halt"]).exists()
+    mt5.acc.equity = 96_200.0
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=30))
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+    assert any(s.get("position") == manual for s in mt5.sent)
+    halt = json.loads((tmp_path / ex.FILES["halt"]).read_text())
+    assert halt["kind"] == "daily" and halt["until_day"] == "2026-12-11"
+    kills = len([x for x in rows(tmp_path) if x["event"] == "KILL"])
+    n = len(mt5.sent)
+    mt5.acc.balance = 96_200.0  # the closes realised the loss
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=45))  # same Prague day: held, nothing sent, nothing re-logged
+    assert "halted (daily)" in r["status"] and len(mt5.sent) == n
+    assert len([x for x in rows(tmp_path) if x["event"] == "KILL"]) == kills
+    r = go(mt5, tmp_path, now=datetime(2026, 12, 11, 23, 15, tzinfo=timezone.utc))  # 00:15 in Prague: a new day
+    assert not (tmp_path / ex.FILES["halt"]).exists() and "outside" in r["status"]  # the new floor is $92,400
+
+
+def test_a_once_a_day_run_still_catches_a_drop(tmp_path):
+    # The handoff reset its day start at every run, so a bot run once a day measured each day from its own equity
+    # and its daily stop could never fire. Here the previous day's last reading carries into the new day.
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)
+    mt5.acc.equity = 95_700.0  # Monday: 4.3% below Friday, with no run in between
+    r = go(mt5, tmp_path, now=MON)
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+
+
+def test_the_total_stop_latches_until_a_person_clears_it(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)
+    mt5.acc.equity = 92_000.0  # 8% below the initial $100,000
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL (total)")
+    assert mt5.positions == []
+    mt5.acc.balance = 92_000.0  # the closes realised the loss
+    go(mt5, tmp_path, now=FRI + timedelta(minutes=30))
+    mt5.acc.equity = mt5.acc.balance = 93_000.0  # back above the floor: the stop still holds
+    n = len(mt5.sent)
+    r = go(mt5, tmp_path, now=MON, B=book(last="2026-12-11", today="2026-12-12"))
+    assert "halted (total)" in r["status"] and len(mt5.sent) == n
+    (tmp_path / ex.FILES["halt"]).unlink()  # the person's decision
+    go(mt5, tmp_path, now=MON + timedelta(minutes=15), B=book(last="2026-12-11", today="2026-12-12"))
+    assert len(mt5.sent) > n
+
+
+@pytest.mark.parametrize("utc,day", [
+    (datetime(2026, 12, 11, 22, 59), "2026-12-11"), (datetime(2026, 12, 11, 23, 0), "2026-12-12"),
+    (datetime(2026, 7, 1, 21, 59), "2026-07-01"), (datetime(2026, 7, 1, 22, 0), "2026-07-02"),
+])
+def test_the_day_rolls_at_prague_midnight(utc, day):
+    assert ex.prague_day(utc.replace(tzinfo=timezone.utc)) == day
+
+
+def test_prague_summer_time_follows_the_eu_rule():
+    at = lambda *a: datetime(*a, tzinfo=timezone.utc)  # noqa: E731
+    assert [ex.prague_offset(at(2026, 3, 29, 0, 59)), ex.prague_offset(at(2026, 3, 29, 1, 0)),
+            ex.prague_offset(at(2026, 10, 25, 0, 59)), ex.prague_offset(at(2026, 10, 25, 1, 0))] == \
+        [timedelta(hours=1), timedelta(hours=2), timedelta(hours=2), timedelta(hours=1)]
+
+
+def test_the_shield_only_scales_down(tmp_path):
+    assert [ex.shield_scale(e, 100_000) for e in (120_000, 95_001, 95_000, 92_501, 92_500)] == [1.0, 1.0, 0.5, 0.5,
+                                                                                                 0.25]
+    started(tmp_path, day={"id": "2026-12-11", "reference": 95_000.0})
+    mt5 = FakeMT5()
+    mt5.acc.equity = 94_900.0  # -5.1% from the start: half size; the day's floor ($91,200) is not reached
+    r = go(mt5, tmp_path)
+    assert r["status"].startswith("rebalanced")
+    assert mt5.net("USOIL.cash") == -1.6  # $94,900 x -0.203 x 0.5 = -$9,632.35 at $6,000 a lot -> 1.60
+
+
+# ---------- orders ----------
+
+def test_a_reduction_closes_part_of_the_position_by_ticket(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    t = mt5.hold("USOIL.cash", 5.0)
+    go(mt5, tmp_path, B=book(weights={"USO": 0.18}))  # $18,000 at $6,000 a lot: 3 lots
+    assert mt5.sent == [dict(mt5.sent[0], position=t, volume=2.0, type=mt5.ORDER_TYPE_SELL)]
+    assert [(p.ticket, p.volume, p.type) for p in mt5.positions] == [(t, 3.0, 0)]
+
+
+def test_a_flip_closes_first_then_opens(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    t = mt5.hold("USOIL.cash", 2.0)
+    go(mt5, tmp_path, B=book(weights={"USO": -0.18}))
+    assert [(s.get("position"), s["volume"], s["type"]) for s in mt5.sent] == [(t, 2.0, 1), (None, 3.0, 1)]
+    assert mt5.net("USOIL.cash") == -3.0
+
+
+def test_a_market_without_a_weight_is_closed_and_other_trades_are_left_alone(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mine = mt5.hold("BTCUSD", 0.10)
+    theirs = mt5.hold("BTCUSD", 0.20, magic=0)
+    go(mt5, tmp_path)
+    assert any(s.get("position") == mine for s in mt5.sent)
+    assert not any(s.get("position") == theirs for s in mt5.sent)
+    assert mt5.net("BTCUSD") == 0 and mt5.net("BTCUSD", magic=0) == 0.20
+
+
+def test_an_order_with_no_known_outcome_is_never_resent(tmp_path):
+    mt5 = FakeMT5()
+
+    def hook(m, req):  # the first order fills at the broker, but its answer is lost
+        if len(m.sent) == 1:
+            m.fill(req)
+            return None
+        return PASS
+
+    mt5.hook = hook
+    with pytest.raises(ex.AmbiguousExecution):
+        go(mt5, tmp_path)
+    assert len(mt5.sent) == 1 and mt5.net("US2000.cash") == 0.90
+    assert "settle" in go(mt5, tmp_path, now=FRI + timedelta(minutes=5))["status"] and len(mt5.sent) == 1
+    go(mt5, tmp_path, now=FRI + timedelta(minutes=11))
+    assert mt5.net("US2000.cash") == 0.90  # the broker's position decided: no second buy
+    assert mt5.net("USOIL.cash") == -3.38
+    journal = [json.loads(x) for x in (tmp_path / ex.FILES["journal"]).read_text().splitlines()]
+    assert [j["kind"] for j in journal if j["kind"] in ("ambiguous", "reconciled")] == ["ambiguous", "reconciled"]
+
+
+def test_the_intent_is_saved_before_the_order_is_sent(tmp_path):
+    mt5 = FakeMT5()
+    seen = []
+
+    def hook(m, req):
+        state = json.loads((tmp_path / ex.FILES["state"]).read_text())
+        seen.append([i["id"] for i in state["unresolved"]])
+        return PASS
+
+    mt5.hook = hook
+    go(mt5, tmp_path)
+    assert [len(s) for s in seen] == [1, 1] and seen[0][0].startswith("F1:20261210:")
+
+
+def test_a_definite_rejection_is_not_retried_in_the_session(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lambda m, req: NS(retcode=10019, price=0.0, volume=0.0) if req["symbol"] == "USOIL.cash" else PASS
+    go(mt5, tmp_path)
+    n = len(mt5.sent)
+    assert "already executed" in go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"]
+    assert len(mt5.sent) == n and mt5.net("USOIL.cash") == 0
+
+
+def test_a_closed_market_is_tried_again_later_in_the_window(tmp_path):
+    mt5 = FakeMT5()
+    mt5.ticks["USOIL.cash"].time = mt5.t - 1000  # no tick for 16 minutes while the rest of the board ticks
+    r = go(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == 0 and mt5.net("US2000.cash") == 0.90 and not r["complete"]
+    mt5.ticks["USOIL.cash"].time = mt5.t
+    go(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert mt5.net("USOIL.cash") == -3.38 and mt5.net("US2000.cash") == 0.90
+
+
+def test_a_wide_spread_blocks_new_exposure_but_not_closing(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.add("USOIL.cash", 60.0, 0.01, 1.0, spread_bps=100.0)
+    mine = mt5.hold("BTCUSD", 0.10)
+    r = go(mt5, tmp_path)
+    assert any(s.get("position") == mine for s in mt5.sent) and mt5.net("USOIL.cash") == 0
+    assert any("spread" in n for n in r["notes"])
+
+
+def test_lots_round_toward_less_exposure():
+    info = NS(volume_min=0.01, volume_step=0.01, volume_max=1000.0)
+    assert [ex.lots_for(2080, 2300, info), ex.lots_for(-20300, 6000, info), ex.lots_for(10, 2300, info)] == \
+        [0.90, -3.38, 0.0]
+    p = NS(ticket=1, type=0, volume=2.0)
+    legs = ex.plan_symbol("USO", "USOIL.cash", [p], 0.766, info, FakeMT5())
+    assert [(leg.volume, leg.position) for leg in legs] == [(1.24, 1)]  # 0.76 stays: never above the target
+
+
+def test_a_dry_run_sends_and_writes_nothing(tmp_path):
+    mt5 = FakeMT5()
+    printed = []
+    r = go(mt5, tmp_path, now=datetime(2026, 12, 12, 9, 0, tzinfo=timezone.utc), dry=True, printed=printed)
+    assert mt5.sent == [] and list(tmp_path.iterdir()) == []
+    assert {(leg["symbol"], leg["side"], leg["volume"]) for leg in r["legs"]} == {("US2000.cash", "buy", 0.90),
+                                                                                  ("USOIL.cash", "sell", 3.38)}
+    assert "DRY RUN" in printed[0]
+
+
+def test_the_log_carries_spread_fill_swap_and_the_paper_record(tmp_path):
+    mt5 = FakeMT5()
+    mt5.deals.append(NS(magic=ex.MAGIC_NUMBER, swap=-12.5, commission=-3.0, fee=0.0, comment="earlier"))
+    mt5.deals.append(NS(magic=0, swap=-99.0, commission=-99.0, fee=0.0, comment="someone else's"))
+    go(mt5, tmp_path)
+    (row,) = rows(tmp_path)
+    assert row["event"] == "REBALANCE" and row["record_session"] == "2026-12-10" and row["version"] == ex.VERSION
+    assert float(row["swap_total_usd"]) == -12.5 and float(row["commission_total_usd"]) == -3.0
+    assert float(row["paper_equity"]) == 200000.0
+    orders = json.loads(row["orders"])
+    assert {o["symbol"] for o in orders} == {"US2000.cash", "USOIL.cash"}
+    assert all(o["spread_bps"] == 2.0 and o["fill"] and o["result"] == "done" for o in orders)
+
+
+# ---------- the files that go to the VPS ----------
+
+def test_the_handoff_is_stored_as_received():
+    f = ROOT / "research/external/ftmo-mt5/FTMO_MT5_VPS_BOT_HANDOFF.md"
+    assert hashlib.sha256(f.read_bytes()).hexdigest() == \
+        "b531b2cdad2597cae1fd5730807ac564dbd97efde27fd1213c1083f24768f7e9"
+
+
+def test_the_setup_script_schedules_every_15_minutes_and_dry_runs_first():
+    raw = (ROOT / "live/setup_ftmo_vps.bat").read_bytes()
+    assert raw.count(b"\n") == raw.count(b"\r\n")  # Windows line endings, whatever git does
+    text = raw.decode("ascii")
+    assert "/SC MINUTE /MO 15" in text and "--dry-run" in text and "MetaTrader5" in text
+    assert "/ST 22:15" not in text  # Task Scheduler reads local time, and 22:15 UTC falls in the futures' break
+
+
+def test_the_executor_needs_nothing_but_the_standard_library_and_metatrader5():
+    tree = ast.parse((ROOT / "live/mt5_ftmo_executor.py").read_text())
+    mods = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)}
+    mods |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
+    assert mods - set(sys.stdlib_module_names) == {"MetaTrader5"}

@@ -1,0 +1,85 @@
+# FTMO MT5 demo executor
+
+**بالعربي:** بوت يربط سجل ورقي واحد بحساب FTMO تجريبي (Demo) على MT5. يقرا أوزان السجل الورقي من GitHub،
+وينفّذها على الحساب التجريبي مرة وحدة لكل جلسة، ويسجّل السبريد والتبييت الحقيقيين حتى نقارن ويّا السجل الورقي.
+يرفض أي حساب مو Demo. وإذا وصلت الخسارة 3.8% باليوم أو 8% كلياً، يسكّر كل الصفقات ويوقف.
+
+`live/mt5_ftmo_executor.py` follows **one** paper record's daily weights on an MT5 **demo** account, so that the
+real spread, swap and commission can be measured against the paper record. It decides nothing about the market: the
+paper record on GitHub is the only place a position size is decided, and this executor may only scale it down or
+refuse.
+
+Built from the owner's handoff, stored as received in
+[research/external/ftmo-mt5/](../research/external/ftmo-mt5/FTMO_MT5_VPS_BOT_HANDOFF.md). Its file names, strategy
+choice, demo lock, kill-switch levels, drawdown shield, symbol map and log are kept; what had to change is listed
+below.
+
+## What it does, every 15 minutes
+
+1. **Demo, from two signals.** The trade server the terminal is logged in to must name a demo server (contain
+   `demo`, and neither `live` nor `real`), and the broker's own account record must say `ACCOUNT_TRADE_MODE_DEMO`.
+   Checked when the run starts, after connecting, before orders are built and before every order is sent. Missing
+   evidence stops the run; a contradiction also writes a halt that only a person can clear.
+2. **Kill switches**, tighter than FTMO's own 5% and 10%:
+   - **daily**: equity at or below the day's reference less 3.8% of the initial balance closes every position on
+     the account and stops for the rest of the FTMO day (it resets at midnight, Prague time). The reference is the
+     highest of the day's first balance and equity and the previous day's last reading;
+   - **total**: equity at or below 92% of the initial balance closes everything and stops until a person deletes
+     `ftmo_halt.json`.
+3. **Rebalance**, once per paper session, between **15:00 and 19:30 UTC, Monday to Friday** (inside the US session
+   in winter and summer), once the record has booked the newest session. Target = equity x the record's weight x
+   the shield (x0.5 from 5% below the initial balance, x0.25 from 7.5%). Lots are rounded toward less exposure;
+   changes under $250 are left alone.
+
+| Strategy (`--strategy`) | Record read |
+|---|---|
+| `AEGIS_SAFE` (default), `AEGIS_PRO` | `aegis-book-data/book.json` |
+| `HYDRA_V2_SAFE`, `HYDRA_V2_PRO` | `hydra-v2-book-data/book.json` |
+
+An unknown name is refused, never replaced by the default. One account follows one strategy.
+
+## Install on the Windows VPS
+
+1. MT5 open, logged in to the **FTMO Free Trial (Swing)**, **Algo Trading** on.
+2. 64-bit Python 3.11 from python.org, with *Add python.exe to PATH* ticked.
+3. Put this repository on the VPS (a `git clone`, or *Download ZIP* from GitHub and unzip).
+4. Double-click `live\setup_ftmo_vps.bat` (or run it with a strategy name, e.g. `setup_ftmo_vps.bat HYDRA_V2_SAFE`).
+   It installs the `MetaTrader5` package, schedules the bot every 15 minutes, and runs a **dry run** that reads the
+   account and the record, prints the plan, and sends nothing.
+5. Close the Remote Desktop window; do not sign out (the terminal must stay running).
+
+Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live\mt5_ftmo_executor.py --dry-run`.
+
+## Files it writes next to itself (never committed)
+
+| File | What |
+|---|---|
+| `ftmo_demo_log.csv` | one row per rebalance or kill: balance, equity, scale, each order's bid, ask, spread, fill, slippage and latency, swap and commission paid so far, the paper record's equity and both returns since the demo started |
+| `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, append-only |
+| `ftmo_state.json` | the initial balance, the day's reference, the session last executed. Unreadable: nothing is sent. Deleting it starts the account over and resets the initial balance |
+| `ftmo_halt.json` | present = halted. A daily halt expires at the next Prague midnight; a total or demo-check halt stays until a person deletes it |
+| `ftmo_last_run.txt` | the last run's time and status, to see that it is alive |
+
+## What changed from the handoff, and why
+
+| The handoff | What would happen | This build |
+|---|---|---|
+| imports `strategies.sovereign_aegis` and `strategies.hydra_v2` | there is no `strategies` package at the repository root: the bot stops at its first line | reads the paper record's own published weights: the demo holds exactly the record's positions, and the strategy is computed in one place only |
+| daily stop measured from the equity at the first run of each UTC day | run once a day, the day starts at every run, so the daily loss is always 0% and the stop can never fire | FTMO's Prague day, a reference that carries the previous day's last reading, and a check every 15 minutes |
+| `positions_get() or []` | an unreadable position list is taken as empty, and a full second set of positions is opened | an unreadable list stops the run |
+| `order_send` results never read | a rejected or lost order is logged as done | every result is read; an unknown outcome stops the run, is never resent, and is settled from the broker's own records; each intent is saved before its order |
+| reductions sent as opposite orders without a ticket | on a hedging account (how prop-firm MT5 accounts run) that opens a second, opposite position instead of reducing, and both pay swap | a reduction closes part of the position by its ticket |
+| `schtasks /ST 22:15`, Monday to Friday | Task Scheduler reads the VPS's local time, not UTC; and in winter 22:00-23:00 UTC is the CME futures' daily break, which CFDs on indices, oil and metals are priced from | runs every 15 minutes; rebalances only 15:00-19:30 UTC |
+| the setup's "dry verification" runs the real bot | it trades at install time, whatever the hour | `--dry-run` sends nothing and writes nothing |
+| an unknown `BOT_STRATEGY` silently becomes AEGIS | a typo trades a strategy nobody chose | refused |
+| TLT falls back to `US10Y.cash` or `TNOTE` | a 10-year note future is traded as if it were a 20-year bond fund | no stand-in: a missing TLT is skipped and reported |
+| demo checked once, from `trade_mode` only | one signal, at one point | two signals at four points |
+| spread, swap paid and the gap to the paper record promised | the code logged none of them | all logged (above) |
+| `ALLOW_LIVE_ACCOUNT = True` unlocks live | an edited constant trades real money | this build refuses to run if it is ever True |
+
+## What this is not
+
+A demo measures execution: real spreads, swap, commission and fills, against the paper record. It is not a
+validation of any strategy; none has passed its forward test (judged on or after 2027-12-02). The demo enters about
+18 hours after the paper close it follows (the next US session), so its day-by-day results differ from the record's;
+compare them over weeks. Nothing here touches the paper records or their sealed tests.

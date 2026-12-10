@@ -1,0 +1,741 @@
+"""FTMO MT5 demo executor: follows one paper record's daily weights on an MT5 DEMO account, and nothing else.
+
+Built from the owner's handoff, research/external/ftmo-mt5/FTMO_MT5_VPS_BOT_HANDOFF.md (stored as received), with the
+changes listed in live/README.md. Who decides what:
+
+    the paper record on GitHub    the strategy's weights: the only place a position size is decided
+      -> this executor            FTMO limits: it may only scale down or refuse, never add
+      -> MetaTrader 5 DEMO        the account it trades
+
+DEMO ONLY. Two independent signals must agree before anything can reach the broker, and missing evidence fails:
+ours, the trade server the terminal is logged in to names a demo server and nothing live; the broker's, its own
+account record says ACCOUNT_TRADE_MODE_DEMO. Checked when the run starts, after connecting, before orders are built
+and again before every order is sent. A contradiction latches a halt that only a person can clear.
+
+Writes are never retried. Each order's intent is saved before it is sent. An order whose outcome is unknown stops the
+run; once it has had time to settle, the broker's own positions decide what happened.
+
+Run it every 15 minutes (live/setup_ftmo_vps.bat schedules that). Every run checks the kill switches. A rebalance
+happens once per paper session, inside the US session (15:00-19:30 UTC, Monday to Friday), once the record has booked
+that session.
+
+    python live/mt5_ftmo_executor.py --strategy AEGIS_SAFE --dry-run   reads everything, prints the plan, sends nothing
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import os
+import random
+import sys
+import time as _time
+import urllib.request
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+
+try:
+    import MetaTrader5 as _mt5  # Windows only; tests pass a fake broker
+except ImportError:  # pragma: no cover - the Linux CI has no terminal
+    _mt5 = None
+
+VERSION = "ftmo-mt5-executor-1.0.0"
+
+# The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
+# reviewed build and the owner's explicit approval, never an edited constant.
+ALLOW_LIVE_ACCOUNT = False
+MAGIC_NUMBER = 20261210
+DAILY_KILL_PCT = -0.038  # of the initial balance, below the day's reference (FTMO's own limit: -5%)
+TOTAL_KILL_PCT = -0.080  # of the initial balance (FTMO's own limit: -10%)
+SHIELD = ((-0.075, 0.25), (-0.050, 0.50))  # the handoff's drawdown shield, from the initial balance: it only scales down
+MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
+WINDOW_UTC = (time(15, 0), time(19, 30))  # inside the US cash session in winter (14:30-21:00) and summer (13:30-20:00)
+MAX_TICK_LAG_S = 300  # a symbol whose last tick is this much older than the freshest one is treated as closed
+SETTLE_S = 600  # an order with no known outcome is left this long before the broker's positions are trusted
+LIVE_MARKERS = ("live", "real")
+EPS = 1e-6  # dollars: a limit is reached AT its level, whatever the floating-point rounding of the level
+AMBIGUOUS_RETCODES = (10008, 10011, 10012, 10031)  # placed-not-filled, processing error, timeout, no connection
+DONE_RETCODES = (10009, 10010)  # done, done partially
+REPO_RAW = "https://raw.githubusercontent.com/rimurukingdemon313/autonomous-bot-trader"
+
+# name -> (data branch, record version prefix, the record's name for it)
+STRATEGIES = {
+    "AEGIS_SAFE": ("aegis-book-data", "aegis-book-", "SOVEREIGN-AEGIS-SAFE"),
+    "AEGIS_PRO": ("aegis-book-data", "aegis-book-", "SOVEREIGN-AEGIS-PRO"),
+    "HYDRA_V2_SAFE": ("hydra-v2-book-data", "hydra-v2-book-", "HYDRA-V2-SAFE"),
+    "HYDRA_V2_PRO": ("hydra-v2-book-data", "hydra-v2-book-", "HYDRA-V2-PRO"),
+}
+DEFAULT_STRATEGY = "AEGIS_SAFE"
+
+# The record's market -> FTMO MT5 symbols to look for, in order. The record keeps bitcoin in its IBIT column.
+# TLT has no stand-in: a 10-year note future is not a 20-year bond fund, so a missing TLT is skipped and reported.
+FTMO_SYMBOL_MAP = {
+    "QQQ": ("US100.cash", "NAS100", "USTEC"),
+    "SPY": ("US500.cash", "US500", "SPX500"),
+    "IWM": ("US2000.cash", "US2000"),
+    "GLD": ("XAUUSD", "GOLD"),
+    "SLV": ("XAGUSD", "SILVER"),
+    "USO": ("USOIL.cash", "USOIL", "WTI"),
+    "TLT": ("TLT",),
+    "IBIT": ("BTCUSD", "BTCUSD.cash"),
+}
+# The widest spread accepted for an order that adds exposure, in basis points of the mid price. A limit, not a
+# model: closing orders are never held back by it.
+MAX_SPREAD_BPS = {"QQQ": 15.0, "SPY": 15.0, "IWM": 20.0, "GLD": 15.0, "SLV": 40.0, "USO": 25.0, "TLT": 25.0,
+                  "IBIT": 40.0}
+FILES = {"state": "ftmo_state.json", "halt": "ftmo_halt.json", "journal": "ftmo_journal.jsonl",
+         "log": "ftmo_demo_log.csv", "last_run": "ftmo_last_run.txt"}
+LOG_COLUMNS = ["utc_time", "version", "strategy", "event", "record_session", "record_version", "balance", "equity",
+               "initial_balance", "day_reference", "scale", "swap_total_usd", "commission_total_usd", "paper_equity",
+               "paper_return_since_demo_start", "demo_return_since_start", "orders_sent", "orders_done", "notes",
+               "weights", "orders"]
+
+
+class SafetyStop(RuntimeError):
+    """No order may be sent. The message says why and names the fields that were read."""
+
+    def __init__(self, message: str, latch: bool = False):
+        super().__init__(message)
+        self.latch = latch  # True: the evidence contradicts demo, so a halt is written that only a person clears
+
+
+class AmbiguousExecution(RuntimeError):
+    """An order's outcome is unknown. It is never sent again; the broker's positions decide what happened."""
+
+
+@dataclass
+class Leg:
+    asset: str
+    symbol: str
+    side: str  # "buy" | "sell"
+    volume: float
+    position: int | None  # the ticket being closed or reduced; None opens a new position
+    adds: bool  # True only for a leg that adds exposure
+
+
+# ---------- time ----------
+
+def _last_sunday(year: int, month: int) -> date:
+    d = date(year, month, 31)  # March and October both have 31 days
+    return d - timedelta(days=(d.weekday() + 1) % 7)
+
+
+def prague_offset(now: datetime) -> timedelta:
+    """CET or CEST by the EU rule: summer time runs from 01:00 UTC on the last Sunday of March to 01:00 UTC on the
+    last Sunday of October. Written out so the VPS needs no time-zone database."""
+    start = datetime.combine(_last_sunday(now.year, 3), time(1), tzinfo=timezone.utc)
+    end = datetime.combine(_last_sunday(now.year, 10), time(1), tzinfo=timezone.utc)
+    return timedelta(hours=2 if start <= now < end else 1)
+
+
+def prague_day(now: datetime) -> str:
+    """FTMO's trading day: the calendar date in Prague. Its daily loss limit resets at Prague midnight."""
+    return (now + prague_offset(now)).date().isoformat()
+
+
+def in_window(now: datetime) -> bool:
+    return now.weekday() < 5 and WINDOW_UTC[0] <= now.time() < WINDOW_UTC[1]
+
+
+def previous_weekday(d: date) -> date:
+    d -= timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+# ---------- the paper record ----------
+
+def fetch_record(branch: str, fetch=None, sleep=_time.sleep, tries: int = 3) -> dict:
+    """The record's book.json from its data branch. A read: retried a bounded number of times with backoff."""
+    url = f"{REPO_RAW}/{branch}/book.json"
+    get = fetch or (lambda u: urllib.request.urlopen(urllib.request.Request(  # noqa: S310 - a fixed https URL
+        u, headers={"User-Agent": f"ftmo-demo-executor/{VERSION}"}), timeout=20).read())
+    last = None
+    for k in range(tries):
+        try:
+            return json.loads(get(url))
+        except Exception as exc:  # noqa: BLE001 - any failure to read is retried, then reported
+            last = exc
+            if k + 1 < tries:
+                sleep(2 ** k + random.uniform(0.0, 1.0))
+    raise SafetyStop(f"the paper record could not be read from {url} after {tries} tries: {last}")
+
+
+def read_record(book: dict, strategy: str, now: datetime) -> dict:
+    """The weights the record holds for its next session, and whether that session is the newest one possible.
+    Anything malformed stops: a record is never repaired."""
+    _, prefix, rule = STRATEGIES[strategy]
+    looked = "book.json: version, label, last, today, waiting, rules[...].next_weights"
+    if not isinstance(book, dict) or not str(book.get("version", "")).startswith(prefix):
+        raise SafetyStop(f"not the {prefix}* record ({looked}): version = {book.get('version')!r}"
+                         if isinstance(book, dict) else f"the record is not a JSON object ({looked})")
+    if "PAPER RECORD" not in str(book.get("label", "")):
+        raise SafetyStop(f"the record's label does not say PAPER RECORD ({looked})")
+    rec = (book.get("rules") or {}).get(rule)
+    if not isinstance(rec, dict) or not isinstance(rec.get("next_weights"), dict):
+        raise SafetyStop(f"the record has no next_weights for {rule} ({looked})")
+    w = rec["next_weights"]
+    for a, v in w.items():
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or abs(v) > 1.0:
+            raise SafetyStop(f"the record's weight for {a} is {v!r}: outside [-1, 1] ({looked})")
+    if sum(abs(v) for v in w.values()) > 2.0:
+        raise SafetyStop(f"the record's weights add up to {sum(abs(v) for v in w.values()):.3f} gross, above 2.0")
+    try:
+        last, today = date.fromisoformat(book["last"]), date.fromisoformat(book["today"])
+    except (KeyError, TypeError, ValueError):
+        raise SafetyStop(f"the record's last or today is not a date ({looked})") from None
+    waiting = book.get("waiting")
+    if not isinstance(waiting, list):
+        raise SafetyStop(f"the record's waiting list is missing ({looked})")
+    # Fresh: nothing waits for a bar, and the record ran after the last weekday before today ended, so every
+    # final session up to that weekday is booked (a holiday simply is not a session). No holiday calendar needed.
+    fresh = not waiting and today > previous_weekday(now.date())
+    paper = rec.get("equity")
+    return {"session": last.isoformat(), "weights": {a: float(v) for a, v in w.items()}, "fresh": fresh,
+            "today": today.isoformat(), "waiting": list(waiting), "version": book["version"],
+            "paper_equity": float(paper) if isinstance(paper, (int, float)) and math.isfinite(paper) else None}
+
+
+# ---------- the account ----------
+
+def check_demo(mt5) -> object:
+    """Both signals, read fresh each time. Returns the account record when both say demo."""
+    if ALLOW_LIVE_ACCOUNT:
+        raise SafetyStop("ALLOW_LIVE_ACCOUNT is True, but this build trades a DEMO account only: refused", latch=True)
+    acc = mt5.account_info()
+    if acc is None:
+        raise SafetyStop("the account could not be read (account_info() returned nothing): absence of evidence "
+                         "fails, so nothing is sent")
+    server, mode = getattr(acc, "server", None), getattr(acc, "trade_mode", None)
+    name = server.lower() if isinstance(server, str) else ""
+    if "demo" not in name or any(m in name for m in LIVE_MARKERS):
+        raise SafetyStop(f"our signal fails: account_info().server = {server!r} does not name a demo server (it must "
+                         f"contain 'demo' and none of {LIVE_MARKERS}); account_info().trade_mode = {mode!r}",
+                         latch=bool(name))
+    if mode is None or isinstance(mode, bool) or mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
+        raise SafetyStop(f"the broker's signal fails: account_info().trade_mode = {mode!r}, not "
+                         f"ACCOUNT_TRADE_MODE_DEMO ({mt5.ACCOUNT_TRADE_MODE_DEMO}); account_info().server = "
+                         f"{server!r}", latch=mode is not None)
+    return acc
+
+
+def read_positions(mt5) -> list:
+    """Every open position, or a stop: an unreadable book is never treated as an empty one."""
+    pos = mt5.positions_get()
+    if pos is None:
+        raise SafetyStop("the open positions could not be read (positions_get() returned nothing): no order is sent "
+                         "on a guess")
+    return list(pos)
+
+
+def sign_of(p, mt5) -> int:
+    return 1 if p.type == mt5.POSITION_TYPE_BUY else -1
+
+
+def kill_status(state: dict, acc, now: datetime) -> tuple[str, str] | None:
+    """FTMO-style limits, tighter than FTMO's: a daily floor 3.8% of the initial balance below the day's reference,
+    and a total floor 8% below the initial balance. The reference is the highest of the day's first balance and
+    equity and the previous day's last reading, rolled at Prague midnight."""
+    init = state["initial_balance"]
+    bal, eq = float(acc.balance), float(acc.equity)
+    day = prague_day(now)
+    if (state.get("day") or {}).get("id") != day:
+        prev = state.get("last_obs")
+        cands = [bal, eq] + ([prev["equity"], prev["balance"]] if prev else [])
+        state["day"] = {"id": day, "reference": max(cands)}
+    state["last_obs"] = {"t": now.isoformat(), "equity": eq, "balance": bal}
+    ref = state["day"]["reference"]
+    total_floor, daily_floor = init * (1.0 + TOTAL_KILL_PCT), ref + DAILY_KILL_PCT * init
+    if eq <= total_floor + EPS:
+        return "total", (f"equity {eq:,.2f} is at or below the total floor {total_floor:,.2f} "
+                         f"({100 * TOTAL_KILL_PCT:.1f}% of the initial {init:,.2f})")
+    if eq <= daily_floor + EPS:
+        return "daily", (f"equity {eq:,.2f} is at or below today's floor {daily_floor:,.2f} (the day's reference "
+                         f"{ref:,.2f} less {-100 * DAILY_KILL_PCT:.1f}% of the initial {init:,.2f})")
+    return None
+
+
+def shield_scale(equity: float, initial: float) -> float:
+    for level, scale in SHIELD:
+        if equity <= initial * (1.0 + level) + EPS:
+            return scale
+    return 1.0
+
+
+def resolve_symbols(mt5, assets) -> tuple[dict, list]:
+    found, missing = {}, []
+    for a in assets:
+        for sym in FTMO_SYMBOL_MAP.get(a, ()):
+            if mt5.symbol_info(sym) is not None:
+                mt5.symbol_select(sym, True)
+                found[a] = sym
+                break
+        else:
+            missing.append(a)
+    return found, missing
+
+
+def notional_per_lot(info, tick) -> float | None:
+    """One lot's value in the account currency, from the broker's tick value and size. Unknown stays unknown."""
+    tv, ts = getattr(info, "trade_tick_value", 0.0) or 0.0, getattr(info, "trade_tick_size", 0.0) or 0.0
+    if tv <= 0 or ts <= 0 or tick is None or tick.bid <= 0 or tick.ask <= 0:
+        return None
+    return 0.5 * (tick.bid + tick.ask) * tv / ts
+
+
+def _floor_step(x: float, step: float) -> float:
+    return round(math.floor(x / step + 1e-9) * step, 8)
+
+
+def _ceil_step(x: float, step: float) -> float:
+    return round(math.ceil(x / step - 1e-9) * step, 8)
+
+
+def lots_for(usd: float, per_lot: float, info) -> float:
+    """Signed lots for a signed notional, rounded toward less exposure; below the minimum is nothing."""
+    step = info.volume_step if info.volume_step > 0 else info.volume_min
+    lots = min(_floor_step(abs(usd) / per_lot, step), info.volume_max)
+    return 0.0 if lots < info.volume_min else math.copysign(lots, usd)
+
+
+def plan_symbol(asset: str, sym: str, mine: list, target: float, info, mt5) -> list[Leg]:
+    """Legs that take this symbol's positions to `target` signed lots, hedging-safe: a reduction closes part of an
+    existing position by its ticket, never by opening the other side. Opposite positions are closed first."""
+    want, side = abs(target), (1 if target > 0 else -1 if target < 0 else 0)
+    legs = []
+    for p in mine:
+        if side == 0 or sign_of(p, mt5) != side:
+            legs.append(Leg(asset, sym, "sell" if sign_of(p, mt5) > 0 else "buy", p.volume, p.ticket, False))
+    same = [p for p in mine if side != 0 and sign_of(p, mt5) == side]
+    held = sum(p.volume for p in same)
+    step = info.volume_step if info.volume_step > 0 else info.volume_min
+    if held > want + 1e-9:
+        excess = _ceil_step(held - want, step)  # rounded up: what stays open never exceeds the target
+        for p in sorted(same, key=lambda q: q.ticket, reverse=True):
+            if excess <= 1e-9:
+                break
+            v = min(p.volume, excess)
+            if p.volume - v < info.volume_min - 1e-9:
+                v = p.volume
+            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), p.ticket, False))
+            excess = round(excess - v, 8)
+    elif want > held + 1e-9:
+        need = min(_floor_step(want - held, step), info.volume_max)
+        if need >= info.volume_min:
+            legs.append(Leg(asset, sym, "buy" if side > 0 else "sell", need, None, True))
+    return legs
+
+
+def _filling(info, mt5) -> int:
+    fm = getattr(info, "filling_mode", 0) or 0
+    if fm & 1:
+        return mt5.ORDER_FILLING_FOK
+    if fm & 2:
+        return mt5.ORDER_FILLING_IOC
+    return mt5.ORDER_FILLING_RETURN
+
+
+# ---------- files ----------
+
+class Files:
+    def __init__(self, root: Path, dry: bool):
+        self.root, self.dry = Path(root), dry
+        self.p = {k: self.root / v for k, v in FILES.items()}
+
+    def load_state(self) -> dict:
+        f = self.p["state"]
+        if not f.exists():
+            return {}
+        try:
+            s = json.loads(f.read_text(encoding="utf-8"))
+            if not isinstance(s, dict):
+                raise ValueError("not an object")
+            return s
+        except Exception as exc:  # noqa: BLE001
+            raise SafetyStop(f"{f.name} cannot be read ({exc}): the kill-switch state is unknown, so nothing is sent. "
+                             "Fix or delete it on purpose (deleting resets the initial balance).") from None
+
+    def save_state(self, s: dict) -> None:
+        if self.dry:
+            return
+        try:
+            tmp = self.p["state"].with_suffix(".tmp")
+            tmp.write_text(json.dumps(s, indent=1, sort_keys=True), encoding="utf-8")
+            os.replace(tmp, self.p["state"])
+        except OSError as exc:
+            raise SafetyStop(f"{self.p['state'].name} cannot be written ({exc}): without persistence nothing is "
+                             "sent") from None
+
+    def load_halt(self) -> dict | None:
+        f = self.p["halt"]
+        if not f.exists():
+            return None
+        try:
+            h = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(h, dict) and h.get("kind") in ("daily", "total", "guard"):
+                return h
+        except Exception:  # noqa: BLE001
+            pass
+        return {"kind": "unreadable", "reason": f"{f.name} exists but cannot be read: treated as active"}
+
+    def write_halt(self, h: dict) -> None:
+        if not self.dry:
+            self.p["halt"].write_text(json.dumps(h, indent=1, sort_keys=True), encoding="utf-8")
+
+    def clear_halt(self) -> None:
+        if not self.dry and self.p["halt"].exists():
+            self.p["halt"].unlink()
+
+    def journal(self, entry: dict) -> None:
+        if self.dry:
+            return
+        try:
+            with open(self.p["journal"], "a", encoding="utf-8") as f:
+                f.write(json.dumps({"version": VERSION, **entry}, sort_keys=True) + "\n")
+        except OSError as exc:
+            raise SafetyStop(f"{self.p['journal'].name} cannot be written ({exc}): nothing is sent") from None
+
+    def log(self, row: dict) -> None:
+        """The CSV for people to read. A failure to write it is reported, never fatal: the state and the journal
+        carry what safety needs."""
+        if self.dry:
+            return
+        try:
+            new = not self.p["log"].exists()
+            with open(self.p["log"], "a", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=LOG_COLUMNS)
+                if new:
+                    w.writeheader()
+                w.writerow({k: row.get(k, "") for k in LOG_COLUMNS})
+        except OSError as exc:
+            print(f"WARNING: {self.p['log'].name} could not be written: {exc}")
+
+
+# ---------- the run ----------
+
+class Run:
+    def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print):
+        self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
+        self.state: dict = {}
+        self.sent = self.done = 0
+        self.orders: list[dict] = []
+
+    def send(self, leg: Leg, ident: str) -> str:
+        """One order, sent once: final checks, the intent saved first, then exactly one order_send."""
+        mt5 = self.mt5
+        acc = check_demo(mt5)  # the fourth check point: immediately before submission
+        if leg.adds:
+            kill = kill_status(dict(self.state, day=self.state.get("day"), last_obs=self.state.get("last_obs")),
+                               acc, self.now)
+            if kill:
+                raise SafetyStop(f"a kill switch is reached before submission: {kill[1]}")
+            if self.f.load_halt() is not None:
+                raise SafetyStop("a halt was written during this run: nothing more that adds exposure is sent")
+        if any(i["id"] == ident for i in self.state.get("unresolved", [])) or ident in self.state.get("sent_ids", []):
+            raise SafetyStop(f"order {ident} was already sent: a second attempt with the same identity is refused")
+        tick, info = mt5.symbol_info_tick(leg.symbol), mt5.symbol_info(leg.symbol)
+        if tick is None or info is None:
+            return "skipped: no quote"
+        price = tick.ask if leg.side == "buy" else tick.bid
+        req = {"action": mt5.TRADE_ACTION_DEAL, "symbol": leg.symbol, "volume": leg.volume,
+               "type": mt5.ORDER_TYPE_BUY if leg.side == "buy" else mt5.ORDER_TYPE_SELL, "price": price,
+               "deviation": 30, "magic": MAGIC_NUMBER, "comment": ident[:31], "type_time": mt5.ORDER_TIME_GTC,
+               "type_filling": _filling(info, mt5)}
+        if leg.position is not None:
+            req["position"] = leg.position
+        intent = {"id": ident, "t": self.now.isoformat(), "symbol": leg.symbol, "side": leg.side,
+                  "volume": leg.volume, "position": leg.position}
+        self.state.setdefault("unresolved", []).append(intent)
+        self.f.save_state(self.state)
+        self.f.journal({"kind": "intent", **intent, "bid": tick.bid, "ask": tick.ask})
+        t0 = _time.perf_counter()
+        res = mt5.order_send(req)
+        ms = round(1000 * (_time.perf_counter() - t0), 1)
+        self.sent += 1
+        rc = getattr(res, "retcode", None)
+        if res is None or rc in AMBIGUOUS_RETCODES:
+            self.f.journal({"kind": "ambiguous", "id": ident, "retcode": rc, "latency_ms": ms})
+            self.orders.append({"id": ident, "symbol": leg.symbol, "side": leg.side, "lots": leg.volume,
+                                "result": f"UNKNOWN ({rc})"})
+            raise AmbiguousExecution(f"order {ident} ({leg.side} {leg.volume} {leg.symbol}) has no known outcome "
+                                     f"(retcode {rc}): it is never resent; the broker's positions will decide")
+        self.state["unresolved"] = [i for i in self.state["unresolved"] if i["id"] != ident]
+        self.state.setdefault("sent_ids", []).append(ident)
+        self.state["sent_ids"] = self.state["sent_ids"][-500:]
+        fill = getattr(res, "price", None) or None
+        slip = (None if not fill else round((fill - price) / price * 1e4 * (1 if leg.side == "buy" else -1), 2))
+        mid = 0.5 * (tick.bid + tick.ask)
+        ok = rc in DONE_RETCODES
+        self.done += ok
+        rec = {"id": ident, "symbol": leg.symbol, "side": leg.side, "lots": leg.volume, "bid": tick.bid,
+               "ask": tick.ask, "spread_bps": round((tick.ask - tick.bid) / mid * 1e4, 2), "fill": fill,
+               "slippage_bps": slip, "latency_ms": ms, "retcode": rc, "result": "done" if ok else "rejected"}
+        self.orders.append(rec)
+        self.f.journal({"kind": "result", **rec})
+        self.f.save_state(self.state)
+        return "done" if ok else f"rejected ({rc})"
+
+    def reconcile(self) -> bool:
+        """Unresolved intents: wait until they have settled, then let the broker's deals and positions decide."""
+        un = self.state.get("unresolved") or []
+        if not un:
+            return True
+        young = [i for i in un if (self.now - datetime.fromisoformat(i["t"])).total_seconds() < SETTLE_S]
+        if young:
+            self.out(f"WAIT: {len(young)} order(s) with no known outcome are still settling; nothing new is sent")
+            return False
+        deals = self.mt5.history_deals_get(datetime(2000, 1, 1, tzinfo=timezone.utc), self.now + timedelta(days=2))
+        if deals is None:
+            self.out("WAIT: the deal history could not be read to settle earlier orders; nothing new is sent")
+            return False
+        comments = {getattr(d, "comment", "") for d in deals}
+        for i in un:
+            seen = i["id"][:31] in comments
+            self.f.journal({"kind": "reconciled", "id": i["id"], "deal_found": seen,
+                            "note": "settled from the broker's own records; never resent"})
+        self.state["unresolved"] = []
+        self.f.save_state(self.state)
+        return True
+
+    def flatten(self, reason: str) -> None:
+        """The kill switch: close every open position on the account by its ticket. Closing only ever reduces."""
+        n = self.state.get("kill_attempt", 0) + 1
+        self.state["kill_attempt"] = n
+        for p in read_positions(self.mt5):
+            leg = Leg(p.symbol, p.symbol, "sell" if sign_of(p, self.mt5) > 0 else "buy", p.volume, p.ticket, False)
+            r = self.send(leg, f"K{n}:{p.ticket}")
+            self.out(f"KILL close {p.symbol} {p.volume}: {r}")
+        self.f.log(self.row("KILL", notes=reason))
+
+    def costs(self) -> tuple[float | None, float | None]:
+        """Swap and commission paid by this bot so far: closed deals plus open positions. Unknown stays unknown."""
+        deals = self.mt5.history_deals_get(datetime(2000, 1, 1, tzinfo=timezone.utc), self.now + timedelta(days=2))
+        pos = self.mt5.positions_get()
+        if deals is None or pos is None:
+            return None, None
+        mine = [d for d in deals if getattr(d, "magic", None) == MAGIC_NUMBER]
+        swap = sum(getattr(d, "swap", 0.0) for d in mine) + sum(p.swap for p in pos if p.magic == MAGIC_NUMBER)
+        comm = sum(getattr(d, "commission", 0.0) + getattr(d, "fee", 0.0) for d in mine)
+        return round(swap, 2), round(comm, 2)
+
+    def row(self, event: str, rec: dict | None = None, scale: float | None = None, notes: str = "") -> dict:
+        acc = self.mt5.account_info()
+        swap, comm = self.costs()
+        init = self.state.get("initial_balance")
+        start = self.state.get("paper_at_start") or {}
+        pe = (rec or {}).get("paper_equity")
+        return {"utc_time": self.now.strftime("%Y-%m-%d %H:%M:%S"), "version": VERSION, "strategy": self.strategy,
+                "event": event, "record_session": (rec or {}).get("session", ""),
+                "record_version": (rec or {}).get("version", ""),
+                "balance": round(acc.balance, 2) if acc else "unknown",
+                "equity": round(acc.equity, 2) if acc else "unknown", "initial_balance": init,
+                "day_reference": (self.state.get("day") or {}).get("reference", ""),
+                "scale": "" if scale is None else scale,
+                "swap_total_usd": "unknown" if swap is None else swap,
+                "commission_total_usd": "unknown" if comm is None else comm,
+                "paper_equity": "" if pe is None else round(pe, 2),
+                "paper_return_since_demo_start": (round(pe / start["equity"] - 1.0, 6)
+                                                  if pe and start.get("equity") else ""),
+                "demo_return_since_start": round(acc.equity / init - 1.0, 6) if acc and init else "",
+                "orders_sent": self.sent, "orders_done": self.done, "notes": notes,
+                "weights": json.dumps((rec or {}).get("weights", {}), sort_keys=True),
+                "orders": json.dumps(self.orders, sort_keys=True)}
+
+    def go(self, fetch=None, sleep=_time.sleep) -> dict:
+        mt5, f, now = self.mt5, self.f, self.now
+        acc = check_demo(mt5)  # after connecting
+        self.state = f.load_state()
+        halt = f.load_halt()
+        if halt and halt["kind"] in ("guard", "unreadable"):
+            raise SafetyStop(f"halted: {halt.get('reason')}. Nothing is sent until a person deletes "
+                             f"{FILES['halt']} on purpose.")
+        positions = read_positions(mt5)
+        if "initial_balance" not in self.state:
+            if positions:
+                raise SafetyStop("first run, but the account already has open positions: the initial balance cannot "
+                                 "be read from it. Start on a fresh demo account.")
+            self.state.update(initial_balance=float(acc.balance), strategy=self.strategy, version=VERSION,
+                              started=now.isoformat())
+            f.journal({"kind": "start", "initial_balance": float(acc.balance), "strategy": self.strategy,
+                       "server": acc.server})
+        settled = self.reconcile()
+        kill = kill_status(self.state, acc, now)
+        f.save_state(self.state)
+        if halt and halt["kind"] == "daily" and halt.get("until_day") != prague_day(now):
+            f.clear_halt()
+            f.journal({"kind": "halt_expired", "halt": halt})
+            halt = None
+        if kill and (halt is None or (kill[0] == "total" and halt["kind"] != "total")):
+            h = {"kind": kill[0], "reason": kill[1], "at": now.isoformat(),
+                 "until_day": prague_day(now) if kill[0] == "daily" else None}
+            if f.dry:
+                return {"status": f"DRY RUN: the {kill[0]} kill switch would fire: {kill[1]}"}
+            f.write_halt(h)
+            f.journal({"kind": "kill", **h})
+            self.flatten(kill[1])
+            return {"status": f"KILL ({kill[0]}): {kill[1]}"}
+        if halt:
+            if not f.dry and read_positions(mt5):
+                self.flatten(f"still halted ({halt['kind']}): closing what is left")
+            return {"status": f"halted ({halt['kind']}): {halt.get('reason')}"}
+        if not settled:
+            return {"status": "waiting for earlier orders to settle"}
+        if self.state.get("strategy") != self.strategy:  # checked after the kill switches, which always run
+            raise SafetyStop(f"this account was started with {self.state.get('strategy')}, not {self.strategy}: one "
+                             "account follows one strategy, so its record is never mixed")
+        window = in_window(now)
+        if not window and not f.dry:
+            return {"status": "outside the rebalance window (15:00-19:30 UTC, Monday to Friday)"}
+        rec = read_record(fetch_record(STRATEGIES[self.strategy][0], fetch, sleep), self.strategy, now)
+        if not f.dry:
+            if not rec["fresh"]:
+                return {"status": f"the record is not fresh yet (last {rec['session']}, ran on {rec['today']}, "
+                                  f"waiting {rec['waiting']}): positions are held"}
+            if self.state.get("executed_session") == rec["session"]:
+                return {"status": f"session {rec['session']} is already executed"}
+        return self.rebalance(rec, window)
+
+    def rebalance(self, rec: dict, window: bool) -> dict:
+        mt5, f = self.mt5, self.f
+        acc = check_demo(mt5)  # the third check point: before orders are built
+        ti = mt5.terminal_info()
+        algo_off = ti is None or not getattr(ti, "trade_allowed", False) or not getattr(acc, "trade_expert", False)
+        if algo_off and not f.dry:
+            raise SafetyStop("Algo Trading is off (terminal_info().trade_allowed or account_info().trade_expert is not "
+                             "True): switch on the Algo Trading button in MT5")
+        scale = shield_scale(float(acc.equity), self.state["initial_balance"])
+        weights = rec["weights"]
+        found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)))
+        sym_asset = {s: a for a, s in found.items()}
+        mine = [p for p in read_positions(mt5) if p.magic == MAGIC_NUMBER]
+        ticks = {s: mt5.symbol_info_tick(s) for s in set(found.values()) | {p.symbol for p in mine}}
+        fresh_t = max((t.time for t in ticks.values() if t is not None), default=None)
+        attempt = self.state.get("attempt", {}).get(rec["session"], 0) + 1
+        stamp = rec["session"].replace("-", "")
+        legs_all, notes, temporary = [], [], False
+        if algo_off:
+            notes.append("Algo Trading is OFF in MT5: switch it on, or no order can be sent")
+        unknown = [a for a in weights if a not in FTMO_SYMBOL_MAP]
+        for a in missing + unknown:
+            if abs(weights.get(a, 0.0)) > 0:
+                notes.append(f"{a} {weights[a]:+.4f} not traded: no such symbol on this account")
+        for sym in sorted(set(found.values()) | {p.symbol for p in mine}):
+            asset = sym_asset.get(sym, sym)
+            info, tick = mt5.symbol_info(sym), ticks.get(sym)
+            held = [p for p in mine if p.symbol == sym]
+            per_lot = notional_per_lot(info, tick) if info is not None else None
+            if info is None or per_lot is None:
+                notes.append(f"{sym}: contract value unknown (trade_tick_value / trade_tick_size): left alone")
+                continue
+            target_usd = float(acc.equity) * weights.get(asset, 0.0) * scale
+            target = lots_for(target_usd, per_lot, info)
+            legs = plan_symbol(asset, sym, held, target, info, mt5)
+            cur = sum(sign_of(p, mt5) * p.volume for p in held)
+            flips = any(not leg.adds for leg in legs) and (target == 0 or cur * target < 0)
+            if not legs or (not flips and abs(target - cur) * per_lot < MIN_REBALANCE_DELTA_USD):
+                continue
+            if fresh_t is not None and tick is not None and fresh_t - tick.time > MAX_TICK_LAG_S:
+                notes.append(f"{sym}: no recent tick (market closed?): tried again later")
+                temporary = True
+                continue
+            if any(leg.adds for leg in legs):
+                mid = 0.5 * (tick.bid + tick.ask)
+                bps = (tick.ask - tick.bid) / mid * 1e4
+                if bps > MAX_SPREAD_BPS.get(asset, 25.0):
+                    notes.append(f"{sym}: spread {bps:.1f} bps above {MAX_SPREAD_BPS.get(asset, 25.0)}: no added "
+                                 "exposure now")
+                    legs = [leg for leg in legs if not leg.adds]
+                    temporary = True
+                if info.trade_mode != getattr(mt5, "SYMBOL_TRADE_MODE_FULL", 4):
+                    notes.append(f"{sym}: the broker does not allow opening now (trade_mode {info.trade_mode})")
+                    legs = [leg for leg in legs if not leg.adds]
+            legs_all += legs
+        if f.dry or not window:
+            lines = [f"DRY RUN {self.strategy}: record {rec['version']} session {rec['session']} "
+                     f"(fresh: {rec['fresh']}), equity {acc.equity:,.2f}, scale {scale}"]
+            lines += [f"  {leg.side} {leg.volume} {leg.symbol}" + (f" (closes ticket {leg.position})"
+                                                                   if leg.position else "") for leg in legs_all]
+            lines += [f"  note: {n}" for n in notes]
+            self.out("\n".join(lines))
+            return {"status": "dry run: nothing sent", "legs": [vars(leg) for leg in legs_all], "notes": notes,
+                    "scale": scale}
+        self.state.setdefault("attempt", {})[rec["session"]] = attempt
+        self.state["attempt"] = dict(list(self.state["attempt"].items())[-30:])
+        f.save_state(self.state)
+        skip_symbol = set()
+        try:
+            for k, leg in enumerate(legs_all):
+                if leg.symbol in skip_symbol:
+                    continue
+                r = self.send(leg, f"F1:{stamp}:{leg.asset[:6]}:{attempt}.{k}")
+                self.out(f"{leg.side} {leg.volume} {leg.symbol}: {r}")
+                if r != "done":
+                    skip_symbol.add(leg.symbol)  # a failed close is never followed by an opening on that symbol
+        except AmbiguousExecution as exc:
+            f.log(self.row("AMBIGUOUS", rec, scale, notes="; ".join(notes + [str(exc)])))
+            raise
+        except SafetyStop as exc:
+            f.log(self.row("STOPPED", rec, scale, notes="; ".join(notes + [str(exc)])))
+            raise
+        if not temporary:
+            self.state["executed_session"] = rec["session"]
+        if self.state.get("paper_at_start") is None and rec["paper_equity"]:
+            self.state["paper_at_start"] = {"session": rec["session"], "equity": rec["paper_equity"]}
+        f.save_state(self.state)
+        f.log(self.row("REBALANCE", rec, scale, notes="; ".join(notes)))
+        return {"status": f"rebalanced session {rec['session']}: {self.done} of {self.sent} orders done",
+                "notes": notes, "complete": not temporary}
+
+
+def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
+        out=print) -> dict:
+    """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either."""
+    if strategy not in STRATEGIES:
+        raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES)} (never replaced by a default)")
+    if now.tzinfo is None:
+        raise SafetyStop("the clock has no time zone: refused")
+    files = Files(root, dry_run)
+    if not mt5.initialize():
+        raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal open and logged in?")
+    try:
+        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out)
+        try:
+            return r.go(fetch, sleep)
+        except SafetyStop as exc:
+            if exc.latch and not dry_run:
+                files.write_halt({"kind": "guard", "reason": str(exc), "at": now.isoformat(), "until_day": None})
+            raise
+    finally:
+        mt5.shutdown()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="FTMO MT5 DEMO executor for one paper record")
+    ap.add_argument("--strategy", default=os.environ.get("BOT_STRATEGY", DEFAULT_STRATEGY), help=str(sorted(STRATEGIES)))
+    ap.add_argument("--dry-run", action="store_true", help="read everything and print the plan; send nothing")
+    a = ap.parse_args(argv)
+    if _mt5 is None:
+        print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
+        return 2
+    here, now = Path(__file__).resolve().parent, datetime.now(timezone.utc)
+    try:
+        r = run(_mt5, a.strategy, now, here, a.dry_run)
+        msg, code = r["status"], 0
+    except (SafetyStop, AmbiguousExecution) as exc:
+        msg, code = f"NO TRADE: {exc}", 1
+    print(msg)
+    if not a.dry_run:  # one line a person can check to see the bot is alive
+        try:
+            (here / FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {a.strategy} | {msg}\n",
+                                                  encoding="utf-8")
+        except OSError:
+            pass
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

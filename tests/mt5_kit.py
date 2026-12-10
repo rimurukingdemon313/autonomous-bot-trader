@@ -1,0 +1,131 @@
+"""A stand-in for the MetaTrader5 package: one MT5 demo account in memory, hedging like the prop-firm accounts. It
+replaces the terminal and the network, never the executor's logic. Orders fill at the quoted price; a request that
+names a position closes that much of it by ticket; anything else opens a new position; every fill leaves a deal
+that carries its comment, swap and commission."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace as NS
+
+PASS = object()  # a hook's way to say: fill this request normally
+
+# name: (price, tick size, tick value) -> one lot is worth price * tick value / tick size
+SYMBOLS = {
+    "US100.cash": (20000.0, 0.01, 0.01),   # $20,000 a lot
+    "US500.cash": (6000.0, 0.01, 0.01),    # $6,000 a lot
+    "US2000.cash": (2300.0, 0.01, 0.01),   # $2,300 a lot
+    "XAUUSD": (2600.0, 0.01, 1.0),         # $260,000 a lot
+    "XAGUSD": (30.0, 0.001, 5.0),          # $150,000 a lot
+    "USOIL.cash": (60.0, 0.01, 1.0),       # $6,000 a lot
+    "BTCUSD": (90000.0, 0.01, 0.01),       # $90,000 a lot
+    "US10Y.cash": (110.0, 0.01, 10.0),     # a 10-year note: present so a test can show TLT never maps to it
+}
+LABEL = "PAPER RECORD · MEASURED · NEVER TRADED · NOT REAL MONEY"
+WEIGHTS = {"IWM": 0.0208, "TLT": 0.1153, "USO": -0.203}
+
+
+def book(rule="SOVEREIGN-AEGIS-SAFE", weights=None, last="2026-12-10", today="2026-12-11", waiting=(),
+         version="aegis-book-1.0.0", equity=200000.0, label=LABEL) -> dict:
+    """A paper record as its data branch publishes it (scripts/aegis_book.py, scripts/hydra_v2_book.py)."""
+    return {"version": version, "label": label, "last": last, "today": today, "waiting": list(waiting),
+            "start": "2026-12-10", "capital": 200000.0,
+            "rules": {rule: {"next_weights": dict(WEIGHTS if weights is None else weights), "equity": equity}}}
+
+
+class FakeMT5:
+    ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_TRADE_MODE_CONTEST, ACCOUNT_TRADE_MODE_REAL = 0, 1, 2
+    ORDER_TYPE_BUY, ORDER_TYPE_SELL = 0, 1
+    POSITION_TYPE_BUY, POSITION_TYPE_SELL = 0, 1
+    TRADE_ACTION_DEAL = 1
+    ORDER_TIME_GTC = 0
+    ORDER_FILLING_FOK, ORDER_FILLING_IOC, ORDER_FILLING_RETURN = 0, 1, 2
+    SYMBOL_TRADE_MODE_DISABLED, SYMBOL_TRADE_MODE_CLOSEONLY, SYMBOL_TRADE_MODE_FULL = 0, 3, 4
+    TRADE_RETCODE_DONE = 10009
+
+    def __init__(self, server="FTMO-Demo", mode=0, balance=100_000.0, symbols=SYMBOLS):
+        self.acc = NS(server=server, trade_mode=mode, balance=balance, equity=balance, currency="USD",
+                      trade_expert=True, login=1)
+        self.term = NS(trade_allowed=True)
+        self.t = 1_765_000_000  # the server's tick clock
+        self.syms, self.ticks = {}, {}
+        self.positions, self.deals, self.sent = [], [], []
+        self.hook = None
+        self.account_fail = self.positions_fail = False
+        self.inited = False
+        self._ticket = 5000
+        for name, (price, size, value) in symbols.items():
+            self.add(name, price, size, value)
+
+    def add(self, name, price, size, value, spread_bps=2.0, trade_mode=4):
+        half = price * spread_bps / 2e4
+        self.syms[name] = NS(name=name, visible=True, trade_mode=trade_mode, volume_min=0.01, volume_step=0.01,
+                             volume_max=1000.0, trade_tick_size=size, trade_tick_value=value, filling_mode=1)
+        self.ticks[name] = NS(bid=price - half, ask=price + half, time=self.t)
+
+    def hold(self, symbol, lots, magic=20261210, swap=0.0):
+        """An open position already on the account: lots > 0 long, < 0 short."""
+        self._ticket += 1
+        self.positions.append(NS(ticket=self._ticket, symbol=symbol, type=0 if lots > 0 else 1, volume=abs(lots),
+                                 magic=magic, swap=swap, price_open=0.0, time=self.t))
+        return self._ticket
+
+    def net(self, symbol, magic=20261210):
+        return round(sum((1 if p.type == 0 else -1) * p.volume for p in self.positions
+                         if p.symbol == symbol and (magic is None or p.magic == magic)), 8)
+
+    # ---- the API surface the executor uses ----
+    def initialize(self):
+        self.inited = True
+        return True
+
+    def shutdown(self):
+        self.inited = False
+
+    def last_error(self):
+        return (1, "Success")
+
+    def account_info(self):
+        return None if self.account_fail else self.acc
+
+    def terminal_info(self):
+        return self.term
+
+    def symbol_info(self, name):
+        return self.syms.get(name)
+
+    def symbol_select(self, name, enable=True):
+        return name in self.syms
+
+    def symbol_info_tick(self, name):
+        return self.ticks.get(name)
+
+    def positions_get(self):
+        return None if self.positions_fail else tuple(self.positions)
+
+    def history_deals_get(self, date_from, date_to):
+        return tuple(self.deals)
+
+    def order_send(self, req):
+        assert self.inited, "an order was sent without a connection"
+        self.sent.append(dict(req))
+        if self.hook is not None:
+            r = self.hook(self, req)
+            if r is not PASS:
+                return r
+        return self.fill(req)
+
+    def fill(self, req):
+        side = 1 if req["type"] == self.ORDER_TYPE_BUY else -1
+        if "position" in req:
+            p = next(p for p in self.positions if p.ticket == req["position"])
+            assert (1 if p.type == 0 else -1) == -side, "a close must be on the other side of its position"
+            assert req["volume"] <= p.volume + 1e-9, "a close larger than its position"
+            p.volume = round(p.volume - req["volume"], 8)
+            if p.volume <= 1e-9:
+                self.positions.remove(p)
+        else:
+            self.hold(req["symbol"], side * req["volume"], magic=req["magic"])
+        self.deals.append(NS(symbol=req["symbol"], magic=req["magic"], comment=req["comment"], volume=req["volume"],
+                             price=req["price"], swap=0.0, commission=0.0, fee=0.0))
+        return NS(retcode=10009, price=req["price"], volume=req["volume"], deal=len(self.deals),
+                  order=len(self.deals), comment="Request executed")
