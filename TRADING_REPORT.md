@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,808.35، يعني من البداية -$3,191.65. آخر يوم (2026-12-09) طلع +$254.22. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
 
-Updated 2026-12-09 21:40 UTC · sessions run: 45 · recorded: 45 · last: 2026-12-09 · desk-ledger-1.1.0
+Updated 2026-12-10 10:46 UTC · sessions run: 45 · recorded: 45 · last: 2026-12-09 · desk-ledger-1.1.0
 
 ## Daily
 
@@ -74,7 +74,7 @@ The $4,000 a month is a target, never a quota: the desk does not trade more, or 
 | 1 | CLOSED | NAS100 | LONG | 2026-11-09 21:00 UTC | 2026-11-20 21:00 UTC | 27,908.47 | 24,925.93 | 0.89 | $24,837.12 | 0.124x | -$2,652.95 | $1.33 | $6.23 | $0.18 | $0.00 | **-$2,660.70** | STOP | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 28,384.85 was above the mean of its last ten month-end closes, 27,883.88 |
 | 2 | CLOSED | US500 | LONG | 2026-11-09 21:00 UTC | 2026-11-30 21:00 UTC | 7,550.29 | 7,344.38 | 3.25 | $24,536.49 | 0.123x | -$666.93 | $1.62 | $22.75 | $0.65 | $0.00 | **-$691.96** | RULE | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 7,580.07 was above the mean of its last ten month-end closes, 7,304.23 |
 | 3 | OPEN | GER40 | LONG | 2026-11-09 16:30 UTC | — | 26,268.04 | 25,974.51 | 0.84 | $24,773.82 | 0.124x | open -$268.05 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 25,818.21 was above the mean of its last ten month-end closes, 24,980.08 |
-| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,977.67 | 1.70 | $24,665.05 | 0.123x | open +$429.06 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
+| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,977.70 | 1.70 | $24,665.05 | 0.123x | open +$429.13 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
 
 An open trade is marked at the last close's bid, so the spread and the slippage at its entry are already in its P&L; its commission is charged, and its costs itemized, when it closes. Each closed trade's gross less its costs equals its net, as the paper broker booked it.
 
