@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-10 11:00 UTC**, run 1521, version `radar-1.0.0`. State from: cache. Quotes this hour: 2387.
+Updated **2026-12-10 12:00 UTC**, run 1522, version `radar-1.0.0`. State from: cache. Quotes this hour: 2388.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,28 +17,28 @@ Updated **2026-12-10 11:00 UTC**, run 1521, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 63.62
+- days: 63.67
 - run_coverage: 0.9954
 - closed_positions: 414
 - open_positions: 2
-- utilisation: 0.2604
+- utilisation: 0.2603
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.3505
-- book_excess_pct: -4.5442
-- ann_excess_deployed_pct: -100.474
-- ann_excess_deployed_costs_x1.5_pct: -179.561
-- ann_excess_deployed_costs_x2_pct: -258.649
+- book_pnl_pct: -4.3345
+- book_excess_pct: -4.5284
+- ann_excess_deployed_pct: -100.072
+- ann_excess_deployed_costs_x1.5_pct: -179.12
+- ann_excess_deployed_costs_x2_pct: -258.168
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.97
+- book_excess_without_best_coin_pct: -4.9541
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.095
+- t_excess_daily: -5.071
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| ETH | dydx | gate | 2026-12-09 21:00 | 25.8% | 13.2 | -1.9 | 20.0 | **-8.7** |
-| EDEN | mexc | gate | 2026-12-10 04:00 | 45.0% | 5.2 | -15.6 | 17.0 | **-27.4** |
+| ETH | dydx | gate | 2026-12-09 21:00 | 25.8% | 13.7 | -1.3 | 20.0 | **-7.6** |
+| EDEN | mexc | gate | 2026-12-10 04:00 | 45.0% | 5.8 | 14.6 | 17.0 | **3.4** |
 
 ## Closed positions (414)
 
@@ -79,7 +79,7 @@ Updated **2026-12-10 11:00 UTC**, run 1521, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| EDEN | mexc | gate | 50.2% | 82.1% |
-| ETH | dydx | mexc | 42.3% | 45.4% |
+| EDEN | mexc | gate | 49.9% | 35.3% |
+| ETH | dydx | mexc | 43.0% | 41.2% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
