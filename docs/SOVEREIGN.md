@@ -328,3 +328,23 @@ On 2008-2026 (`research/results/NEW-RULES-truth.md`):
 
 None is carried forward: no record, no forward test. Their replay over the record's sessions from 2026-11-30 is shown
 beside it, never counted, because the rules were written after those sessions.
+
+## SOVEREIGN-AEGIS: on the paper record on the owner's word (2026-12-10)
+
+On 2026-12-10 the owner sent SOVEREIGN-AEGIS (`research/external/aegis/`), HYDRA-V2 with five changes, in a safe and a
+pro mode, and asked for it to be added. On 2008-2026 (`research/results/AEGIS-truth.md`), beside HYDRA-V2 on the same
+bars:
+
+| Read | AEGIS-SAFE | HYDRA-V2-SAFE |
+|---|---|---|
+| Profit over 19 years | $1.53M | $2.00M |
+| Sharpe ratio | 1.08 | 1.14 |
+| Days breaking a firm's 5% daily rule (extremes) | 1 | 2 |
+| Funded account lost within 36 months (10% cushion) | 25% | 40% |
+
+- **AEGIS-SAFE makes less, at a lower Sharpe ratio, and survives a funded account better.**
+- **AEGIS-PRO is worse than HYDRA-V2-PRO on nearly every read.**
+- **Neither would have passed the rule of 2026-12-08.** Both are added on the owner's word, each with its own record
+  from the close of 2026-12-10 (`scripts/aegis_book.py`, branch `aegis-book-data`). They are sealed in AEGIS1-F
+  (`research/preregistrations/AEGIS1-F.md`, registered before its first session), judged once on or after 2027-12-02.
+- **Its handoff's figures are mostly reproduced by its own code**, unlike the two handoffs of 2026-12-08.

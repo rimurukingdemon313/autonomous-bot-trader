@@ -2,11 +2,11 @@
 
 **RESEARCH ONLY · NOTHING HERE IS A PROFIT CLAIM.** Written by `scripts/research_meta.py` from the committed record alone: the registry, the edge registry and the discovery lab's ledger of classed rules. No market data is read, so nothing is looked at that was not already looked at, and no test is charged. It describes the record; it validates nothing.
 
-Generated 2026-12-07 11:33 UTC · meta-1.0.0
+Generated 2026-12-10 09:19 UTC · meta-1.0.0
 
 ## 1. What was read
 
-- 99 registered hypotheses with 1,929 counted tests; 88 verdicts: 75 FAILED, 11 PENDING, 10 PASSED, 2 ABANDONED, 1 INCONCLUSIVE.
+- 100 registered hypotheses with 1,931 counted tests; 88 verdicts: 75 FAILED, 12 PENDING, 10 PASSED, 2 ABANDONED, 1 INCONCLUSIVE.
 - 163 judged trading edges: 153 REJECTED, 5 UNCERTAIN, 4 PROMISING, 1 VALIDATED.
 - 660 rules found in data by the discovery lab and classed, each kept with its reason: 235 NEGATIVE_EXPECTANCY, 159 OVERFIT, 148 INSUFFICIENT_POWER, 58 INSUFFICIENT_DATA, 42 DUPLICATE, 18 REPEATS_CLOSED_FAMILY.
 
@@ -41,6 +41,7 @@ Generated 2026-12-07 11:33 UTC · meta-1.0.0
 | `crypto-spot-spot-led-rallies` | 1 | 2 | 1 | 0 | 0 |
 | `crypto-spot-korean-premium` | 1 | 2 | 1 | 0 | 0 |
 | `hydra-v2-8-forward` | 1 | 2 | 0 | 0 | 1 |
+| `aegis-forward` | 1 | 2 | 0 | 0 | 1 |
 | `metals-futures-daily` | 1 | 1 | 1 | 0 | 0 |
 | `em-fx-daily` | 1 | 1 | 1 | 0 | 0 |
 | `equity-index-daily` | 1 | 1 | 1 | 0 | 0 |
@@ -48,7 +49,7 @@ Generated 2026-12-07 11:33 UTC · meta-1.0.0
 
 A PASSED line is a stage, not an edge: RV-1, DIV-2, DIV-2-H, RC-EQ2-H, CR-1, CR-4, CR-5, TRND-1, TRND-1-H, SCX-1. The edge registry below says which of them is a validated edge: TRND-1.
 
-Pending: archive-smc-h1, archive-smc-h2, archive-trend-3, archive-reversion, archive-smc-utc-rerun, archive-edge-program-8, TOM-D, TOM-F, TRND-F, SOV3-F, HV2-F.
+Pending: archive-smc-h1, archive-smc-h2, archive-trend-3, archive-reversion, archive-smc-utc-rerun, archive-edge-program-8, TOM-D, TOM-F, TRND-F, SOV3-F, HV2-F, AEGIS1-F.
 
 ## 3. Why the judged edges failed
 
