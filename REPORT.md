@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-10 03:00 UTC**, run 1513, version `radar-1.0.0`. State from: cache. Quotes this hour: 2386.
+Updated **2026-12-10 04:00 UTC**, run 1514, version `radar-1.0.0`. State from: cache. Quotes this hour: 2387.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,28 @@ Updated **2026-12-10 03:00 UTC**, run 1513, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 63.29
+- days: 63.33
 - run_coverage: 0.9954
 - closed_positions: 414
-- open_positions: 1
-- utilisation: 0.2607
+- open_positions: 2
+- utilisation: 0.2606
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.3378
-- book_excess_pct: -4.5224
-- ann_excess_deployed_pct: -100.371
-- ann_excess_deployed_costs_x1.5_pct: -179.571
-- ann_excess_deployed_costs_x2_pct: -258.77
+- book_pnl_pct: -4.3438
+- book_excess_pct: -4.5369
+- ann_excess_deployed_pct: -100.668
+- ann_excess_deployed_costs_x1.5_pct: -180.036
+- ann_excess_deployed_costs_x2_pct: -259.404
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9482
+- book_excess_without_best_coin_pct: -4.9627
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.075
+- t_excess_daily: -5.084
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| ETH | dydx | gate | 2026-12-09 21:00 | 25.8% | 8.3 | 0.9 | 20.0 | **-10.8** |
+| ETH | dydx | gate | 2026-12-09 21:00 | 25.8% | 8.8 | 5.5 | 20.0 | **-5.7** |
+| EDEN | mexc | gate | 2026-12-10 04:00 | 45.0% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (414)
 
@@ -78,6 +79,7 @@ Updated **2026-12-10 03:00 UTC**, run 1513, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| ETH | dydx | mexc | 35.4% | 48.3% |
+| EDEN | mexc | gate | 45.0% | 22.0% |
+| ETH | dydx | mexc | 36.3% | 44.7% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
