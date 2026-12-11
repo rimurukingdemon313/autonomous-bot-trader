@@ -2,15 +2,17 @@
 
 **RESEARCH ONLY · NO MONEY · NOT A TRADING RESULT.** Every figure here is a test of an idea on history (a backtest), judged once against rules fixed before it ran, or a sealed out-of-sample check. Paper-trading results are in the trend desk's TRADING_REPORT.md (`trend-desk-data` branch) and are never added here.
 
-**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم: 1 فرضية جديدة انسجلت، 0 انحكمت (0 نجحت)، و0 فحص قبل البناء رفض 0 فكرة من غير ما نصرف عليها اختبار. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
+**بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-10 20:19 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-11 08:06 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-10, UTC)
+## Today (2026-12-11, UTC)
+
+Nothing new today: no idea checked, no test registered, no verdict.
 
 **New hypotheses registered** (each preregistered before any data was read):
 
-- **AEGIS1-F**: AEGIS1-F: the owner's SOVEREIGN-AEGIS forward, both modes, 2026-12-11..2027-11-30. does SOVEREIGN-AEGIS, unchanged, in each of its two modes, earn a positive net return at 8 and at 16 bps without breaking a prop firm's 5% daily or 10% total rule on the day's adverse extremes, over the sessions from 2026-12-11 to 2027-11-30, which did not exist when it was designed? (`research/preregistrations/AEGIS1-F.md`, 2 tests counted)
+- none
 
 **Verdicts recorded** (each judged once):
 
@@ -35,16 +37,16 @@ Generated 2026-12-10 20:19 UTC from the committed record · research-report-1.1.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-10 06:17 UTC, OK
-- Last successful idea step: 2026-12-10 06:17 UTC
+- Last cycle: 2026-12-11 08:06 UTC, OK
+- Last successful idea step: 2026-12-11 08:06 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 88 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 11, REJECTED_BY_CRITIC 57
+- All time: 91 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 14, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: Residual momentum across country equity indices as one monthly book (equity-index-daily, position). claimed_sharpe_annual of 0.6 is below 1, and a net Sharpe below about 1 cannot reach a bar near 3.0 (the equity-index-daily bar is 3.000) (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
-- **REJECTED_BY_CRITIC**: Low-volatility cross-section in commodity futures as one monthly book (new:global-commodity-futures-daily, position). The low-volatility anomaly family is already closed via LVOL-1 (low-volatility anomaly through its ETFs), which was tested and judged. (critic: recursive/flint-v1.1:free) Class: REPEATS_CLOSED_FAMILY.
-- **REJECTED_BY_CRITIC**: Fed surprise diffusion into vulnerable EM currencies as one book (em-fx-daily, position). claimed_sharpe_annual of 0.65 is below 1, and a net Sharpe below about 1 cannot reach a bar near 3.0 (the em-fx-daily bar is 3.000) (critic: recursive/flint-v1.1:free) Class: IMPLAUSIBLE_CLAIM.
+- **QUEUED_FOR_BUILD**: 52-week-high anchoring across thirty country equity indices as one monthly book (equity-index-daily, position). at its claimed strength it expects t 3.286 against 3.0 (passes 61% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Overnight-gap continuation across twenty equity indices as one pooled book (equity-index-daily, swing). at its claimed strength it expects t 3.5 against 3.0 (passes 69% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: PBOC fixing-bias diffusion into a six-currency Asian EM FX book (em-fx-daily, swing). at its claimed strength it expects t 3.394 against 3.0 (passes 65% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -59,6 +61,9 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Volatility-managed country equity ETFs (multi-asset-etf; queued 2026-12-03; claimed net Sharpe 1.0 over 9 fresh years): none: a new idea
 - Baltic Dry freight shocks and Asian export index CFDs (equity-index-daily; queued 2026-12-06; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
 - Commodity hedging-pressure premium across twenty futures as one monthly book (new:commodity-futures-cot; queued 2026-12-09; claimed net Sharpe 0.55 over 30 fresh years): De Roon, Nijman & Veld (2014, Journal of Financial Economics) and Basu & Miffre (2013, Journal of Banking & Finance): sorting commodity futures by hedging pressure / commercial net shortness earns a significant long-short premium, roughly 0.6-0.9 gross annual Sharpe in-sample across ~20 contracts.
+- 52-week-high anchoring across thirty country equity indices as one monthly book (equity-index-daily; queued 2026-12-11; claimed net Sharpe 0.6 over 30 fresh years): Li & Yu (2012), published study of the 52-week-high effect in equity indices, measured a monthly premium for indices near their 52-week highs; ANC-1 in this lab was dropped for lack of power only on a single-index monthly sample
+- Overnight-gap continuation across twenty equity indices as one pooled book (equity-index-daily; queued 2026-12-11; claimed net Sharpe 0.7 over 25 fresh years): none: a new idea
+- PBOC fixing-bias diffusion into a six-currency Asian EM FX book (em-fx-daily; queued 2026-12-11; claimed net Sharpe 0.8 over 18 fresh years): none: a new idea
 
 ## Validation status
 
