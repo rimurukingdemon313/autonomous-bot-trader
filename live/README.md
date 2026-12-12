@@ -36,6 +36,13 @@ below.
 |---|---|
 | `AEGIS_SAFE` (default), `AEGIS_PRO` | `aegis-book-data/book.json` |
 | `HYDRA_V2_SAFE`, `HYDRA_V2_PRO` | `hydra-v2-book-data/book.json` |
+| `TITAN_MAX_EVAL`, `TITAN_MAX_FUNDED`, `TITAN_ULTRA_EVAL`, `TITAN_ULTRA_FUNDED`, `SEC_TSMOM4_EVAL`, `SEC_TSMOM4_FUNDED`, `HYDRA3_PRO`, `HYDRA3_STRICT` | `sovereign-v2-book-data/book.json` (its weights already carry that record's own shield) |
+
+**More than one account.** Each demo account runs its own bot with `--account NAME` (letters, digits, `-`, `_`):
+its state, halt, journal and log live in `live/accounts/NAME/`, so its kill switches and its strategy lock are its
+own, and `live/accounts/NAME/terminal.txt` (one line, the path of that account's `terminal64.exe`) names the MT5
+it connects to. `setup_ftmo_vps.bat TITAN_MAX_FUNDED demo2 "C:\MT5 demo2\terminal64.exe"` sets one up with its own
+scheduled task (`FTMO_Demo_Bot_demo2`); the hourly log sync copies every account, each in its own folder.
 
 An unknown name is refused, never replaced by the default. One account follows one strategy.
 

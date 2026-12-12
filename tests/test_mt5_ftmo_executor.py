@@ -183,6 +183,45 @@ def test_the_terminal_path_goes_to_initialize(tmp_path):
     assert mt5.path == r"C:\MT5 EXNESS\terminal64.exe"
 
 
+def sovereign_book(weights, waiting=(), last="2026-12-10", today="2026-12-11"):
+    """The SOVEREIGN record's book.json: its waiting list is named bitcoin_waiting, and its settings' names have spaces."""
+    return {"version": "sovereign-v2-book-1.1.0", "label": "PAPER RECORD · MEASURED · NEVER TRADED · NOT REAL MONEY",
+            "last": last, "today": today, "bitcoin_waiting": list(waiting),
+            "rules": {"SOVEREIGN-TITAN-MAX (funded)": {"next_weights": weights, "equity": 215000.0}}}
+
+
+def test_the_sovereign_records_settings_are_followed_from_their_own_branch(tmp_path):
+    seen = []
+    mt5 = FakeMT5()
+    ex.run(mt5, "TITAN_MAX_FUNDED", FRI, tmp_path,
+           fetch=lambda u: seen.append(u) or json.dumps(sovereign_book({"USO": -0.30, "IBIT": -0.25})).encode(),
+           sleep=lambda s: None, out=lambda s: None)
+    assert seen == [f"{ex.REPO_RAW}/sovereign-v2-book-data/book.json"]
+    # $100,000 x -0.30 at $6,000 a lot -> 5.00; $100,000 x -0.25 at $90,000 a lot -> 0.27 (rounded toward less)
+    assert mt5.net("USOIL.cash") == -5.0 and mt5.net("BTCUSD") == -0.27
+
+
+def test_bitcoin_waiting_in_the_sovereign_record_holds_positions(tmp_path):
+    mt5 = FakeMT5()
+    r = ex.run(mt5, "TITAN_MAX_FUNDED", FRI, tmp_path,
+               fetch=lambda u: json.dumps(sovereign_book({"USO": -0.3}, waiting=["2026-12-10"])).encode(),
+               sleep=lambda s: None, out=lambda s: None)
+    assert mt5.sent == [] and "not fresh" in r["status"]
+
+
+def test_each_account_keeps_its_own_folder_and_terminal(tmp_path):
+    assert ex.account_dir(tmp_path, None) == tmp_path
+    d = ex.account_dir(tmp_path, "demo2")
+    assert d == tmp_path / "accounts" / "demo2" and d.is_dir()
+    for bad in ("../evil", "a/b", "", "x" * 40, "..", "demo 2"):
+        with pytest.raises(ex.SafetyStop, match="refused"):
+            ex.account_dir(tmp_path, bad)
+    assert ex.terminal_for(d, None) is None
+    (d / "terminal.txt").write_text("\n  C:\\MT5 two\\terminal64.exe  \n")
+    assert ex.terminal_for(d, None) == "C:\\MT5 two\\terminal64.exe"
+    assert ex.terminal_for(d, "D:\\given.exe") == "D:\\given.exe"
+
+
 # ---------- never act on a guess ----------
 
 def test_unreadable_positions_send_nothing(tmp_path):
@@ -478,6 +517,7 @@ def test_the_setup_script_schedules_every_15_minutes_and_dry_runs_first():
     assert raw.count(b"\n") == raw.count(b"\r\n")  # Windows line endings, whatever git does
     text = raw.decode("ascii")
     assert "/SC MINUTE /MO 15" in text and "--dry-run" in text and "MetaTrader5" in text
+    assert "--account %ACCOUNT%" in text and "accounts\\%ACCOUNT%\\terminal.txt" in text
     assert "/ST 22:15" not in text  # Task Scheduler reads local time, and 22:15 UTC falls in the futures' break
 
 

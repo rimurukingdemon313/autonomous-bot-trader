@@ -59,12 +59,17 @@ def sync(live: Path, now: datetime) -> str:
     if git("symbolic-ref", "--short", "HEAD", cwd=wt).stdout.strip() != BRANCH:
         return f"NOT SYNCED: {wt} is not on {BRANCH}; nothing is pushed"
     (wt / "README.md").write_text(NOTE, encoding="utf-8")
-    for name in COPIED:
-        src, dst = live / name, wt / name
-        if src.exists():
-            shutil.copyfile(src, dst)
-        elif dst.exists():
-            dst.unlink()  # a halt that has been cleared on the VPS is cleared here too
+    pairs = [(live, wt)]  # the first account, then each other account in its own folder
+    if (live / "accounts").is_dir():
+        pairs += [(d, wt / "accounts" / d.name) for d in sorted((live / "accounts").iterdir()) if d.is_dir()]
+    for src_dir, dst_dir in pairs:
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for name in COPIED:
+            src, dst = src_dir / name, dst_dir / name
+            if src.exists():
+                shutil.copyfile(src, dst)
+            elif dst.exists():
+                dst.unlink()  # a halt that has been cleared on the VPS is cleared here too
     git("add", "-A", cwd=wt)
     if git("diff", "--cached", "--quiet", cwd=wt).returncode == 0 and \
             git("rev-parse", "--verify", "--quiet", "HEAD", cwd=wt).returncode == 0:

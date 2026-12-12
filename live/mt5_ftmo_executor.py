@@ -31,6 +31,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import time as _time
 import urllib.request
@@ -43,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.1.0"  # 1.1.0: Exness demo servers and symbol names
+VERSION = "ftmo-mt5-executor-1.2.0"  # 1.2.0: the SOVEREIGN record's settings, and more than one account
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -69,7 +70,16 @@ STRATEGIES = {
     "AEGIS_PRO": ("aegis-book-data", "aegis-book-", "SOVEREIGN-AEGIS-PRO"),
     "HYDRA_V2_SAFE": ("hydra-v2-book-data", "hydra-v2-book-", "HYDRA-V2-SAFE"),
     "HYDRA_V2_PRO": ("hydra-v2-book-data", "hydra-v2-book-", "HYDRA-V2-PRO"),
+    "TITAN_MAX_EVAL": ("sovereign-v2-book-data", "sovereign-v2-book-", "SOVEREIGN-TITAN-MAX (eval)"),
+    "TITAN_MAX_FUNDED": ("sovereign-v2-book-data", "sovereign-v2-book-", "SOVEREIGN-TITAN-MAX (funded)"),
+    "TITAN_ULTRA_EVAL": ("sovereign-v2-book-data", "sovereign-v2-book-", "TITAN-ULTRA (eval)"),
+    "TITAN_ULTRA_FUNDED": ("sovereign-v2-book-data", "sovereign-v2-book-", "TITAN-ULTRA (funded)"),
+    "SEC_TSMOM4_EVAL": ("sovereign-v2-book-data", "sovereign-v2-book-", "SEC-TSMOM-4 (eval)"),
+    "SEC_TSMOM4_FUNDED": ("sovereign-v2-book-data", "sovereign-v2-book-", "SEC-TSMOM-4 (funded)"),
+    "HYDRA3_PRO": ("sovereign-v2-book-data", "sovereign-v2-book-", "HYDRA-3-PRO (as given, no shield)"),
+    "HYDRA3_STRICT": ("sovereign-v2-book-data", "sovereign-v2-book-", "HYDRA-3-STRICT (as given, no shield)"),
 }
+ACCOUNT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}")
 DEFAULT_STRATEGY = "AEGIS_SAFE"
 
 # The record's market -> MT5 symbols to look for, in order: FTMO's names, then Exness Standard's ("m" suffix). The
@@ -172,7 +182,7 @@ def read_record(book: dict, strategy: str, now: datetime) -> dict:
     """The weights the record holds for its next session, and whether that session is the newest one possible.
     Anything malformed stops: a record is never repaired."""
     _, prefix, rule = STRATEGIES[strategy]
-    looked = "book.json: version, label, last, today, waiting, rules[...].next_weights"
+    looked = "book.json: version, label, last, today, waiting (bitcoin_waiting), rules[...].next_weights"
     if not isinstance(book, dict) or not str(book.get("version", "")).startswith(prefix):
         raise SafetyStop(f"not the {prefix}* record ({looked}): version = {book.get('version')!r}"
                          if isinstance(book, dict) else f"the record is not a JSON object ({looked})")
@@ -191,7 +201,7 @@ def read_record(book: dict, strategy: str, now: datetime) -> dict:
         last, today = date.fromisoformat(book["last"]), date.fromisoformat(book["today"])
     except (KeyError, TypeError, ValueError):
         raise SafetyStop(f"the record's last or today is not a date ({looked})") from None
-    waiting = book.get("waiting")
+    waiting = book["waiting"] if "waiting" in book else book.get("bitcoin_waiting")  # the SOVEREIGN record's name
     if not isinstance(waiting, list):
         raise SafetyStop(f"the record's waiting list is missing ({looked})")
     # Fresh: nothing waits for a bar, and the record ran after the last weekday before today ended, so every
@@ -721,18 +731,47 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         mt5.shutdown()
 
 
+def account_dir(base: Path, account: str | None) -> Path:
+    """Where one account's files live: the executor's own folder for the first account, accounts/<NAME> for any
+    other, so two accounts never share a state, a halt or a journal."""
+    if account is None:
+        return base
+    if not ACCOUNT_NAME.fullmatch(account):
+        raise SafetyStop(f"account name {account!r} refused: up to 32 letters, digits, '-' and '_'")
+    d = base / "accounts" / account
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def terminal_for(root: Path, given: str | None) -> str | None:
+    """The MT5 terminal to connect to: --terminal, else the first line of terminal.txt in the account's folder."""
+    if given:
+        return given
+    f = root / "terminal.txt"
+    if f.exists():
+        lines = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+        return lines[0] if lines else None
+    return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="FTMO MT5 DEMO executor for one paper record")
     ap.add_argument("--strategy", default=os.environ.get("BOT_STRATEGY", DEFAULT_STRATEGY), help=str(sorted(STRATEGIES)))
     ap.add_argument("--dry-run", action="store_true", help="read everything and print the plan; send nothing")
     ap.add_argument("--terminal", default=None, help="path to terminal64.exe, when more than one MT5 is installed")
+    ap.add_argument("--account", default=None, help="a second (third...) account: its files go to live/accounts/NAME")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
         return 2
-    here, now = Path(__file__).resolve().parent, datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc)
     try:
-        r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=a.terminal)
+        here = account_dir(Path(__file__).resolve().parent, a.account)
+    except SafetyStop as exc:
+        print(f"NO TRADE: {exc}")
+        return 1
+    try:
+        r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal))
         msg, code = r["status"], 0
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1

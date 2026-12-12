@@ -1718,6 +1718,7 @@ MUTANTS = [
     ('ftmo-no-resend', 'an order with no known outcome settles before anything new is sent', 'live/mt5_ftmo_executor.py', '        young = [i for i in un if (self.now - datetime.fromisoformat(i["t"])).total_seconds() < SETTLE_S]', '        young = []', ['tests/test_mt5_ftmo_executor.py::test_an_order_with_no_known_outcome_is_never_resent']),
     ('ftmo-reduce-by-ticket', 'a reduction closes part of a position by its ticket', 'live/mt5_ftmo_executor.py', '            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), p.ticket, False))', '            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), None, False))', ['tests/test_mt5_ftmo_executor.py::test_a_reduction_closes_part_of_the_position_by_ticket']),
     ('vps-logs-only', 'the log sync pushes the vps-logs branch and nothing else', 'live/sync_logs.py', 'REF = f"refs/heads/{BRANCH}"', 'REF = "refs/heads/main"', ['tests/test_sync_logs.py::test_logs_reach_vps_logs_and_nothing_else_moves']),
+    ('ftmo-account-name', 'an account name cannot reach outside live/accounts', 'live/mt5_ftmo_executor.py', '    if not ACCOUNT_NAME.fullmatch(account):', '    if not account:', ['tests/test_mt5_ftmo_executor.py::test_each_account_keeps_its_own_folder_and_terminal']),
 ]
 
 

@@ -25,7 +25,7 @@ def setup(tmp: Path):
     sh("init", "-q", "-b", "main", str(seed), cwd=tmp)
     (seed / "live").mkdir()
     (seed / "live" / "mt5_ftmo_executor.py").write_text("# the bot\n")
-    (seed / ".gitignore").write_text("live/_vps_logs/\nlive/ftmo_*\n")
+    (seed / ".gitignore").write_text("live/_vps_logs/\nlive/ftmo_*\nlive/accounts/\n")
     sh("add", "-A", cwd=seed)
     sh("commit", "-q", "-m", "main", cwd=seed)
     sh("push", "-q", str(origin), "main", cwd=seed)
@@ -75,6 +75,18 @@ def test_a_cleared_halt_is_cleared_on_the_branch_too(tmp_path):
     halt.unlink()
     sl.sync(vps / "live", NOW)
     assert "ftmo_halt.json" not in files_on(origin, "vps-logs")
+
+
+def test_each_other_account_is_synced_in_its_own_folder(tmp_path):
+    origin, vps = setup(tmp_path)
+    (vps / "live" / "ftmo_demo_log.csv").write_text("first account\n")
+    two = vps / "live" / "accounts" / "demo2"
+    two.mkdir(parents=True)
+    (two / "ftmo_demo_log.csv").write_text("second account\n")
+    (two / "terminal.txt").write_text("C:\\MT5 two\\terminal64.exe\n")  # a local path: never copied
+    assert sl.sync(vps / "live", NOW) == "pushed to vps-logs"
+    assert files_on(origin, "vps-logs") == ["README.md", "accounts/demo2/ftmo_demo_log.csv", "ftmo_demo_log.csv"]
+    assert sh("show", "vps-logs:accounts/demo2/ftmo_demo_log.csv", cwd=origin) == "second account"
 
 
 def test_a_folder_that_is_not_a_clone_is_skipped(tmp_path):
