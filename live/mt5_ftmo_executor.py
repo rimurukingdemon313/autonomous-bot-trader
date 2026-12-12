@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.2.0"  # 1.2.0: the SOVEREIGN record's settings, and more than one account
+VERSION = "ftmo-mt5-executor-1.2.1"  # 1.2.1: a portable MT5 is reopened in portable mode
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -708,7 +708,7 @@ class Run:
 
 
 def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
-        out=print, terminal: str | None = None) -> dict:
+        out=print, terminal: str | None = None, portable: bool = False) -> dict:
     """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
     Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open."""
     if strategy not in STRATEGIES:
@@ -716,7 +716,11 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
     files = Files(root, dry_run)
-    if not (mt5.initialize(terminal) if terminal else mt5.initialize()):
+    # A terminal installed with /portable keeps its saved login in its own folder: reopened without that flag it
+    # would start logged out, so it is reopened the way it was installed.
+    opened = (mt5.initialize(terminal, portable=True) if portable else mt5.initialize(terminal)) if terminal \
+        else mt5.initialize()
+    if not opened:
         raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal installed and logged in, "
                          "with its password saved?")
     try:
@@ -747,11 +751,18 @@ def terminal_for(root: Path, given: str | None) -> str | None:
     """The MT5 terminal to connect to: --terminal, else the first line of terminal.txt in the account's folder."""
     if given:
         return given
+    lines = _terminal_lines(root)
+    return lines[0] if lines else None
+
+
+def portable_for(root: Path, given: bool) -> bool:
+    """Portable mode: --portable, or a line reading 'portable' after the path in terminal.txt."""
+    return given or any(x.lower() == "portable" for x in _terminal_lines(root)[1:])
+
+
+def _terminal_lines(root: Path) -> list[str]:
     f = root / "terminal.txt"
-    if f.exists():
-        lines = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
-        return lines[0] if lines else None
-    return None
+    return [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()] if f.exists() else []
 
 
 def main(argv=None) -> int:
@@ -760,6 +771,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="read everything and print the plan; send nothing")
     ap.add_argument("--terminal", default=None, help="path to terminal64.exe, when more than one MT5 is installed")
     ap.add_argument("--account", default=None, help="a second (third...) account: its files go to live/accounts/NAME")
+    ap.add_argument("--portable", action="store_true", help="the terminal was installed with /portable")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
@@ -771,7 +783,8 @@ def main(argv=None) -> int:
         print(f"NO TRADE: {exc}")
         return 1
     try:
-        r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal))
+        r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal),
+                portable=portable_for(here, a.portable))
         msg, code = r["status"], 0
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1

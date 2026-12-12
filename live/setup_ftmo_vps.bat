@@ -2,11 +2,12 @@
 setlocal
 rem ==========================================================================
 rem  MT5 DEMO bot (an FTMO or Exness demo account): one-click setup on a Windows VPS. DEMO accounts only.
-rem  Usage: setup_ftmo_vps.bat [STRATEGY] [ACCOUNT] ["C:\path\to\terminal64.exe"]
+rem  Usage: setup_ftmo_vps.bat [STRATEGY] [ACCOUNT] ["C:\path\to\terminal64.exe"] [portable]
 rem    STRATEGY: AEGIS_SAFE (default), AEGIS_PRO, HYDRA_V2_SAFE, HYDRA_V2_PRO, TITAN_MAX_EVAL, TITAN_MAX_FUNDED,
 rem              TITAN_ULTRA_EVAL, TITAN_ULTRA_FUNDED, SEC_TSMOM4_EVAL, SEC_TSMOM4_FUNDED, HYDRA3_PRO, HYDRA3_STRICT
 rem    ACCOUNT:  leave empty for the first account; a name such as demo2 for a second one, which keeps its own
-rem              files in live\accounts\demo2 and runs on the MT5 terminal given as the third argument.
+rem              files in live\accounts\demo2 and runs on the MT5 terminal given as the third argument;
+rem              add the word portable if that terminal was installed with /portable.
 rem  First: MT5 installed and logged in to the DEMO account with "Save password" ticked, Algo Trading ON.
 rem ==========================================================================
 set "HERE=%~dp0"
@@ -15,12 +16,14 @@ set "STRATEGY=%~1"
 if "%STRATEGY%"=="" set "STRATEGY=AEGIS_SAFE"
 set "ACCOUNT=%~2"
 set "TERMPATH=%~3"
+set "PORTABLE=%~4"
 set "TASK=FTMO_Demo_Bot"
 set "ACCT_ARG="
 if not "%ACCOUNT%"=="" set "TASK=FTMO_Demo_Bot_%ACCOUNT%"
 if not "%ACCOUNT%"=="" set "ACCT_ARG=--account %ACCOUNT%"
 if not "%ACCOUNT%"=="" if not exist "%HERE%accounts\%ACCOUNT%" mkdir "%HERE%accounts\%ACCOUNT%"
 if not "%ACCOUNT%"=="" if not "%TERMPATH%"=="" >"%HERE%accounts\%ACCOUNT%\terminal.txt" echo %TERMPATH%
+if not "%ACCOUNT%"=="" if not "%TERMPATH%"=="" if /i "%PORTABLE%"=="portable" >>"%HERE%accounts\%ACCOUNT%\terminal.txt" echo portable
 set "PY="
 for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)" 2^>nul') do set "PY=%%P"
 if not defined PY for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)" 2^>nul') do set "PY=%%P"

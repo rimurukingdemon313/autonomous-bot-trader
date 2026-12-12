@@ -42,7 +42,9 @@ below.
 its state, halt, journal and log live in `live/accounts/NAME/`, so its kill switches and its strategy lock are its
 own, and `live/accounts/NAME/terminal.txt` (one line, the path of that account's `terminal64.exe`) names the MT5
 it connects to. `setup_ftmo_vps.bat TITAN_MAX_FUNDED demo2 "C:\MT5 demo2\terminal64.exe"` sets one up with its own
-scheduled task (`FTMO_Demo_Bot_demo2`); the hourly log sync copies every account, each in its own folder.
+scheduled task (`FTMO_Demo_Bot_demo2`); the hourly log sync copies every account, each in its own folder. A
+terminal installed with `/portable` keeps its saved login in its own folder: add `portable` as a fourth argument
+(it becomes a second line of `terminal.txt`), so a closed terminal is reopened in portable mode and logged in.
 
 An unknown name is refused, never replaced by the default. One account follows one strategy.
 

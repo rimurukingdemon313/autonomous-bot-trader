@@ -77,8 +77,8 @@ class FakeMT5:
                          if p.symbol == symbol and (magic is None or p.magic == magic)), 8)
 
     # ---- the API surface the executor uses ----
-    def initialize(self, path=None):
-        self.inited, self.path = True, path
+    def initialize(self, path=None, portable=False):
+        self.inited, self.path, self.portable = True, path, portable
         return True
 
     def shutdown(self):

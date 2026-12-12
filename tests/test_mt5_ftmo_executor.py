@@ -176,6 +176,18 @@ def test_a_symbol_the_account_may_not_trade_is_passed_over_for_the_next_name(tmp
     assert [s["symbol"] for s in mt5.sent] == ["XAUUSDm"] and mt5.net("XAUUSDm") == 0.10
 
 
+def test_a_portable_terminal_is_reopened_in_portable_mode(tmp_path):
+    d = ex.account_dir(tmp_path, "demo2")
+    (d / "terminal.txt").write_text("C:\\MT5_ACCOUNT2\\terminal64.exe\nportable\n")
+    assert ex.terminal_for(d, None) == "C:\\MT5_ACCOUNT2\\terminal64.exe" and ex.portable_for(d, False)
+    mt5 = FakeMT5()
+    ex.run(mt5, "AEGIS_SAFE", FRI, d, dry_run=True, fetch=lambda u: json.dumps(book()).encode(), sleep=lambda s: None,
+           out=lambda s: None, terminal=ex.terminal_for(d, None), portable=ex.portable_for(d, False))
+    assert (mt5.path, mt5.portable) == ("C:\\MT5_ACCOUNT2\\terminal64.exe", True)
+    (d / "terminal.txt").write_text("C:\\MT5_ACCOUNT2\\terminal64.exe\n")
+    assert not ex.portable_for(d, False) and ex.portable_for(d, True)
+
+
 def test_the_terminal_path_goes_to_initialize(tmp_path):
     mt5 = FakeMT5()
     ex.run(mt5, "AEGIS_SAFE", FRI, tmp_path, dry_run=True, fetch=lambda u: json.dumps(book()).encode(),
@@ -518,6 +530,7 @@ def test_the_setup_script_schedules_every_15_minutes_and_dry_runs_first():
     text = raw.decode("ascii")
     assert "/SC MINUTE /MO 15" in text and "--dry-run" in text and "MetaTrader5" in text
     assert "--account %ACCOUNT%" in text and "accounts\\%ACCOUNT%\\terminal.txt" in text
+    assert 'if /i "%PORTABLE%"=="portable"' in text
     assert "/ST 22:15" not in text  # Task Scheduler reads local time, and 22:15 UTC falls in the futures' break
 
 
