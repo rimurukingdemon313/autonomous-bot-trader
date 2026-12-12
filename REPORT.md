@@ -1,6 +1,6 @@
 # FUNDED-P — a funded-account paper track of TRND-1 · PAPER ONLY, NOT REAL MONEY
 
-Updated 2026-12-12 15:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · public daily closes · no broker
+Updated 2026-12-12 22:47 UTC · funded-paper-1.1.2 · started 2026-11-09 · public daily closes · no broker
 
 ## ملخص بالعربي
 
@@ -70,7 +70,7 @@ What the rule holds now, and at the latest close what a HALF position ($25,000) 
 | US500 | flat | 7,344.73 (2026-11-30) | 7,344.80 | 7,066.17 (2026-12-11) | 3.54 | 6,642.20 |
 | NAS100 | flat | 27,065.43 (2026-11-30) | 28,035.18 | 26,312.85 (2026-12-11) | 0.95 | 24,734.08 |
 | GER40 | **HOLD** | 25,373.68 (2026-11-30) | 25,063.56 | 25,315.60 (2026-12-11) | 0.92 at 1.0762 | 23,796.66 |
-| UK100 | **HOLD** | 10,695.20 (2026-11-30) | 10,609.57 | 10,790.90 (2026-12-11) | 1.79 at 1.2908 | 10,143.45 |
+| UK100 | **HOLD** | 10,695.20 (2026-11-30) | 10,609.57 | 10,790.90 (2026-12-11) | 1.79 at 1.2918 | 10,143.45 |
 
 ## The rules
 
