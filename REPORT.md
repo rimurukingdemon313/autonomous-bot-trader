@@ -2,7 +2,7 @@
 
 **بالعربي:** سجل ورقي لـ SOVEREIGN-AEGIS بالوضعين SAFE وPRO، مثل ما وصل، بأوزانه نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-12-10، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-12 15:09 UTC · aegis-book-1.0.0 · start 2026-12-10 · last final session 2026-12-11 · sessions booked: 1
+Updated 2026-12-12 19:50 UTC · aegis-book-1.0.0 · start 2026-12-10 · last final session 2026-12-11 · sessions booked: 1
 
 | Mode | Equity | Net since the start | Last session | Worst fall (adverse extremes) | A firm's rules (5% a day, 10% in all) | Weights for the next session |
 |---|---|---|---|---|---|---|
