@@ -44,7 +44,11 @@ def test_a_later_start_leaves_earlier_rows_empty_and_runs_the_engine_on_what_fol
     assert np.all(W3[:3] == 0.0)
     sliced = {"days": px["days"][3:], "c": {a: v[3:] for a, v in px["c"].items()}}
     assert np.array_equal(W3[3:], ev.weights_of(factory, sliced, ASSETS))
-    assert not np.array_equal(W3[60:], ev.weights_of(factory, px, ASSETS)[60:])  # the tranche phase did move
+    W = ev.weights_of(factory, px, ASSETS)
+    assert not np.array_equal(W3[3:60], W[3:60])  # the tranche phase did move: the first weeks differ
+    # Then the five tranches hold the same five daily targets whatever the phase, so the weights agree. They agree
+    # exactly only where float sums ignore their order (Python 3.12's sum() does, 3.11's did not): compared to 1e-12.
+    assert np.allclose(W3[60:], W[60:], rtol=0.0, atol=1e-12)
 
 
 def test_a_market_reads_only_bars_on_or_before_the_day_and_is_flat_before_its_first():
