@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-11 21:30 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-12 08:15 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-11, UTC)
+## Today (2026-12-12, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-11 08:06 UTC, OK
-- Last successful idea step: 2026-12-11 08:06 UTC
+- Last cycle: 2026-12-12 08:15 UTC, OK
+- Last successful idea step: 2026-12-12 08:15 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 91 ideas: DROPPED_POWER 20, QUEUED_FOR_BUILD 14, REJECTED_BY_CRITIC 57
+- All time: 94 ideas: DROPPED_POWER 23, QUEUED_FOR_BUILD 14, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: 52-week-high anchoring across thirty country equity indices as one monthly book (equity-index-daily, position). at its claimed strength it expects t 3.286 against 3.0 (passes 61% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: Overnight-gap continuation across twenty equity indices as one pooled book (equity-index-daily, swing). at its claimed strength it expects t 3.5 against 3.0 (passes 69% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: PBOC fixing-bias diffusion into a six-currency Asian EM FX book (em-fx-daily, swing). at its claimed strength it expects t 3.394 against 3.0 (passes 65% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **DROPPED_POWER**: Cross-sectional short-term reversal in emerging-market FX as one pooled book (em-fx-daily, swing). even at its claimed strength it expects t 2.4 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 16 it has; or the same mechanism on about 2 independent instruments over those 16 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Large-cap to small-cap lead-lag across country equity indices as one pooled book (equity-index-daily, swing). even at its claimed strength it expects t 2.121 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 18 it has; or the same mechanism on about 3 independent instruments over those 18 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Metals futures term-structure premium across six metals as one monthly book (metals-futures-daily, position). even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -118,7 +118,7 @@ Bonferroni over every test already counted on the rows a new test would read, an
 | equity-index-monthly | 3 | 0 | 2.498 | 2 | 3.000 |
 | sovereign-7-forward | 3 | 0 | 2.498 | 3 | 3.000 |
 | stablecoin-pairs-weekend | 3 | 0 | 2.498 | 3 | 3.000 |
-| aegis-forward | 2 | 0 | 2.394 | 0 | 3.000 |
+| aegis-forward | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-korean-premium | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-liquidation-falls | 2 | 0 | 2.394 | 2 | 3.000 |
 | crypto-spot-spot-led-rallies | 2 | 0 | 2.394 | 2 | 3.000 |

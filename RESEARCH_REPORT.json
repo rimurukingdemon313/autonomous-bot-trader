@@ -116,7 +116,7 @@
     "judged_tests": 2,
     "next_bar_t": 2.394,
     "recent_bar_t": 3.0,
-    "recent_tests": 0,
+    "recent_tests": 2,
     "tests": 2
    },
    "crypto-binance-spot": {
@@ -470,25 +470,25 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "engine": {
   "built": [],
   "by_decision": {
-   "DROPPED_POWER": 20,
+   "DROPPED_POWER": 23,
    "QUEUED_FOR_BUILD": 14,
    "REJECTED_BY_CRITIC": 57
   },
   "integrity": {
-   "at": "2026-12-11T21:30:10.871096+00:00",
-   "cycle": "2026-12-11",
+   "at": "2026-12-12T08:15:15.271682+00:00",
+   "cycle": "2026-12-12",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-11T08:06:15.284828+00:00",
-   "cycle": "2026-12-11",
+   "at": "2026-12-12T08:15:15.271682+00:00",
+   "cycle": "2026-12-12",
    "detail": {
     "attempts": [
      {
@@ -499,20 +499,30 @@
      {
       "model": "recursive/flint-v1.1:free",
       "role": "critic",
+      "status": "TIMEOUT"
+     },
+     {
+      "model": "~recursive/flint-latest:free",
+      "role": "critic",
+      "status": "WRONG_MODEL"
+     },
+     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "role": "critic",
       "status": "OK"
      }
     ],
     "ideas": [
-     "000cecc05a44a605d48d",
-     "b958fc52816f1bd504b0",
-     "29bc5932db03ad314ec1"
+     "a4edad2870677b8782e7",
+     "03b8ddc888d77e0200d5",
+     "ace3a2298793fcff81fd"
     ]
    },
    "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-11T08:06:15.284828+00:00",
+  "last_ok": "2026-12-12T08:15:15.271682+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -1021,117 +1031,141 @@
   ],
   "today": [
    {
-    "at": "2026-12-11T08:06:15.284828+00:00",
+    "at": "2026-12-12T08:15:15.271682+00:00",
     "claimed_sharpe_annual": 0.6,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
+    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "critic_category": null,
-    "critic_reason": "New version: answers the lack of power for the 52-week-high anchor family (more instruments and years), so not a repeat.",
+    "critic_reason": "Meets all rejection criteria; no issues identified.",
     "critic_verdict": "PASS",
-    "cycle": "2026-12-11",
-    "data_source": "equity-index-daily daily index CFD closes, 252-day trailing highs computed point-in-time",
-    "decision": "QUEUED_FOR_BUILD",
+    "cycle": "2026-12-12",
+    "data_source": "em-fx-daily spot closes, 14 EM currency pairs versus USD",
+    "decision": "DROPPED_POWER",
     "duplicate_of": null,
-    "evidence": "Li & Yu (2012), published study of the 52-week-high effect in equity indices, measured a monthly premium for indices near their 52-week highs; ANC-1 in this lab was dropped for lack of power only on a single-index monthly sample",
-    "fingerprint": "000cecc05a44a605d48d",
-    "horizon": "position",
-    "idea_class": "UNTESTED_HYPOTHESIS",
-    "mechanism": "Investors anchor on the trailing 52-week high and underreact when an index approaches it, while indices far below their highs attract disposition-driven selling; the premium is behavioural underreaction, not compensation for market beta, and persists because the anchor is a salient reference price for fund managers and retail CFD clients.",
-    "mechanism_class": "behavioural bias",
-    "needs_short_or_leverage": "Needs short selling: yes, the bottom tercile is short; leverage: no, dollar-neutral long-short book",
+    "evidence": "Nagel (2012, Journal of Finance) documents short-term reversal as compensation for liquidity provision; Menkhoff, Sarno, Schmeling & Schrimpf (2012, Journal of Financial Economics) document currency reversal effects cross-sectionally. Claimed Sharpe is net of retail CFD spread at weekly turnover.",
+    "fingerprint": "a4edad2870677b8782e7",
+    "horizon": "swing",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Market makers and liquidity suppliers in less liquid EM currencies are compensated for absorbing one-sided order flow over a few days; prices overshoot the USD rate and revert as flow normalises. The loser is the impatient flow trader paying for immediacy, and the premium persists because EM FX liquidity is episodic and arbitrage capital is limited.",
+    "mechanism_class": "market microstructure",
+    "needs_short_or_leverage": "Needs short selling of the 3 strongest currencies; no leverage required beyond CFD margin, positions are equal-notional long-short.",
     "power": {
      "bar": 3.0,
      "claimed_sharpe": 0.6,
-     "expected_t": 3.286,
-     "p_pass": 0.613,
-     "years": 30
+     "expected_t": 2.4,
+     "p_pass": 0.274,
+     "plan": {
+      "independent_instruments_needed": 2,
+      "ways": [
+       "about 25 years of fresh data at the claimed strength, against the 16 it has",
+       "or the same mechanism on about 2 independent instruments over those 16 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 25.0
+     },
+     "years": 16
     },
     "proposer": "meta/muse-ember-1.1:free",
-    "rule": "One pooled book spanning 30 country index CFDs. At each month-end, for each index compute close divided by the maximum close over the prior 252 trading days, using data up to that month-end only. Rank all 30, go long the top tercile (10 indices) and short the bottom tercile (10 indices) equal-weighted and dollar-neutral, hold for the next calendar month, then rebalance at the next month-end close. No position in the middle tercile.",
+    "rule": "One book across 14 EM currencies versus USD (BRL, MXN, ZAR, TRY, INR, KRW, TWD, CLP, COP, PEN, IDR, MYR, THB, PHP). Every Friday close, rank currencies by their prior 5-trading-day spot return versus USD. Go long the 3 worst performers and short the 3 best performers, equal notional per leg, held 5 trading days, then flat for one day before re-ranking. No look-ahead: ranking uses only closes up to the Friday signal close, entry at next open. Weekly turnover only.",
     "source": "engine",
-    "title": "52-week-high anchoring across thirty country equity indices as one monthly book",
-    "universe": "equity-index-daily",
+    "title": "Cross-sectional short-term reversal in emerging-market FX as one pooled book",
+    "universe": "em-fx-daily",
     "version": "research-engine-1.2.0",
-    "why": "at its claimed strength it expects t 3.286 against 3.0 (passes 61% of the time); the claim must be verified at its source before it is built",
-    "why_new": "ANC-1 and the later country-ETF version were dropped for lack of power ONLY, with the stated remedy of about 14 years of fresh data or about 3 independent instruments over 5 years as one book. This version answers both: 30 country indices traded as one pooled monthly book over about 30 years of equity-index-daily history, which this lab lists with 0 tests, giving roughly 900 index-months per tercile leg rather than a single index's few hundred months.",
-    "years_of_fresh_data": 30
+    "why": "even at its claimed strength it expects t 2.4 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 16 it has; or the same mechanism on about 2 independent instruments over those 16 years, tested as one book",
+    "why_new": "Previously dropped for lack of power ONLY, with a stated remedy of about 9 years at claimed strength against 8 available, or about 2 independent instruments over 8 years as one book. This version answers it directly: 14 currencies tested as ONE pooled book over 16 fresh years on em-fx-daily, which has 0 prior tests here.",
+    "years_of_fresh_data": 16
    },
    {
-    "at": "2026-12-11T08:06:15.284828+00:00",
-    "claimed_sharpe_annual": 0.7,
+    "at": "2026-12-12T08:15:15.271682+00:00",
+    "claimed_sharpe_annual": 0.5,
     "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
+    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "critic_category": null,
-    "critic_reason": "New version: answers the lack of power for the post-gap continuation family (more instruments and years), so not a repeat.",
+    "critic_reason": "Meets all rejection criteria; no issues identified.",
     "critic_verdict": "PASS",
-    "cycle": "2026-12-11",
-    "data_source": "equity-index-daily daily open and close prices for 20 index CFDs",
-    "decision": "QUEUED_FOR_BUILD",
+    "cycle": "2026-12-12",
+    "data_source": "equity-index-daily large-cap and small-cap index CFD closes by country",
+    "decision": "DROPPED_POWER",
     "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "b958fc52816f1bd504b0",
+    "evidence": "Hong, Lim & Stein (2000, Journal of Finance) on gradual information diffusion and momentum across size segments; Chordia & Swaminathan (2000, Journal of Finance) on lead-lag from large to small stocks. Claimed Sharpe is net of retail CFD spread at roughly weekly, selective entries.",
+    "fingerprint": "03b8ddc888d77e0200d5",
     "horizon": "swing",
-    "idea_class": "UNTESTED_HYPOTHESIS",
-    "mechanism": "Large overnight gaps in equity indices reflect news arriving while cash markets are shut; investors underreact to the full implication of that news and arbitrageurs cannot fully close the gap at the open because of overnight risk limits, so prices continue in the gap direction over the following days. The loser is the underreacting investor who treats the gap as complete information.",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Information about a country's economy is impounded first in its liquid large-cap index, where institutions trade, and diffuses slowly to its less-followed small-cap index. Gradual information diffusion (Hong, Lim & Stein) leaves a predictable drift in small caps after large caps move, because small-cap arbitrage capital and analyst coverage are thin.",
     "mechanism_class": "information diffusion",
-    "needs_short_or_leverage": "Needs short selling: yes, gap-down signals are short; leverage: no, one unit position per signal",
+    "needs_short_or_leverage": "Needs neither short selling nor leverage; long-only small-cap entries, flat otherwise.",
     "power": {
      "bar": 3.0,
-     "claimed_sharpe": 0.7,
-     "expected_t": 3.5,
-     "p_pass": 0.691,
-     "years": 25
-    },
-    "proposer": "meta/muse-ember-1.1:free",
-    "rule": "One pooled book spanning 20 equity index CFDs. If today's open versus prior close is at least +1.5% (gap up), enter long at today's close; if at most -1.5% (gap down), enter short at today's close. Hold exactly 3 trading days and exit at the close of the third day. One open position per index at a time; overlapping signals in the same index are ignored until the prior position exits. All indices traded under the identical rule as a single book.",
-    "source": "engine",
-    "title": "Overnight-gap continuation across twenty equity indices as one pooled book",
-    "universe": "equity-index-daily",
-    "version": "research-engine-1.2.0",
-    "why": "at its claimed strength it expects t 3.5 against 3.0 (passes 69% of the time); the claim must be verified at its source before it is built",
-    "why_new": "Post-gap continuation bias was dropped here for lack of power ONLY, with the stated remedy of about 11 years of fresh data at the claimed strength against the 4 it had, or the same mechanism on about 3 independent instruments over those 4 years as one book. This version answers both: the identical gap rule on 20 indices as one pooled book over about 25 years of equity-index-daily history (0 tests in this lab), so large-gap events number in the thousands rather than the few hundred available to the single-instrument version.",
-    "years_of_fresh_data": 25
-   },
-   {
-    "at": "2026-12-11T08:06:15.284828+00:00",
-    "claimed_sharpe_annual": 0.8,
-    "conditions_flag": null,
-    "critic": "recursive/flint-v1.1:free",
-    "critic_category": null,
-    "critic_reason": "New version: answers the lack of power for the PBOC fixing-bias family (more instruments and years), so not a repeat.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-11",
-    "data_source": "em-fx-daily daily FX prices plus the PBOC USD/CNY midpoint published each morning by the China Foreign Exchange Trade System, known before the trade",
-    "decision": "QUEUED_FOR_BUILD",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "29bc5932db03ad314ec1",
-    "horizon": "swing",
-    "idea_class": "UNTESTED_HYPOTHESIS",
-    "mechanism": "The People's Bank of China sets the daily USD/CNY midpoint with a deliberate bias relative to the prior close, signalling the policy path for the renminbi; regional central banks managing against a basket and reserve managers hedging Asian exposure adjust in the same direction, and the signal diffuses slowly into neighbouring managed currencies (KRW, TWD, SGD, MYR, INR, THB) whose traders anchor on the fixing rather than on spot alone. The forced/willing loser is the regional hedger who must follow the policy signal after it is published.",
-    "mechanism_class": "structural or regulatory",
-    "needs_short_or_leverage": "Needs short selling: yes, the basket is short when the fixing bias is negative (each FX CFD position inherently involves selling one currency); leverage: no, unlevered equal-weight basket",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.8,
-     "expected_t": 3.394,
-     "p_pass": 0.653,
+     "claimed_sharpe": 0.5,
+     "expected_t": 2.121,
+     "p_pass": 0.19,
+     "plan": {
+      "independent_instruments_needed": 3,
+      "ways": [
+       "about 36 years of fresh data at the claimed strength, against the 18 it has",
+       "or the same mechanism on about 3 independent instruments over those 18 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 36.0
+     },
      "years": 18
     },
     "proposer": "meta/muse-ember-1.1:free",
-    "rule": "One pooled book spanning 6 Asian EM currencies versus USD (KRW, TWD, SGD, MYR, INR, THB) from em-fx-daily. Each morning compute fixing bias = prior trading day's USD/CNY close minus today's published PBOC midpoint, divided by prior close. If bias exceeds +0.10% (fixing stronger than market), go long the 6-currency basket versus USD at that day's open; if bias is below -0.10%, go short the basket; otherwise flat. Exit at the next trading day's open, before the next fixing is traded on. Equal weight across the 6 currencies, identical rule for all.",
+    "rule": "One book across 10 country pairs of large-cap and small-cap index CFDs (e.g. US, Japan, UK, Germany, France, Canada, Australia, Korea, Taiwan, India). At each Friday close, for each country compute the large-cap index 5-day return. If it exceeds +1%, go long that country's small-cap index CFD at the next open, equal notional across triggered countries, hold 5 trading days, then exit. If no country triggers, stay flat. Long-only, no short leg, no look-ahead.",
     "source": "engine",
-    "title": "PBOC fixing-bias diffusion into a six-currency Asian EM FX book",
-    "universe": "em-fx-daily",
+    "title": "Large-cap to small-cap lead-lag across country equity indices as one pooled book",
+    "universe": "equity-index-daily",
     "version": "research-engine-1.2.0",
-    "why": "at its claimed strength it expects t 3.394 against 3.0 (passes 65% of the time); the claim must be verified at its source before it is built",
-    "why_new": "PBOC fixing bias in an eight-currency EM FX book was dropped here for lack of power ONLY, with the stated remedy of about 14 years of fresh data against the 5 it had, or the same mechanism on about 3 independent instruments over those 5 years as one book. This version answers both: 6 currencies as one pooled book over about 18 years of em-fx-daily history (0 tests in this lab, daily fixing published since the mid-2000s), giving roughly 4,500 trading days for the pooled book instead of 5 years for a narrow version.",
+    "why": "even at its claimed strength it expects t 2.121 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 18 it has; or the same mechanism on about 3 independent instruments over those 18 years, tested as one book",
+    "why_new": "Previously dropped for lack of power ONLY, with a stated remedy of about 18 years at claimed strength against 5 available, or about 4 independent instruments over 5 years as one book. This version answers it: 10 independent country pairs as ONE pooled book over 18 fresh years on equity-index-daily, which has 0 prior tests here.",
     "years_of_fresh_data": 18
+   },
+   {
+    "at": "2026-12-12T08:15:15.271682+00:00",
+    "claimed_sharpe_annual": 0.5,
+    "conditions_flag": null,
+    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "critic_category": null,
+    "critic_reason": "Meets all rejection criteria; no issues identified.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-12",
+    "data_source": "metals-futures-daily front and 12-month settlement curves for six metals",
+    "decision": "DROPPED_POWER",
+    "duplicate_of": null,
+    "evidence": "Gorton & Rouwenhorst (2006, Management Science) document term-structure (backwardation) excess returns in commodity futures; Koijen, Moskowitz, Pedersen & Vrugt (2018, Journal of Financial Economics) confirm carry/term-structure premia across commodity markets. Claimed Sharpe is net of retail CFD spread at monthly turnover.",
+    "fingerprint": "ace3a2298793fcff81fd",
+    "horizon": "position",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "When metal inventories are scarce, futures curves backwardate and holders of the physical metal earn a convenience yield that is paid to futures longs; when inventories are ample, curves sit in contango and longs pay storage. Producers hedging output and consumers hedging input are willing to pay this insurance premium, so backwardated metals earn a persistent excess return over contangoed ones.",
+    "mechanism_class": "risk premium",
+    "needs_short_or_leverage": "Needs short selling of the 2 most contangoed metals; no leverage required beyond CFD margin, equal-notional long-short.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.5,
+     "expected_t": 2.236,
+     "p_pass": 0.222,
+     "plan": {
+      "independent_instruments_needed": 2,
+      "ways": [
+       "about 36 years of fresh data at the claimed strength, against the 20 it has",
+       "or the same mechanism on about 2 independent instruments over those 20 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 36.0
+     },
+     "years": 20
+    },
+    "proposer": "meta/muse-ember-1.1:free",
+    "rule": "One monthly book across 6 metal futures CFDs (gold, silver, platinum, palladium, copper, aluminium). On the last trading day of each month, compute each metal's curve slope as front-month minus 12-month futures price, scaled by front price, using only that day's settlement curve. Go long the 2 most backwardated metals and short the 2 most contangoed, equal notional per leg, hold one month, rebalance at month-end. If fewer than 2 metals are backwardated, hold only the long leg. No look-ahead.",
+    "source": "engine",
+    "title": "Metals futures term-structure premium across six metals as one monthly book",
+    "universe": "metals-futures-daily",
+    "version": "research-engine-1.2.0",
+    "why": "even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book",
+    "why_new": "Genuinely new market: the energy term-structure premium (ENG-1) was tested on energy futures only. metals-futures-daily has 0 prior tests here and its curve data have never been used; this applies the mechanism to six metals as one pooled monthly book over 20 fresh years.",
+    "years_of_fresh_data": 20
    }
   ],
-  "total": 91
+  "total": 94
  },
- "generated": "2026-12-11T21:30:10.871096+00:00",
+ "generated": "2026-12-12T08:15:15.271682+00:00",
  "recent_verdicts": [
   {
    "evidence": {
