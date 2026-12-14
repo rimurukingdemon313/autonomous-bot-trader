@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-13 19:33 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-14 06:29 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-13, UTC)
+## Today (2026-12-14, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-13 06:28 UTC, OK
-- Last successful idea step: 2026-12-13 06:28 UTC
+- Last cycle: 2026-12-14 06:29 UTC, OK
+- Last successful idea step: 2026-12-14 06:29 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 97 ideas: DROPPED_POWER 25, QUEUED_FOR_BUILD 15, REJECTED_BY_CRITIC 57
+- All time: 100 ideas: DROPPED_POWER 25, QUEUED_FOR_BUILD 18, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **DROPPED_POWER**: Pooled EM FX short-term reversal as liquidity provision (em-fx-daily, swing). even at its claimed strength it expects t 2.97 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 18 it has; or the same mechanism on about 2 independent instruments over those 18 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: US-session gold and silver moves predict next-day mining-heavy equity indices (equity-index-daily, swing). even at its claimed strength it expects t 2.683 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
-- **QUEUED_FOR_BUILD**: Cross-sectional long-term reversal in country equity indices as one monthly book (equity-index-daily, position). at its claimed strength it expects t 3.479 against 3.0 (passes 68% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Pooled EM FX five-day reversal as one book (em-fx-daily, swing). at its claimed strength it expects t 3.5 against 3.0 (passes 69% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Equity volatility term-structure slope across twenty indices (equity-index-daily, position). at its claimed strength it expects t 3.314 against 3.0 (passes 62% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Price-limit continuation in Asian equity indices (new:asia-price-limit-indices, swing). at its claimed strength it expects t 3.666 against 3.0 (passes 75% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -65,6 +65,9 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Overnight-gap continuation across twenty equity indices as one pooled book (equity-index-daily; queued 2026-12-11; claimed net Sharpe 0.7 over 25 fresh years): none: a new idea
 - PBOC fixing-bias diffusion into a six-currency Asian EM FX book (em-fx-daily; queued 2026-12-11; claimed net Sharpe 0.8 over 18 fresh years): none: a new idea
 - Cross-sectional long-term reversal in country equity indices as one monthly book (equity-index-daily; queued 2026-12-13; claimed net Sharpe 0.55 over 40 fresh years): De Bondt & Thaler (1985, Journal of Finance) document long-term reversal in equities; subsequent country-level work finds long-horizon reversal/value effects across national markets. Claimed Sharpe is set well below published gross figures to allow for retail CFD costs and post-publication decay.
+- Pooled EM FX five-day reversal as one book (em-fx-daily; queued 2026-12-14; claimed net Sharpe 0.7 over 25 fresh years): Menkhoff, Sarno, Schmeling & Schrimpf (2012, Journal of Financial Economics) document currency momentum and short-horizon reversal across developed and emerging currencies; Du, Tepper & Verdelhan (2018, Journal of Finance) document related FX liquidity premia. Measured gross reversal profits at weekly horizons before retail CFD costs.
+- Equity volatility term-structure slope across twenty indices (equity-index-daily; queued 2026-12-14; claimed net Sharpe 0.65 over 26 fresh years): Bekaert & Hoerova (2014, Journal of Financial Economics, 'The term structure of equity market volatility') find the volatility term-structure slope predicts equity returns; Drechsler & Yaron (2011, Review of Financial Studies) link vol-of-vol to the equity premium. Measured in-sample and out-of-sample predictive regressions on US and international indices.
+- Price-limit continuation in Asian equity indices (new:asia-price-limit-indices; queued 2026-12-14; claimed net Sharpe 0.8 over 21 fresh years): Kim & Rhee (1997, Pacific-Basin Finance Journal) on price limits in Tokyo and Seoul find delayed price discovery and continuation after limit hits; Chen, Rui & Xu (2003, Pacific-Basin Finance Journal) find similar effects in China. Measured next-day returns conditional on limit hits, gross of retail costs.
 
 ## Validation status
 
