@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-13 18:26 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 122
+Updated 2026-12-14 01:52 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 123
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `sources:2026-W51` | **DONE** · {"new": 49, "query": "order flow imbalance price impact return predictability", "by_origin": {"arxiv": 26, "openalex": 23}} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 13 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 14 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -120,20 +122,20 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 
 ## The research-source database
 
-298 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
+347 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
 
 | Published | Source | Title |
 |---|---|---|
-| 2026-12-04 | [arxiv](http://arxiv.org/abs/2612.06837v1) | Nonlinear range accruals under time-dependent local volatility |
-| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.06476v1) | Chopper: A Merchant-Level Payment Transformer for Credit Card Fraud Detection |
-| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.05866v1) | The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets |
-| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.05357v1) | Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting |
-| 2026-12-03 | [arxiv](http://arxiv.org/abs/2612.04972v1) | Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100 |
-| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04137v1) | Reinforcement Learning of Active Weights for Portfolio Optimization |
-| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04096v1) | Diffusion of the correlation matrix of stock returns: empirical patterns and a model driven by the volatility of risk factors |
-| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.04031v1) | Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts |
-| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.03947v1) | VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting |
-| 2026-12-02 | [arxiv](http://arxiv.org/abs/2612.03885v1) | Geometry-Adapted Spectral Pricing of Two-Asset Knockout Options |
+| 2026-12-10 | [arxiv](http://arxiv.org/abs/2612.16166v1) | Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost |
+| 2026-12-10 | [arxiv](http://arxiv.org/abs/2612.16128v1) | Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach |
+| 2026-12-10 | [arxiv](http://arxiv.org/abs/2612.15979v1) | Exact Simulation of the SABR Model: The General Case |
+| 2026-12-10 | [arxiv](http://arxiv.org/abs/2612.15955v1) | rwa-lens: Web Provenance and Reader Verification for Address Roles in Tokenized Real-World Asset Analytics |
+| 2026-12-09 | [arxiv](http://arxiv.org/abs/2612.15892v1) | Screening and Monitoring AI Agents in a Permissionless Market: Evidence from Two Snapshots of ERC-8004 on 13 Blockchains |
+| 2026-12-09 | [arxiv](http://arxiv.org/abs/2612.15702v1) | Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance |
+| 2026-12-09 | [arxiv](http://arxiv.org/abs/2612.14486v1) | When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal- |
+| 2026-12-08 | [arxiv](http://arxiv.org/abs/2612.14020v1) | Semantic Dispersion in Earnings Conference Calls and Stock Market Reactions |
+| 2026-12-08 | [arxiv](http://arxiv.org/abs/2612.13072v1) | Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths |
+| 2026-12-08 | [arxiv](http://arxiv.org/abs/2612.12578v1) | Learning tilt intensity and direction in end-to-end portfolio optimization with dual-space governance |
 
 ## Data on file
 
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-12T11:00 | 0.8 | 0 | 0 |
 | 2026-12-12T18:55 | 0.7 | 0 | 0 |
 | 2026-12-13T01:58 | 0.8 | 0 | 0 |
 | 2026-12-13T06:04 | 1.0 | 0 | 0 |
 | 2026-12-13T09:05 | 0.8 | 0 | 0 |
 | 2026-12-13T18:26 | 1.0 | 0 | 0 |
+| 2026-12-14T01:52 | 3.3 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.

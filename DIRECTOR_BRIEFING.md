@@ -1,6 +1,6 @@
 # The research director's briefing
 
-Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-13 18:26 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
+Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-14 01:52 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
 
 ## 1. Results waiting for a review
 
@@ -66,20 +66,20 @@ The map covers one declared space only: each ranking a cross-sectional book may 
 
 ## 6. Sources
 
-298 on file; 298 are UNREAD (a title and an abstract are not a finding). The newest:
+347 on file; 347 are UNREAD (a title and an abstract are not a finding). The newest:
 
-- 2026-12-04 · Nonlinear range accruals under time-dependent local volatility (http://arxiv.org/abs/2612.06837v1)
-- 2026-12-03 · Chopper: A Merchant-Level Payment Transformer for Credit Card Fraud Detection (http://arxiv.org/abs/2612.06476v1)
-- 2026-12-03 · The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets (http://arxiv.org/abs/2612.05866v1)
-- 2026-12-03 · Mean-Reverting Neural Controlled Stochastic Differential Equations for Financial Volatility Forecasting (http://arxiv.org/abs/2612.05357v1)
-- 2026-12-03 · Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100 (http://arxiv.org/abs/2612.04972v1)
-- 2026-12-02 · Reinforcement Learning of Active Weights for Portfolio Optimization (http://arxiv.org/abs/2612.04137v1)
-- 2026-12-02 · Diffusion of the correlation matrix of stock returns: empirical patterns and a model driven by the volatility of risk factors (http://arxiv.org/abs/2612.04096v1)
-- 2026-12-02 · Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts (http://arxiv.org/abs/2612.04031v1)
-- 2026-12-02 · VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting (http://arxiv.org/abs/2612.03947v1)
-- 2026-12-02 · Geometry-Adapted Spectral Pricing of Two-Asset Knockout Options (http://arxiv.org/abs/2612.03885v1)
-- 2026-12-02 · From Forecast Error to Trading Outcomes: A Chronological Decision-Layer Evaluation of Frozen Models in Hourly Bitcoin (http://arxiv.org/abs/2612.03609v1)
-- 2026-12-02 · Scaling Past Memorization (http://arxiv.org/abs/2612.03106v1)
+- 2026-12-10 · Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost (http://arxiv.org/abs/2612.16166v1)
+- 2026-12-10 · Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach (http://arxiv.org/abs/2612.16128v1)
+- 2026-12-10 · Exact Simulation of the SABR Model: The General Case (http://arxiv.org/abs/2612.15979v1)
+- 2026-12-10 · rwa-lens: Web Provenance and Reader Verification for Address Roles in Tokenized Real-World Asset Analytics (http://arxiv.org/abs/2612.15955v1)
+- 2026-12-09 · Screening and Monitoring AI Agents in a Permissionless Market: Evidence from Two Snapshots of ERC-8004 on 13 Blockchains (http://arxiv.org/abs/2612.15892v1)
+- 2026-12-09 · Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance (http://arxiv.org/abs/2612.15702v1)
+- 2026-12-09 · When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise T (http://arxiv.org/abs/2612.14486v1)
+- 2026-12-08 · Semantic Dispersion in Earnings Conference Calls and Stock Market Reactions (http://arxiv.org/abs/2612.14020v1)
+- 2026-12-08 · Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths (http://arxiv.org/abs/2612.13072v1)
+- 2026-12-08 · Learning tilt intensity and direction in end-to-end portfolio optimization with dual-space governance (http://arxiv.org/abs/2612.12578v1)
+- 2026-12-08 · Invisible Hand Theorem at Walras's Bourse (http://arxiv.org/abs/2612.12276v1)
+- 2026-12-07 · Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework (http://arxiv.org/abs/2612.12087v1)
 
 ## 7. How a hypothesis is submitted
 
