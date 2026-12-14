@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "USDCHF",
+   "decision": "NO_TRADE",
+   "t": 1797265068,
+   "reason": "the traders disagree (Trader 1 BUY 55, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not trad",
+   "data_flags": []
+  },
+  {
+   "symbol": "USDCAD",
+   "decision": "NO_TRADE",
+   "t": 1797264916,
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded",
+   "data_flags": []
+  },
+  {
    "symbol": "AUDUSD",
    "decision": "NO_TRADE",
    "t": 1797264121,
@@ -2698,23 +2712,9 @@
    "t": 1797255021,
    "reason": "risk engine: trading_calendar (Monday 13:30 UTC: no new position from 12:00 to 16:00 UTC); news (High-impact release CAD CPI m/m 1 min ago; High-impact release CAD Median CPI y/y 1 min ago; High-impac",
    "data_flags": []
-  },
-  {
-   "symbol": "AUDUSD",
-   "decision": "NO_TRADE",
-   "t": 1797254120,
-   "reason": "risk engine: trading_calendar (Monday 13:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
-  },
-  {
-   "symbol": "USDJPY",
-   "decision": "NO_TRADE",
-   "t": 1797254117,
-   "reason": "risk engine: trading_calendar (Monday 13:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 11864,
+ "decisions_total": 11866,
  "shift": {
   "started": "2026-12-14 15:31 UTC",
   "decision_mode": "dual_ai",
@@ -2739,21 +2739,21 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 10,
+   "calls_today": 19,
    "last_call": {
-    "t": 1797264279,
-    "role": "judge",
-    "model": "z-ai/glm-5.3:free",
-    "status": "RATE_LIMITED",
-    "ok": false,
-    "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-    "request_id": "e63bed8654ce4a95a1c5737dcbb7c63a",
-    "provider_id": null,
-    "attempts": 4,
-    "latency_ms": 16944.7,
+    "t": 1797265461,
+    "role": "verifier",
+    "model": "recursive/flint-v1.1:free",
+    "status": "OK",
+    "ok": true,
+    "error": null,
+    "request_id": "17ccfab0ec344a2081bc10ffaf77a426",
+    "provider_id": "gen-1797265154-76C3y6knri1MCN4yMQbn",
+    "attempts": 1,
+    "latency_ms": 306946.9,
     "cached": false,
-    "tokens": null,
-    "cost": null,
+    "tokens": 27424,
+    "cost": 0.0,
     "tried": []
    },
    "key": {
@@ -2817,7 +2817,7 @@
      {
       "id": "z-ai/glm-5.3:free",
       "name": "Z.ai: GLM 5.3 (free)",
-      "score": 55.0,
+      "score": 35.0,
       "context": 1048576,
       "image": false,
       "intelligence_index": 32.0,
@@ -2949,7 +2949,7 @@
     ],
     "free_total": 8,
     "catalog_total": 469,
-    "refreshed": 1797264920.4686801,
+    "refreshed": 1797265820.973263,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
@@ -2982,12 +2982,20 @@
    },
    "model_stats": {
     "nvidia/nemotron-3.5-super-vl:free": {
-     "ok": 2,
+     "ok": 4,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
      "ok": 1,
-     "failed": 1
+     "failed": 2
+    },
+    "meta/muse-ember-1.1:free": {
+     "ok": 2,
+     "failed": 0
+    },
+    "recursive/flint-v1.1:free": {
+     "ok": 1,
+     "failed": 0
     }
    }
   },
@@ -3041,50 +3049,104 @@
     "higher_timeframe": "H4",
     "last_bar_open": 1797260400,
     "last_bar_available": 1797264000
+   },
+   "USDCHF": {
+    "t": 1797265068,
+    "decision_id": "04387fce6567c80c72c7360a",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30620,
+    "sha256": "5fecd740e8ebc4f438d0d5da037d65903c23cbcd3b1407ab5e0010cd677e3890",
+    "as_of": 1797265068,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797260400,
+    "last_bar_available": 1797264000
+   },
+   "NZDUSD": {
+    "t": 1797265817,
+    "decision_id": "19fdbc26d46316d086c5f321",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30768,
+    "sha256": "97f15f83d274c2c45f9383270b309e924fe2aa322cc964c86560f395173fbb90",
+    "as_of": 1797265817,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797260400,
+    "last_bar_available": 1797264000
    }
   },
   "last_analysis": {
-   "decision_id": "bdebfc2139a55140c33fffe1",
-   "symbol": "AUDUSD",
-   "t": 1797264121,
+   "decision_id": "04387fce6567c80c72c7360a",
+   "symbol": "USDCHF",
+   "t": 1797265068,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and ther",
+   "reason": "the traders disagree (Trader 1 BUY 55, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not traded",
    "consensus": {
+    "debate_pick": "SELL",
+    "direction": null,
+    "levels_from": null,
+    "loser": "trader1",
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
-    "rule": "TRADER2_UNAVAILABLE"
+    "pick_from": "trader2",
+    "reason": "the traders disagree (Trader 1 BUY 55, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not traded",
+    "rule": "DISAGREE"
    },
    "models": {
     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "z-ai/glm-5.3:free"
+    "trader2": "meta/muse-ember-1.1:free",
+    "verifier": "recursive/flint-v1.1:free"
    },
    "trader1": {
-    "confidence": 52,
-    "direction": "SELL",
-    "entry": 0.64675,
-    "invalidation": 0.6493,
-    "liquidity": "No downside EQH marked; upside EQH at 0.66295-0.66516 is far above; price is below the open bearish FVG at 0.64717-0.64855",
-    "market_structure": "H1 and H4 both trending DOWN (LH+LL); most recent H1 structure break is bearish BOS at 0.64868 one bar ago; untested supply order block above at 0.64855-0.64922",
-    "momentum": "Bearish displacement on the last bar; H1 range position at 0.05 near the 20-bar low of 0.64633; bearish sweep at 0.6530 fourteen bars ago",
-    "reason": "H1 and H4 are both in confirmed downtrends with LH+LL structure, and the last H1 structure break was bearish BOS at 0.64868 one bar ago. Price sits below an untested supply order block (0.64855-0.64922) and an open bearish FVG, with bearish displacement on the final bar, making SELL the higher-probability side despite the desk's weak historical expectancy in TRENDING_DOWN regimes. The stop sits just beyond the supply high to invalidate the short if reclaimed, while the target allows a 1.2 R:R within the 48-hour hold.",
-    "reversal_probability": 45,
-    "risk_reward": 1.2,
-    "stop_loss": 0.6493,
-    "take_profit": 0.64369,
-    "trend": "DOWN on both execution and higher timeframes; regime is TRENDING_DOWN"
+    "confidence": 55,
+    "direction": "BUY",
+    "entry": 0.86638,
+    "invalidation": 0.8635,
+    "liquidity": "Buy-side liquidity above recent highs; sell-side lows swept at 0.86599 one bar ago, supporting continuation",
+    "market_structure": "Bullish HH+HL on H1 and H4 with fresh bullish BOS at 0.86599 and an untested demand order block at 0.86407-0.86550",
+    "momentum": "Bullish displacement on the last three bars, price inside the entry zone at the ask",
+    "reason": "H1 and H4 both show HH+HL structure with fresh bullish BOS and an untested demand order block plus an open bullish FVG, favoring continuation. Desk memory shows BUYs in TRENDING_UP regimes have lost, but the cause was likely tight stops and poor execution rather than the trend itself; this stop sits beyond structure. Price is inside the entry zone at the ask, with displacement candles confirming momentum. Invalidation is a break below the order block low at 0.86350.",
+    "reversal_probability": 40,
+    "risk_reward": 1.26,
+    "stop_loss": 0.8635,
+    "take_profit": 0.87,
+    "trend": "UP on both H1 and H4, regime TRENDING_UP"
    },
-   "trader2": null,
-   "verifier": null,
+   "trader2": {
+    "confidence": 54,
+    "direction": "SELL",
+    "entry": 0.86622,
+    "invalidation": 0.86805,
+    "liquidity": "Buy-side sweep of 0.86599 highs one H1 bar ago and 0.86805 today high; sell-side equal lows at 0.86233 remain below as draw",
+    "market_structure": "H1/H4 still HH+HL up, but price swept 0.86599/previous-week highs to 0.86805, M5 just printed bearish CHoCH at 0.8663 with untested supply 0.86751-0.8680 above; H1 demand OB 0.86407-0.8655 below",
+    "momentum": "Short-term momentum turned down: M15 -2.0 ATR, M5 -3.1 ATR, M1 -7 ATR over 20 bars after +6.3 ATR in 24 H1 bars; price 4.2 ATR above 48-bar mean and at 0.93 of H1 range20",
+    "reason": "BUY here is late chasing after a high sweep at range extremes, the exact cause behind desk-memory BUY losses in TRENDING_UP/with-trend conditions (BUY -0.36R, t-5.57) and quant objections for overextension/late entry. M5 CHoCH, bearish FVG and supply above favour a pullback to untested H1 demand/FVGs. A close above 0.86805 proves the sweep-reversal wrong.",
+    "reversal_probability": 45,
+    "risk_reward": 1.48,
+    "stop_loss": 0.8684,
+    "take_profit": 0.863,
+    "trend": "H1 and H4 TRENDING_UP, so SELL is counter-trend pullback, not trend continuation"
+   },
+   "verifier": {
+    "confidence": 56,
+    "direction": "SELL",
+    "reason": "The latest market data contradicts the BUY thesis: M5 printed a bearish CHoCH at 0.8663 with untested supply 0.86751-0.868 above and an open bearish FVG, while H1/M15/M1 short-term momentum has turned down (M5 -3.1 ATR, M1 -7 ATR over 20 bars) after the +6.3 ATR rally, so a BUY is late/overextended (adversary late-entry/overextension objections). Trader 1's target 0.87 is above the visible range (today high 0.86805) and its stop 0.8635 sits below the demand order block low 0.86407, while Trader 2's target 0.863 and stop 0.8684 sit on visible support and supply. Desk memory shows BUYs losing (s"
+   },
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797264121,
-    "bytes": 30082,
+    "as_of": 1797265068,
+    "bytes": 30620,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797264000,
     "last_bar_open": 1797260400,
-    "sha256": "3c898470e2c37072bb07fc4d4377b15b03e1874b1c880adb6cd17975cc5bc300",
+    "sha256": "5fecd740e8ebc4f438d0d5da037d65903c23cbcd3b1407ab5e0010cd677e3890",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3094,29 +3156,44 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 137668.2,
+     "latency_ms": 68869.2,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "ok": true,
-     "provider_id": "gen-1797264125-Mpo1ozBVBIItSzRvhq8V",
-     "request_id": "9f5c7e51d5b646fbbb94ff464aa008f6",
+     "provider_id": "gen-1797265071-9uc15zV322v0CPxecXKS",
+     "request_id": "4feeeaa0336f45df9ad631552bdb8add",
      "role": "vision",
      "status": "OK",
-     "tokens": 27414,
+     "tokens": 24914,
      "tried": []
     },
     {
-     "attempts": 4,
+     "attempts": 1,
      "cached": false,
-     "cost": null,
-     "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-     "latency_ms": 16944.7,
-     "model": "z-ai/glm-5.3:free",
-     "ok": false,
-     "provider_id": null,
-     "request_id": "e63bed8654ce4a95a1c5737dcbb7c63a",
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 13775.7,
+     "model": "meta/muse-ember-1.1:free",
+     "ok": true,
+     "provider_id": "gen-1797265140-IYhvsI07ZLUcFJGmZfer",
+     "request_id": "edc146e51d8a47d09eeec54fa84e2cb5",
      "role": "judge",
-     "status": "RATE_LIMITED",
-     "tokens": null,
+     "status": "OK",
+     "tokens": 22902,
+     "tried": []
+    },
+    {
+     "attempts": 1,
+     "cached": false,
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 306946.9,
+     "model": "recursive/flint-v1.1:free",
+     "ok": true,
+     "provider_id": "gen-1797265154-76C3y6knri1MCN4yMQbn",
+     "request_id": "17ccfab0ec344a2081bc10ffaf77a426",
+     "role": "verifier",
+     "status": "OK",
+     "tokens": 27424,
      "tried": []
     }
    ],
@@ -3128,6 +3205,461 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "04387fce6567c80c72c7360a",
+    "symbol": "USDCHF",
+    "t": 1797265068,
+    "decision": "NO_TRADE",
+    "reason": "the traders disagree (Trader 1 BUY 55, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not traded",
+    "consensus": {
+     "debate_pick": "SELL",
+     "direction": null,
+     "levels_from": null,
+     "loser": "trader1",
+     "outcome": "NO_TRADE",
+     "pick_from": "trader2",
+     "reason": "the traders disagree (Trader 1 BUY 55, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not traded",
+     "rule": "DISAGREE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "meta/muse-ember-1.1:free",
+     "verifier": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 55,
+     "direction": "BUY",
+     "entry": 0.86638,
+     "invalidation": 0.8635,
+     "liquidity": "Buy-side liquidity above recent highs; sell-side lows swept at 0.86599 one bar ago, supporting continuation",
+     "market_structure": "Bullish HH+HL on H1 and H4 with fresh bullish BOS at 0.86599 and an untested demand order block at 0.86407-0.86550",
+     "momentum": "Bullish displacement on the last three bars, price inside the entry zone at the ask",
+     "reason": "H1 and H4 both show HH+HL structure with fresh bullish BOS and an untested demand order block plus an open bullish FVG, favoring continuation. Desk memory shows BUYs in TRENDING_UP regimes have lost, but the cause was likely tight stops and poor execution rather than the trend itself; this stop sits beyond structure. Price is inside the entry zone at the ask, with displacement candles confirming momentum. Invalidation is a break below the order block low at 0.86350.",
+     "reversal_probability": 40,
+     "risk_reward": 1.26,
+     "stop_loss": 0.8635,
+     "take_profit": 0.87,
+     "trend": "UP on both H1 and H4, regime TRENDING_UP"
+    },
+    "trader2": {
+     "confidence": 54,
+     "direction": "SELL",
+     "entry": 0.86622,
+     "invalidation": 0.86805,
+     "liquidity": "Buy-side sweep of 0.86599 highs one H1 bar ago and 0.86805 today high; sell-side equal lows at 0.86233 remain below as draw",
+     "market_structure": "H1/H4 still HH+HL up, but price swept 0.86599/previous-week highs to 0.86805, M5 just printed bearish CHoCH at 0.8663 with untested supply 0.86751-0.8680 above; H1 demand OB 0.86407-0.8655 below",
+     "momentum": "Short-term momentum turned down: M15 -2.0 ATR, M5 -3.1 ATR, M1 -7 ATR over 20 bars after +6.3 ATR in 24 H1 bars; price 4.2 ATR above 48-bar mean and at 0.93 of H1 range20",
+     "reason": "BUY here is late chasing after a high sweep at range extremes, the exact cause behind desk-memory BUY losses in TRENDING_UP/with-trend conditions (BUY -0.36R, t-5.57) and quant objections for overextension/late entry. M5 CHoCH, bearish FVG and supply above favour a pullback to untested H1 demand/FVGs. A close above 0.86805 proves the sweep-reversal wrong.",
+     "reversal_probability": 45,
+     "risk_reward": 1.48,
+     "stop_loss": 0.8684,
+     "take_profit": 0.863,
+     "trend": "H1 and H4 TRENDING_UP, so SELL is counter-trend pullback, not trend continuation"
+    },
+    "verifier": {
+     "confidence": 56,
+     "direction": "SELL",
+     "reason": "The latest market data contradicts the BUY thesis: M5 printed a bearish CHoCH at 0.8663 with untested supply 0.86751-0.868 above and an open bearish FVG, while H1/M15/M1 short-term momentum has turned down (M5 -3.1 ATR, M1 -7 ATR over 20 bars) after the +6.3 ATR rally, so a BUY is late/overextended (adversary late-entry/overextension objections). Trader 1's target 0.87 is above the visible range (today high 0.86805) and its stop 0.8635 sits below the demand order block low 0.86407, while Trader 2's target 0.863 and stop 0.8684 sit on visible support and supply. Desk memory shows BUYs losing (s"
+    },
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797265068,
+     "bytes": 30620,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797264000,
+     "last_bar_open": 1797260400,
+     "sha256": "5fecd740e8ebc4f438d0d5da037d65903c23cbcd3b1407ab5e0010cd677e3890",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 68869.2,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797265071-9uc15zV322v0CPxecXKS",
+      "request_id": "4feeeaa0336f45df9ad631552bdb8add",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 24914,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 13775.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797265140-IYhvsI07ZLUcFJGmZfer",
+      "request_id": "edc146e51d8a47d09eeec54fa84e2cb5",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 22902,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 306946.9,
+      "model": "recursive/flint-v1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797265154-76C3y6knri1MCN4yMQbn",
+      "request_id": "17ccfab0ec344a2081bc10ffaf77a426",
+      "role": "verifier",
+      "status": "OK",
+      "tokens": 27424,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "245bc53819488de8bd940827",
+    "symbol": "USDCAD",
+    "t": 1797264916,
+    "decision": "NO_TRADE",
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded",
+    "consensus": {
+     "agreed": "SELL",
+     "desk_confidence": 0.5,
+     "direction": null,
+     "floor": 65,
+     "levels_from": null,
+     "more_confident": "trader2",
+     "outcome": "NO_TRADE",
+     "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded",
+     "rule": "LOW_CONFIDENCE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "meta/muse-ember-1.1:free"
+    },
+    "trader1": {
+     "confidence": 50,
+     "direction": "SELL",
+     "entry": 1.443525,
+     "invalidation": 1.4448,
+     "liquidity": "EQL at 1.4369 below; earlier bearish sweeps of highs at 1.43948; downside targets at 1.44016/1.4389 S/R",
+     "market_structure": "H4 up (HH+HL); H1 range/mixed with recent bullish BOS but price at top of daily range near 1.44474",
+     "momentum": "M15/M5 extended near range top; intraday pullback from 15:00 H1 close of 1.44467",
+     "reason": "SELL is the weaker losing side historically but loses far less than BUY on USDCAD (expectancy -0.083 vs -0.434). H1 is ranging at the top of today's range with clear downside support at 1.44016 and stop above today's high. H4 uptrend keeps reversal risk high, so confidence is modest despite the technical setup.",
+     "reversal_probability": 60,
+     "risk_reward": 2.64,
+     "stop_loss": 1.4448,
+     "take_profit": 1.44016,
+     "trend": "H4 up; H1 mixed/ranging; regime TRENDING_UP"
+    },
+    "trader2": {
+     "confidence": 53,
+     "direction": "SELL",
+     "entry": 1.443525,
+     "invalidation": 1.4448,
+     "liquidity": "Buy-side swept above previous week high and 1.44403; downside liquidity/support at 1.44137, 1.44016 and 1.4389, equal lows at 1.4369 below",
+     "market_structure": "H4 up HH+HL with BOS above 1.44147, but H1 range/mixed at today's high 1.44474; M15 swept 1.44403 highs at 16:00 and is pulling back",
+     "momentum": "M1/M5 down from 1.4448, price 3.6 ATR above 48-bar mean and 4.6 ATR moved in 24 bars: extended/late for continuation BUY",
+     "reason": "BUY continuation is chasing an overextended breakout after a high sweep, the same late-entry cause behind desk BUY losses (-0.36R overall, -0.434R USDCAD) and negative BUY analogues. SELL toward 1.44016/1.4389 support has the nearer reachable target, though H4 uptrend and poor H1 desk record keep confidence low. A close above 1.4448/1.4459 proves the pullback thesis wrong.",
+     "reversal_probability": 55,
+     "risk_reward": 1.53,
+     "stop_loss": 1.4459,
+     "take_profit": 1.4399,
+     "trend": "H4 TRENDING_UP, H1 ranging at top; sell is a counter-trend pullback, not a trend reversal call"
+    },
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797264916,
+     "bytes": 30301,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797264000,
+     "last_bar_open": 1797260400,
+     "sha256": "de5bfda8d14b0b3d80daba44aaafa4ed28d6c4286f24decb0f147b86841fcd53",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 112308.9,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797264920-7kUG5YBnuhERCzZsCxfi",
+      "request_id": "146c0deeaff649fbad8aace284abeb6c",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 29131,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 18450.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797265049-Wz7n45IrYLLV546VOJAl",
+      "request_id": "b463dd51e02f4107a35d6864826f39fb",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 23066,
+      "tried": [
+       {
+        "model": "z-ai/glm-5.3:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": {
+     "based_on": "713 H1 bars, 2026-11-02 to 2026-12-14, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+     "entry": 1.443525,
+     "fan": {
+      "columns": [
+       "hour",
+       "p05",
+       "p25",
+       "p50",
+       "p75",
+       "p95"
+      ],
+      "rows": [
+       [
+        2,
+        1.441356,
+        1.442902,
+        1.443865,
+        1.444799,
+        1.446303
+       ],
+       [
+        4,
+        1.441185,
+        1.443042,
+        1.444203,
+        1.445308,
+        1.447054
+       ],
+       [
+        6,
+        1.440854,
+        1.442914,
+        1.444223,
+        1.44549,
+        1.447485
+       ],
+       [
+        8,
+        1.440678,
+        1.442851,
+        1.444244,
+        1.445645,
+        1.447753
+       ],
+       [
+        10,
+        1.440365,
+        1.442829,
+        1.4444,
+        1.445985,
+        1.448239
+       ],
+       [
+        12,
+        1.440174,
+        1.442773,
+        1.444473,
+        1.446199,
+        1.448604
+       ],
+       [
+        14,
+        1.439854,
+        1.442544,
+        1.4444,
+        1.446135,
+        1.448651
+       ],
+       [
+        16,
+        1.439388,
+        1.442265,
+        1.444276,
+        1.446139,
+        1.448822
+       ],
+       [
+        18,
+        1.438924,
+        1.442053,
+        1.444183,
+        1.446257,
+        1.449289
+       ],
+       [
+        20,
+        1.438624,
+        1.441881,
+        1.444175,
+        1.44641,
+        1.449624
+       ],
+       [
+        22,
+        1.43761,
+        1.44173,
+        1.44443,
+        1.447013,
+        1.450958
+       ],
+       [
+        24,
+        1.437434,
+        1.442062,
+        1.445109,
+        1.448097,
+        1.45265
+       ],
+       [
+        26,
+        1.437365,
+        1.442193,
+        1.445447,
+        1.448655,
+        1.45342
+       ],
+       [
+        28,
+        1.437522,
+        1.442387,
+        1.44573,
+        1.448978,
+        1.453912
+       ],
+       [
+        30,
+        1.437493,
+        1.442403,
+        1.44576,
+        1.449128,
+        1.454046
+       ],
+       [
+        32,
+        1.437377,
+        1.442456,
+        1.445804,
+        1.44918,
+        1.454197
+       ],
+       [
+        34,
+        1.437382,
+        1.442453,
+        1.445926,
+        1.449378,
+        1.454599
+       ],
+       [
+        36,
+        1.437198,
+        1.442458,
+        1.446001,
+        1.449579,
+        1.454674
+       ],
+       [
+        38,
+        1.437051,
+        1.442297,
+        1.44593,
+        1.449515,
+        1.454681
+       ],
+       [
+        40,
+        1.43668,
+        1.442085,
+        1.445855,
+        1.44944,
+        1.454663
+       ],
+       [
+        42,
+        1.436481,
+        1.441922,
+        1.445742,
+        1.44949,
+        1.454658
+       ],
+       [
+        44,
+        1.436292,
+        1.441902,
+        1.445812,
+        1.449644,
+        1.454998
+       ],
+       [
+        46,
+        1.435757,
+        1.441878,
+        1.446031,
+        1.450089,
+        1.455957
+       ],
+       [
+        48,
+        1.43586,
+        1.442377,
+        1.446739,
+        1.451019,
+        1.457409
+       ]
+      ]
+     },
+     "hours": 48,
+     "mean_r": -0.3897,
+     "mean_r_after_costs": -0.5779,
+     "neither": 0.0001,
+     "replays": 10000,
+     "reward_risk": 2.639,
+     "seed": 609994040,
+     "side": "SELL",
+     "stop": 1.4448,
+     "stop_first": 0.832,
+     "target": 1.44016,
+     "target_first": 0.1679,
+     "target_share_of_decided": 0.1679,
+     "verdict": "strongly toward the stop",
+     "version": "time-machine-1.0.0",
+     "win_rate_needed": 0.3265
+    },
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "bdebfc2139a55140c33fffe1",
     "symbol": "AUDUSD",
@@ -3716,54 +4248,6 @@
     "consensus": {
      "outcome": "NO_TRADE",
      "reason": "risk engine: trading_calendar (Monday 15:00 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "68792ac91f5b6be0bc216d2e",
-    "symbol": "AUDUSD",
-    "t": 1797259520,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Monday 14:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Monday 14:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "b64ef3be57411e24eac3610f",
-    "symbol": "USDJPY",
-    "t": 1797259518,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Monday 14:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Monday 14:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
      "rule": "NOT_ASKED"
     },
     "models": {},
@@ -4472,8 +4956,8 @@
    "decisions_by_rule": {
     "AGREE": 485,
     "DEBATE": 5,
-    "DISAGREE": 618,
-    "LOW_CONFIDENCE": 2064,
+    "DISAGREE": 619,
+    "LOW_CONFIDENCE": 2065,
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 6665,
     "SENIOR_VETO": 11,
@@ -4488,7 +4972,7 @@
     "note": "from dual-ai 1.20.0 to 1.21.0 (2026-11-04 and 05) the senior judged each agreement below the floor in shadow (never traded); counts only. It approved none, and CONF-2 was abandoned on that count before any outcome was read"
    },
    "agreement_rate": 0.153,
-   "decisions_with_both_traders": 3172,
+   "decisions_with_both_traders": 3174,
    "unavailable": 8357
   },
   "recent_trades": [
@@ -5216,8 +5700,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797264016,
+  "last_cycle": 1797264915,
   "last_cycle_error": null,
-  "cycles": 2
+  "cycles": 3
  }
 }
