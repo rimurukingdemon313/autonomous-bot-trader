@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPJPY",
+   "decision": "NO_TRADE",
+   "t": 1797211013,
+   "reason": "the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply ",
+   "data_flags": []
+  },
+  {
    "symbol": "EURJPY",
    "decision": "NO_TRADE",
    "t": 1797210918,
@@ -2745,18 +2752,9 @@
    "data_flags": [
     "latest bar closed 2790 minutes ago"
    ]
-  },
-  {
-   "symbol": "USDCHF",
-   "decision": "NO_TRADE",
-   "t": 1797200120,
-   "reason": "blocked before consulting the model: DATA_QUALITY: latest bar closed 2775 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: last closed bar is 2775 minutes old",
-   "data_flags": [
-    "latest bar closed 2775 minutes ago"
-   ]
   }
  ],
- "decisions_total": 11765,
+ "decisions_total": 11766,
  "shift": {
   "started": "2026-12-13 22:43 UTC",
   "decision_mode": "dual_ai",
@@ -2783,20 +2781,25 @@
    "status": "READY",
    "calls_today": 9,
    "last_call": {
-    "t": 1797211118,
-    "role": "judge",
-    "model": "meta/muse-ember-1.1:free",
-    "status": "OK",
-    "ok": true,
-    "error": null,
-    "request_id": "0df2c552f1e44810b6cfd2ce2380e66c",
-    "provider_id": "gen-1797211098-k6XcWKYaI4R4pX8LRSDb",
+    "t": 1797212045,
+    "role": "verifier",
+    "model": "recursive/flint-v1.1:free",
+    "status": "TIMEOUT",
+    "ok": false,
+    "error": "no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking))",
+    "request_id": null,
+    "provider_id": null,
     "attempts": 1,
-    "latency_ms": 20081.4,
+    "latency_ms": 0.0,
     "cached": false,
-    "tokens": 22346,
-    "cost": 0.0,
-    "tried": []
+    "tokens": null,
+    "cost": null,
+    "tried": [
+     {
+      "model": "recursive/flint-v1.1:free",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)"
+     }
+    ]
    },
    "key": {
     "checked": 1797210019,
@@ -3017,6 +3020,10 @@
     "meta/muse-ember-1.1:free": {
      "ok": 4,
      "failed": 0
+    },
+    "recursive/flint-v1.1:free": {
+     "ok": 0,
+     "failed": 1
     }
    }
   },
@@ -3088,67 +3095,67 @@
    }
   },
   "last_analysis": {
-   "decision_id": "4abab016a3bccf6eebab6776",
-   "symbol": "EURJPY",
-   "t": 1797210918,
+   "decision_id": "d39d8868cfa41c03cfedef40",
+   "symbol": "GBPJPY",
+   "t": 1797211013,
    "decision": "NO_TRADE",
-   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 50): no trade unless both are that sure; followed forward in shadow, not traded",
+   "reason": "the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)))",
    "consensus": {
-    "agreed": "SELL",
-    "desk_confidence": 0.45,
+    "debate_pick": null,
     "direction": null,
-    "floor": 65,
     "levels_from": null,
-    "more_confident": "trader2",
+    "loser": null,
     "outcome": "NO_TRADE",
-    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 50): no trade unless both are that sure; followed forward in shadow, not traded",
-    "rule": "LOW_CONFIDENCE"
+    "pick_from": null,
+    "reason": "the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)))",
+    "rule": "DISAGREE"
    },
    "models": {
     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "meta/muse-ember-1.1:free"
+    "trader2": "meta/muse-ember-1.1:free",
+    "verifier": "recursive/flint-v1.1:free"
    },
    "trader1": {
     "confidence": 45,
-    "direction": "SELL",
-    "entry": 174.072,
-    "invalidation": 174.175,
-    "liquidity": "Sell-side liquidity at equal lows 173.502; prior bullish sweeps of 173.932 failed, while the current bar swept highs at 174.091 and is reversing lower",
-    "market_structure": "H1 downtrend (LH+LL) with fresh bearish CHoCH at 173.932 and a bearish sweep of highs at 174.091 on the completed bar; H4 ranging with mixed swings",
-    "momentum": "Bearish displacement 10 bars ago; price rejected at the 174.091 LH and is sliding into the open bearish FVG at 174.191-174.333",
-    "reason": "H1 structure is bearish (LH+LL) with a fresh bearish sweep of highs at 174.091 on the completed bar; price is below an untested supply order block and an open bearish FVG, favoring downside toward the 173.807 LL. The stop at 174.175 sits above the invalidated swing high and nearby S/R, while the target offers above 2:1 reward:risk within the 48-hour window. Desk memory shows negative expectancy for SELL/EURJPY/H1/Asia conditions, so confidence is kept low despite the structural edge. A close above 174.175 invalidates the setup.",
-    "reversal_probability": 65,
-    "risk_reward": 2.57,
-    "stop_loss": 174.175,
-    "take_profit": 173.807,
-    "trend": "H1 DOWN, H4 RANGE (mixed swings)"
+    "direction": "BUY",
+    "entry": 208.5135,
+    "invalidation": 208.318,
+    "liquidity": "Buy-side liquidity swept at 208.318 (3 touches); equal lows below at 207.874 and 208.016; equal highs above at 209.098 and 210.359.",
+    "market_structure": "H1 uptrend (HH/HL) with a bullish sweep of lows at 208.318 three times and a higher low at 208.234; last H1 break was bearish CHOCH at 208.318, now retested; H4 ranging with mixed swings.",
+    "momentum": "Bullish displacement absent recently; open bearish FVGs above at 208.555-208.604 and 208.65-208.727 act as resistance magnets.",
+    "reason": "Price swept lows at 208.318 three times and formed a higher low at 208.234, giving H1 bullish structure despite the prior bearish CHOCH. Open bearish FVGs above plus an untested supply OB at 208.727-208.986 cap the upside. Desk history shows BUYs lose on GBPJPY/H1/ASIA, so confidence is low even though the immediate structure favors buyers. A break below 208.318 invalidates the setup.",
+    "reversal_probability": 55,
+    "risk_reward": 1.2,
+    "stop_loss": 208.318,
+    "take_profit": 208.749,
+    "trend": "H1 UP, H4 RANGE, regime RANGING with normal volatility."
    },
    "trader2": {
-    "confidence": 50,
+    "confidence": 54,
     "direction": "SELL",
-    "entry": 174.072,
-    "invalidation": 174.26,
-    "liquidity": "Recent sweep of 174.091 highs is bearish; sell-side liquidity rests at 173.807 LL and 173.507 prior-week/equal lows below, with 174.0/173.942 support nearer term",
-    "market_structure": "H1 LH+LL downtrend with bearish CHoCH at 173.932, price below untested H1 supply 174.333-174.573 and open bearish FVG 174.191-174.333; H4 is ranging with bearish CHoCH/BOS above price",
-    "momentum": "H1 bearish displacement and rejection at 174.091 LH, though M5/M15 show a small bullish CHoCH bounce from 174.016 demand that limits conviction",
-    "reason": "H1 structure, supply/FVG overhead and the swept highs favour SELL over BUY, whose desk record and against-structure break are materially worse. Desk memory warns H1/Asia/EURJPY and with-break sells have lost after costs, and regime is ranging with price near support, so confidence is only moderate and the stop is widened beyond 174.242 resistance to avoid the tight-stop noise pattern. A close above 174.26 invalidates; 173.807 then 173.507 liquidity is the reachable downside within 48h.",
-    "reversal_probability": 42,
-    "risk_reward": 2.51,
-    "stop_loss": 174.26,
-    "take_profit": 173.6,
-    "trend": "H1 DOWN, H4 RANGE; overall regime RANGING, so this is a range-edge sell rather than a strong trend continuation"
+    "entry": 208.489,
+    "invalidation": 208.75,
+    "liquidity": "Equal lows below at 208.227 and 208.068 are the downside draw; equal highs above at 209.098/210.359 are distant. Recent push to 208.595 swept 208.551 highs and rejected.",
+    "market_structure": "H4 ranging, H1 last break bearish CHoCH at 208.318 with LL 208.177 after HH 209.094; price below open bearish FVGs 208.555-208.727 and untested supply OB 208.727-208.986, with M15 swept highs at 208.551.",
+    "momentum": "M5/M15 momentum turned down after the 01:00 push, M5 20-bar change -1.24 ATR, despite a marginal HL at 208.234. No bullish displacement toward supply.",
+    "reason": "Selling below nearby bearish FVGs and supply aligns with the last H1 bearish break and the failed sweep of 208.551 highs, targeting equal lows at 208.068. BUY history on GBPJPY/H1 is strongly negative and Trader1's 208.318 sweep was undercut by the 208.177 LL, while upside is capped within 0.25 by supply. Desk losses for H1/Asia/GBPJPY and ranging regime keep confidence low; a break above 208.727 supply invalidates.",
+    "reversal_probability": 46,
+    "risk_reward": 1.61,
+    "stop_loss": 208.75,
+    "take_profit": 208.068,
+    "trend": "Regime RANGING, H4 range/mixed swings, H1 nominally up on HL but last structure break bearish; price in lower third of H1 range near 208.40 support cluster."
    },
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797210918,
-    "bytes": 30308,
+    "as_of": 1797211013,
+    "bytes": 30658,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797210000,
     "last_bar_open": 1797206400,
-    "sha256": "ac0f76927b6163efe618d8e1b8fbe549fcf3325caa2ca94ce41f3a8f5e13bf93",
+    "sha256": "b355f09b71487b9aed253c8355f63364d6822e7e49c9032a189abe1912088f51",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3158,14 +3165,14 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 75572.1,
+     "latency_ms": 81565.9,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "ok": true,
-     "provider_id": "gen-1797210921-zvseRBSk2DkZqEPw5PHo",
-     "request_id": "61bfddf3fefb43d6a85dd07a210ac5a6",
+     "provider_id": "gen-1797211016-CGXGbC6MWt2hJmIQPCjy",
+     "request_id": "d4c73ea094c1454a90c2f159cbab55e6",
      "role": "vision",
      "status": "OK",
-     "tokens": 25948,
+     "tokens": 27390,
      "tried": []
     },
     {
@@ -3173,248 +3180,169 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 17038.1,
+     "latency_ms": 20081.4,
      "model": "meta/muse-ember-1.1:free",
      "ok": true,
-     "provider_id": "gen-1797210996-Rcn7yYBG0nTxtHSqjUBO",
-     "request_id": "28c2ade532b844189b0b52c176c443b2",
+     "provider_id": "gen-1797211098-k6XcWKYaI4R4pX8LRSDb",
+     "request_id": "0df2c552f1e44810b6cfd2ce2380e66c",
      "role": "judge",
      "status": "OK",
-     "tokens": 22473,
+     "tokens": 22346,
      "tried": []
+    },
+    {
+     "attempts": 1,
+     "cached": false,
+     "cost": null,
+     "error": "no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking))",
+     "latency_ms": 0.0,
+     "model": "recursive/flint-v1.1:free",
+     "ok": false,
+     "provider_id": null,
+     "request_id": null,
+     "role": "verifier",
+     "status": "TIMEOUT",
+     "tokens": null,
+     "tried": [
+      {
+       "model": "recursive/flint-v1.1:free",
+       "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)"
+      }
+     ]
     }
    ],
    "trader1_input": "image",
    "version": "dual-ai-1.21.0",
-   "time_machine": {
-    "based_on": "712 H1 bars, 2026-10-30 to 2026-12-14, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
-    "entry": 174.07150000000001,
-    "fan": {
-     "columns": [
-      "hour",
-      "p05",
-      "p25",
-      "p50",
-      "p75",
-      "p95"
-     ],
-     "rows": [
-      [
-       2,
-       173.726642,
-       173.942212,
-       174.064156,
-       174.164085,
-       174.297185
-      ],
-      [
-       4,
-       173.649812,
-       173.904213,
-       174.056868,
-       174.193374,
-       174.38464
-      ],
-      [
-       6,
-       173.62919,
-       173.920825,
-       174.098658,
-       174.270162,
-       174.516715
-      ],
-      [
-       8,
-       173.585111,
-       173.935048,
-       174.166931,
-       174.392585,
-       174.715262
-      ],
-      [
-       10,
-       173.536753,
-       173.930215,
-       174.198473,
-       174.461326,
-       174.862471
-      ],
-      [
-       12,
-       173.450403,
-       173.881433,
-       174.170405,
-       174.46045,
-       174.897529
-      ],
-      [
-       14,
-       173.28672,
-       173.768424,
-       174.093973,
-       174.420344,
-       174.907209
-      ],
-      [
-       16,
-       173.15715,
-       173.670338,
-       174.034246,
-       174.400156,
-       174.921406
-      ],
-      [
-       18,
-       173.119091,
-       173.651088,
-       174.033046,
-       174.418332,
-       174.956194
-      ],
-      [
-       20,
-       173.076897,
-       173.628823,
-       174.01337,
-       174.414694,
-       174.985965
-      ],
-      [
-       22,
-       173.016024,
-       173.589303,
-       173.990883,
-       174.395952,
-       174.968897
-      ],
-      [
-       24,
-       173.002504,
-       173.594873,
-       174.008594,
-       174.426136,
-       175.035794
-      ],
-      [
-       26,
-       172.925709,
-       173.547753,
-       173.97904,
-       174.416013,
-       175.044447
-      ],
-      [
-       28,
-       172.906478,
-       173.542128,
-       173.974717,
-       174.426257,
-       175.063786
-      ],
-      [
-       30,
-       172.902924,
-       173.572469,
-       174.02057,
-       174.483413,
-       175.138557
-      ],
-      [
-       32,
-       172.932596,
-       173.618249,
-       174.084672,
-       174.572184,
-       175.275997
-      ],
-      [
-       34,
-       172.899092,
-       173.628219,
-       174.130615,
-       174.624656,
-       175.352638
-      ],
-      [
-       36,
-       172.865244,
-       173.582984,
-       174.101067,
-       174.620006,
-       175.354883
-      ],
-      [
-       38,
-       172.709613,
-       173.495786,
-       174.027342,
-       174.56159,
-       175.34001
-      ],
-      [
-       40,
-       172.600696,
-       173.410169,
-       173.969972,
-       174.511875,
-       175.304416
-      ],
-      [
-       42,
-       172.572552,
-       173.390348,
-       173.963055,
-       174.519338,
-       175.343844
-      ],
-      [
-       44,
-       172.538357,
-       173.367646,
-       173.950052,
-       174.51803,
-       175.339869
-      ],
-      [
-       46,
-       172.481959,
-       173.338162,
-       173.914877,
-       174.496405,
-       175.33916
-      ],
-      [
-       48,
-       172.488061,
-       173.348152,
-       173.932249,
-       174.513847,
-       175.365915
-      ]
-     ]
-    },
-    "hours": 48,
-    "mean_r": -0.0617,
-    "mean_r_after_costs": -0.2936,
-    "neither": 0.0,
-    "replays": 10000,
-    "reward_risk": 2.556,
-    "seed": 1253748758,
-    "side": "SELL",
-    "stop": 174.175,
-    "stop_first": 0.7361,
-    "target": 173.807,
-    "target_first": 0.2639,
-    "target_share_of_decided": 0.2639,
-    "verdict": "leans toward the stop",
-    "version": "time-machine-1.0.0",
-    "win_rate_needed": 0.3465
-   },
+   "time_machine": null,
    "senior": null,
    "senior_shadow": null,
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "d39d8868cfa41c03cfedef40",
+    "symbol": "GBPJPY",
+    "t": 1797211013,
+    "decision": "NO_TRADE",
+    "reason": "the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)))",
+    "consensus": {
+     "debate_pick": null,
+     "direction": null,
+     "levels_from": null,
+     "loser": null,
+     "outcome": "NO_TRADE",
+     "pick_from": null,
+     "reason": "the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)))",
+     "rule": "DISAGREE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "meta/muse-ember-1.1:free",
+     "verifier": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 45,
+     "direction": "BUY",
+     "entry": 208.5135,
+     "invalidation": 208.318,
+     "liquidity": "Buy-side liquidity swept at 208.318 (3 touches); equal lows below at 207.874 and 208.016; equal highs above at 209.098 and 210.359.",
+     "market_structure": "H1 uptrend (HH/HL) with a bullish sweep of lows at 208.318 three times and a higher low at 208.234; last H1 break was bearish CHOCH at 208.318, now retested; H4 ranging with mixed swings.",
+     "momentum": "Bullish displacement absent recently; open bearish FVGs above at 208.555-208.604 and 208.65-208.727 act as resistance magnets.",
+     "reason": "Price swept lows at 208.318 three times and formed a higher low at 208.234, giving H1 bullish structure despite the prior bearish CHOCH. Open bearish FVGs above plus an untested supply OB at 208.727-208.986 cap the upside. Desk history shows BUYs lose on GBPJPY/H1/ASIA, so confidence is low even though the immediate structure favors buyers. A break below 208.318 invalidates the setup.",
+     "reversal_probability": 55,
+     "risk_reward": 1.2,
+     "stop_loss": 208.318,
+     "take_profit": 208.749,
+     "trend": "H1 UP, H4 RANGE, regime RANGING with normal volatility."
+    },
+    "trader2": {
+     "confidence": 54,
+     "direction": "SELL",
+     "entry": 208.489,
+     "invalidation": 208.75,
+     "liquidity": "Equal lows below at 208.227 and 208.068 are the downside draw; equal highs above at 209.098/210.359 are distant. Recent push to 208.595 swept 208.551 highs and rejected.",
+     "market_structure": "H4 ranging, H1 last break bearish CHoCH at 208.318 with LL 208.177 after HH 209.094; price below open bearish FVGs 208.555-208.727 and untested supply OB 208.727-208.986, with M15 swept highs at 208.551.",
+     "momentum": "M5/M15 momentum turned down after the 01:00 push, M5 20-bar change -1.24 ATR, despite a marginal HL at 208.234. No bullish displacement toward supply.",
+     "reason": "Selling below nearby bearish FVGs and supply aligns with the last H1 bearish break and the failed sweep of 208.551 highs, targeting equal lows at 208.068. BUY history on GBPJPY/H1 is strongly negative and Trader1's 208.318 sweep was undercut by the 208.177 LL, while upside is capped within 0.25 by supply. Desk losses for H1/Asia/GBPJPY and ranging regime keep confidence low; a break above 208.727 supply invalidates.",
+     "reversal_probability": 46,
+     "risk_reward": 1.61,
+     "stop_loss": 208.75,
+     "take_profit": 208.068,
+     "trend": "Regime RANGING, H4 range/mixed swings, H1 nominally up on HL but last structure break bearish; price in lower third of H1 range near 208.40 support cluster."
+    },
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797211013,
+     "bytes": 30658,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797210000,
+     "last_bar_open": 1797206400,
+     "sha256": "b355f09b71487b9aed253c8355f63364d6822e7e49c9032a189abe1912088f51",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 81565.9,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797211016-CGXGbC6MWt2hJmIQPCjy",
+      "request_id": "d4c73ea094c1454a90c2f159cbab55e6",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 27390,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 20081.4,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797211098-k6XcWKYaI4R4pX8LRSDb",
+      "request_id": "0df2c552f1e44810b6cfd2ce2380e66c",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 22346,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": null,
+      "error": "no answer within 120 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking))",
+      "latency_ms": 0.0,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": null,
+      "role": "verifier",
+      "status": "TIMEOUT",
+      "tokens": null,
+      "tried": [
+       {
+        "model": "recursive/flint-v1.1:free",
+        "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "4abab016a3bccf6eebab6776",
     "symbol": "EURJPY",
@@ -4587,30 +4515,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "f3bdd2aaccc99fa3fbaa90c6",
-    "symbol": "GBPJPY",
-    "t": 1797205518,
-    "decision": "NO_TRADE",
-    "reason": "blocked before consulting the model: DATA_QUALITY: latest bar closed 2925 minutes ago; STALE_DATA: last closed bar is 2925 minutes old",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "blocked before consulting the model: DATA_QUALITY: latest bar closed 2925 minutes ago; STALE_DATA: last closed bar is 2925 minutes old",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -5305,7 +5209,7 @@
    "decisions_by_rule": {
     "AGREE": 485,
     "DEBATE": 5,
-    "DISAGREE": 605,
+    "DISAGREE": 606,
     "LOW_CONFIDENCE": 2026,
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 6633,
@@ -5321,7 +5225,7 @@
     "note": "from dual-ai 1.20.0 to 1.21.0 (2026-11-04 and 05) the senior judged each agreement below the floor in shadow (never traded); counts only. It approved none, and CONF-2 was abandoned on that count before any outcome was read"
    },
    "agreement_rate": 0.155,
-   "decisions_with_both_traders": 3121,
+   "decisions_with_both_traders": 3122,
    "unavailable": 8309
   },
   "recent_trades": [
@@ -6049,8 +5953,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797210016,
+  "last_cycle": 1797210918,
   "last_cycle_error": null,
-  "cycles": 10
+  "cycles": 11
  }
 }
