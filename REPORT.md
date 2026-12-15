@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-15 21:00 UTC**, run 1651, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
+Updated **2026-12-15 22:00 UTC**, run 1652, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2026-12-15 21:00 UTC**, run 1651, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 69.04
+- days: 69.08
 - run_coverage: 0.9958
 - closed_positions: 455
 - open_positions: 3
 - utilisation: 0.2648
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.4982
-- book_excess_pct: -4.7184
-- ann_excess_deployed_pct: -94.519
-- ann_excess_deployed_costs_x1.5_pct: -173.48
-- ann_excess_deployed_costs_x2_pct: -252.441
+- book_pnl_pct: -4.4864
+- book_excess_pct: -4.7067
+- ann_excess_deployed_pct: -94.22
+- ann_excess_deployed_costs_x1.5_pct: -173.127
+- ann_excess_deployed_costs_x2_pct: -252.034
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.1442
+- book_excess_without_best_coin_pct: -5.1325
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.06
+- t_excess_daily: -5.037
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 447.0 | 46.2 | 17.0 | **476.3** |
-| STRK | hyperliquid | gate | 2026-12-15 14:00 | 25.9% | 6.4 | -6.7 | 19.5 | **-19.8** |
-| EDEN | mexc | gate | 2026-12-15 18:00 | 484.4% | 2.9 | 28.2 | 17.0 | **14.2** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 451.0 | 35.5 | 17.0 | **469.5** |
+| STRK | hyperliquid | gate | 2026-12-15 14:00 | 25.9% | 7.1 | 18.6 | 19.5 | **6.2** |
+| EDEN | mexc | gate | 2026-12-15 18:00 | 484.4% | 5.4 | 30.3 | 17.0 | **18.7** |
 
 ## Closed positions (455)
 
@@ -80,8 +80,8 @@ Updated **2026-12-15 21:00 UTC**, run 1651, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | gate | mexc | 569.3% | 330.5% |
-| EDEN | mexc | gate | 487.0% | 47.8% |
-| STRK | hyperliquid | gate | 33.9% | 66.1% |
+| BTW | gate | mexc | 569.6% | 365.9% |
+| EDEN | mexc | gate | 492.4% | 384.0% |
+| STRK | hyperliquid | gate | 34.4% | 51.3% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
