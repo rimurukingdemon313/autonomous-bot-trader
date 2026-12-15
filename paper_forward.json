@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPJPY",
+   "decision": "NO_TRADE",
+   "t": 1797297409,
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded",
+   "data_flags": []
+  },
+  {
+   "symbol": "EURJPY",
+   "decision": "NO_TRADE",
+   "t": 1797297322,
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 48): no trade unless both are that sure; followed forward in shadow, not traded",
+   "data_flags": []
+  },
+  {
    "symbol": "EURGBP",
    "decision": "NO_TRADE",
    "t": 1797296564,
@@ -2698,23 +2712,9 @@
    "t": 1797287420,
    "reason": "risk engine: quiet_hours (17:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "GBPJPY",
-   "decision": "NO_TRADE",
-   "t": 1797286522,
-   "reason": "risk engine: quiet_hours (17:15 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
-  },
-  {
-   "symbol": "EURJPY",
-   "decision": "NO_TRADE",
-   "t": 1797286518,
-   "reason": "risk engine: quiet_hours (17:15 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 11936,
+ "decisions_total": 11938,
  "shift": {
   "started": "2026-12-14 21:06 UTC",
   "decision_mode": "dual_ai",
@@ -2739,21 +2739,21 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 9,
+   "calls_today": 17,
    "last_call": {
-    "t": 1797296688,
+    "t": 1797297511,
     "role": "judge",
-    "model": "z-ai/glm-5.3:free",
-    "status": "RATE_LIMITED",
-    "ok": false,
-    "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-    "request_id": "e0ed7159e49d4313ab7afc07fa81b43f",
-    "provider_id": null,
-    "attempts": 4,
-    "latency_ms": 17221.9,
+    "model": "meta/muse-ember-1.1:free",
+    "status": "OK",
+    "ok": true,
+    "error": null,
+    "request_id": "0f63f85b4bdc471286e231817d6d332c",
+    "provider_id": "gen-1797297503-vvsPwp8soFkKVrnUILdt",
+    "attempts": 1,
+    "latency_ms": 7970.7,
     "cached": false,
-    "tokens": null,
-    "cost": null,
+    "tokens": 22081,
+    "cost": 0.0,
     "tried": []
    },
    "key": {
@@ -2769,8 +2769,8 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "nvidia/nemotron-3.5-super-vl:free",
-   "judge_model": "z-ai/glm-5.3:free",
-   "verifier_model": "meta/muse-ember-1.1:free",
+   "judge_model": "meta/muse-ember-1.1:free",
+   "verifier_model": "recursive/flint-v1.1:free",
    "selection": {
     "vision": [
      {
@@ -2814,19 +2814,6 @@
      }
     ],
     "judge": [
-     {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 55.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": 32.0,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": null
-     },
      {
       "id": "meta/muse-ember-1.1:free",
       "name": "Meta: Muse Ember 1.1 (free)",
@@ -2878,22 +2865,22 @@
       "reasoning": true,
       "family": "~z-ai",
       "expires": null
+     },
+     {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+      "score": 22.78,
+      "context": 256000,
+      "image": true,
+      "intelligence_index": null,
+      "params_b": 30.0,
+      "structured": false,
+      "reasoning": true,
+      "family": "nvidia",
+      "expires": null
      }
     ],
     "verifier": [
-     {
-      "id": "meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
-      "score": 31.0,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "meta",
-      "expires": null
-     },
      {
       "id": "recursive/flint-v1.1:free",
       "name": "Recursive: Flint 1.1 (free)",
@@ -2945,11 +2932,24 @@
       "reasoning": true,
       "family": "nvidia",
       "expires": null
+     },
+     {
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "score": 21.0,
+      "context": 1000000,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": false,
+      "reasoning": false,
+      "family": "scaledown",
+      "expires": null
      }
     ],
     "free_total": 8,
     "catalog_total": 469,
-    "refreshed": 1797296671.7383542,
+    "refreshed": 1797297503.1998777,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
@@ -2957,9 +2957,9 @@
     "version": "free-models-1.4.0",
     "cooldown": {
      "z-ai/glm-5.3:free": {
-      "until": 1797296988,
+      "until": 1797297995,
       "why": "rate_limited",
-      "in_a_row": 1
+      "in_a_row": 2
      }
     },
     "excluded": {},
@@ -2988,12 +2988,16 @@
    },
    "model_stats": {
     "nvidia/nemotron-3.5-super-vl:free": {
-     "ok": 2,
+     "ok": 4,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
      "ok": 1,
-     "failed": 1
+     "failed": 2
+    },
+    "meta/muse-ember-1.1:free": {
+     "ok": 2,
+     "failed": 0
     }
    }
   },
@@ -3032,50 +3036,100 @@
     "higher_timeframe": "H4",
     "last_bar_open": 1797292800,
     "last_bar_available": 1797296400
+   },
+   "EURJPY": {
+    "t": 1797297322,
+    "decision_id": "b63778f17ff544fbd4cde924",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 29923,
+    "sha256": "43d31e97688f925db409323f51b706b1c8c62563198e30d7adfa300c96b1ac47",
+    "as_of": 1797297322,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797292800,
+    "last_bar_available": 1797296400
+   },
+   "GBPJPY": {
+    "t": 1797297409,
+    "decision_id": "90aab9f677347218cec9f62c",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30477,
+    "sha256": "481f1bc05fb510b658d24555af736ba324e2a779d2dd05377473004e2a58c1b3",
+    "as_of": 1797297409,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797292800,
+    "last_bar_available": 1797296400
    }
   },
   "last_analysis": {
-   "decision_id": "bb4cb4b21b3ef25c0b2c1964",
-   "symbol": "EURGBP",
-   "t": 1797296564,
+   "decision_id": "90aab9f677347218cec9f62c",
+   "symbol": "GBPJPY",
+   "t": 1797297409,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and ther",
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded",
    "consensus": {
+    "agreed": "SELL",
+    "desk_confidence": 0.5,
+    "direction": null,
+    "floor": 65,
+    "levels_from": null,
+    "more_confident": "trader2",
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
-    "rule": "TRADER2_UNAVAILABLE"
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded",
+    "rule": "LOW_CONFIDENCE"
    },
    "models": {
     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "z-ai/glm-5.3:free"
+    "trader2": "meta/muse-ember-1.1:free"
    },
    "trader1": {
-    "confidence": 45,
+    "confidence": 50,
     "direction": "SELL",
-    "entry": 0.83634,
-    "invalidation": 0.83718,
-    "liquidity": "EQH above at 0.83643, 0.83655 and 0.8369; EQL below at 0.83446; price sits at the top of the H1 range (position 0.92) into the EQH cluster",
-    "market_structure": "H4 UP (HH+HL), H1 RANGE (mixed swings); last H1 break is bullish BOS at 0.8357 but price is testing major resistance at 0.83643 (5 touches) with a recent LH at the same level",
-    "momentum": "Mixed; M15 and H1 range position near the top (0.92), recent bearish sweep of highs at 0.8357, bearish FVG mitigated at 0.8364-0.83667",
-    "reason": "SELL at the bid 0.83634 as price tests major resistance at 0.83643 (5 touches) with EQH liquidity above and H1 range position near the top; H4 is up but H1 is ranging with a recent lower high, making a mean-reversion sell the higher-probability side. Stop at 0.83718 above the EQH/resistance cluster, target at 0.83524 near the HL support for 1.31 R:R. Confidence is low because the desk's SELL side still loses after costs (38% win rate, -0.095R) and ASIA/H1 conditions are historically poor, though SELL loses less severely than BUY.",
-    "reversal_probability": 60,
-    "risk_reward": 1.31,
-    "stop_loss": 0.83718,
-    "take_profit": 0.83524,
-    "trend": "H4 bullish (HH+HL), H1 ranging with mixed swings; last H1 structure break bullish but price extended into resistance"
+    "entry": 207.8025,
+    "invalidation": 208.1,
+    "liquidity": "Price below untested supply OB (208.096-208.276) and open bearish FVG (208.014-208.096); recent bullish sweep of 207.672 failed into new LL at 207.355",
+    "market_structure": "H1 bearish LH+LL with fresh bearish CHoCH at 208.354 and bearish BOS at 208.079/207.893; H4 ranging at range low",
+    "momentum": "Bearish displacement 17 bars ago; M1/M5/H1 all show recent downside bias with close near range low",
+    "reason": "H1 structure is bearish with LH+LL, fresh bearish BOS/CHOCH, and price below an untested supply order block and open bearish FVG, favoring continuation down. SELL is the weaker-losing side historically on GBPJPY H1, but the structural edge is to the downside; confidence is kept low because desk expectancy is negative across this regime, session, and timeframe. A stop above the supply/FVG boundary at 208.10 invalidates the breakdown, while the recent LL at 207.355 offers a target with R:R above 1.5. Reversal risk is moderate as H4 sits at the bottom of its range.",
+    "reversal_probability": 45,
+    "risk_reward": 1.5,
+    "stop_loss": 208.1,
+    "take_profit": 207.355,
+    "trend": "H1 DOWN, H4 RANGE (mixed), regime RANGING, trend_direction 0"
    },
-   "trader2": null,
+   "trader2": {
+    "confidence": 54,
+    "direction": "SELL",
+    "entry": 207.8025,
+    "invalidation": 208.12,
+    "liquidity": "Asia high 207.998 swept and rejected; below supply/FVG overhead. Downside liquidity at 207.672 previous-week low and 207.355 recent LL, with equal highs above at 208.595/208.851 capping bounces.",
+    "market_structure": "H1 DOWN LH+LL with bearish BOS at 208.079/207.893 and CHoCH at 208.354; H4 RANGE at range low (0.06 of 20-bar range). Price below untested H1 supply OB 208.096-208.276 and open bearish FVG 208.014-208.096. Fresh M5 bearish CHoCH at 01:00 after M15 sweep of 207.932 highs.",
+    "momentum": "H1 20-bar change -2.3 ATR, H4 -4.97 ATR; M5 5-bar -2.12 ATR with bearish displacement. Short-term bounce from 207.676 is corrective within H1 downtrend, no bullish H1 CHoCH.",
+    "reason": "SELL is the stronger side: H1 LH+LL, bearish breaks, price below untested supply and bearish FVG, and fresh M5 CHoCH after sweeping Asia highs favour continuation to the 207.355 LL. Desk memory warns H1/Asia/GBPJPY and trend-with-break trades have lost, and BUY on GBPJPY lost far more (-0.526R vs -0.181R), consistent with chasing breaks in a ranging regime at support - that cause is partly present, so confidence is low and stop is beyond the 208.096-208.10 resistance. A close above 208.12 invalidates the breakdown.",
+    "reversal_probability": 42,
+    "risk_reward": 1.52,
+    "stop_loss": 208.12,
+    "take_profit": 207.32,
+    "trend": "H1 down, H4 ranging/mixed, regime RANGING with trend_direction 0. Downside structure intact but price is at H4 range low, limiting edge."
+   },
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797296564,
-    "bytes": 30875,
+    "as_of": 1797297409,
+    "bytes": 30477,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797296400,
     "last_bar_open": 1797292800,
-    "sha256": "fd4ee72ac5ad1627a74452efa00ce0f7188f10119e7dee82ae67d2cb6e313140",
+    "sha256": "481f1bc05fb510b658d24555af736ba324e2a779d2dd05377473004e2a58c1b3",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3085,40 +3139,922 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 104569.2,
+     "latency_ms": 91186.6,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "ok": true,
-     "provider_id": "gen-1797296567-V8afFiWATVNnj6jyAj7R",
-     "request_id": "cd3e976bdc084e49b38e32180b73e247",
+     "provider_id": "gen-1797297412-5VtzoWqmZ7S8CvHEtSgd",
+     "request_id": "130596a1ccb54be4b72712cbce40a028",
      "role": "vision",
      "status": "OK",
-     "tokens": 29654,
+     "tokens": 28522,
      "tried": []
     },
     {
-     "attempts": 4,
+     "attempts": 1,
      "cached": false,
-     "cost": null,
-     "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-     "latency_ms": 17221.9,
-     "model": "z-ai/glm-5.3:free",
-     "ok": false,
-     "provider_id": null,
-     "request_id": "e0ed7159e49d4313ab7afc07fa81b43f",
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 7970.7,
+     "model": "meta/muse-ember-1.1:free",
+     "ok": true,
+     "provider_id": "gen-1797297503-vvsPwp8soFkKVrnUILdt",
+     "request_id": "0f63f85b4bdc471286e231817d6d332c",
      "role": "judge",
-     "status": "RATE_LIMITED",
-     "tokens": null,
+     "status": "OK",
+     "tokens": 22081,
      "tried": []
     }
    ],
    "trader1_input": "image",
    "version": "dual-ai-1.21.0",
-   "time_machine": null,
+   "time_machine": {
+    "based_on": "713 H1 bars, 2026-11-02 to 2026-12-15, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+    "entry": 207.8025,
+    "fan": {
+     "columns": [
+      "hour",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95"
+     ],
+     "rows": [
+      [
+       2,
+       207.373092,
+       207.625835,
+       207.771935,
+       207.910218,
+       208.068936
+      ],
+      [
+       4,
+       207.283487,
+       207.583801,
+       207.768444,
+       207.936383,
+       208.154004
+      ],
+      [
+       6,
+       207.233258,
+       207.585441,
+       207.808233,
+       208.012115,
+       208.304093
+      ],
+      [
+       8,
+       207.133947,
+       207.571391,
+       207.867939,
+       208.139693,
+       208.523038
+      ],
+      [
+       10,
+       207.022109,
+       207.557214,
+       207.903806,
+       208.231402,
+       208.697448
+      ],
+      [
+       12,
+       206.946072,
+       207.521048,
+       207.890298,
+       208.237531,
+       208.760519
+      ],
+      [
+       14,
+       206.750061,
+       207.389602,
+       207.796827,
+       208.179368,
+       208.751132
+      ],
+      [
+       16,
+       206.60338,
+       207.266183,
+       207.710603,
+       208.146739,
+       208.776715
+      ],
+      [
+       18,
+       206.553159,
+       207.258074,
+       207.72063,
+       208.180957,
+       208.846525
+      ],
+      [
+       20,
+       206.498243,
+       207.218793,
+       207.700623,
+       208.169765,
+       208.856995
+      ],
+      [
+       22,
+       206.425956,
+       207.16328,
+       207.653005,
+       208.132575,
+       208.85974
+      ],
+      [
+       24,
+       206.397852,
+       207.151657,
+       207.669746,
+       208.177815,
+       208.912036
+      ],
+      [
+       26,
+       206.276287,
+       207.078289,
+       207.624502,
+       208.152359,
+       208.910051
+      ],
+      [
+       28,
+       206.251322,
+       207.063382,
+       207.619605,
+       208.153716,
+       208.928532
+      ],
+      [
+       30,
+       206.276257,
+       207.087305,
+       207.660331,
+       208.212202,
+       209.01383
+      ],
+      [
+       32,
+       206.25759,
+       207.109048,
+       207.717998,
+       208.304681,
+       209.124413
+      ],
+      [
+       34,
+       206.227861,
+       207.131911,
+       207.768825,
+       208.381032,
+       209.230341
+      ],
+      [
+       36,
+       206.174792,
+       207.116218,
+       207.74995,
+       208.375457,
+       209.246648
+      ],
+      [
+       38,
+       205.999457,
+       206.999827,
+       207.666624,
+       208.30916,
+       209.213829
+      ],
+      [
+       40,
+       205.874923,
+       206.894089,
+       207.585525,
+       208.258514,
+       209.200466
+      ],
+      [
+       42,
+       205.854229,
+       206.879111,
+       207.598407,
+       208.278247,
+       209.252218
+      ],
+      [
+       44,
+       205.805607,
+       206.847976,
+       207.57381,
+       208.256076,
+       209.258085
+      ],
+      [
+       46,
+       205.739131,
+       206.798686,
+       207.532473,
+       208.22387,
+       209.227768
+      ],
+      [
+       48,
+       205.745433,
+       206.804403,
+       207.554466,
+       208.266229,
+       209.300431
+      ]
+     ]
+    },
+    "hours": 48,
+    "mean_r": 0.0049,
+    "mean_r_after_costs": -0.1094,
+    "neither": 0.0,
+    "replays": 10000,
+    "reward_risk": 1.504,
+    "seed": 2427107830,
+    "side": "SELL",
+    "stop": 208.1,
+    "stop_first": 0.5987,
+    "target": 207.355,
+    "target_first": 0.4013,
+    "target_share_of_decided": 0.4013,
+    "verdict": "close to break-even",
+    "version": "time-machine-1.0.0",
+    "win_rate_needed": 0.445
+   },
    "senior": null,
    "senior_shadow": null,
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "90aab9f677347218cec9f62c",
+    "symbol": "GBPJPY",
+    "t": 1797297409,
+    "decision": "NO_TRADE",
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded",
+    "consensus": {
+     "agreed": "SELL",
+     "desk_confidence": 0.5,
+     "direction": null,
+     "floor": 65,
+     "levels_from": null,
+     "more_confident": "trader2",
+     "outcome": "NO_TRADE",
+     "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded",
+     "rule": "LOW_CONFIDENCE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "meta/muse-ember-1.1:free"
+    },
+    "trader1": {
+     "confidence": 50,
+     "direction": "SELL",
+     "entry": 207.8025,
+     "invalidation": 208.1,
+     "liquidity": "Price below untested supply OB (208.096-208.276) and open bearish FVG (208.014-208.096); recent bullish sweep of 207.672 failed into new LL at 207.355",
+     "market_structure": "H1 bearish LH+LL with fresh bearish CHoCH at 208.354 and bearish BOS at 208.079/207.893; H4 ranging at range low",
+     "momentum": "Bearish displacement 17 bars ago; M1/M5/H1 all show recent downside bias with close near range low",
+     "reason": "H1 structure is bearish with LH+LL, fresh bearish BOS/CHOCH, and price below an untested supply order block and open bearish FVG, favoring continuation down. SELL is the weaker-losing side historically on GBPJPY H1, but the structural edge is to the downside; confidence is kept low because desk expectancy is negative across this regime, session, and timeframe. A stop above the supply/FVG boundary at 208.10 invalidates the breakdown, while the recent LL at 207.355 offers a target with R:R above 1.5. Reversal risk is moderate as H4 sits at the bottom of its range.",
+     "reversal_probability": 45,
+     "risk_reward": 1.5,
+     "stop_loss": 208.1,
+     "take_profit": 207.355,
+     "trend": "H1 DOWN, H4 RANGE (mixed), regime RANGING, trend_direction 0"
+    },
+    "trader2": {
+     "confidence": 54,
+     "direction": "SELL",
+     "entry": 207.8025,
+     "invalidation": 208.12,
+     "liquidity": "Asia high 207.998 swept and rejected; below supply/FVG overhead. Downside liquidity at 207.672 previous-week low and 207.355 recent LL, with equal highs above at 208.595/208.851 capping bounces.",
+     "market_structure": "H1 DOWN LH+LL with bearish BOS at 208.079/207.893 and CHoCH at 208.354; H4 RANGE at range low (0.06 of 20-bar range). Price below untested H1 supply OB 208.096-208.276 and open bearish FVG 208.014-208.096. Fresh M5 bearish CHoCH at 01:00 after M15 sweep of 207.932 highs.",
+     "momentum": "H1 20-bar change -2.3 ATR, H4 -4.97 ATR; M5 5-bar -2.12 ATR with bearish displacement. Short-term bounce from 207.676 is corrective within H1 downtrend, no bullish H1 CHoCH.",
+     "reason": "SELL is the stronger side: H1 LH+LL, bearish breaks, price below untested supply and bearish FVG, and fresh M5 CHoCH after sweeping Asia highs favour continuation to the 207.355 LL. Desk memory warns H1/Asia/GBPJPY and trend-with-break trades have lost, and BUY on GBPJPY lost far more (-0.526R vs -0.181R), consistent with chasing breaks in a ranging regime at support - that cause is partly present, so confidence is low and stop is beyond the 208.096-208.10 resistance. A close above 208.12 invalidates the breakdown.",
+     "reversal_probability": 42,
+     "risk_reward": 1.52,
+     "stop_loss": 208.12,
+     "take_profit": 207.32,
+     "trend": "H1 down, H4 ranging/mixed, regime RANGING with trend_direction 0. Downside structure intact but price is at H4 range low, limiting edge."
+    },
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797297409,
+     "bytes": 30477,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797296400,
+     "last_bar_open": 1797292800,
+     "sha256": "481f1bc05fb510b658d24555af736ba324e2a779d2dd05377473004e2a58c1b3",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 91186.6,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797297412-5VtzoWqmZ7S8CvHEtSgd",
+      "request_id": "130596a1ccb54be4b72712cbce40a028",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 28522,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 7970.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797297503-vvsPwp8soFkKVrnUILdt",
+      "request_id": "0f63f85b4bdc471286e231817d6d332c",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 22081,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": {
+     "based_on": "713 H1 bars, 2026-11-02 to 2026-12-15, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+     "entry": 207.8025,
+     "fan": {
+      "columns": [
+       "hour",
+       "p05",
+       "p25",
+       "p50",
+       "p75",
+       "p95"
+      ],
+      "rows": [
+       [
+        2,
+        207.373092,
+        207.625835,
+        207.771935,
+        207.910218,
+        208.068936
+       ],
+       [
+        4,
+        207.283487,
+        207.583801,
+        207.768444,
+        207.936383,
+        208.154004
+       ],
+       [
+        6,
+        207.233258,
+        207.585441,
+        207.808233,
+        208.012115,
+        208.304093
+       ],
+       [
+        8,
+        207.133947,
+        207.571391,
+        207.867939,
+        208.139693,
+        208.523038
+       ],
+       [
+        10,
+        207.022109,
+        207.557214,
+        207.903806,
+        208.231402,
+        208.697448
+       ],
+       [
+        12,
+        206.946072,
+        207.521048,
+        207.890298,
+        208.237531,
+        208.760519
+       ],
+       [
+        14,
+        206.750061,
+        207.389602,
+        207.796827,
+        208.179368,
+        208.751132
+       ],
+       [
+        16,
+        206.60338,
+        207.266183,
+        207.710603,
+        208.146739,
+        208.776715
+       ],
+       [
+        18,
+        206.553159,
+        207.258074,
+        207.72063,
+        208.180957,
+        208.846525
+       ],
+       [
+        20,
+        206.498243,
+        207.218793,
+        207.700623,
+        208.169765,
+        208.856995
+       ],
+       [
+        22,
+        206.425956,
+        207.16328,
+        207.653005,
+        208.132575,
+        208.85974
+       ],
+       [
+        24,
+        206.397852,
+        207.151657,
+        207.669746,
+        208.177815,
+        208.912036
+       ],
+       [
+        26,
+        206.276287,
+        207.078289,
+        207.624502,
+        208.152359,
+        208.910051
+       ],
+       [
+        28,
+        206.251322,
+        207.063382,
+        207.619605,
+        208.153716,
+        208.928532
+       ],
+       [
+        30,
+        206.276257,
+        207.087305,
+        207.660331,
+        208.212202,
+        209.01383
+       ],
+       [
+        32,
+        206.25759,
+        207.109048,
+        207.717998,
+        208.304681,
+        209.124413
+       ],
+       [
+        34,
+        206.227861,
+        207.131911,
+        207.768825,
+        208.381032,
+        209.230341
+       ],
+       [
+        36,
+        206.174792,
+        207.116218,
+        207.74995,
+        208.375457,
+        209.246648
+       ],
+       [
+        38,
+        205.999457,
+        206.999827,
+        207.666624,
+        208.30916,
+        209.213829
+       ],
+       [
+        40,
+        205.874923,
+        206.894089,
+        207.585525,
+        208.258514,
+        209.200466
+       ],
+       [
+        42,
+        205.854229,
+        206.879111,
+        207.598407,
+        208.278247,
+        209.252218
+       ],
+       [
+        44,
+        205.805607,
+        206.847976,
+        207.57381,
+        208.256076,
+        209.258085
+       ],
+       [
+        46,
+        205.739131,
+        206.798686,
+        207.532473,
+        208.22387,
+        209.227768
+       ],
+       [
+        48,
+        205.745433,
+        206.804403,
+        207.554466,
+        208.266229,
+        209.300431
+       ]
+      ]
+     },
+     "hours": 48,
+     "mean_r": 0.0049,
+     "mean_r_after_costs": -0.1094,
+     "neither": 0.0,
+     "replays": 10000,
+     "reward_risk": 1.504,
+     "seed": 2427107830,
+     "side": "SELL",
+     "stop": 208.1,
+     "stop_first": 0.5987,
+     "target": 207.355,
+     "target_first": 0.4013,
+     "target_share_of_decided": 0.4013,
+     "verdict": "close to break-even",
+     "version": "time-machine-1.0.0",
+     "win_rate_needed": 0.445
+    },
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "b63778f17ff544fbd4cde924",
+    "symbol": "EURJPY",
+    "t": 1797297322,
+    "decision": "NO_TRADE",
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 48): no trade unless both are that sure; followed forward in shadow, not traded",
+    "consensus": {
+     "agreed": "SELL",
+     "desk_confidence": 0.45,
+     "direction": null,
+     "floor": 65,
+     "levels_from": null,
+     "more_confident": "trader2",
+     "outcome": "NO_TRADE",
+     "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 48): no trade unless both are that sure; followed forward in shadow, not traded",
+     "rule": "LOW_CONFIDENCE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "meta/muse-ember-1.1:free"
+    },
+    "trader1": {
+     "confidence": 45,
+     "direction": "SELL",
+     "entry": 173.7895,
+     "invalidation": 173.89,
+     "liquidity": "EQL at 173.429 targeted below, EQH at 174.354 above, bearish sweep of 173.874 highs just occurred",
+     "market_structure": "H1 downtrend (LH+LL), last bearish BOS at 173.881, H4 ranging mixed swings",
+     "momentum": "Bearish sweep signal at 173.874, normal volatility, price below untested supply order block",
+     "reason": "H1 structure is down (LH+LL) with the last bearish BOS at 173.881 and a fresh bearish sweep of highs at 173.874, while price sits below the untested supply order block. The EQL at 173.429 offers downside liquidity reachable within the holding window. Desk memory shows this H1/Asia/EURJPY combination and sells 'with' the last structure break have historically lost after costs, so confidence is kept low. Invalidation is a reclaim above 173.887 resistance at 173.89.",
+     "reversal_probability": 55,
+     "risk_reward": 3.59,
+     "stop_loss": 173.89,
+     "take_profit": 173.429,
+     "trend": "H1 DOWN, H4 RANGE"
+    },
+    "trader2": {
+     "confidence": 48,
+     "direction": "SELL",
+     "entry": 173.7895,
+     "invalidation": 174.02,
+     "liquidity": "Fresh sweep of 173.874 highs bearish; downside pool at PDL 173.693, PWL 173.507 and EQL 173.429 below, EQH 174.354 far above",
+     "market_structure": "H1 down LH+LL with bearish BOS at 173.881, H4 range mixed swings; price below untested H1 supply 174.123-174.352 and near range lows",
+     "momentum": "H1 20-bar change -1.17 ATR and M5 bearish CHoCH at 173.775, but short-term bounce from 173.721 low and price at 173.772 support limits momentum",
+     "reason": "H1 bearish BOS, sweep of highs and supply above favour continuation to the 173.429 liquidity pool, while H4 is ranging and price is already near support so this is not a high-conviction trend sell. Desk memory shows H1/Asia/EURJPY sells with the break have lost after costs and analogues for this sweep-reversal sell are negative, so confidence is low. Trader 1's 173.89 stop is only 0.54 ATR inside the 173.887 resistance cluster; I place the stop beyond the 173.952 high and 174.007 resistance at 174.02, accepting a lower reward:risk for a stop outside noise.",
+     "reversal_probability": 42,
+     "risk_reward": 1.52,
+     "stop_loss": 174.02,
+     "take_profit": 173.44,
+     "trend": "H1 DOWN, H4 RANGE, regime RANGING"
+    },
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797297322,
+     "bytes": 29923,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797296400,
+     "last_bar_open": 1797292800,
+     "sha256": "43d31e97688f925db409323f51b706b1c8c62563198e30d7adfa300c96b1ac47",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 52030.5,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797297325-9zfmp9HnrtUMZ4ggqApM",
+      "request_id": "9869b16497e244e09a524957bd89cd0f",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 25450,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 14075.8,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797297395-ozXksz3p3me5HDvimMPL",
+      "request_id": "21095b4041d14fd7be1a917e0aa3723a",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 22131,
+      "tried": [
+       {
+        "model": "z-ai/glm-5.3:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": {
+     "based_on": "713 H1 bars, 2026-11-02 to 2026-12-15, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+     "entry": 173.7895,
+     "fan": {
+      "columns": [
+       "hour",
+       "p05",
+       "p25",
+       "p50",
+       "p75",
+       "p95"
+      ],
+      "rows": [
+       [
+        2,
+        173.447792,
+        173.65451,
+        173.775137,
+        173.881603,
+        174.01967
+       ],
+       [
+        4,
+        173.375804,
+        173.621207,
+        173.772275,
+        173.911316,
+        174.104262
+       ],
+       [
+        6,
+        173.356735,
+        173.629387,
+        173.807382,
+        173.976648,
+        174.225468
+       ],
+       [
+        8,
+        173.298351,
+        173.638012,
+        173.86292,
+        174.090188,
+        174.418776
+       ],
+       [
+        10,
+        173.237341,
+        173.629158,
+        173.897481,
+        174.157458,
+        174.555221
+       ],
+       [
+        12,
+        173.15123,
+        173.585583,
+        173.873206,
+        174.157151,
+        174.576881
+       ],
+       [
+        14,
+        172.990525,
+        173.470536,
+        173.79505,
+        174.117587,
+        174.586647
+       ],
+       [
+        16,
+        172.84054,
+        173.364793,
+        173.732533,
+        174.083298,
+        174.591816
+       ],
+       [
+        18,
+        172.807772,
+        173.341923,
+        173.723517,
+        174.086457,
+        174.635539
+       ],
+       [
+        20,
+        172.770414,
+        173.319317,
+        173.709632,
+        174.079473,
+        174.644926
+       ],
+       [
+        22,
+        172.715003,
+        173.27571,
+        173.678923,
+        174.05774,
+        174.636668
+       ],
+       [
+        24,
+        172.69613,
+        173.273806,
+        173.692145,
+        174.087541,
+        174.676453
+       ],
+       [
+        26,
+        172.611245,
+        173.22296,
+        173.657064,
+        174.080208,
+        174.681515
+       ],
+       [
+        28,
+        172.589839,
+        173.22468,
+        173.653206,
+        174.086943,
+        174.69844
+       ],
+       [
+        30,
+        172.59663,
+        173.249467,
+        173.697379,
+        174.136969,
+        174.775151
+       ],
+       [
+        32,
+        172.589195,
+        173.285193,
+        173.751965,
+        174.22598,
+        174.889785
+       ],
+       [
+        34,
+        172.55356,
+        173.284657,
+        173.780623,
+        174.268164,
+        174.971375
+       ],
+       [
+        36,
+        172.496258,
+        173.254081,
+        173.763356,
+        174.257025,
+        174.967964
+       ],
+       [
+        38,
+        172.407838,
+        173.156805,
+        173.67906,
+        174.205075,
+        174.934097
+       ],
+       [
+        40,
+        172.273523,
+        173.070123,
+        173.619247,
+        174.158382,
+        174.908227
+       ],
+       [
+        42,
+        172.224682,
+        173.050719,
+        173.609248,
+        174.158939,
+        174.936083
+       ],
+       [
+        44,
+        172.216956,
+        173.034519,
+        173.596788,
+        174.152959,
+        174.955792
+       ],
+       [
+        46,
+        172.173872,
+        172.998044,
+        173.571198,
+        174.128441,
+        174.928717
+       ],
+       [
+        48,
+        172.152834,
+        173.01041,
+        173.583157,
+        174.153438,
+        174.963672
+       ]
+      ]
+     },
+     "hours": 48,
+     "mean_r": -0.061,
+     "mean_r_after_costs": -0.2998,
+     "neither": 0.0,
+     "replays": 10000,
+     "reward_risk": 3.587,
+     "seed": 3057088753,
+     "side": "SELL",
+     "stop": 173.89,
+     "stop_first": 0.7953,
+     "target": 173.429,
+     "target_first": 0.2047,
+     "target_share_of_decided": 0.2047,
+     "verdict": "leans toward the stop",
+     "version": "time-machine-1.0.0",
+     "win_rate_needed": 0.2701
+    },
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "bb4cb4b21b3ef25c0b2c1964",
     "symbol": "EURGBP",
@@ -3707,54 +4643,6 @@
     "consensus": {
      "outcome": "NO_TRADE",
      "reason": "risk engine: quiet_hours (19:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "ee2f5aab71c3a53ed5f0c747",
-    "symbol": "GBPJPY",
-    "t": 1797291921,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "b3bdd04de0fcd9e73ac4add0",
-    "symbol": "EURJPY",
-    "t": 1797291918,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
      "rule": "NOT_ASKED"
     },
     "models": {},
@@ -4464,7 +5352,7 @@
     "AGREE": 485,
     "DEBATE": 5,
     "DISAGREE": 623,
-    "LOW_CONFIDENCE": 2090,
+    "LOW_CONFIDENCE": 2092,
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 6697,
     "SENIOR_VETO": 11,
@@ -4479,7 +5367,7 @@
     "note": "from dual-ai 1.20.0 to 1.21.0 (2026-11-04 and 05) the senior judged each agreement below the floor in shadow (never traded); counts only. It approved none, and CONF-2 was abandoned on that count before any outcome was read"
    },
    "agreement_rate": 0.151,
-   "decisions_with_both_traders": 3203,
+   "decisions_with_both_traders": 3205,
    "unavailable": 8398
   },
   "recent_trades": [
@@ -5207,8 +6095,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797296417,
+  "last_cycle": 1797297317,
   "last_cycle_error": null,
-  "cycles": 16
+  "cycles": 17
  }
 }
