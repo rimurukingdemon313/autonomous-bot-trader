@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "AUDUSD",
+   "decision": "NO_TRADE",
+   "t": 1797356767,
+   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec",
+   "data_flags": []
+  },
+  {
+   "symbol": "USDJPY",
+   "decision": "NO_TRADE",
+   "t": 1797356718,
+   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec",
+   "data_flags": []
+  },
+  {
    "symbol": "GBPUSD",
    "decision": "NO_TRADE",
    "t": 1797355849,
@@ -2698,23 +2712,9 @@
    "t": 1797345017,
    "reason": "risk engine: trading_calendar (Tuesday 14:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "AUDUSD",
-   "decision": "NO_TRADE",
-   "t": 1797344119,
-   "reason": "risk engine: trading_calendar (Tuesday 14:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
-  },
-  {
-   "symbol": "USDJPY",
-   "decision": "NO_TRADE",
-   "t": 1797344116,
-   "reason": "risk engine: trading_calendar (Tuesday 14:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 12061,
+ "decisions_total": 12063,
  "shift": {
   "started": "2026-12-15 13:54 UTC",
   "decision_mode": "dual_ai",
@@ -2739,18 +2739,18 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 31,
+   "calls_today": 43,
    "last_call": {
-    "t": 1797355861,
+    "t": 1797356787,
     "role": "judge",
-    "model": "~z-ai/glm-latest:free",
-    "status": "SEAT_RESTING",
+    "model": "scaledown/toolcall:free",
+    "status": "HTTP_400",
     "ok": false,
-    "error": "the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 287 s more; no other model stands in for it",
-    "request_id": null,
+    "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
+    "request_id": "408c9f3da93e45fe81724bbf3f50d01e",
     "provider_id": null,
-    "attempts": 0,
-    "latency_ms": 0.0,
+    "attempts": 1,
+    "latency_ms": 136.1,
     "cached": false,
     "tokens": null,
     "cost": null,
@@ -2769,8 +2769,8 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "meta/muse-ember-1.1:free",
-   "judge_model": "~z-ai/glm-latest:free",
-   "verifier_model": "z-ai/glm-5.3:free",
+   "judge_model": "scaledown/toolcall:free",
+   "verifier_model": "scaledown/toolcall:free",
    "selection": {
     "vision": [
      {
@@ -2828,19 +2828,6 @@
       "expires": null
      },
      {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 25.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": 32.0,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": null
-     },
-     {
       "id": "scaledown/toolcall:free",
       "name": "ScaleDown: Toolcall (free)",
       "score": 21.0,
@@ -2881,19 +2868,6 @@
      }
     ],
     "verifier": [
-     {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 25.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": 32.0,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": null
-     },
      {
       "id": "scaledown/toolcall:free",
       "name": "ScaleDown: Toolcall (free)",
@@ -2936,13 +2910,24 @@
     ],
     "free_total": 8,
     "catalog_total": 469,
-    "refreshed": 1797355861.4709227,
+    "refreshed": 1797356787.8620048,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
-    "cooldown": {},
+    "cooldown": {
+     "z-ai/glm-5.3:free": {
+      "until": 1797359167,
+      "why": "rate_limited",
+      "in_a_row": 4
+     },
+     "~z-ai/glm-latest:free": {
+      "until": 1797357349,
+      "why": "rate_limited",
+      "in_a_row": 2
+     }
+    },
     "excluded": {
      "~recursive/flint-latest:free": "served by recursive/flint-v1.1:free, not the requested free model"
     },
@@ -2975,12 +2960,12 @@
      "failed": 3
     },
     "meta/muse-ember-1.1:free": {
-     "ok": 8,
+     "ok": 10,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
      "ok": 0,
-     "failed": 3
+     "failed": 4
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
@@ -2988,7 +2973,11 @@
     },
     "~z-ai/glm-latest:free": {
      "ok": 0,
-     "failed": 1
+     "failed": 2
+    },
+    "scaledown/toolcall:free": {
+     "ok": 0,
+     "failed": 2
     }
    }
   },
@@ -3147,50 +3136,80 @@
     "higher_timeframe": "H4",
     "last_bar_open": 1797350400,
     "last_bar_available": 1797354000
+   },
+   "USDJPY": {
+    "t": 1797356718,
+    "decision_id": "3d17dc0d65238fe925fa2c2a",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30595,
+    "sha256": "29151914988a803cb55c0685276d2775adcd25e348014846410bffab30637f62",
+    "as_of": 1797356718,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797350400,
+    "last_bar_available": 1797354000
+   },
+   "AUDUSD": {
+    "t": 1797356767,
+    "decision_id": "d30ea50cf97ae266d9107787",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 29809,
+    "sha256": "38aff77b8ffc3d67ba52f8e9458b623aa95adc77a3cebeee7677d0952cfb4b19",
+    "as_of": 1797356767,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797350400,
+    "last_bar_available": 1797354000
    }
   },
   "last_analysis": {
-   "decision_id": "b5ea7f4b133985eb09760438",
-   "symbol": "GBPUSD",
-   "t": 1797355849,
+   "decision_id": "d30ea50cf97ae266d9107787",
+   "symbol": "AUDUSD",
+   "t": 1797356767,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 287 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 287 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+    "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
     "rule": "TRADER2_UNAVAILABLE"
    },
    "models": {
     "trader1": "meta/muse-ember-1.1:free",
-    "trader2": "~z-ai/glm-latest:free"
+    "trader2": "scaledown/toolcall:free"
    },
    "trader1": {
-    "confidence": 54,
+    "confidence": 56,
     "direction": "SELL",
-    "entry": 1.28494,
-    "invalidation": 1.2863,
-    "liquidity": "EQH at 1.28485 swept with bearish highs sweep 8 bars ago; supply OB 1.28414-1.28482 tested just below price. Downside liquidity at 1.28139-1.28161 swept lows is the risk to this sell.",
-    "market_structure": "H1/H4 labelled range but H4 bearish BOS at 1.29192/1.29026 and H1 bearish BOS at 1.28427/1.28375; no bullish BOS/CHOCH on the bounce, LH at 1.28586 intact, price below open bearish FVGs at 1.29044+.",
-    "momentum": "Bounce from 1.28139 LL has stalled at 1.28518, M15/M5 at 0.88-0.93 of 20-bar range, last H1/M15 bars closing down; no displacement up.",
-    "reason": "Sell the rejection at EQH/supply after a highs sweep, with H4 bearish structure intact and target at 1.2815 support. Desk memory shows SELL with-trend and BUY overall both lost after costs, and selling at H4 lows after two low sweeps is the cause still present here, so confidence is low despite 2.46 RR.",
-    "reversal_probability": 45,
-    "risk_reward": 2.46,
-    "stop_loss": 1.2863,
-    "take_profit": 1.2816,
-    "trend": "Regime TRENDING_DOWN, H4/D1 at range lows (position 0.02-0.03) with bearish displacement earlier; short-term bounce is corrective within that downtrend."
+    "entry": 0.64425,
+    "invalidation": 0.64637,
+    "liquidity": "Price below PDL/PWL 0.64524 and under resistance 0.64535/0.64629; repeated sweeps of 0.64425 lows may be stop grabs before continuation, with open bearish FVGs above at 0.64717-0.64855 capping rallies",
+    "market_structure": "H4 downtrend LH+LL with bearish CHOCH/BOS; H1 range but HH 0.64637 followed by LH 0.64545 and fresh bearish BOS at 0.64425, no bullish CHoCH",
+    "momentum": "H1 20-bar change -1.55 ATR and H4 -8.49 ATR over 20 bars; bearish displacement 8 bars ago, rallies to 0.64545 rejected, momentum still down despite flat recent bars at lows",
+    "reason": "SELL aligns with H4 downtrend, H1 LH and bearish BOS, while BUY would be countertrend with no bullish CHoCH and desk_memory shows AUDUSD BUY losing -0.43R versus SELL -0.05R. SELL-with-trend has also lost historically, likely from late entries into lows, so confidence is low and stop is placed beyond the 0.64637 HH. A break above that HH invalidates continuation.",
+    "reversal_probability": 35,
+    "risk_reward": 1.24,
+    "stop_loss": 0.6467,
+    "take_profit": 0.6412,
+    "trend": "H4 TRENDING_DOWN and regime TRENDING_DOWN; H1 RANGE (MIXED) but lower highs dominate, so sell with higher timeframe trend rather than buy countertrend without a bullish break"
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797355849,
-    "bytes": 29462,
+    "as_of": 1797356767,
+    "bytes": 29809,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797354000,
     "last_bar_open": 1797350400,
-    "sha256": "3529db5b3dda704623ba8f64f87c1000bef3d48d30521805007dd40e39d6a22f",
+    "sha256": "38aff77b8ffc3d67ba52f8e9458b623aa95adc77a3cebeee7677d0952cfb4b19",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3200,28 +3219,28 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 10035.7,
+     "latency_ms": 18182.3,
      "model": "meta/muse-ember-1.1:free",
      "ok": true,
-     "provider_id": "gen-1797355851-2BslW11rCgpXUnko34ev",
-     "request_id": "2a62968180c145d4bd662728db80e4c2",
+     "provider_id": "gen-1797356769-6yg855UNvtWxOdIMNoSg",
+     "request_id": "3be77701e75842d588c7d18e0988af62",
      "role": "vision",
      "status": "OK",
-     "tokens": 17410,
+     "tokens": 18650,
      "tried": []
     },
     {
-     "attempts": 0,
+     "attempts": 1,
      "cached": false,
      "cost": null,
-     "error": "the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 287 s more; no other model stands in for it",
-     "latency_ms": 0.0,
-     "model": "~z-ai/glm-latest:free",
+     "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
+     "latency_ms": 136.1,
+     "model": "scaledown/toolcall:free",
      "ok": false,
      "provider_id": null,
-     "request_id": null,
+     "request_id": "408c9f3da93e45fe81724bbf3f50d01e",
      "role": "judge",
-     "status": "SEAT_RESTING",
+     "status": "HTTP_400",
      "tokens": null,
      "tried": []
     }
@@ -3234,6 +3253,183 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "d30ea50cf97ae266d9107787",
+    "symbol": "AUDUSD",
+    "t": 1797356767,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "meta/muse-ember-1.1:free",
+     "trader2": "scaledown/toolcall:free"
+    },
+    "trader1": {
+     "confidence": 56,
+     "direction": "SELL",
+     "entry": 0.64425,
+     "invalidation": 0.64637,
+     "liquidity": "Price below PDL/PWL 0.64524 and under resistance 0.64535/0.64629; repeated sweeps of 0.64425 lows may be stop grabs before continuation, with open bearish FVGs above at 0.64717-0.64855 capping rallies",
+     "market_structure": "H4 downtrend LH+LL with bearish CHOCH/BOS; H1 range but HH 0.64637 followed by LH 0.64545 and fresh bearish BOS at 0.64425, no bullish CHoCH",
+     "momentum": "H1 20-bar change -1.55 ATR and H4 -8.49 ATR over 20 bars; bearish displacement 8 bars ago, rallies to 0.64545 rejected, momentum still down despite flat recent bars at lows",
+     "reason": "SELL aligns with H4 downtrend, H1 LH and bearish BOS, while BUY would be countertrend with no bullish CHoCH and desk_memory shows AUDUSD BUY losing -0.43R versus SELL -0.05R. SELL-with-trend has also lost historically, likely from late entries into lows, so confidence is low and stop is placed beyond the 0.64637 HH. A break above that HH invalidates continuation.",
+     "reversal_probability": 35,
+     "risk_reward": 1.24,
+     "stop_loss": 0.6467,
+     "take_profit": 0.6412,
+     "trend": "H4 TRENDING_DOWN and regime TRENDING_DOWN; H1 RANGE (MIXED) but lower highs dominate, so sell with higher timeframe trend rather than buy countertrend without a bullish break"
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797356767,
+     "bytes": 29809,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797354000,
+     "last_bar_open": 1797350400,
+     "sha256": "38aff77b8ffc3d67ba52f8e9458b623aa95adc77a3cebeee7677d0952cfb4b19",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 18182.3,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797356769-6yg855UNvtWxOdIMNoSg",
+      "request_id": "3be77701e75842d588c7d18e0988af62",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 18650,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": null,
+      "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
+      "latency_ms": 136.1,
+      "model": "scaledown/toolcall:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": "408c9f3da93e45fe81724bbf3f50d01e",
+      "role": "judge",
+      "status": "HTTP_400",
+      "tokens": null,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "3d17dc0d65238fe925fa2c2a",
+    "symbol": "USDJPY",
+    "t": 1797356718,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "meta/muse-ember-1.1:free",
+     "trader2": "scaledown/toolcall:free"
+    },
+    "trader1": {
+     "confidence": 56,
+     "direction": "BUY",
+     "entry": 161.748,
+     "invalidation": 161.58,
+     "liquidity": "Highs swept at 161.888, 161.963 and 162.017 above PDH/PWH 161.985, but sell-side liquidity below 161.694/161.605 FVG remains; untested demand OB 161.761-161.87 is being tested",
+     "market_structure": "H1 and H4 both UP HH+HL with bullish BOS at 161.709 and 162.017; price has pulled back from HH 162.14 to HL/support area, no bearish CHoCH yet",
+     "momentum": "Short-term M15/M5 momentum is down sharply into the pullback, position near range low, while H1/H4 trend remains up; low volatility ATR percentile 10",
+     "reason": "Buy the pullback in an intact H1/H4 uptrend at the untested demand order block and 161.694-161.731 support, not a chase at the highs. Desk memory shows global BUY-with-trend losses, but USDJPY BUY is near breakeven and the cause there was chasing; here entry is on a pullback, though strong lower-timeframe selling and repeated high sweeps keep confidence low. A break below 161.58 invalidates the HL/demand thesis.",
+     "reversal_probability": 38,
+     "risk_reward": 2.33,
+     "stop_loss": 161.58,
+     "take_profit": 162.14,
+     "trend": "TRENDING_UP on both H1 and H4, price above 161.694 support cluster and bullish FVGs below"
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797356718,
+     "bytes": 30595,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797354000,
+     "last_bar_open": 1797350400,
+     "sha256": "29151914988a803cb55c0685276d2775adcd25e348014846410bffab30637f62",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 11227.3,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797356721-ezjMWEsEf7XlDhUQiRrv",
+      "request_id": "5c3b23e2c0374da1bbc455452f238040",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 17263,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": null,
+      "error": "HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice",
+      "latency_ms": 121.0,
+      "model": "scaledown/toolcall:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": "77cd61377872429d8f47d0848b93cef3",
+      "role": "judge",
+      "status": "HTTP_400",
+      "tokens": null,
+      "tried": [
+       {
+        "model": "~z-ai/glm-latest:free",
+        "status": "RATE_LIMITED"
+       },
+       {
+        "model": "z-ai/glm-5.3:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "b5ea7f4b133985eb09760438",
     "symbol": "GBPUSD",
@@ -4033,54 +4229,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "4d1feef18ce2144c5c4f2a99",
-    "symbol": "AUDUSD",
-    "t": 1797349519,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Tuesday 15:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Tuesday 15:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "f382eb652b7a6d46942ad30b",
-    "symbol": "USDJPY",
-    "t": 1797349517,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Tuesday 15:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Tuesday 15:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4781,7 +4929,7 @@
     "NOT_ASKED": 6731,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 71,
-    "TRADER2_UNAVAILABLE": 763
+    "TRADER2_UNAVAILABLE": 765
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4792,7 +4940,7 @@
    },
    "agreement_rate": 0.148,
    "decisions_with_both_traders": 3274,
-   "unavailable": 8452
+   "unavailable": 8454
   },
   "recent_trades": [
    {
@@ -5519,8 +5667,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797355816,
+  "last_cycle": 1797356717,
   "last_cycle_error": null,
-  "cycles": 13
+  "cycles": 14
  }
 }
