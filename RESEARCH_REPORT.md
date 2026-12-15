@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-14 21:44 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-15 12:45 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-14, UTC)
+## Today (2026-12-15, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-14 06:29 UTC, OK
-- Last successful idea step: 2026-12-14 06:29 UTC
+- Last cycle: 2026-12-15 12:45 UTC, OK
+- Last successful idea step: 2026-12-15 12:45 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 100 ideas: DROPPED_POWER 25, QUEUED_FOR_BUILD 18, REJECTED_BY_CRITIC 57
+- All time: 103 ideas: DROPPED_POWER 25, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Pooled EM FX five-day reversal as one book (em-fx-daily, swing). at its claimed strength it expects t 3.5 against 3.0 (passes 69% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: Equity volatility term-structure slope across twenty indices (equity-index-daily, position). at its claimed strength it expects t 3.314 against 3.0 (passes 62% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: Price-limit continuation in Asian equity indices (new:asia-price-limit-indices, swing). at its claimed strength it expects t 3.666 against 3.0 (passes 75% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Metals open-interest liquidation reversal as one pooled book (metals-futures-daily, swing). at its claimed strength it expects t 3.394 against 3.0 (passes 65% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: China import-demand diffusion into commodity-linked EM currencies (em-fx-daily, position). at its claimed strength it expects t 3.354 against 3.0 (passes 64% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **QUEUED_FOR_BUILD**: Asian retail margin-liquidation capitulation in Taiwan and Korea indices (new:asia-margin-index-daily, swing). at its claimed strength it expects t 3.4 against 3.0 (passes 66% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -68,6 +68,9 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Pooled EM FX five-day reversal as one book (em-fx-daily; queued 2026-12-14; claimed net Sharpe 0.7 over 25 fresh years): Menkhoff, Sarno, Schmeling & Schrimpf (2012, Journal of Financial Economics) document currency momentum and short-horizon reversal across developed and emerging currencies; Du, Tepper & Verdelhan (2018, Journal of Finance) document related FX liquidity premia. Measured gross reversal profits at weekly horizons before retail CFD costs.
 - Equity volatility term-structure slope across twenty indices (equity-index-daily; queued 2026-12-14; claimed net Sharpe 0.65 over 26 fresh years): Bekaert & Hoerova (2014, Journal of Financial Economics, 'The term structure of equity market volatility') find the volatility term-structure slope predicts equity returns; Drechsler & Yaron (2011, Review of Financial Studies) link vol-of-vol to the equity premium. Measured in-sample and out-of-sample predictive regressions on US and international indices.
 - Price-limit continuation in Asian equity indices (new:asia-price-limit-indices; queued 2026-12-14; claimed net Sharpe 0.8 over 21 fresh years): Kim & Rhee (1997, Pacific-Basin Finance Journal) on price limits in Tokyo and Seoul find delayed price discovery and continuation after limit hits; Chen, Rui & Xu (2003, Pacific-Basin Finance Journal) find similar effects in China. Measured next-day returns conditional on limit hits, gross of retail costs.
+- Metals open-interest liquidation reversal as one pooled book (metals-futures-daily; queued 2026-12-15; claimed net Sharpe 0.8 over 18 fresh years): Brunnermeier & Pedersen (2009, Review of Financial Studies) on liquidity spirals and forced trading; no direct published test of this exact open-interest-collapse reversal rule, so the claimed Sharpe is an expectation, not a cited result.
+- China import-demand diffusion into commodity-linked EM currencies (em-fx-daily; queued 2026-12-15; claimed net Sharpe 0.75 over 20 fresh years): Chen, Rogoff & Rossi (2010, Journal of International Economics) document commodity currencies responding to commodity prices with lags; no published test of China import-volume acceleration as a cross-sectional EM FX signal, so the claimed Sharpe is an expectation.
+- Asian retail margin-liquidation capitulation in Taiwan and Korea indices (new:asia-margin-index-daily; queued 2026-12-15; claimed net Sharpe 0.85 over 16 fresh years): none: a new idea
 
 ## Validation status
 
