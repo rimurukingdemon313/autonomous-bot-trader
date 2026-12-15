@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "EURUSD",
+   "decision": "NO_TRADE",
+   "t": 1797362116,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "AUDJPY",
    "decision": "NO_TRADE",
    "t": 1797361443,
@@ -2705,16 +2712,9 @@
    "t": 1797348617,
    "reason": "risk engine: trading_calendar (Tuesday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "EURUSD",
-   "decision": "NO_TRADE",
-   "t": 1797348615,
-   "reason": "risk engine: trading_calendar (Tuesday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 12071,
+ "decisions_total": 12072,
  "shift": {
   "started": "2026-12-15 13:54 UTC",
   "decision_mode": "dual_ai",
@@ -2739,25 +2739,25 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 75,
+   "calls_today": 83,
    "last_call": {
-    "t": 1797361473,
-    "role": "judge",
-    "model": "z-ai/glm-5.3:free",
-    "status": "RATE_LIMITED",
-    "ok": false,
-    "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-    "request_id": "c07ffe9932d5425f9ead887efd7983fb",
-    "provider_id": null,
-    "attempts": 4,
-    "latency_ms": 17142.3,
+    "t": 1797362601,
+    "role": "vision",
+    "model": "meta/muse-ember-1.1:free",
+    "status": "OK",
+    "ok": true,
+    "error": null,
+    "request_id": "b8e7728dd468438d912f54c47805ac7b",
+    "provider_id": "gen-1797362593-EaTjpVbT38TWmGsmGyTR",
+    "attempts": 1,
+    "latency_ms": 8282.8,
     "cached": false,
-    "tokens": null,
-    "cost": null,
+    "tokens": 17431,
+    "cost": 0.0,
     "tried": []
    },
    "key": {
-    "checked": 1797360319,
+    "checked": 1797362133,
     "ok": true,
     "is_free_tier": false,
     "usage_at_start": 9.559150864,
@@ -2769,8 +2769,8 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "meta/muse-ember-1.1:free",
-   "judge_model": "z-ai/glm-5.3:free",
-   "verifier_model": "meta/muse-ember-1.1:free",
+   "judge_model": "recursive/flint-v1.1:free",
+   "verifier_model": "recursive/flint-v1.1:free",
    "selection": {
     "vision": [
      {
@@ -2801,19 +2801,6 @@
      }
     ],
     "judge": [
-     {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 33.57,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": 32.0,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": null
-     },
      {
       "id": "meta/muse-ember-1.1:free",
       "name": "Meta: Muse Ember 1.1 (free)",
@@ -2869,19 +2856,6 @@
     ],
     "verifier": [
      {
-      "id": "meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
-      "score": 31.0,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "meta",
-      "expires": null
-     },
-     {
       "id": "recursive/flint-v1.1:free",
       "name": "Recursive: Flint 1.1 (free)",
       "score": -3.0,
@@ -2923,7 +2897,7 @@
     ],
     "free_total": 8,
     "catalog_total": 469,
-    "refreshed": 1797361456.42401,
+    "refreshed": 1797362601.5535228,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
@@ -2934,6 +2908,11 @@
       "until": 1797365043,
       "why": "rate_limited",
       "in_a_row": 5
+     },
+     "z-ai/glm-5.3:free": {
+      "until": 1797362750,
+      "why": "rate_limited",
+      "in_a_row": 2
      }
     },
     "excluded": {
@@ -2968,16 +2947,16 @@
      "failed": 5
     },
     "meta/muse-ember-1.1:free": {
-     "ok": 18,
+     "ok": 20,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
      "ok": 2,
-     "failed": 6
+     "failed": 7
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
-     "failed": 6
+     "failed": 7
     },
     "~z-ai/glm-latest:free": {
      "ok": 0,
@@ -3116,34 +3095,34 @@
     "last_bar_available": 1797361200
    },
    "EURUSD": {
-    "t": 1797355817,
-    "decision_id": "c9edccf831fbe300dac763b3",
+    "t": 1797362116,
+    "decision_id": "38f305be5fe5cb59e47bb138",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 29728,
-    "sha256": "43bf96c909efa9a22ea5d976c60e0f1bd34f91cd25ae4b425f6f53951860768b",
-    "as_of": 1797355817,
+    "bytes": 29811,
+    "sha256": "86fd2077c34bfcf536a6dc30a0819f4bfea62ee3c240e129059b5e73d94c18ce",
+    "as_of": 1797362116,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1797350400,
-    "last_bar_available": 1797354000
+    "last_bar_open": 1797357600,
+    "last_bar_available": 1797361200
    },
    "GBPUSD": {
-    "t": 1797355849,
-    "decision_id": "b5ea7f4b133985eb09760438",
+    "t": 1797362590,
+    "decision_id": "6be482720d633d34df2284d2",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 29462,
-    "sha256": "3529db5b3dda704623ba8f64f87c1000bef3d48d30521805007dd40e39d6a22f",
-    "as_of": 1797355849,
+    "bytes": 29236,
+    "sha256": "7f7c5387cfeb9ec38b5d3c0c0ff1acc2d0dc8401d83df23553f63e247d0698c2",
+    "as_of": 1797362590,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1797350400,
-    "last_bar_available": 1797354000
+    "last_bar_open": 1797357600,
+    "last_bar_available": 1797361200
    },
    "USDJPY": {
     "t": 1797356718,
@@ -3177,47 +3156,47 @@
    }
   },
   "last_analysis": {
-   "decision_id": "205cd1191ac703e8bac3b092",
-   "symbol": "AUDJPY",
-   "t": 1797361443,
+   "decision_id": "38f305be5fe5cb59e47bb138",
+   "symbol": "EURUSD",
+   "t": 1797362116,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and ther",
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
     "rule": "TRADER2_UNAVAILABLE"
    },
    "models": {
     "trader1": "meta/muse-ember-1.1:free",
-    "trader2": "z-ai/glm-5.3:free"
+    "trader2": "recursive/flint-v1.1:free"
    },
    "trader1": {
-    "confidence": 52,
+    "confidence": 53,
     "direction": "SELL",
-    "entry": 104.138,
-    "invalidation": 104.52,
-    "liquidity": "Sweep of 104.211 lows failed to hold, highs at 104.537 swept bearish earlier; downside below 104.125 today low is open, EQH liquidity remains above at 105.329/105.46",
-    "market_structure": "H4 down LH+LL with bearish BOS at 104.718; H1 fresh bearish BOS at 104.211 1 bar ago breaking the HL, LH at 104.5, price rejected from tested supply 104.295-104.5",
-    "momentum": "Bearish across M1/M5/M15/H1/H4: H1 -0.95 ATR over 5 bars, H4 -5.4 ATR over 20, last H1 bounce to 104.346 rejected to close near lows",
-    "reason": "H4 downtrend, fresh H1 bearish BOS and rejection from tested supply favour continuation down despite price near range lows. Desk memory shows with-trend SELLs in TRENDING_DOWN and H1 have lost, likely from tight stops and chasing extremes; here stop is beyond the 104.5 LH/supply and target is extended for 1.36 RR, so confidence is kept low. A reclaim above 104.52 proves the sell wrong.",
-    "reversal_probability": 40,
-    "risk_reward": 1.36,
-    "stop_loss": 104.52,
-    "take_profit": 103.62,
-    "trend": "H4 TRENDING_DOWN, H1 range but turning down with fresh BOS; regime TRENDING_DOWN aligns with sell continuation"
+    "entry": 1.07706,
+    "invalidation": 1.0795,
+    "liquidity": "Equal lows at 1.07285 below are the sell-side pool and downside target; overhead PDH 1.07933, resistance 1.07927 and bearish FVG 1.0798-1.08096 cap the bounce. Bullish FVGs and untested demand OB 1.07469-1.07562 lie below as pullback targets.",
+    "market_structure": "H1 and H4 both labelled DOWN LH+LL; H4 bearish BOS at 1.07585/1.074 intact. H1 bullish CHOCH/BOS to 1.07677 is a counter-trend bounce from 1.07285 that has stalled at 1.07817 under 1.07799/1.07846 resistance and PDH 1.07933, with last H1 bar rejecting down.",
+    "momentum": "Short-term momentum turning down at the highs: H1 last bar -0.52 ATR, M15 -1.45 ATR over 5 bars, M5 -1.91 ATR, after a +3.22 ATR 5-bar H1 rise into resistance. Buying here chases an extended bounce.",
+    "reason": "Sell the rejection in the H4 downtrend at clustered resistance/PDH, targeting the equal-low pool, rather than chasing a fresh H1 bullish break into overhead supply. Desk memory shows BUY and with-trend SELLs have lost after costs, and TRENDING_DOWN/H1 conditions are weak, so confidence is low and the stop is placed wide beyond PDH to avoid noise; a break above 1.0795 proves the sell wrong.",
+    "reversal_probability": 42,
+    "risk_reward": 1.73,
+    "stop_loss": 1.0795,
+    "take_profit": 1.07285,
+    "trend": "Higher timeframe H4 remains down; the rally is a correction within that downtrend, still below H4 LH/resistance near 1.07945. Regime is TRENDING_DOWN."
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797361443,
-    "bytes": 30133,
+    "as_of": 1797362116,
+    "bytes": 29811,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797361200,
     "last_bar_open": 1797357600,
-    "sha256": "cd8b8c9de2e29af35b0a893edec02a63e6656c600e940a709856c20f2031c549",
+    "sha256": "86fd2077c34bfcf536a6dc30a0819f4bfea62ee3c240e129059b5e73d94c18ce",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3227,30 +3206,35 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 10739.3,
+     "latency_ms": 14193.7,
      "model": "meta/muse-ember-1.1:free",
      "ok": true,
-     "provider_id": "gen-1797361445-xL5jb5CxLO7AkOX8yg3b",
-     "request_id": "6f100143551545d483cdf83ff0c98b95",
+     "provider_id": "gen-1797362119-bw5gZmxiyqMLfxgEHyDH",
+     "request_id": "740c158909cf4a67bf2406335b6fe9e7",
      "role": "vision",
      "status": "OK",
-     "tokens": 17404,
+     "tokens": 18065,
      "tried": []
     },
     {
-     "attempts": 4,
+     "attempts": 1,
      "cached": false,
-     "cost": null,
-     "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-     "latency_ms": 17142.3,
-     "model": "z-ai/glm-5.3:free",
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 439672.9,
+     "model": "recursive/flint-v1.1:free",
      "ok": false,
-     "provider_id": null,
-     "request_id": "c07ffe9932d5425f9ead887efd7983fb",
+     "provider_id": "gen-1797362150-KZwgWCVmL3Pb52I0rq4U",
+     "request_id": "a09a8dd5fcee43058ecc00f6deb9b594",
      "role": "judge",
-     "status": "RATE_LIMITED",
-     "tokens": null,
-     "tried": []
+     "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+     "tokens": 35278,
+     "tried": [
+      {
+       "model": "z-ai/glm-5.3:free",
+       "status": "RATE_LIMITED"
+      }
+     ]
     }
    ],
    "trader1_input": "image",
@@ -3261,6 +3245,95 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "38f305be5fe5cb59e47bb138",
+    "symbol": "EURUSD",
+    "t": 1797362116,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "meta/muse-ember-1.1:free",
+     "trader2": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 53,
+     "direction": "SELL",
+     "entry": 1.07706,
+     "invalidation": 1.0795,
+     "liquidity": "Equal lows at 1.07285 below are the sell-side pool and downside target; overhead PDH 1.07933, resistance 1.07927 and bearish FVG 1.0798-1.08096 cap the bounce. Bullish FVGs and untested demand OB 1.07469-1.07562 lie below as pullback targets.",
+     "market_structure": "H1 and H4 both labelled DOWN LH+LL; H4 bearish BOS at 1.07585/1.074 intact. H1 bullish CHOCH/BOS to 1.07677 is a counter-trend bounce from 1.07285 that has stalled at 1.07817 under 1.07799/1.07846 resistance and PDH 1.07933, with last H1 bar rejecting down.",
+     "momentum": "Short-term momentum turning down at the highs: H1 last bar -0.52 ATR, M15 -1.45 ATR over 5 bars, M5 -1.91 ATR, after a +3.22 ATR 5-bar H1 rise into resistance. Buying here chases an extended bounce.",
+     "reason": "Sell the rejection in the H4 downtrend at clustered resistance/PDH, targeting the equal-low pool, rather than chasing a fresh H1 bullish break into overhead supply. Desk memory shows BUY and with-trend SELLs have lost after costs, and TRENDING_DOWN/H1 conditions are weak, so confidence is low and the stop is placed wide beyond PDH to avoid noise; a break above 1.0795 proves the sell wrong.",
+     "reversal_probability": 42,
+     "risk_reward": 1.73,
+     "stop_loss": 1.0795,
+     "take_profit": 1.07285,
+     "trend": "Higher timeframe H4 remains down; the rally is a correction within that downtrend, still below H4 LH/resistance near 1.07945. Regime is TRENDING_DOWN."
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797362116,
+     "bytes": 29811,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797361200,
+     "last_bar_open": 1797357600,
+     "sha256": "86fd2077c34bfcf536a6dc30a0819f4bfea62ee3c240e129059b5e73d94c18ce",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 14193.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797362119-bw5gZmxiyqMLfxgEHyDH",
+      "request_id": "740c158909cf4a67bf2406335b6fe9e7",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 18065,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 439672.9,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": "gen-1797362150-KZwgWCVmL3Pb52I0rq4U",
+      "request_id": "a09a8dd5fcee43058ecc00f6deb9b594",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 35278,
+      "tried": [
+       {
+        "model": "z-ai/glm-5.3:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "205cd1191ac703e8bac3b092",
     "symbol": "AUDJPY",
@@ -4486,90 +4559,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "c9edccf831fbe300dac763b3",
-    "symbol": "EURUSD",
-    "t": 1797355817,
-    "decision": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and ther",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER2_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "meta/muse-ember-1.1:free",
-     "trader2": "~z-ai/glm-latest:free"
-    },
-    "trader1": {
-     "confidence": 56,
-     "direction": "SELL",
-     "entry": 1.07676,
-     "invalidation": 1.0786,
-     "liquidity": "EQL at 1.07285 was swept twice giving the bounce, but price now sits at S/R 1.07683/1.07799/1.07846 with bearish FVGs above; downside liquidity rests at 1.07485, 1.0740 and untested demand 1.07342-1.07458",
-     "market_structure": "H1 and H4 both DOWN LH+LL with bearish BOS on H4; H1 bullish CHOCH at 1.07481 and displacement 2 bars ago is a bounce within the downtrend, now at 1.0768 resistance below open bearish FVG 1.0777-1.07805",
-     "momentum": "Short-term M5/M15/H1 momentum is up strongly into the top of the range (H1 position 1.0), making this a fade of extended bounce rather than chasing lows; H4/D1 momentum remains down",
-     "reason": "Sell the corrective bounce at resistance/bearish FVG in an intact H4 downtrend, targeting the 1.0740 low and demand below. Desk memory shows TRENDING_DOWN, H1 and with-trend sells have lost after costs, likely from chasing trend late; here entry is at resistance after a sweep-and-bounce, not at lows, so confidence is kept low. A close above 1.07846/1.0786 proves the bounce continuation wrong.",
-     "reversal_probability": 40,
-     "risk_reward": 1.55,
-     "stop_loss": 1.0786,
-     "take_profit": 1.0739,
-     "trend": "Higher timeframe H4 and daily TRENDING_DOWN; H1 label remains DOWN despite the minor CHOCH, so sell aligns with dominant trend"
-    },
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1797355817,
-     "bytes": 29728,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1797354000,
-     "last_bar_open": 1797350400,
-     "sha256": "43bf96c909efa9a22ea5d976c60e0f1bd34f91cd25ae4b425f6f53951860768b",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 1,
-      "cached": false,
-      "cost": 0.0,
-      "error": null,
-      "latency_ms": 10916.9,
-      "model": "meta/muse-ember-1.1:free",
-      "ok": true,
-      "provider_id": "gen-1797355820-DJqHo3jatcQbBwqJ2LXt",
-      "request_id": "df019066caf74cd6b9a9a6710a889392",
-      "role": "vision",
-      "status": "OK",
-      "tokens": 17152,
-      "tried": []
-     },
-     {
-      "attempts": 4,
-      "cached": false,
-      "cost": null,
-      "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
-      "latency_ms": 17499.2,
-      "model": "~z-ai/glm-latest:free",
-      "ok": false,
-      "provider_id": null,
-      "request_id": "f62a2769434c44438fc63ef71eb31a45",
-      "role": "judge",
-      "status": "RATE_LIMITED",
-      "tokens": null,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -5270,7 +5259,7 @@
     "NOT_ASKED": 6731,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 71,
-    "TRADER2_UNAVAILABLE": 771
+    "TRADER2_UNAVAILABLE": 772
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -5281,7 +5270,7 @@
    },
    "agreement_rate": 0.148,
    "decisions_with_both_traders": 3276,
-   "unavailable": 8460
+   "unavailable": 8461
   },
   "recent_trades": [
    {
