@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-15 07:00 UTC**, run 1637, version `radar-1.0.0`. State from: cache. Quotes this hour: 2389.
+Updated **2026-12-15 08:00 UTC**, run 1638, version `radar-1.0.0`. State from: cache. Quotes this hour: 2389.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,28 @@ Updated **2026-12-15 07:00 UTC**, run 1637, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 68.46
+- days: 68.5
 - run_coverage: 0.9957
 - closed_positions: 451
-- open_positions: 1
+- open_positions: 2
 - utilisation: 0.2651
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5847
-- book_excess_pct: -4.7853
-- ann_excess_deployed_pct: -96.521
-- ann_excess_deployed_costs_x1.5_pct: -174.949
-- ann_excess_deployed_costs_x2_pct: -253.376
+- book_pnl_pct: -4.5893
+- book_excess_pct: -4.7984
+- ann_excess_deployed_pct: -96.764
+- ann_excess_deployed_costs_x1.5_pct: -175.345
+- ann_excess_deployed_costs_x2_pct: -253.926
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.2111
+- book_excess_without_best_coin_pct: -5.2242
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.212
+- t_excess_daily: -5.219
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 373.2 | 37.9 | 17.0 | **394.1** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 377.9 | 41.0 | 17.0 | **401.9** |
+| EDEN | mexc | gate | 2026-12-15 08:00 | 72.0% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (451)
 
@@ -78,6 +79,7 @@ Updated **2026-12-15 07:00 UTC**, run 1637, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | gate | mexc | 600.6% | 381.8% |
+| BTW | gate | mexc | 667.3% | 440.6% |
+| EDEN | mexc | gate | 72.0% | 5708.5% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
