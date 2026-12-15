@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-15 04:58 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-15 02:42 UTC · decision system `dual_ai`
+Updated 2026-12-15 05:13 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-15 02:42 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: USDCAD لا صفقة (اختلفوا).
+- آخر قرار: USDCHF لا صفقة (اختلفوا).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - آلة الزمن لآخر اتفاق (AUDUSD، 10000 إعادة): الهدف أول 52%، الستوب أول 48%، ولا واحد 0%: قريب من التعادل.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
@@ -72,8 +72,9 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (11965 so far)
+## Latest decisions, NO TRADE included (11966 so far)
 
+- 12-15 04:54 USDCHF NO_TRADE: the traders disagree (Trader 1 BUY 52, Trader 2 SELL 56): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply 
 - 12-15 04:45 USDCAD NO_TRADE: the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the shadow debate gave no usable answer (TIMEOUT: no answer within 120 s (last: INVALID: the reply 
 - 12-15 04:31 AUDUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 58, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-15 04:30 USDJPY NO_TRADE: both traders chose BUY, but not both at 65 or more (Trader 1 50, Trader 2 52): no trade unless both are that sure; followed forward in shadow, not traded
@@ -85,7 +86,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-15 03:45 EURJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 40, Trader 2 42): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-15 03:32 EURGBP NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 54, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-15 03:30 NZDUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 55, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
-- 12-15 03:17 USDCHF NO_TRADE: Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to us
 
 ## Open paper positions
 
@@ -125,7 +125,7 @@ Paid trial `senior-2026-11-04` (2026-11-02T15:00:00Z to 2026-12-01T00:00:00Z): n
 
 Agreement trades 141 (adequate) · wins 54 · losses 87 · net $-8,172.49 · expectancy -0.145R · profit factor 0.71 · old DEBATE rule (stopped in dual-ai-1.2.0): 4 trade(s), net $-1,416.51, removed from the account
 
-Disagreements (not traded; the debate runs in shadow): 624 · the debate's pick if taken: 490 resolved (adequate), expectancy -0.108R · the side it rejected if taken: 495 resolved (adequate), expectancy -0.226R
+Disagreements (not traded; the debate runs in shadow): 625 · the debate's pick if taken: 490 resolved (adequate), expectancy -0.108R · the side it rejected if taken: 495 resolved (adequate), expectancy -0.226R
 
 Exits in shadow (the same trades, followed again; measured, never traded): break-even at +1R -0.210R vs -0.182R as taken (128, adequate) · closed at 24 h -1.055R vs -1.055R as taken (1, insufficient) · held 24 h (before forward 1.3.0) -0.116R vs -0.175R as taken (127, adequate) · stop and target twice as far -0.051R vs -0.182R as taken (128, adequate) · closed at 8 h (the exit before dual-ai 1.7.0) -0.345R vs -0.325R as taken (74, adequate)
 
@@ -139,6 +139,7 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-15 04:54 | USDCHF | BUY 52 | SELL 56 | - | -  | DISAGREE | NO_TRADE | - | - |
 | 12-15 04:45 | USDCAD | BUY 45 | SELL 54 | - | -  | DISAGREE | NO_TRADE | - | - |
 | 12-15 04:31 | AUDUSD | SELL 58 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 52% / S 48% / - 0%: close to break-even |
 | 12-15 04:30 | USDJPY | BUY 50 | BUY 52 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 46% / S 54% / - 0%: close to break-even |
@@ -150,7 +151,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-15 03:45 | EURJPY | SELL 40 | SELL 42 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 35% / S 65% / - 0%: leans toward the stop |
 | 12-15 03:32 | EURGBP | SELL 54 | SELL 53 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 31% / S 68% / - 1%: leans toward the stop |
 | 12-15 03:30 | NZDUSD | SELL 55 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 49% / S 51% / - 0%: leans toward the stop |
-| 12-15 03:17 | USDCHF | SELL 52 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
