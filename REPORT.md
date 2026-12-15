@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-15 12:00 UTC**, run 1642, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
+Updated **2026-12-15 13:00 UTC**, run 1643, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-15 12:00 UTC**, run 1642, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 68.67
+- days: 68.71
 - run_coverage: 0.9958
 - closed_positions: 454
 - open_positions: 1
-- utilisation: 0.2649
+- utilisation: 0.2648
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5291
-- book_excess_pct: -4.7301
-- ann_excess_deployed_pct: -95.211
-- ann_excess_deployed_costs_x1.5_pct: -174.015
-- ann_excess_deployed_costs_x2_pct: -252.819
+- book_pnl_pct: -4.5352
+- book_excess_pct: -4.7363
+- ann_excess_deployed_pct: -95.313
+- ann_excess_deployed_costs_x1.5_pct: -174.099
+- ann_excess_deployed_costs_x2_pct: -252.885
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.1559
+- book_excess_without_best_coin_pct: -5.1621
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.118
+- t_excess_daily: -5.129
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 405.6 | 62.6 | 17.0 | **451.1** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 411.7 | 44.2 | 17.0 | **438.9** |
 
 ## Closed positions (454)
 
@@ -78,6 +78,6 @@ Updated **2026-12-15 12:00 UTC**, run 1642, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | gate | mexc | 614.7% | 528.6% |
+| BTW | gate | mexc | 612.8% | 541.7% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
