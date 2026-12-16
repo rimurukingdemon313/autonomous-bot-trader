@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.3.1"  # 1.3.1: and SOVEREIGN_APEX_ENSEMBLE's
+VERSION = "ftmo-mt5-executor-1.4.0"  # 1.4.0: --profile phase1/phase2/funded for AEGIS_SAFE
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -53,6 +53,18 @@ MAGIC_NUMBER = 20261210
 DAILY_KILL_PCT = -0.038  # of the initial balance, below the day's reference (FTMO's own limit: -5%)
 TOTAL_KILL_PCT = -0.080  # of the initial balance (FTMO's own limit: -10%)
 SHIELD = ((-0.075, 0.25), (-0.050, 0.50))  # the handoff's drawdown shield, from the initial balance: it only scales down
+# The owner's three AEGIS_SAFE profiles (2026-12-16). A profile is chosen by the operator for one account, never by
+# the account's results: the multiplier is fixed for the whole phase, and everything that follows from adverse state
+# (the drawdown throttle, the two stops) only ever scales down or stops. Markets the profile does not trade (TLT, IWM)
+# are always zero, so no weight is moved onto another market.
+PROFILE_STRATEGIES = ("AEGIS_SAFE",)
+PROFILE_ZEROED = ("TLT", "IWM")
+PROFILES = {
+    "phase1": {"mult": 1.60, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075},
+    "phase2": {"mult": 1.35, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075},
+    "funded": {"mult": 1.00, "shield": ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75)), "daily": -0.034,
+               "total": -0.075},
+}
 MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
 WINDOW_UTC = (time(15, 0), time(19, 30))  # inside the US cash session in winter (14:30-21:00) and summer (13:30-20:00)
 MAX_TICK_LAG_S = 300  # a symbol whose last tick is this much older than the freshest one is treated as closed
@@ -251,7 +263,8 @@ def sign_of(p, mt5) -> int:
     return 1 if p.type == mt5.POSITION_TYPE_BUY else -1
 
 
-def kill_status(state: dict, acc, now: datetime) -> tuple[str, str] | None:
+def kill_status(state: dict, acc, now: datetime, daily_pct: float = DAILY_KILL_PCT,
+                total_pct: float = TOTAL_KILL_PCT) -> tuple[str, str] | None:
     """FTMO-style limits, tighter than FTMO's: a daily floor 3.8% of the initial balance below the day's reference,
     and a total floor 8% below the initial balance. The reference is the highest of the day's first balance and
     equity and the previous day's last reading, rolled at Prague midnight."""
@@ -264,18 +277,18 @@ def kill_status(state: dict, acc, now: datetime) -> tuple[str, str] | None:
         state["day"] = {"id": day, "reference": max(cands)}
     state["last_obs"] = {"t": now.isoformat(), "equity": eq, "balance": bal}
     ref = state["day"]["reference"]
-    total_floor, daily_floor = init * (1.0 + TOTAL_KILL_PCT), ref + DAILY_KILL_PCT * init
+    total_floor, daily_floor = init * (1.0 + total_pct), ref + daily_pct * init
     if eq <= total_floor + EPS:
         return "total", (f"equity {eq:,.2f} is at or below the total floor {total_floor:,.2f} "
-                         f"({100 * TOTAL_KILL_PCT:.1f}% of the initial {init:,.2f})")
+                         f"({100 * total_pct:.1f}% of the initial {init:,.2f})")
     if eq <= daily_floor + EPS:
         return "daily", (f"equity {eq:,.2f} is at or below today's floor {daily_floor:,.2f} (the day's reference "
-                         f"{ref:,.2f} less {-100 * DAILY_KILL_PCT:.1f}% of the initial {init:,.2f})")
+                         f"{ref:,.2f} less {-100 * daily_pct:.1f}% of the initial {init:,.2f})")
     return None
 
 
-def shield_scale(equity: float, initial: float) -> float:
-    for level, scale in SHIELD:
+def shield_scale(equity: float, initial: float, levels=SHIELD) -> float:
+    for level, scale in sorted(levels):
         if equity <= initial * (1.0 + level) + EPS:
             return scale
     return 1.0
@@ -436,8 +449,12 @@ class Files:
 # ---------- the run ----------
 
 class Run:
-    def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print):
+    def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print, profile: str | None = None):
         self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
+        self.profile = profile
+        p = PROFILES[profile] if profile else {"mult": 1.0, "shield": SHIELD, "daily": DAILY_KILL_PCT,
+                                               "total": TOTAL_KILL_PCT}
+        self.mult, self.levels, self.daily_pct, self.total_pct = p["mult"], p["shield"], p["daily"], p["total"]
         self.state: dict = {}
         self.sent = self.done = 0
         self.orders: list[dict] = []
@@ -448,7 +465,7 @@ class Run:
         acc = check_demo(mt5)  # the fourth check point: immediately before submission
         if leg.adds:
             kill = kill_status(dict(self.state, day=self.state.get("day"), last_obs=self.state.get("last_obs")),
-                               acc, self.now)
+                               acc, self.now, self.daily_pct, self.total_pct)
             if kill:
                 raise SafetyStop(f"a kill switch is reached before submission: {kill[1]}")
             if self.f.load_halt() is not None:
@@ -546,7 +563,7 @@ class Run:
         init = self.state.get("initial_balance")
         start = self.state.get("paper_at_start") or {}
         pe = (rec or {}).get("paper_equity")
-        return {"utc_time": self.now.strftime("%Y-%m-%d %H:%M:%S"), "version": VERSION, "strategy": self.strategy,
+        return {"utc_time": self.now.strftime("%Y-%m-%d %H:%M:%S"), "version": VERSION, "strategy": self.strategy + (f" ({self.profile})" if self.profile else ""),
                 "event": event, "record_session": (rec or {}).get("session", ""),
                 "record_version": (rec or {}).get("version", ""),
                 "balance": round(acc.balance, 2) if acc else "unknown",
@@ -581,7 +598,10 @@ class Run:
             f.journal({"kind": "start", "initial_balance": float(acc.balance), "strategy": self.strategy,
                        "server": acc.server})
         settled = self.reconcile()
-        kill = kill_status(self.state, acc, now)
+        if self.state.get("profile") != self.profile:
+            f.journal({"kind": "profile", "from": self.state.get("profile"), "to": self.profile})
+            self.state["profile"] = self.profile
+        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct)
         f.save_state(self.state)
         if halt and halt["kind"] == "daily" and halt.get("until_day") != prague_day(now):
             f.clear_halt()
@@ -625,8 +645,10 @@ class Run:
         if algo_off and not f.dry:
             raise SafetyStop("Algo Trading is off (terminal_info().trade_allowed or account_info().trade_expert is not "
                              "True): switch on the Algo Trading button in MT5")
-        scale = shield_scale(float(acc.equity), self.state["initial_balance"])
+        scale = shield_scale(float(acc.equity), self.state["initial_balance"], self.levels)
         weights = rec["weights"]
+        if self.profile:  # the profile's markets only, each scaled by its fixed multiplier
+            weights = {a: (0.0 if a in PROFILE_ZEROED else w * self.mult) for a, w in weights.items()}
         found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)))
         sym_asset = {s: a for a, s in found.items()}
         mine = [p for p in read_positions(mt5) if p.magic == MAGIC_NUMBER]
@@ -710,11 +732,15 @@ class Run:
 
 
 def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
-        out=print, terminal: str | None = None, portable: bool = False) -> dict:
+        out=print, terminal: str | None = None, portable: bool = False, profile: str | None = None) -> dict:
     """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
     Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open."""
     if strategy not in STRATEGIES:
         raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES)} (never replaced by a default)")
+    if profile is not None and profile not in PROFILES:
+        raise SafetyStop(f"unknown profile {profile!r}: one of {sorted(PROFILES)} (never replaced by a default)")
+    if profile is not None and strategy not in PROFILE_STRATEGIES:
+        raise SafetyStop(f"profile {profile} is defined for {', '.join(PROFILE_STRATEGIES)} only, not {strategy}")
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
     files = Files(root, dry_run)
@@ -726,7 +752,7 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal installed and logged in, "
                          "with its password saved?")
     try:
-        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out)
+        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile)
         try:
             return r.go(fetch, sleep)
         except SafetyStop as exc:
@@ -762,6 +788,19 @@ def portable_for(root: Path, given: bool) -> bool:
     return given or any(x.lower() == "portable" for x in _terminal_lines(root)[1:])
 
 
+def profile_for(root: Path, given: str | None) -> str | None:
+    """The account's profile: --profile, else the one word in profile.txt in the account's folder. Only that
+    account's folder is read, so a profile set for one account never reaches another. A word that is not a known
+    profile is refused by run(), never replaced by a default."""
+    if given:
+        return given
+    f = root / "profile.txt"
+    if not f.exists():
+        return None
+    words = f.read_text(encoding="utf-8").split()
+    return words[0].lower() if words else None
+
+
 def _terminal_lines(root: Path) -> list[str]:
     f = root / "terminal.txt"
     return [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()] if f.exists() else []
@@ -774,6 +813,9 @@ def main(argv=None) -> int:
     ap.add_argument("--terminal", default=None, help="path to terminal64.exe, when more than one MT5 is installed")
     ap.add_argument("--account", default=None, help="a second (third...) account: its files go to live/accounts/NAME")
     ap.add_argument("--portable", action="store_true", help="the terminal was installed with /portable")
+    ap.add_argument("--profile", default=None, choices=sorted(PROFILES),  # else profile.txt in the account folder
+                    help="AEGIS_SAFE only: phase1 (1.60x), phase2 (1.35x) or funded (1.00x), with its own throttle "
+                         "and stops (daily -3.4%%, total -7.5%%)")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
@@ -784,16 +826,17 @@ def main(argv=None) -> int:
     except SafetyStop as exc:
         print(f"NO TRADE: {exc}")
         return 1
+    profile = profile_for(here, a.profile)
     try:
         r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal),
-                portable=portable_for(here, a.portable))
+                portable=portable_for(here, a.portable), profile=profile)
         msg, code = r["status"], 0
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1
     print(msg)
     if not a.dry_run:  # one line a person can check to see the bot is alive
         try:
-            (here / FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {a.strategy} | {msg}\n",
+            (here / FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {a.strategy}{' ' + profile if profile else ''} | {msg}\n",
                                                   encoding="utf-8")
         except OSError:
             pass

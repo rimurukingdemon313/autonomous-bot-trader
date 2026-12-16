@@ -1721,6 +1721,11 @@ MUTANTS = [
     ('ftmo-account-name', 'an account name cannot reach outside live/accounts', 'live/mt5_ftmo_executor.py', '    if not ACCOUNT_NAME.fullmatch(account):', '    if not account:', ['tests/test_mt5_ftmo_executor.py::test_each_account_keeps_its_own_folder_and_terminal']),
     ('apex6-book-final-day', 'a session is booked only once its UTC day is over', 'scripts/apex6_book.py', '    last = book.last_complete_day(days_all, today)', '    last = days_all[-1]', ['tests/unit/test_apex6_book.py::test_a_session_is_booked_only_once_its_utc_day_is_over_and_its_own_bars_exist']),
     ('apex6-book-stop', 'the daily stop leaves the book at -3.4%', 'scripts/apex6_book.py', '        elif worst <= AX.DAILY_STOP:', '        elif False:', ['tests/unit/test_apex6_book.py::test_the_daily_stop_leaves_at_the_stop_and_the_throttle_scales_down']),
+    ('ftmo-profile-mult', 'a profile sizes by its fixed multiplier', 'live/mt5_ftmo_executor.py', 'w * self.mult) for a, w in weights.items()}', 'w) for a, w in weights.items()}', ['tests/test_mt5_ftmo_executor.py::test_phase1_sizes_at_1_6x_and_never_trades_tlt_or_iwm']),
+    ('ftmo-profile-zero', 'a profile never trades TLT or IWM', 'live/mt5_ftmo_executor.py', 'weights = {a: (0.0 if a in PROFILE_ZEROED else', 'weights = {a: (w * self.mult if a in PROFILE_ZEROED else', ['tests/test_mt5_ftmo_executor.py::test_phase1_sizes_at_1_6x_and_never_trades_tlt_or_iwm']),
+    ('ftmo-profile-daily', 'the profile daily stop is its own 3.4%', 'live/mt5_ftmo_executor.py', '        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct)', '        kill = kill_status(self.state, acc, now)', ['tests/test_mt5_ftmo_executor.py::test_the_profile_daily_stop_is_3_4_percent']),
+    ('ftmo-profile-shield', 'the profile throttle is applied to the orders', 'live/mt5_ftmo_executor.py', 'self.state["initial_balance"], self.levels)', 'self.state["initial_balance"])', ['tests/test_mt5_ftmo_executor.py::test_phase1_throttle_is_applied_to_the_orders']),
+    ('ftmo-profile-only-aegis', 'a profile is refused outside AEGIS_SAFE', 'live/mt5_ftmo_executor.py', '    if profile is not None and strategy not in PROFILE_STRATEGIES:', '    if False:', ['tests/test_mt5_ftmo_executor.py::test_a_profile_is_refused_for_other_strategies_and_unknown_names']),
 ]
 
 

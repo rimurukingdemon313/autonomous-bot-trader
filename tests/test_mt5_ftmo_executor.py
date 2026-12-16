@@ -22,7 +22,7 @@ FRI = datetime(2026, 12, 11, 15, 30, tzinfo=timezone.utc)  # Friday; the AEGIS r
 MON = datetime(2026, 12, 14, 15, 30, tzinfo=timezone.utc)
 
 
-def go(mt5, root, now=FRI, B=None, strategy="AEGIS_SAFE", dry=False, printed=None):
+def go(mt5, root, now=FRI, B=None, strategy="AEGIS_SAFE", dry=False, printed=None, profile=None):
     B = book() if B is None else B
     urls = []
 
@@ -31,7 +31,7 @@ def go(mt5, root, now=FRI, B=None, strategy="AEGIS_SAFE", dry=False, printed=Non
         return json.dumps(B).encode()
 
     r = ex.run(mt5, strategy, now, root, dry_run=dry, fetch=fetch, sleep=lambda s: None,
-               out=(printed.append if printed is not None else (lambda s: None)))
+               out=(printed.append if printed is not None else (lambda s: None)), profile=profile)
     return r
 
 
@@ -539,3 +539,87 @@ def test_the_executor_needs_nothing_but_the_standard_library_and_metatrader5():
     mods = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)}
     mods |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     assert mods - set(sys.stdlib_module_names) == {"MetaTrader5"}
+
+
+# ---------- the AEGIS_SAFE profiles (1.4.0) ----------
+
+def test_phase1_sizes_at_1_6x_and_never_trades_tlt_or_iwm(tmp_path):
+    mt5 = FakeMT5()
+    r = go(mt5, tmp_path, profile="phase1")
+    # $100,000 x -0.203 x 1.60 = -$32,480 of oil at $6,000 a lot -> 5.41; IWM and TLT are zero, not moved elsewhere
+    assert mt5.net("USOIL.cash") == -5.41 and mt5.net("US2000.cash") == 0
+    assert {s["symbol"] for s in mt5.sent} == {"USOIL.cash"}
+    assert not any("TLT" in n for n in r["notes"])
+    assert rows(tmp_path)[-1]["strategy"] == "AEGIS_SAFE (phase1)"
+    assert json.loads((tmp_path / ex.FILES["state"]).read_text())["profile"] == "phase1"
+
+
+def test_phase2_and_funded_multipliers(tmp_path):
+    for profile, lots in (("phase2", -4.56), ("funded", -3.38)):  # 1.35x and 1.00x of -$20,300 at $6,000 a lot
+        mt5, root = FakeMT5(), tmp_path / profile
+        root.mkdir()
+        go(mt5, root, profile=profile)
+        assert mt5.net("USOIL.cash") == lots and mt5.net("US2000.cash") == 0
+
+
+def test_the_profile_throttles_only_scale_down():
+    p1, fu = ex.PROFILES["phase1"]["shield"], ex.PROFILES["funded"]["shield"]
+    assert ex.PROFILES["phase2"]["shield"] == p1
+    assert [ex.shield_scale(e, 100_000, p1) for e in (110_000, 95_001, 95_000, 93_201, 93_200, 80_000)] == \
+        [1.0, 1.0, 0.65, 0.65, 0.35, 0.35]
+    assert [ex.shield_scale(e, 100_000, fu) for e in (96_001, 96_000, 94_501, 94_500, 92_501, 92_500)] == \
+        [1.0, 0.75, 0.75, 0.5, 0.5, 0.25]
+
+
+def test_phase1_throttle_is_applied_to_the_orders(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 95_000.0})
+    mt5 = FakeMT5()
+    mt5.acc.equity = 94_900.0  # -5.1%: 0.65x; the day's floor ($91,600) is not reached
+    go(mt5, tmp_path, profile="phase1")
+    assert mt5.net("USOIL.cash") == -3.33  # $94,900 x -0.203 x 1.60 x 0.65 = -$20,035 at $6,000 a lot -> 3.33
+
+
+def test_the_profile_daily_stop_is_3_4_percent(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path, profile="phase1")
+    mt5.acc.equity = 96_601.0  # the reference is $100,000: the floor is $96,600
+    assert not go(mt5, tmp_path, now=FRI + timedelta(minutes=15), profile="phase1")["status"].startswith("KILL")
+    mt5.acc.equity = 96_600.0
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=30), profile="phase1")
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+
+
+def test_the_profile_total_stop_is_7_5_percent(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 92_600.0})  # the day's floor is $89,200
+    mt5 = FakeMT5()
+    mt5.acc.equity = 92_501.0
+    assert not go(mt5, tmp_path, profile="funded")["status"].startswith("KILL")
+    mt5.acc.equity = 92_500.0
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=15), profile="funded")
+    assert r["status"].startswith("KILL (total)")
+    assert json.loads((tmp_path / ex.FILES["halt"]).read_text())["kind"] == "total"
+
+
+def test_a_profile_is_refused_for_other_strategies_and_unknown_names(tmp_path):
+    with pytest.raises(ex.SafetyStop, match="AEGIS_SAFE only"):
+        go(FakeMT5(), tmp_path, strategy="HYDRA_V2_SAFE", profile="phase1")
+    with pytest.raises(ex.SafetyStop, match="unknown profile"):
+        go(FakeMT5(), tmp_path, profile="phase3")
+
+
+def test_the_profiles_never_raise_risk_from_account_state():
+    for p in ex.PROFILES.values():
+        assert all(lv < 0 and 0 < sc < 1 for lv, sc in p["shield"])
+        assert p["daily"] == -0.034 and p["total"] == -0.075
+
+
+def test_profile_txt_sets_one_accounts_profile_and_no_other(tmp_path):
+    a2 = ex.account_dir(tmp_path, "account2")
+    (a2 / "profile.txt").write_text("phase1\n")
+    assert ex.profile_for(a2, None) == "phase1"
+    assert ex.profile_for(tmp_path, None) is None  # the first account's folder has no profile
+    assert ex.profile_for(ex.account_dir(tmp_path, "demo3"), None) is None
+    assert ex.profile_for(a2, "funded") == "funded"  # the command line wins
+    (a2 / "profile.txt").write_text("phase9")
+    with pytest.raises(ex.SafetyStop, match="unknown profile"):
+        go(FakeMT5(), a2, profile=ex.profile_for(a2, None))
