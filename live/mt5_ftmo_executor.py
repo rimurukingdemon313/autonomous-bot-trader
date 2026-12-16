@@ -45,7 +45,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.4.0"  # 1.4.0: the three AEGIS_SAFE profiles (phase1, phase2, funded)
+VERSION = "ftmo-mt5-executor-1.4.1"  # 1.4.1: TightGuard, an earlier drawdown shield for phase1 and phase2
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -95,7 +95,7 @@ class Profile:
 
 
 SIX_MARKETS = ("SPY", "QQQ", "GLD", "SLV", "USO", "IBIT")  # US500, USTEC, XAUUSD, XAGUSD, USOIL, BTCUSD: no TLT, no IWM
-PHASE_SHIELD = ((-0.068, 0.35), (-0.050, 0.65))
+PHASE_SHIELD = ((-0.058, 0.20), (-0.042, 0.45), (-0.025, 0.70))  # TightGuard
 FUNDED_SHIELD = ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75))  # its -7.5% step is also the total stop, which wins
 # The owner's specification of 2026-12-16, for AEGIS_SAFE only. Without --profile nothing here applies.
 PROFILES = {

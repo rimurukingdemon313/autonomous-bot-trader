@@ -558,8 +558,8 @@ def test_the_profiles_are_the_owners_numbers():
     assert all((v.daily_kill, v.total_kill) == (-0.034, -0.075) for v in P.values())
     assert all(sorted(v.markets) == ["GLD", "IBIT", "QQQ", "SLV", "SPY", "USO"] for v in P.values())
     for name in ("phase1", "phase2"):
-        assert [ex.shield_scale(e, 100_000.0, P[name].shield) for e in (95_001, 95_000, 93_201, 93_200)] == [
-            1.0, 0.65, 0.65, 0.35]
+        assert [ex.shield_scale(e, 100_000.0, P[name].shield) for e in (
+            97_501, 97_500, 95_801, 95_800, 94_201, 94_200, 92_501)] == [1.0, 0.70, 0.70, 0.45, 0.45, 0.20, 0.20]
     assert [ex.shield_scale(e, 100_000.0, P["funded"].shield) for e in (
         96_001, 96_000, 94_501, 94_500, 92_501, 92_500)] == [1.0, 0.75, 0.75, 0.50, 0.50, 0.25]
 
@@ -581,11 +581,11 @@ def test_a_profile_trades_its_six_markets_only(tmp_path):
     assert rows(tmp_path)[-1]["scale"] == "1.6" and "profile phase1" in rows(tmp_path)[-1]["notes"]
 
 
-@pytest.mark.parametrize("equity,oil", [(95_000.0, -2.63), (93_200.0, -1.39)])
+@pytest.mark.parametrize("equity,oil", [(97_500.0, -2.91), (95_000.0, -1.82), (94_200.0, -0.80)])
 def test_the_phase1_shield_scales_the_multiplied_weights_down(tmp_path, equity, oil):
     started(tmp_path, day={"id": "2026-12-11", "reference": equity})
     mt5 = FakeMT5(balance=equity)
-    prof(mt5, tmp_path, "phase1")  # $95,000 x 0.16 x 1.60 x 0.65 = $15,808 -> 2.63 lots
+    prof(mt5, tmp_path, "phase1")  # $97,500 x 0.16 x 1.60 x 0.70 = $17,472 -> 2.91 lots
     assert mt5.net("USOIL.cash") == oil
 
 

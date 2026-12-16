@@ -53,8 +53,8 @@ below applies and the levels above stand. Every level is measured from the initi
 
 | Profile | Weights | Drawdown shield | Daily stop | Total stop |
 |---|---|---|---|---|
-| `phase1` (+8% target) | x1.60 | x0.65 from -5.0%, x0.35 from -6.8% | -3.4% | -7.5% |
-| `phase2` (+5% target) | x1.35 | x0.65 from -5.0%, x0.35 from -6.8% | -3.4% | -7.5% |
+| `phase1` (+8% target) | x1.60 | x0.70 from -2.5%, x0.45 from -4.2%, x0.20 from -5.8% | -3.4% | -7.5% |
+| `phase2` (+5% target) | x1.35 | x0.70 from -2.5%, x0.45 from -4.2%, x0.20 from -5.8% | -3.4% | -7.5% |
 | `funded` | x1.00 | x0.75 from -4.0%, x0.50 from -5.5%, x0.25 from -7.5% (the total stop fires there first) | -3.4% | -7.5% |
 
 A profile trades six markets only: US500, USTEC, XAUUSD, XAGUSD, USOIL and BTCUSD. The record's TLT and IWM weights
