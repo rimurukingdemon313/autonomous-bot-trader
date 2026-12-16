@@ -35,10 +35,12 @@ from scripts import sovereign_everything as ev  # noqa: E402
 from scripts import sovereign_redteam as rt  # noqa: E402
 from scripts import sovereign_v2_book as book  # noqa: E402
 
-VERSION = "apex6-book-1.0.0"
+VERSION = "apex6-book-1.1.0"  # 1.1.0: SOVEREIGN_APEX_ENSEMBLE joins on the same day
 PKG = Path(__file__).resolve().parents[1] / "research" / "strategies" / "sovereign_apex_6.py"
 START = "2026-12-15"
 NAME = "SOVEREIGN_APEX_6"
+ENSEMBLE = "SOVEREIGN_APEX_ENSEMBLE"
+ENS_PKG = PKG.parent / "sovereign_apex_ensemble.py"
 COST_BP = 8.0
 SLIP = 0.0015
 LABEL = book.LABEL
@@ -46,8 +48,8 @@ SYMBOL = hb.SYMBOL
 RULES = {"brightfunded": (0.04, 0.08), "usual": (0.05, 0.10)}
 
 
-def load_rule():
-    spec = importlib.util.spec_from_file_location("sovereign_apex_6", PKG)
+def load_rule(path: Path = PKG, name: str = "sovereign_apex_6"):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -125,45 +127,50 @@ def build(raw: dict, raw_x: dict, tlt: dict, today: str, start: str = START) -> 
     days = px["days"]
     i0, i1 = days.index(start), len(days) - 1
     AX = load_rule()
-    W = ev.weights_of(lambda: AX.make_sovereign_apex_6(days), px, assets)
-    rows = replay(AX, W, px, assets, i0, i1)
-    eq = rows[-1]["equity"] if rows else rt.CAPITAL
-    peak = max([rt.CAPITAL] + [r["equity"] for r in rows])
-    held = AX.apply_drawdown_throttle({a: float(W[i1, j]) for j, a in enumerate(assets)}, eq / peak - 1.0)
-    rule = {"rows": rows, "equity": eq, "net_since_start": eq - rt.CAPITAL,
-            "last_session": ({"day": rows[-1]["day"], "net": rows[-1]["equity"] - rows[-1]["start"],
-                              "return": rows[-1]["equity"] / rows[-1]["start"] - 1.0} if rows else None),
-            "worst_fall_intraday": worst_fall(rows), "firm": firm(rows) if rows else None,
-            "stops": sum(1 for r in rows if r["stop"]),
-            "next_weights": {a: v for a, v in held.items() if v}}
+    EN = load_rule(ENS_PKG, "sovereign_apex_ensemble")
+    makers = {NAME: lambda: AX.make_sovereign_apex_6(days), ENSEMBLE: lambda: EN.make_sovereign_apex_ensemble(days)}
+    rules = {}
+    for name, make in makers.items():
+        W = ev.weights_of(make, px, assets)
+        rows = replay(AX, W, px, assets, i0, i1)  # both carry the same throttle and daily stop
+        eq = rows[-1]["equity"] if rows else rt.CAPITAL
+        peak = max([rt.CAPITAL] + [r["equity"] for r in rows])
+        held = AX.apply_drawdown_throttle({a: float(W[i1, j]) for j, a in enumerate(assets)}, eq / peak - 1.0)
+        rules[name] = {"rows": rows, "equity": eq, "net_since_start": eq - rt.CAPITAL,
+                       "last_session": ({"day": rows[-1]["day"], "net": rows[-1]["equity"] - rows[-1]["start"],
+                                         "return": rows[-1]["equity"] / rows[-1]["start"] - 1.0} if rows else None),
+                       "worst_fall_intraday": worst_fall(rows), "firm": firm(rows) if rows else None,
+                       "stops": sum(1 for r in rows if r["stop"]),
+                       "next_weights": {a: v for a, v in held.items() if v}}
     return {"version": VERSION, "label": LABEL, "start": start, "last": days[i1], "today": today,
             "sessions": i1 - i0, "capital": rt.CAPITAL, "cost_bp": COST_BP, "assets": assets, "waiting": waiting,
-            "rules": {NAME: rule}}
+            "rules": rules}
 
 
 def report(B: dict, generated: str) -> str:
     money = lambda x: f"${x:,.2f}" if x >= 0 else f"-${-x:,.2f}"  # noqa: E731
-    r = B["rules"][NAME]
-    lines = [f"# SOVEREIGN_APEX_6 on paper · {B['label']}", "",
-             "**بالعربي:** سجل ورقي لـ SOVEREIGN_APEX_6 بمعادلاته وحمايته: يُقاس ولا يُتداول، بلا أوامر ولا فلوس "
-             f"حقيقية. يبدأ من إغلاق {B['start']} بـ$200,000.", "",
+    lines = [f"# SOVEREIGN_APEX_6 and SOVEREIGN_APEX_ENSEMBLE on paper · {B['label']}", "",
+             "**بالعربي:** سجل ورقي لـ SOVEREIGN_APEX_6 وSOVEREIGN_APEX_ENSEMBLE بمعادلاتهم وحمايتهم: يُقاس ولا "
+             f"يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق {B['start']}، وكل حساب بـ$200,000.", "",
              f"Updated {generated} · {B['version']} · start {B['start']} · last final session {B['last']} · "
              f"sessions booked: {B['sessions']}", ""]
     if B["sessions"] == 0:
-        lines += ["**No session after the start yet.** The book stands at its starting $200,000.", ""]
+        lines += ["**No session after the start yet.** Each book stands at its starting $200,000.", ""]
     if B["waiting"]:
         lines += [f"Bitcoin or TLT has no final bar for {', '.join(sorted(B['waiting']))} yet: those sessions wait.", ""]
-    last = (f"{r['last_session']['day']}: {money(r['last_session']['net'])} "
-            f"({100 * r['last_session']['return']:+.2f}%)") if r["last_session"] else "none yet"
-    fall = f"{100 * r['worst_fall_intraday']:.2f}%" if r["worst_fall_intraday"] is not None else "none yet"
-    f = r["firm"]
-    rules = "none yet" if f is None else "; ".join(
-        f"{k}: {'broken on ' + v['first_failure'] if v['first_failure'] else 'not broken'}" for k, v in f.items())
-    w = ", ".join(f"{SYMBOL.get(a, a)} {v:+.4f}" for a, v in sorted(r["next_weights"].items())) or "cash"
-    lines += ["| Equity | Net since the start | Last session | Worst fall (adverse extremes) | Daily stops | Firm rules "
-              "| Weights for the next session |", "|---|---|---|---|---|---|---|",
-              f"| {money(r['equity'])} | {money(r['net_since_start'])} | {last} | {fall} | {r['stops']} | {rules} | {w} |",
-              "", "A negative weight is a short sale. Nothing here is a trade, a validation or a promise, and no "
+    lines += ["| Rule | Equity | Net since the start | Last session | Worst fall (adverse extremes) | Daily stops "
+              "| Firm rules | Weights for the next session |", "|---|---|---|---|---|---|---|---|"]
+    for k, r in B["rules"].items():
+        last = (f"{r['last_session']['day']}: {money(r['last_session']['net'])} "
+                f"({100 * r['last_session']['return']:+.2f}%)") if r["last_session"] else "none yet"
+        fall = f"{100 * r['worst_fall_intraday']:.2f}%" if r["worst_fall_intraday"] is not None else "none yet"
+        f = r["firm"]
+        rules = "none yet" if f is None else "; ".join(
+            f"{n}: {'broken on ' + v['first_failure'] if v['first_failure'] else 'not broken'}" for n, v in f.items())
+        w = ", ".join(f"{SYMBOL.get(a, a)} {v:+.4f}" for a, v in sorted(r["next_weights"].items())) or "cash"
+        lines.append(f"| {k} | {money(r['equity'])} | {money(r['net_since_start'])} | {last} | {fall} | {r['stops']} "
+                     f"| {rules} | {w} |")
+    lines += ["", "Each rule is its own $200,000 book: never added together. A negative weight is a short sale. Nothing here is a trade, a validation or a promise, and no "
               "backtest figure is added to it.", ""]
     return "\n".join(lines) + "\n"
 
@@ -174,10 +181,11 @@ def write(B: dict, out: Path, generated: str) -> None:
     (out / "REPORT.md").write_text(report(B, generated))
     with (out / "equity.csv").open("w", newline="") as f:
         wr = csv.writer(f)
-        wr.writerow(["day", NAME])
-        wr.writerow([B["start"], f"{rt.CAPITAL:.2f}"])
-        for r in B["rules"][NAME]["rows"]:
-            wr.writerow([r["day"], f"{r['equity']:.2f}"])
+        keys = list(B["rules"])
+        wr.writerow(["day"] + keys)
+        wr.writerow([B["start"]] + [f"{rt.CAPITAL:.2f}"] * len(keys))
+        for i, r in enumerate(B["rules"][NAME]["rows"]):
+            wr.writerow([r["day"]] + [f"{B['rules'][k]['rows'][i]['equity']:.2f}" for k in keys])
 
 
 def main(argv: list[str], now: dt.datetime | None = None) -> int:

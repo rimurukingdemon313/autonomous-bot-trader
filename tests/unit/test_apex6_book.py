@@ -35,10 +35,16 @@ def test_a_session_is_booked_only_once_its_utc_day_is_over_and_its_own_bars_exis
     assert B["last"] == DAYS[288] and B["waiting"] == [DAYS[289]]
 
 
-def test_tlt_and_iwm_are_never_held():
+def test_both_rules_are_booked_and_neither_holds_tlt_or_iwm():
     B = xb.build(*_data(), DAYS[290], start=START)
-    r = B["rules"][xb.NAME]
-    assert "TLT" not in r["next_weights"] and "IWM" not in r["next_weights"]
+    assert list(B["rules"]) == [xb.NAME, xb.ENSEMBLE]
+    for r in B["rules"].values():
+        assert len(r["rows"]) == 9 and "TLT" not in r["next_weights"] and "IWM" not in r["next_weights"]
+
+
+def test_the_ensemble_file_is_stored_as_received():
+    import hashlib
+    assert hashlib.sha256(xb.ENS_PKG.read_bytes()).hexdigest().startswith("7f9fec2665f1e6a1")
 
 
 def test_the_daily_stop_leaves_at_the_stop_and_the_throttle_scales_down():

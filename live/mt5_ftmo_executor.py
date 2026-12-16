@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.3.0"  # 1.3.0: SOVEREIGN_APEX_6's record can be followed
+VERSION = "ftmo-mt5-executor-1.3.1"  # 1.3.1: and SOVEREIGN_APEX_ENSEMBLE's
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -79,6 +79,7 @@ STRATEGIES = {
     "HYDRA3_PRO": ("sovereign-v2-book-data", "sovereign-v2-book-", "HYDRA-3-PRO (as given, no shield)"),
     "HYDRA3_STRICT": ("sovereign-v2-book-data", "sovereign-v2-book-", "HYDRA-3-STRICT (as given, no shield)"),
     "APEX_6": ("apex6-book-data", "apex6-book-", "SOVEREIGN_APEX_6"),
+    "APEX_ENSEMBLE": ("apex6-book-data", "apex6-book-", "SOVEREIGN_APEX_ENSEMBLE"),
 }
 ACCOUNT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}")
 DEFAULT_STRATEGY = "AEGIS_SAFE"
