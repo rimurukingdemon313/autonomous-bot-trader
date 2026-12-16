@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-15 12:45 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-16 00:47 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-15, UTC)
+## Today (2026-12-16, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-15 12:45 UTC, OK
-- Last successful idea step: 2026-12-15 12:45 UTC
+- Last cycle: 2026-12-16 00:47 UTC, OK
+- Last successful idea step: 2026-12-16 00:47 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 103 ideas: DROPPED_POWER 25, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
+- All time: 106 ideas: DROPPED_POWER 28, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Metals open-interest liquidation reversal as one pooled book (metals-futures-daily, swing). at its claimed strength it expects t 3.394 against 3.0 (passes 65% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: China import-demand diffusion into commodity-linked EM currencies (em-fx-daily, position). at its claimed strength it expects t 3.354 against 3.0 (passes 64% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **QUEUED_FOR_BUILD**: Asian retail margin-liquidation capitulation in Taiwan and Korea indices (new:asia-margin-index-daily, swing). at its claimed strength it expects t 3.4 against 3.0 (passes 66% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **DROPPED_POWER**: EM FX real-exchange-rate valuation reversion as one dollar-neutral book (em-fx-daily, position). even at its claimed strength it expects t 2.75 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 30 years of fresh data at the claimed strength, against the 25 it has; or the same mechanism on about 2 independent instruments over those 25 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: LME metal inventories predict next-month metal returns, pooled across metals (metals-futures-daily, position). even at its claimed strength it expects t 2.546 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 18 it has; or the same mechanism on about 2 independent instruments over those 18 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Rising breakeven inflation predicts broad commodity futures next month (new:broad-commodity-futures, position). even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
