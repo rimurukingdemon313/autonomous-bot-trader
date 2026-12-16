@@ -92,8 +92,30 @@ Above 1x the median return stops rising while the chance of losing the account d
 
 ## What changed in the bot
 
-Only the target lock (executor 1.5.0): a challenge profile closes everything and stops once its target is reached,
-so a reached target is never given back. The profile numbers are the owner's and are unchanged.
+- 1.5.0, the target lock: a challenge profile closes everything and stops once its target is reached, so a reached
+  target is never given back.
+- 1.6.0, the owner's TightGuard for phase1 and phase2 (from the VPS session's branch), measured below.
+- 1.7.0, the owner's funded size, 0.80x, after the twelve-month table above.
+
+Multipliers 1.60x (phase1) and 1.35x (phase2) stay the owner's.
+
+## TightGuard, measured after the owner chose it
+
+0.70x at -2.5%, 0.45x at -4.2%, 0.20x at -5.8% of the initial balance, against the first throttle (0.65x at -5.0%,
+0.35x at -6.8%), both with 1.60x / 1.35x, bootstrap, 8 bp, one-day delay (`tightguard.py`,
+`tightguard_durations.py`):
+
+| | pass phase 1 | pass phase 2 | both | months to funded with restarts | failed attempts last (mean) |
+|---|---|---|---|---|---|
+| first throttle, 2008-19 | 69% | 80% | 55% | 11.5 | 4.0 / 4.2 months |
+| TightGuard, 2008-19 | 74% | 84% | 61% | 16.6 | 8.8 / 10.5 months |
+| first throttle, 2020-26 | 70% | 81% | 57% | 8.7 | 3.1 / 3.8 months |
+| TightGuard, 2020-26 | 74% | 86% | 64% | 14.4 | 9.1 / 12.7 months |
+
+TightGuard passes about 6 points more attempts and buys fewer challenges (1.6 against 1.8 on average), but an attempt
+that is going to fail grinds on at 0.20x for about a year instead of four months, and passes take about a month
+longer. The same pass rate came faster on the curve above (phase 2 at 1.0x with the first throttle: 60% / 63%,
+13.1 / 9.5 months). It is a choice between fewer purchases and less time, not a free gain.
 
 ## Limits
 

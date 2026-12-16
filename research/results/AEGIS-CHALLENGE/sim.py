@@ -21,6 +21,8 @@ def thr(name, E):
         return np.ones_like(E)
     if name == "T1":
         return np.where(E - 1 <= -0.068, 0.35, np.where(E - 1 <= -0.05, 0.65, 1.0))
+    if name == "TG":  # the owner's TightGuard (2026-12-16): 0.70 at -2.5%, 0.45 at -4.2%, 0.20 at -5.8%
+        return np.where(E - 1 <= -0.058, 0.20, np.where(E - 1 <= -0.042, 0.45, np.where(E - 1 <= -0.025, 0.70, 1.0)))
     if name == "F63":
         return np.ones_like(E)
     if name == "T2":
