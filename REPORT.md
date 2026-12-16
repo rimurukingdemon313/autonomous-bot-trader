@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-16 08:42 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-16 06:41 UTC · decision system `dual_ai`
+Updated 2026-12-16 08:57 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-16 06:41 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: AUDJPY لا صفقة (TRADER2_UNAVAILABLE).
+- آخر قرار: GBPUSD لا صفقة (TRADER2_UNAVAILABLE).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
 
@@ -71,8 +71,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (12170 so far)
+## Latest decisions, NO TRADE included (12172 so far)
 
+- 12-16 08:45 GBPUSD NO_TRADE: Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec
+- 12-16 08:45 EURUSD NO_TRADE: risk engine: news (Medium-impact release EUR German Flash Manufacturing PMI 16 min ago; Medium-impact release EUR German Flash Services PMI 16 min ago: no new position from 30 min before to 30 min aft
 - 12-16 08:30 AUDJPY NO_TRADE: Trader 2's model gave no usable answer (HTTP_400: HTTP 400: The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice): nobody stands in for it, and there is no dec
 - 12-16 08:30 EURCHF NO_TRADE: risk engine: news (Medium-impact release EUR French Flash Manufacturing PMI 16 min ago; Medium-impact release EUR French Flash Services PMI 16 min ago; Medium-impact release EUR German Flash Manufactu
 - 12-16 08:15 GBPJPY NO_TRADE: Trader 2's model gave no usable answer (WRONG_MODEL: requested ~z-ai/glm-latest:free, served z-ai/glm-5.3:free: discarded, and this model is not used again): nobody stands in for it, and there is no d
@@ -83,8 +85,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-16 07:30 USDCAD NO_TRADE: Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on
 - 12-16 07:13 AUDUSD NO_TRADE: Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on
 - 12-16 07:00 USDJPY NO_TRADE: Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on
-- 12-16 06:46 GBPUSD NO_TRADE: risk engine: news (High-impact release GBP CPI y/y in 13 min: no new position from 30 min before to 30 min after): the model was not consulted
-- 12-16 06:45 EURUSD NO_TRADE: Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to us
 
 ## Open paper positions
 
@@ -118,13 +118,13 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 
 ## Dual AI desk (two OpenRouter traders: free, or the paid trial while it runs; a trade only when they agree, both at 65 or more)
 
-OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `scaledown/toolcall:free` · debate `scaledown/toolcall:free` · calls today 34/900
+OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `scaledown/toolcall:free` · debate `scaledown/toolcall:free` · calls today 36/900
 
 Paid trial `senior-2026-11-04` (2026-11-02T15:00:00Z to 2026-12-01T00:00:00Z): not active · the senior `anthropic/claude-opus-5.5` (paid only) · spent $8.60 of $95.00, today $0.00 of $7.50 (the key's own reading)
 
 Agreement trades 141 (adequate) · wins 54 · losses 87 · net $-8,172.49 · expectancy -0.145R · profit factor 0.71 · old DEBATE rule (stopped in dual-ai-1.2.0): 4 trade(s), net $-1,416.51, removed from the account
 
-Disagreements (not traded; the debate runs in shadow): 646 · the debate's pick if taken: 493 resolved (adequate), expectancy -0.108R · the side it rejected if taken: 498 resolved (adequate), expectancy -0.222R
+Disagreements (not traded; the debate runs in shadow): 646 · the debate's pick if taken: 494 resolved (adequate), expectancy -0.110R · the side it rejected if taken: 499 resolved (adequate), expectancy -0.223R
 
 Exits in shadow (the same trades, followed again; measured, never traded): break-even at +1R -0.210R vs -0.182R as taken (128, adequate) · closed at 24 h -1.055R vs -1.055R as taken (1, insufficient) · held 24 h (before forward 1.3.0) -0.116R vs -0.175R as taken (127, adequate) · stop and target twice as far -0.051R vs -0.182R as taken (128, adequate) · closed at 8 h (the exit before dual-ai 1.7.0) -0.345R vs -0.325R as taken (74, adequate)
 
@@ -138,6 +138,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-16 08:45 | GBPUSD | SELL 58 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
+| 12-16 08:45 | EURUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 12-16 08:30 | AUDJPY | SELL 50 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-16 08:30 | EURCHF | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 12-16 08:15 | GBPJPY | SELL 45 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
@@ -148,8 +150,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-16 07:30 | USDCAD | SELL 52 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-16 07:13 | AUDUSD | SELL 58 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 | 12-16 07:00 | USDJPY | BUY 58 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
-| 12-16 06:46 | GBPUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 12-16 06:45 | EURUSD | SELL 55 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
