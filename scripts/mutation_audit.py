@@ -1719,6 +1719,8 @@ MUTANTS = [
     ('ftmo-reduce-by-ticket', 'a reduction closes part of a position by its ticket', 'live/mt5_ftmo_executor.py', '            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), p.ticket, False))', '            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), None, False))', ['tests/test_mt5_ftmo_executor.py::test_a_reduction_closes_part_of_the_position_by_ticket']),
     ('vps-logs-only', 'the log sync pushes the vps-logs branch and nothing else', 'live/sync_logs.py', 'REF = f"refs/heads/{BRANCH}"', 'REF = "refs/heads/main"', ['tests/test_sync_logs.py::test_logs_reach_vps_logs_and_nothing_else_moves']),
     ('ftmo-account-name', 'an account name cannot reach outside live/accounts', 'live/mt5_ftmo_executor.py', '    if not ACCOUNT_NAME.fullmatch(account):', '    if not account:', ['tests/test_mt5_ftmo_executor.py::test_each_account_keeps_its_own_folder_and_terminal']),
+    ('apex6-book-final-day', 'a session is booked only once its UTC day is over', 'scripts/apex6_book.py', '    last = book.last_complete_day(days_all, today)', '    last = days_all[-1]', ['tests/unit/test_apex6_book.py::test_a_session_is_booked_only_once_its_utc_day_is_over_and_its_own_bars_exist']),
+    ('apex6-book-stop', 'the daily stop leaves the book at -3.4%', 'scripts/apex6_book.py', '        elif worst <= AX.DAILY_STOP:', '        elif False:', ['tests/unit/test_apex6_book.py::test_the_daily_stop_leaves_at_the_stop_and_the_throttle_scales_down']),
 ]
 
 
