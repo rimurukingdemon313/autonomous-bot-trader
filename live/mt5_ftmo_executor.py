@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.5.0"  # 1.5.0: a challenge profile locks its target (closes all, halts)
+VERSION = "ftmo-mt5-executor-1.6.0"  # 1.6.0: TightGuard for phase1/phase2; an account keeps its stored profile
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -62,11 +62,12 @@ PROFILE_ZEROED = ("TLT", "IWM")
 # A challenge phase is passed once its target is reached: the bot then closes everything and stops, so a reached
 # target is never given back and the closed balance shows it. The lock fires a little above the target so the cost
 # of closing still leaves the balance at or above it. A funded account has no target.
+# TightGuard (the owner, 2026-12-16, from the VPS session's aegis-profiles branch): phase1 and phase2 scale down
+# earlier and deeper than the first profiles did (0.65x at -5.0%, 0.35x at -6.8%).
+TIGHT_GUARD = ((-0.058, 0.20), (-0.042, 0.45), (-0.025, 0.70))
 PROFILES = {
-    "phase1": {"mult": 1.60, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075,
-               "target": 0.08},
-    "phase2": {"mult": 1.35, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075,
-               "target": 0.05},
+    "phase1": {"mult": 1.60, "shield": TIGHT_GUARD, "daily": -0.034, "total": -0.075, "target": 0.08},
+    "phase2": {"mult": 1.35, "shield": TIGHT_GUARD, "daily": -0.034, "total": -0.075, "target": 0.05},
     "funded": {"mult": 1.00, "shield": ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75)), "daily": -0.034,
                "total": -0.075, "target": None},
 }
@@ -470,14 +471,18 @@ class Files:
 class Run:
     def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print, profile: str | None = None):
         self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
+        self.state: dict = {}
+        self.sent = self.done = 0
+        self.orders: list[dict] = []
+        self.use_profile(profile)
+
+    def use_profile(self, profile: str | None) -> None:
+        """The profile's size, throttle, stops and target, or the defaults without one. Sets nothing else."""
         self.profile = profile
         p = PROFILES[profile] if profile else {"mult": 1.0, "shield": SHIELD, "daily": DAILY_KILL_PCT,
                                                "total": TOTAL_KILL_PCT, "target": None}
         self.mult, self.levels, self.daily_pct, self.total_pct = p["mult"], p["shield"], p["daily"], p["total"]
         self.target = p["target"]
-        self.state: dict = {}
-        self.sent = self.done = 0
-        self.orders: list[dict] = []
 
     def send(self, leg: Leg, ident: str) -> str:
         """One order, sent once: final checks, the intent saved first, then exactly one order_send."""
@@ -619,8 +624,15 @@ class Run:
             f.journal({"kind": "start", "initial_balance": float(acc.balance), "strategy": self.strategy,
                        "server": acc.server})
         settled = self.reconcile()
-        if self.state.get("profile") != self.profile:
-            f.journal({"kind": "profile", "from": self.state.get("profile"), "to": self.profile})
+        stored = self.state.get("profile")
+        if self.profile is None and stored is not None:
+            # A run that does not name the profile keeps the account's own: a lost profile.txt or a forgotten
+            # --profile must never fall back to the looser default stops and drop the target lock.
+            if stored not in PROFILES:
+                raise SafetyStop(f"the account's stored profile {stored!r} is refused: one of {sorted(PROFILES)}")
+            self.use_profile(stored)
+        if stored != self.profile:
+            f.journal({"kind": "profile", "from": stored, "to": self.profile})
             self.state["profile"] = self.profile
         kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct) or \
             target_status(self.state, acc, self.target)
@@ -762,9 +774,11 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
     if strategy not in STRATEGIES:
         raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES)} (never replaced by a default)")
     if profile is not None and profile not in PROFILES:
-        raise SafetyStop(f"unknown profile {profile!r}: one of {sorted(PROFILES)} (never replaced by a default)")
+        raise SafetyStop(f"unknown profile {profile!r} refused: one of {sorted(PROFILES)} (never replaced by a "
+                         "default)")
     if profile is not None and strategy not in PROFILE_STRATEGIES:
-        raise SafetyStop(f"profile {profile} is defined for {', '.join(PROFILE_STRATEGIES)} only, not {strategy}")
+        raise SafetyStop(f"profile {profile} refused with {strategy}: it is defined for {', '.join(PROFILE_STRATEGIES)} "
+                         "only")
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
     files = Files(root, dry_run)
@@ -778,7 +792,9 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
     try:
         r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile)
         try:
-            return r.go(fetch, sleep)
+            res = r.go(fetch, sleep)
+            res.setdefault("profile", r.profile)  # the profile in force, stored or named
+            return res
         except SafetyStop as exc:
             if exc.latch and not dry_run:
                 files.write_halt({"kind": "guard", "reason": str(exc), "at": now.isoformat(), "until_day": None})
@@ -851,16 +867,17 @@ def main(argv=None) -> int:
         print(f"NO TRADE: {exc}")
         return 1
     profile = profile_for(here, a.profile)
+    used = profile
     try:
         r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal),
                 portable=portable_for(here, a.portable), profile=profile)
-        msg, code = r["status"], 0
+        msg, code, used = r["status"], 0, r.get("profile", profile)
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1
     print(msg)
     if not a.dry_run:  # one line a person can check to see the bot is alive
         try:
-            (here / FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {a.strategy}{' ' + profile if profile else ''} | {msg}\n",
+            (here / FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {a.strategy}{' ' + used if used else ''} | {msg}\n",
                                                   encoding="utf-8")
         except OSError:
             pass

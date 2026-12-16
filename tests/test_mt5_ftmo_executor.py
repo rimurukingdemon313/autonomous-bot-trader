@@ -565,8 +565,8 @@ def test_phase2_and_funded_multipliers(tmp_path):
 def test_the_profile_throttles_only_scale_down():
     p1, fu = ex.PROFILES["phase1"]["shield"], ex.PROFILES["funded"]["shield"]
     assert ex.PROFILES["phase2"]["shield"] == p1
-    assert [ex.shield_scale(e, 100_000, p1) for e in (110_000, 95_001, 95_000, 93_201, 93_200, 80_000)] == \
-        [1.0, 1.0, 0.65, 0.65, 0.35, 0.35]
+    assert [ex.shield_scale(e, 100_000, p1) for e in (110_000, 97_501, 97_500, 95_801, 95_800, 94_201, 94_200,
+                                                      80_000)] == [1.0, 1.0, 0.70, 0.70, 0.45, 0.45, 0.20, 0.20]
     assert [ex.shield_scale(e, 100_000, fu) for e in (96_001, 96_000, 94_501, 94_500, 92_501, 92_500)] == \
         [1.0, 0.75, 0.75, 0.5, 0.5, 0.25]
 
@@ -574,9 +574,9 @@ def test_the_profile_throttles_only_scale_down():
 def test_phase1_throttle_is_applied_to_the_orders(tmp_path):
     started(tmp_path, day={"id": "2026-12-11", "reference": 95_000.0})
     mt5 = FakeMT5()
-    mt5.acc.equity = 94_900.0  # -5.1%: 0.65x; the day's floor ($91,600) is not reached
+    mt5.acc.equity = 94_900.0  # -5.1%: TightGuard's 0.45x; the day's floor ($91,600) is not reached
     go(mt5, tmp_path, profile="phase1")
-    assert mt5.net("USOIL.cash") == -3.33  # $94,900 x -0.203 x 1.60 x 0.65 = -$20,035 at $6,000 a lot -> 3.33
+    assert mt5.net("USOIL.cash") == -2.31  # $94,900 x -0.203 x 1.60 x 0.45 = -$13,871 at $6,000 a lot -> 2.31
 
 
 def test_the_profile_daily_stop_is_3_4_percent(tmp_path):
@@ -683,3 +683,125 @@ def test_a_loss_kill_wins_over_the_target_and_nothing_is_added_past_it():
     assert ex.target_status(st, NS(equity=999_999.0), None) is None
     assert all(p["target"] in (0.08, 0.05, None) for p in ex.PROFILES.values())
     assert ex.PROFILES["funded"]["target"] is None
+
+
+# ---------- from the VPS session's aegis-profiles branch (merged in 1.6.0), adapted to this implementation ----------
+
+BTC_OIL = {"IBIT": -0.10, "USO": -0.16, "TLT": 0.24, "IWM": 0.02}
+
+
+def prof(mt5, root, profile, now=FRI, strategy="AEGIS_SAFE", dry=False, weights=None):
+    B = book(weights=BTC_OIL if weights is None else weights)
+    return ex.run(mt5, strategy, now, root, dry_run=dry, fetch=lambda u: json.dumps(B).encode(),
+                  sleep=lambda s: None, out=lambda s: None, profile=profile)
+
+
+def test_the_profiles_are_the_owners_numbers():
+    P = ex.PROFILES
+    assert {k: v["mult"] for k, v in P.items()} == {"phase1": 1.60, "phase2": 1.35, "funded": 1.00}
+    assert all((v["daily"], v["total"]) == (-0.034, -0.075) for v in P.values())
+    assert {k: v["target"] for k, v in P.items()} == {"phase1": 0.08, "phase2": 0.05, "funded": None}
+    assert ex.PROFILE_ZEROED == ("TLT", "IWM")
+    for name in ("phase1", "phase2"):
+        assert [ex.shield_scale(e, 100_000.0, P[name]["shield"]) for e in (
+            97_501, 97_500, 95_801, 95_800, 94_201, 94_200, 92_501)] == [1.0, 0.70, 0.70, 0.45, 0.45, 0.20, 0.20]
+    assert [ex.shield_scale(e, 100_000.0, P["funded"]["shield"]) for e in (
+        96_001, 96_000, 94_501, 94_500, 92_501, 92_500)] == [1.0, 0.75, 0.75, 0.50, 0.50, 0.25]
+
+
+@pytest.mark.parametrize("profile,oil,btc", [("phase1", -4.26, -0.17), ("phase2", -3.60, -0.15),
+                                             ("funded", -2.66, -0.11), (None, -2.66, -0.11)])
+def test_a_profile_multiplies_the_records_weights(tmp_path, profile, oil, btc):
+    mt5 = FakeMT5()
+    prof(mt5, tmp_path, profile)  # phase1: $100,000 x 0.16 x 1.60 = $25,600 of oil at $6,000 a lot -> 4.26
+    assert mt5.net("USOIL.cash") == oil and mt5.net("BTCUSD") == btc
+    assert (mt5.net("US2000.cash") == 0) is (profile is not None)  # IWM is zero under a profile only
+
+
+@pytest.mark.parametrize("equity,oil", [(97_500.0, -2.91), (95_000.0, -1.82), (94_200.0, -0.80)])
+def test_the_phase1_shield_scales_the_multiplied_weights_down(tmp_path, equity, oil):
+    started(tmp_path, day={"id": "2026-12-11", "reference": equity})
+    mt5 = FakeMT5(balance=equity)
+    prof(mt5, tmp_path, "phase1")  # $97,500 x 0.16 x 1.60 x 0.70 = $17,472 -> 2.91 lots
+    assert mt5.net("USOIL.cash") == oil
+
+
+@pytest.mark.parametrize("profile", ["phase1", "phase2", "funded"])
+def test_a_profiles_daily_stop_is_3_4_percent(tmp_path, profile):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 100_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 96_601.0
+    assert "already executed" in prof(mt5, tmp_path, profile)["status"]
+    mt5.acc.equity = 96_600.0  # the open loss counts: the balance is still 100,000
+    assert "KILL (daily)" in prof(mt5, tmp_path, profile)["status"] and not mt5.positions
+
+
+def test_a_profiles_total_stop_is_7_5_percent_and_latches(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 93_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5(balance=93_000.0)
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 92_501.0
+    assert "already executed" in prof(mt5, tmp_path, "phase1")["status"]
+    mt5.acc.equity = 92_500.0
+    assert "KILL (total)" in prof(mt5, tmp_path, "phase1")["status"] and not mt5.positions
+    mt5.acc.equity = mt5.acc.balance = 99_000.0
+    assert "halted (total)" in prof(mt5, tmp_path, "phase1", now=MON)["status"]
+
+
+def test_a_profiles_stop_is_checked_again_before_an_order_that_adds(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 100_000.0})
+    mt5 = FakeMT5()
+
+    def drop(m, req):
+        m.acc.equity = 96_500.0  # beyond the profile's -3.4%, short of the default -3.8%
+        return PASS
+    mt5.hook = drop
+    with pytest.raises(ex.SafetyStop, match="kill switch is reached before submission"):
+        prof(mt5, tmp_path, "phase1")
+    assert len(mt5.sent) == 1
+
+
+def test_a_run_that_does_not_name_the_profile_keeps_it(tmp_path):
+    started(tmp_path, profile="phase1", day={"id": "2026-12-11", "reference": 100_000.0},
+            executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    mt5.acc.equity = 96_600.0  # phase1's -3.4%; the default -3.8% would not fire here
+    r = prof(mt5, tmp_path, None)
+    assert "KILL (daily)" in r["status"] and r["profile"] == "phase1"
+    assert json.loads((tmp_path / ex.FILES["state"]).read_text())["profile"] == "phase1"
+
+
+def test_a_profile_is_taken_on_a_running_account_and_the_change_is_journaled(tmp_path):
+    started(tmp_path, executed_session="2026-12-10")
+    prof(FakeMT5(), tmp_path, "phase1")
+    prof(FakeMT5(), tmp_path, "phase2", now=FRI + timedelta(minutes=15))
+    prof(FakeMT5(), tmp_path, None, now=FRI + timedelta(minutes=30))  # kept: no third entry
+    state = json.loads((tmp_path / ex.FILES["state"]).read_text())
+    lines = [json.loads(x) for x in (tmp_path / ex.FILES["journal"]).read_text().splitlines()]
+    assert state["profile"] == "phase2" and state["initial_balance"] == 100_000.0
+    assert [(x["from"], x["to"]) for x in lines if x["kind"] == "profile"] == [(None, "phase1"), ("phase1", "phase2")]
+
+
+def test_an_unknown_stored_profile_stops_the_run(tmp_path):
+    started(tmp_path, profile="phase9")
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="stored profile 'phase9' is refused"):
+        prof(mt5, tmp_path, None)
+    assert not mt5.sent
+
+
+@pytest.mark.parametrize("profile,strategy", [("phase3", "AEGIS_SAFE"), ("", "AEGIS_SAFE"), ("phase1", "AEGIS_PRO"),
+                                              ("phase1", "HYDRA_V2_SAFE"), ("funded", "TITAN_MAX_FUNDED")])
+def test_an_unknown_profile_or_another_strategy_is_refused(tmp_path, profile, strategy):
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="refused"):
+        prof(mt5, tmp_path, profile, strategy=strategy)
+    assert not mt5.sent
+
+
+def test_a_profile_never_opens_a_live_account(tmp_path):
+    mt5 = FakeMT5(server="FTMO-Server", mode=2)
+    with pytest.raises(ex.SafetyStop):
+        prof(mt5, tmp_path, "phase1")
+    assert not mt5.sent
