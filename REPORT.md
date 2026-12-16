@@ -1,45 +1,35 @@
 # TRINITY DESK · TRINITY-MASTER on paper · PAPER ONLY · NOT REAL MONEY · NOT VALIDATED
 
-**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $200,000، يعني من البداية $0. ما ماسك شي هسه. إعادة التوازن الجاية: 2026-12-15. هذا ورق، مو فلوس حقيقية.
+**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $199,998، يعني من البداية -$2. الماسكهم هسه: NAS100، US500. إعادة التوازن الجاية: 2027-01-05. هذا ورق، مو فلوس حقيقية.
 
 **What this is.** The owner's TRINITY-MASTER (research/external/trinity/), traded on paper so its record starts now. It is **EXPERIMENTAL**: its 20-year figures come from a backtest on 288 dates its author chose, and on real daily prices they did not hold as stated (research/results/TRINITY-MASTER-redteam.json, docs/TRINITY.md). The risk engine sizes every position as it sizes any unvalidated rule: at most 0.25% of the starting balance lost at its stop. No DEMO, no live account, no real money.
 
 | | |
 |---|---|
 | Account | TRINITY-PAPER-200K: $200,000 paper, from 2026-11-23 |
-| Equity | $200,000 (P/L $0); balance $200,000 |
+| Equity | $199,998 (P/L -$2); balance $200,000 |
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
-| Last session | 2026-12-14; next rebalance about 2026-12-15 |
-| Updated | 2026-12-16T12:31:13.634917+00:00 |
+| Last session | 2026-12-15; next rebalance about 2027-01-05 |
+| Updated | 2026-12-16T17:37:18.545020+00:00 |
 
 ## Positions
 
 | Instrument | Qty | Entry | Last close | Stop | P/L | Notional |
 |---|---|---|---|---|---|---|
-| none | | | | | | |
+| NAS100 | 0.6 | 25,729.33 | 25,727.73 | 24,905.17 | -$1 | $15,437 |
+| US500 | 2.18 | 6,893.81 | 6,893.21 | 6,672.87 | -$1 | $15,027 |
 
 ## Rebalances (the last twelve)
 
 | Day | Weights QQQ / SPY / GLD / DBC | Held after |
 |---|---|---|
 | 2026-11-23 | 0.000 / 0.000 / 0.000 / 0.000 | nothing |
+| 2026-12-15 | 0.407 / 0.442 / 0.000 / 0.000 | NAS100, US500 |
 
 ## The design book: the package's weights at their own size (measured, never traded)
 
 From 2026-11-23: equity $200,000 (P/L $0), worst fall at the lows $0. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
-
-## Data problems
-
-- DBC 2026-12-15: no close ({'o': 28.520000457763672, 'h': 28.625, 'l': 28.34000015258789, 'c': None, 'v': 649378.0, 'adj': None})
-- GLD 2026-12-15: no close ({'o': 337.44000244140625, 'h': 341.32000732421875, 'l': 336.8900146484375, 'c': None, 'v': 6445974.0, 'adj': None})
-- QQQ 2026-12-15: no close ({'o': 637.4299926757812, 'h': 639.22998046875, 'l': 626.3400268554688, 'c': None, 'v': 41433752.0, 'adj': None})
-- SPY 2026-12-15: no close ({'o': 701.1500244140625, 'h': 701.8800048828125, 'l': 688.4500122070312, 'c': None, 'v': 74816897.0, 'adj': None})
-- TLT 2026-12-15: no close ({'o': 82.1050033569336, 'h': 82.36000061035156, 'l': 81.93499755859375, 'c': None, 'v': 32250374.0, 'adj': None})
-- USO 2026-12-15: no close ({'o': 128.44000244140625, 'h': 129.1699981689453, 'l': 126.91000366210938, 'c': None, 'v': 2269797.0, 'adj': None})
-- UUP 2026-12-15: no close ({'o': 30.329999923706055, 'h': 30.329999923706055, 'l': 30.239999771118164, 'c': None, 'v': 1937332.0, 'adj': None})
-- ^GSPC 2026-12-15: no close ({'o': 7019.080078125, 'h': 7025.14013671875, 'l': 6893.31982421875, 'c': None, 'v': 3542142000.0, 'adj': None})
-- ^NDX 2026-12-15: no close ({'o': 26196.82421875, 'h': 26245.01953125, 'l': 25725.859375, 'c': None, 'v': 1553178000.0, 'adj': None})
 
 ## How it trades
 
