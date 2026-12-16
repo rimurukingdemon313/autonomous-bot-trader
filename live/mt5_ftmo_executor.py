@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.4.0"  # 1.4.0: --profile phase1/phase2/funded for AEGIS_SAFE
+VERSION = "ftmo-mt5-executor-1.5.0"  # 1.5.0: a challenge profile locks its target (closes all, halts)
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -59,12 +59,18 @@ SHIELD = ((-0.075, 0.25), (-0.050, 0.50))  # the handoff's drawdown shield, from
 # are always zero, so no weight is moved onto another market.
 PROFILE_STRATEGIES = ("AEGIS_SAFE",)
 PROFILE_ZEROED = ("TLT", "IWM")
+# A challenge phase is passed once its target is reached: the bot then closes everything and stops, so a reached
+# target is never given back and the closed balance shows it. The lock fires a little above the target so the cost
+# of closing still leaves the balance at or above it. A funded account has no target.
 PROFILES = {
-    "phase1": {"mult": 1.60, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075},
-    "phase2": {"mult": 1.35, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075},
+    "phase1": {"mult": 1.60, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075,
+               "target": 0.08},
+    "phase2": {"mult": 1.35, "shield": ((-0.068, 0.35), (-0.050, 0.65)), "daily": -0.034, "total": -0.075,
+               "target": 0.05},
     "funded": {"mult": 1.00, "shield": ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75)), "daily": -0.034,
-               "total": -0.075},
+               "total": -0.075, "target": None},
 }
+TARGET_BUFFER = 0.002  # of the initial balance, above the target
 MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
 WINDOW_UTC = (time(15, 0), time(19, 30))  # inside the US cash session in winter (14:30-21:00) and summer (13:30-20:00)
 MAX_TICK_LAG_S = 300  # a symbol whose last tick is this much older than the freshest one is treated as closed
@@ -287,6 +293,19 @@ def kill_status(state: dict, acc, now: datetime, daily_pct: float = DAILY_KILL_P
     return None
 
 
+def target_status(state: dict, acc, target: float | None) -> tuple[str, str] | None:
+    """A challenge profile's target: reached when equity is at or above the initial balance plus the target and
+    the buffer. It only ever stops trading; it never adds."""
+    if target is None:
+        return None
+    init, eq = state["initial_balance"], float(acc.equity)
+    level = init * (1.0 + target + TARGET_BUFFER)
+    if eq >= level - EPS:
+        return "target", (f"equity {eq:,.2f} reached the target {level:,.2f} (+{100 * target:.1f}% of the initial "
+                          f"{init:,.2f}, plus {100 * TARGET_BUFFER:.1f}% for the cost of closing): phase passed")
+    return None
+
+
 def shield_scale(equity: float, initial: float, levels=SHIELD) -> float:
     for level, scale in sorted(levels):
         if equity <= initial * (1.0 + level) + EPS:
@@ -407,7 +426,7 @@ class Files:
             return None
         try:
             h = json.loads(f.read_text(encoding="utf-8"))
-            if isinstance(h, dict) and h.get("kind") in ("daily", "total", "guard"):
+            if isinstance(h, dict) and h.get("kind") in ("daily", "total", "guard", "target"):
                 return h
         except Exception:  # noqa: BLE001
             pass
@@ -453,8 +472,9 @@ class Run:
         self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
         self.profile = profile
         p = PROFILES[profile] if profile else {"mult": 1.0, "shield": SHIELD, "daily": DAILY_KILL_PCT,
-                                               "total": TOTAL_KILL_PCT}
+                                               "total": TOTAL_KILL_PCT, "target": None}
         self.mult, self.levels, self.daily_pct, self.total_pct = p["mult"], p["shield"], p["daily"], p["total"]
+        self.target = p["target"]
         self.state: dict = {}
         self.sent = self.done = 0
         self.orders: list[dict] = []
@@ -465,7 +485,8 @@ class Run:
         acc = check_demo(mt5)  # the fourth check point: immediately before submission
         if leg.adds:
             kill = kill_status(dict(self.state, day=self.state.get("day"), last_obs=self.state.get("last_obs")),
-                               acc, self.now, self.daily_pct, self.total_pct)
+                               acc, self.now, self.daily_pct, self.total_pct) or \
+                target_status(self.state, acc, self.target)
             if kill:
                 raise SafetyStop(f"a kill switch is reached before submission: {kill[1]}")
             if self.f.load_halt() is not None:
@@ -536,15 +557,15 @@ class Run:
         self.f.save_state(self.state)
         return True
 
-    def flatten(self, reason: str) -> None:
+    def flatten(self, reason: str, event: str = "KILL") -> None:
         """The kill switch: close every open position on the account by its ticket. Closing only ever reduces."""
         n = self.state.get("kill_attempt", 0) + 1
         self.state["kill_attempt"] = n
         for p in read_positions(self.mt5):
             leg = Leg(p.symbol, p.symbol, "sell" if sign_of(p, self.mt5) > 0 else "buy", p.volume, p.ticket, False)
             r = self.send(leg, f"K{n}:{p.ticket}")
-            self.out(f"KILL close {p.symbol} {p.volume}: {r}")
-        self.f.log(self.row("KILL", notes=reason))
+            self.out(f"{event} close {p.symbol} {p.volume}: {r}")
+        self.f.log(self.row(event, notes=reason))
 
     def costs(self) -> tuple[float | None, float | None]:
         """Swap and commission paid by this bot so far: closed deals plus open positions. Unknown stays unknown."""
@@ -601,7 +622,8 @@ class Run:
         if self.state.get("profile") != self.profile:
             f.journal({"kind": "profile", "from": self.state.get("profile"), "to": self.profile})
             self.state["profile"] = self.profile
-        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct)
+        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct) or \
+            target_status(self.state, acc, self.target)
         f.save_state(self.state)
         if halt and halt["kind"] == "daily" and halt.get("until_day") != prague_day(now):
             f.clear_halt()
@@ -610,12 +632,14 @@ class Run:
         if kill and (halt is None or (kill[0] == "total" and halt["kind"] != "total")):
             h = {"kind": kill[0], "reason": kill[1], "at": now.isoformat(),
                  "until_day": prague_day(now) if kill[0] == "daily" else None}
+            reached = kill[0] == "target"
             if f.dry:
-                return {"status": f"DRY RUN: the {kill[0]} kill switch would fire: {kill[1]}"}
+                return {"status": f"DRY RUN: the {'target lock' if reached else kill[0] + ' kill switch'} would fire: "
+                                  f"{kill[1]}"}
             f.write_halt(h)
-            f.journal({"kind": "kill", **h})
-            self.flatten(kill[1])
-            return {"status": f"KILL ({kill[0]}): {kill[1]}"}
+            f.journal({"kind": "target" if reached else "kill", **h})
+            self.flatten(kill[1], "TARGET" if reached else "KILL")
+            return {"status": f"TARGET REACHED: {kill[1]}" if reached else f"KILL ({kill[0]}): {kill[1]}"}
         if halt:
             if not f.dry and read_positions(mt5):
                 self.flatten(f"still halted ({halt['kind']}): closing what is left")

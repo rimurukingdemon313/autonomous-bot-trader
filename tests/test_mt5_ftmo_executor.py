@@ -623,3 +623,63 @@ def test_profile_txt_sets_one_accounts_profile_and_no_other(tmp_path):
     (a2 / "profile.txt").write_text("phase9")
     with pytest.raises(ex.SafetyStop, match="unknown profile"):
         go(FakeMT5(), a2, profile=ex.profile_for(a2, None))
+
+
+# ---------- the challenge target lock (1.5.0) ----------
+
+def test_phase1_locks_its_target_closes_everything_and_stays_stopped(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path, profile="phase1")
+    manual = mt5.hold("BTCUSD", 0.05, magic=0)  # someone's own trade is closed too: the account must be flat
+    assert mt5.positions
+    mt5.acc.equity = 108_199.0  # the lock is at $100,000 x (1 + 8% + 0.2%) = $108,200
+    assert not go(mt5, tmp_path, now=FRI + timedelta(minutes=15), profile="phase1")["status"].startswith("TARGET")
+    mt5.acc.equity = 108_200.0
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=30), profile="phase1")
+    assert r["status"].startswith("TARGET REACHED") and mt5.positions == []
+    assert any(s.get("position") == manual for s in mt5.sent)
+    halt = json.loads((tmp_path / ex.FILES["halt"]).read_text())
+    assert halt["kind"] == "target" and halt["until_day"] is None  # never expires by itself
+    assert rows(tmp_path)[-1]["event"] == "TARGET"
+    n = len(mt5.sent)
+    mt5.acc.balance = 108_150.0
+    mt5.acc.equity = 108_150.0  # the next days: still stopped, nothing sent, a new record session changes nothing
+    r = go(mt5, tmp_path, now=MON, B=book(last="2026-12-11", today="2026-12-14"), profile="phase1")
+    assert "halted (target)" in r["status"] and len(mt5.sent) == n
+
+
+def test_phase2_locks_at_5_percent_and_funded_never_locks(tmp_path):
+    for profile, eq, locked in (("phase2", 105_199.0, False), ("phase2", 105_200.0, True), ("funded", 125_000.0, False)):
+        root = tmp_path / f"{profile}{eq:.0f}"
+        root.mkdir()
+        started(root)
+        mt5 = FakeMT5()
+        mt5.acc.equity = eq
+        r = go(mt5, root, profile=profile)
+        assert r["status"].startswith("TARGET REACHED") is locked, (profile, eq, r["status"])
+
+
+def test_without_a_profile_there_is_no_target(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.acc.equity = 130_000.0
+    assert go(mt5, tmp_path)["status"].startswith("rebalanced")
+
+
+def test_a_dry_run_only_reports_the_target_lock(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", 1.0)
+    mt5.acc.equity = 110_000.0
+    r = go(mt5, tmp_path, profile="phase1", dry=True)
+    assert r["status"].startswith("DRY RUN: the target lock would fire") and mt5.sent == []
+    assert not (tmp_path / ex.FILES["halt"]).exists()
+
+
+def test_a_loss_kill_wins_over_the_target_and_nothing_is_added_past_it():
+    st = {"initial_balance": 100_000.0}
+    assert ex.target_status(st, NS(equity=108_200.0), 0.08)[0] == "target"
+    assert ex.target_status(st, NS(equity=108_199.0), 0.08) is None
+    assert ex.target_status(st, NS(equity=999_999.0), None) is None
+    assert all(p["target"] in (0.08, 0.05, None) for p in ex.PROFILES.values())
+    assert ex.PROFILES["funded"]["target"] is None

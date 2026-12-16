@@ -52,14 +52,23 @@ An unknown name is refused, never replaced by the default. One account follows o
 `profile.txt` (`live/accounts/NAME/profile.txt`, or `live/profile.txt` for the first account), sets an AEGIS_SAFE
 account's fixed size and its own protections. Other strategies refuse a profile, and an unknown word is refused.
 
-| profile | weights | drawdown throttle (from the initial balance) | daily stop | total stop |
-|---|---|---|---|---|
-| phase1 | 1.60x | 0.65x at -5.0%, 0.35x at -6.8% | -3.4% | -7.5% |
-| phase2 | 1.35x | 0.65x at -5.0%, 0.35x at -6.8% | -3.4% | -7.5% |
-| funded | 1.00x | 0.75x at -4.0%, 0.50x at -5.5%, 0.25x at -7.5% | -3.4% | -7.5% |
+| profile | weights | drawdown throttle (from the initial balance) | daily stop | total stop | target lock |
+|---|---|---|---|---|---|
+| phase1 | 1.60x | 0.65x at -5.0%, 0.35x at -6.8% | -3.4% | -7.5% | +8% |
+| phase2 | 1.35x | 0.65x at -5.0%, 0.35x at -6.8% | -3.4% | -7.5% | +5% |
+| funded | 1.00x | 0.75x at -4.0%, 0.50x at -5.5%, 0.25x at -7.5% | -3.4% | -7.5% | none |
 
 A profile always trades TLT and IWM at zero and never moves their weight elsewhere. The multiplier is chosen by the
 operator for the whole phase; the account's results can only throttle or stop it, never raise it.
+
+**Target lock (1.5.0).** In phase1 and phase2 the bot checks the target on every run (every 15 minutes, inside the
+rebalance window or not). Once equity reaches the initial balance plus the target plus 0.2% (room for the cost of
+closing), it closes every position on the account, writes a `target` halt and stops: a reached target is never given
+back, and the closed balance shows it. The halt never clears by itself. The next phase is a new account (a new
+folder, a fresh state); clearing the halt on the same state only fires the lock again. A firm's minimum number of
+trading days is not checked by the bot: read the firm's rules before buying.
+
+Why these numbers and not others: `research/results/AEGIS-CHALLENGE/README.md`.
 
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
