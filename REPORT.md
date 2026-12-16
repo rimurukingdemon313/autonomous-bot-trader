@@ -1,6 +1,6 @@
 # FUNDED-P — a funded-account paper track of TRND-1 · PAPER ONLY, NOT REAL MONEY
 
-Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · public daily closes · no broker
+Updated 2026-12-16 09:51 UTC · funded-paper-1.1.2 · started 2026-11-09 · public daily closes · no broker
 
 ## ملخص بالعربي
 
@@ -14,8 +14,8 @@ Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · publ
 
 | Track | Status | Equity | Phase P&L | Target | Trading days | Held | Last close |
 |---|---|---|---|---|---|---|---|
-| HALF (50% of the balance when all four are held, stop 6% a day) | **PHASE 1** | $197,776.97 | -2,223.03 | $220,000 | 5 | GER40, UK100 | 2026-12-15 |
-| FULL (100% of the balance when all four are held, no stop) | **PHASE 1** | $195,573.94 | -4,426.06 | $220,000 | 5 | GER40, UK100 | 2026-12-15 |
+| HALF (50% of the balance when all four are held, stop 6% a day) | **PHASE 1** | $197,776.97 | -2,223.03 | $220,000 | 5 | GER40, UK100 | 2026-12-14 |
+| FULL (100% of the balance when all four are held, no stop) | **PHASE 1** | $195,573.94 | -4,426.06 | $220,000 | 5 | GER40, UK100 | 2026-12-14 |
 
 ### HALF: events
 
@@ -23,6 +23,7 @@ Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · publ
 
 | Date | Phase | Equity | Day P&L |
 |---|---|---|---|
+| 2026-11-24 | 1 | $195,446.12 | -969.72 |
 | 2026-11-25 | 1 | $194,811.56 | -634.56 |
 | 2026-11-26 | 1 | $195,768.47 | +956.91 |
 | 2026-11-27 | 1 | $197,254.60 | +1,486.13 |
@@ -37,7 +38,6 @@ Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · publ
 | 2026-12-10 | 1 | $198,292.89 | -586.08 |
 | 2026-12-11 | 1 | $197,811.70 | -481.19 |
 | 2026-12-14 | 1 | $197,776.97 | -34.73 |
-| 2026-12-15 | 1 | $197,776.97 | +0.00 |
 
 ### FULL: events
 
@@ -45,6 +45,7 @@ Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · publ
 
 | Date | Phase | Equity | Day P&L |
 |---|---|---|---|
+| 2026-11-24 | 1 | $190,912.24 | -1,939.45 |
 | 2026-11-25 | 1 | $189,643.13 | -1,269.11 |
 | 2026-11-26 | 1 | $191,556.94 | +1,913.82 |
 | 2026-11-27 | 1 | $194,529.19 | +2,972.25 |
@@ -59,7 +60,6 @@ Updated 2026-12-16 02:41 UTC · funded-paper-1.1.2 · started 2026-11-09 · publ
 | 2026-12-10 | 1 | $196,605.77 | -1,172.17 |
 | 2026-12-11 | 1 | $195,643.40 | -962.38 |
 | 2026-12-14 | 1 | $195,573.94 | -69.46 |
-| 2026-12-15 | 1 | $195,573.94 | +0.00 |
 
 ## This month's decisions (December 2026)
 
@@ -67,10 +67,10 @@ What the rule holds now, and at the latest close what a HALF position ($25,000) 
 
 | Index | This month | Month-end close | Mean of ten month-ends | Latest close | HALF units | HALF stop |
 |---|---|---|---|---|---|---|
-| US500 | flat | 7,344.73 (2026-11-30) | 7,344.80 | 6,893.46 (2026-12-15) | 3.63 | 6,479.85 |
-| NAS100 | flat | 27,065.43 (2026-11-30) | 28,035.18 | 25,728.48 (2026-12-15) | 0.97 | 24,184.77 |
-| GER40 | **HOLD** | 25,373.68 (2026-11-30) | 25,063.56 | 25,358.32 (2026-12-14) | 0.92 at 1.0747 | 23,836.82 |
-| UK100 | **HOLD** | 10,695.20 (2026-11-30) | 10,609.57 | 10,757.70 (2026-12-14) | 1.81 at 1.2825 | 10,112.24 |
+| US500 | flat | 7,344.73 (2026-11-30) | 7,344.80 | 6,984.58 (2026-12-14) | 3.58 | 6,565.51 |
+| NAS100 | flat | 27,065.43 (2026-11-30) | 28,035.18 | 25,951.63 (2026-12-14) | 0.96 | 24,394.53 |
+| GER40 | **HOLD** | 25,373.68 (2026-11-30) | 25,063.56 | 25,358.32 (2026-12-14) | 0.92 at 1.0722 | 23,836.82 |
+| UK100 | **HOLD** | 10,695.20 (2026-11-30) | 10,609.57 | 10,757.70 (2026-12-14) | 1.82 at 1.2780 | 10,112.24 |
 
 ## The rules
 
