@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-16 05:21 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-16 01:05 UTC · decision system `dual_ai`
+Updated 2026-12-16 05:36 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-16 01:05 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: GBPJPY لا صفقة (اتفقوا بس مو الاثنين واثقين 65 أو أكثر).
+- آخر قرار: EURCHF لا صفقة (اختلفوا).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - آلة الزمن لآخر اتفاق (GBPJPY، 10000 إعادة): الهدف أول 35%، الستوب أول 65%، ولا واحد 0%: يميل بقوة للستوب.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
@@ -72,8 +72,9 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (12148 so far)
+## Latest decisions, NO TRADE included (12149 so far)
 
+- 12-16 05:30 EURCHF NO_TRADE: the traders disagree (Trader 1 BUY 45, Trader 2 SELL 54): no trade unless both choose the same side; the debate (recursive/flint-v1.1:free) would have chosen SELL: followed forward in shadow, not trad
 - 12-16 05:16 GBPJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 52): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-16 05:15 EURJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 47): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-16 05:02 EURGBP NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 52): no trade unless both are that sure; followed forward in shadow, not traded
@@ -85,7 +86,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-16 04:16 GBPUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 45, Trader 2 44): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-16 04:15 EURUSD NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 52, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
 - 12-16 04:01 AUDJPY NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 51, Trader 2 54): no trade unless both are that sure; followed forward in shadow, not traded
-- 12-16 04:00 EURCHF NO_TRADE: both traders chose SELL, but not both at 65 or more (Trader 1 52, Trader 2 53): no trade unless both are that sure; followed forward in shadow, not traded
 
 ## Open paper positions
 
@@ -119,13 +119,13 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 
 ## Dual AI desk (two OpenRouter traders: free, or the paid trial while it runs; a trade only when they agree, both at 65 or more)
 
-OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `meta/muse-ember-1.1:free` · debate `~z-ai/glm-latest:free` · calls today 100/900
+OpenRouter `READY` · key set · trader 1 `nvidia/nemotron-3.5-super-vl:free` · trader 2 `meta/muse-ember-1.1:free` · debate `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` · calls today 112/900
 
 Paid trial `senior-2026-11-04` (2026-11-02T15:00:00Z to 2026-12-01T00:00:00Z): not active · the senior `anthropic/claude-opus-5.5` (paid only) · spent $8.60 of $95.00, today $0.00 of $7.50 (the key's own reading)
 
 Agreement trades 141 (adequate) · wins 54 · losses 87 · net $-8,172.49 · expectancy -0.145R · profit factor 0.71 · old DEBATE rule (stopped in dual-ai-1.2.0): 4 trade(s), net $-1,416.51, removed from the account
 
-Disagreements (not traded; the debate runs in shadow): 643 · the debate's pick if taken: 491 resolved (adequate), expectancy -0.104R · the side it rejected if taken: 496 resolved (adequate), expectancy -0.228R
+Disagreements (not traded; the debate runs in shadow): 644 · the debate's pick if taken: 491 resolved (adequate), expectancy -0.104R · the side it rejected if taken: 496 resolved (adequate), expectancy -0.228R
 
 Exits in shadow (the same trades, followed again; measured, never traded): break-even at +1R -0.210R vs -0.182R as taken (128, adequate) · closed at 24 h -1.055R vs -1.055R as taken (1, insufficient) · held 24 h (before forward 1.3.0) -0.116R vs -0.175R as taken (127, adequate) · stop and target twice as far -0.051R vs -0.182R as taken (128, adequate) · closed at 8 h (the exit before dual-ai 1.7.0) -0.345R vs -0.325R as taken (74, adequate)
 
@@ -139,6 +139,7 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-16 05:30 | EURCHF | BUY 45 | SELL 54 | SELL | -  | DISAGREE | NO_TRADE | - | - |
 | 12-16 05:16 | GBPJPY | SELL 45 | SELL 52 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 35% / S 65% / - 0%: strongly toward the stop |
 | 12-16 05:15 | EURJPY | SELL 45 | SELL 47 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 28% / S 72% / - 0%: strongly toward the stop |
 | 12-16 05:02 | EURGBP | SELL 45 | SELL 52 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 40% / S 60% / - 0%: strongly toward the stop |
@@ -150,7 +151,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-16 04:16 | GBPUSD | SELL 45 | SELL 44 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 45% / S 55% / - 0%: leans toward the stop |
 | 12-16 04:15 | EURUSD | SELL 52 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 38% / S 62% / - 0%: leans toward the stop |
 | 12-16 04:01 | AUDJPY | SELL 51 | SELL 54 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 40% / S 60% / - 0%: leans toward the stop |
-| 12-16 04:00 | EURCHF | SELL 52 | SELL 53 | - | -  | LOW_CONFIDENCE | NO_TRADE | - | T 35% / S 65% / - 0%: leans toward the stop |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
