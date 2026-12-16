@@ -10,7 +10,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRND-1: VALIDATED/HEALTHY (2 promoted rule(s)) |
 | Last session | 2026-12-15T16:30:00+00:00 |
-| Updated | 2026-12-16T02:37:34.513042+00:00 |
+| Updated | 2026-12-16T09:57:33.128505+00:00 |
 
 ## Positions
 
@@ -23,8 +23,8 @@
 
 | Index | For | Decision | Month-end close | Ten-month mean | Latest close | Its stop if held |
 |---|---|---|---|---|---|---|
-| US500 | 2026-12 | **flat** | 7,344.73 (2026-11-30) | 7,344.80 | 6,893.46 (2026-12-15) | 6,479.85 |
-| NAS100 | 2026-12 | **flat** | 27,065.43 (2026-11-30) | 28,035.18 | 25,728.48 (2026-12-15) | 24,184.77 |
+| US500 | 2026-12 | **flat** | 7,344.73 (2026-11-30) | 7,344.80 | 6,984.58 (2026-12-14) | 6,565.51 |
+| NAS100 | 2026-12 | **flat** | 27,065.43 (2026-11-30) | 28,035.18 | 25,951.63 (2026-12-14) | 24,394.53 |
 | GER40 | 2026-12 | **HOLD** | 25,373.68 (2026-11-30) | 25,063.56 | 25,358.32 (2026-12-14) | 23,836.82 |
 | UK100 | 2026-12 | **HOLD** | 10,695.20 (2026-11-30) | 10,609.57 | 10,757.70 (2026-12-14) | 10,112.24 |
 
@@ -39,8 +39,8 @@ Stops moved: 71. Refused or unknown: 2.
 
 ## Data problems
 
-- GER40 2026-12-15: a price is missing, not finite or not positive ((25320.869140625, 25345.380859375, 25079.0, nan)): nothing from 2026-12-15 on is used
-- UK100 2026-12-15: a price is missing, not finite or not positive ((10758.4501953125, 10762.490234375, 10592.9599609375, nan)): nothing from 2026-12-15 on is used
+- US500 2026-12-15: a price is missing, not finite or not positive ((7019.080078125, 7025.14013671875, 6893.31982421875, nan)): nothing from 2026-12-15 on is used
+- NAS100 2026-12-15: a price is missing, not finite or not positive ((26196.82421875, 26245.01953125, 25725.859375, nan)): nothing from 2026-12-15 on is used
 
 ## How it trades
 
