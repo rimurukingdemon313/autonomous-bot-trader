@@ -7,7 +7,7 @@
 `live/mt5_ftmo_executor.py` follows **one** paper record's daily weights on an MT5 **demo** account, so that the
 real spread, swap and commission can be measured against the paper record. It decides nothing about the market: the
 paper record on GitHub is the only place a position size is decided, and this executor may only scale it down or
-refuse.
+refuse, except for the fixed multiplier of a profile the owner chose (below).
 
 Built from the owner's handoff, stored as received in
 [research/external/ftmo-mt5/](../research/external/ftmo-mt5/FTMO_MT5_VPS_BOT_HANDOFF.md). Its file names, strategy
@@ -47,6 +47,23 @@ terminal installed with `/portable` keeps its saved login in its own folder: add
 (it becomes a second line of `terminal.txt`), so a closed terminal is reopened in portable mode and logged in.
 
 An unknown name is refused, never replaced by the default. One account follows one strategy.
+
+**Profiles (`--profile`, AEGIS_SAFE only).** The owner's specification of 2026-12-16. Without `--profile` nothing
+below applies and the levels above stand. Every level is measured from the initial balance.
+
+| Profile | Weights | Drawdown shield | Daily stop | Total stop |
+|---|---|---|---|---|
+| `phase1` (+8% target) | x1.60 | x0.65 from -5.0%, x0.35 from -6.8% | -3.4% | -7.5% |
+| `phase2` (+5% target) | x1.35 | x0.65 from -5.0%, x0.35 from -6.8% | -3.4% | -7.5% |
+| `funded` | x1.00 | x0.75 from -4.0%, x0.50 from -5.5%, x0.25 from -7.5% (the total stop fires there first) | -3.4% | -7.5% |
+
+A profile trades six markets only: US500, USTEC, XAUUSD, XAGUSD, USOIL and BTCUSD. The record's TLT and IWM weights
+are left out and named in the log. Both stops use equity, so open losses count, and are checked at every 15-minute
+run: they are not stop orders held by the broker, and a gap can pass them. The shield acts at the daily rebalance.
+A profile changes sizes at the next rebalance and the stops at once. The account remembers its profile, so a run that
+does not name it keeps it, and a change is journaled. The targets are not enforced: nothing stops at +8% or +5%.
+The demo lock is the same: there is no live profile. **These multipliers have not been validated**: a x1.60 account
+takes x1.60 of the record's risk in those six markets, without the TLT position the record holds.
 
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,

@@ -539,3 +539,120 @@ def test_the_executor_needs_nothing_but_the_standard_library_and_metatrader5():
     mods = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)}
     mods |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     assert mods - set(sys.stdlib_module_names) == {"MetaTrader5"}
+
+
+# ---------- the AEGIS_SAFE profiles ----------
+
+BTC_OIL = {"IBIT": -0.10, "USO": -0.16, "TLT": 0.24, "IWM": 0.02}
+
+
+def prof(mt5, root, profile, now=FRI, strategy="AEGIS_SAFE", dry=False, weights=None):
+    B = book(weights=BTC_OIL if weights is None else weights)
+    return ex.run(mt5, strategy, now, root, dry_run=dry, fetch=lambda u: json.dumps(B).encode(),
+                  sleep=lambda s: None, out=lambda s: None, profile=profile)
+
+
+def test_the_profiles_are_the_owners_numbers():
+    P = ex.PROFILES
+    assert {k: v.multiplier for k, v in P.items()} == {"phase1": 1.60, "phase2": 1.35, "funded": 1.00}
+    assert all((v.daily_kill, v.total_kill) == (-0.034, -0.075) for v in P.values())
+    assert all(sorted(v.markets) == ["GLD", "IBIT", "QQQ", "SLV", "SPY", "USO"] for v in P.values())
+    for name in ("phase1", "phase2"):
+        assert [ex.shield_scale(e, 100_000.0, P[name].shield) for e in (95_001, 95_000, 93_201, 93_200)] == [
+            1.0, 0.65, 0.65, 0.35]
+    assert [ex.shield_scale(e, 100_000.0, P["funded"].shield) for e in (
+        96_001, 96_000, 94_501, 94_500, 92_501, 92_500)] == [1.0, 0.75, 0.75, 0.50, 0.50, 0.25]
+
+
+@pytest.mark.parametrize("profile,oil,btc", [("phase1", -4.26, -0.17), ("phase2", -3.60, -0.15),
+                                             ("funded", -2.66, -0.11), (None, -2.66, -0.11)])
+def test_a_profile_multiplies_the_records_weights(tmp_path, profile, oil, btc):
+    mt5 = FakeMT5()
+    prof(mt5, tmp_path, profile)  # phase1: $100,000 x 0.16 x 1.60 = $25,600 of oil at $6,000 a lot -> 4.26
+    assert mt5.net("USOIL.cash") == oil and mt5.net("BTCUSD") == btc
+
+
+def test_a_profile_trades_its_six_markets_only(tmp_path):
+    mt5 = FakeMT5()
+    mt5.add("TLT", 90.0, 0.01, 0.01)
+    r = prof(mt5, tmp_path, "phase1")
+    assert {s["symbol"] for s in mt5.sent} == {"USOIL.cash", "BTCUSD"}  # TLT and US2000 are on the account
+    assert any("TLT +0.2400 left out" in n for n in r["notes"]) and any("IWM +0.0200 left out" in n for n in r["notes"])
+    assert rows(tmp_path)[-1]["scale"] == "1.6" and "profile phase1" in rows(tmp_path)[-1]["notes"]
+
+
+@pytest.mark.parametrize("equity,oil", [(95_000.0, -2.63), (93_200.0, -1.39)])
+def test_the_phase1_shield_scales_the_multiplied_weights_down(tmp_path, equity, oil):
+    started(tmp_path, day={"id": "2026-12-11", "reference": equity})
+    mt5 = FakeMT5(balance=equity)
+    prof(mt5, tmp_path, "phase1")  # $95,000 x 0.16 x 1.60 x 0.65 = $15,808 -> 2.63 lots
+    assert mt5.net("USOIL.cash") == oil
+
+
+@pytest.mark.parametrize("profile", ["phase1", "phase2", "funded"])
+def test_a_profiles_daily_stop_is_3_4_percent(tmp_path, profile):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 100_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 96_601.0
+    assert "already executed" in prof(mt5, tmp_path, profile)["status"]
+    mt5.acc.equity = 96_600.0  # the open loss counts: the balance is still 100,000
+    assert "KILL (daily)" in prof(mt5, tmp_path, profile)["status"] and not mt5.positions
+
+
+def test_a_profiles_total_stop_is_7_5_percent_and_latches(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 93_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5(balance=93_000.0)
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 92_501.0
+    assert "already executed" in prof(mt5, tmp_path, "phase1")["status"]
+    mt5.acc.equity = 92_500.0
+    assert "KILL (total)" in prof(mt5, tmp_path, "phase1")["status"] and not mt5.positions
+    mt5.acc.equity = mt5.acc.balance = 99_000.0
+    assert "halted (total)" in prof(mt5, tmp_path, "phase1", now=MON)["status"]
+
+
+def test_a_profiles_stop_is_checked_again_before_an_order_that_adds(tmp_path):
+    started(tmp_path, day={"id": "2026-12-11", "reference": 100_000.0})
+    mt5 = FakeMT5()
+
+    def drop(m, req):
+        m.acc.equity = 96_500.0  # beyond the profile's -3.4%, short of the default -3.8%
+        return PASS
+    mt5.hook = drop
+    with pytest.raises(ex.SafetyStop, match="kill switch is reached before submission"):
+        prof(mt5, tmp_path, "phase1")
+    assert len(mt5.sent) == 1
+
+
+def test_a_run_that_does_not_name_the_profile_keeps_it(tmp_path):
+    started(tmp_path, profile="phase1", day={"id": "2026-12-11", "reference": 100_000.0},
+            executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    mt5.acc.equity = 96_600.0
+    assert "KILL (daily)" in prof(mt5, tmp_path, None)["status"]
+
+
+def test_a_profile_is_taken_on_a_running_account_and_the_change_is_journaled(tmp_path):
+    started(tmp_path, executed_session="2026-12-10")
+    prof(FakeMT5(), tmp_path, "phase1")
+    state = json.loads((tmp_path / ex.FILES["state"]).read_text())
+    lines = [json.loads(x) for x in (tmp_path / ex.FILES["journal"]).read_text().splitlines()]
+    assert state["profile"] == "phase1" and state["initial_balance"] == 100_000.0
+    assert [(x["from"], x["to"]) for x in lines if x["kind"] == "profile"] == [(None, "phase1")]
+
+
+@pytest.mark.parametrize("profile,strategy", [("phase3", "AEGIS_SAFE"), ("", "AEGIS_SAFE"), ("phase1", "AEGIS_PRO"),
+                                              ("phase1", "HYDRA_V2_SAFE"), ("funded", "TITAN_MAX_FUNDED")])
+def test_an_unknown_profile_or_another_strategy_is_refused(tmp_path, profile, strategy):
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="refused"):
+        prof(mt5, tmp_path, profile, strategy=strategy)
+    assert not mt5.sent
+
+
+def test_a_profile_never_opens_a_live_account(tmp_path):
+    mt5 = FakeMT5(server="FTMO-Server", mode=2)
+    with pytest.raises(ex.SafetyStop):
+        prof(mt5, tmp_path, "phase1")
+    assert not mt5.sent
