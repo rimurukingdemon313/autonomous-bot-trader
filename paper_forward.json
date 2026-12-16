@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "USDCHF",
+   "decision": "NO_TRADE",
+   "t": 1797382854,
+   "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it): nobody stands in for it, and th",
+   "data_flags": []
+  },
+  {
+   "symbol": "USDCAD",
+   "decision": "NO_TRADE",
+   "t": 1797382820,
+   "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to us",
+   "data_flags": []
+  },
+  {
    "symbol": "AUDUSD",
    "decision": "NO_TRADE",
    "t": 1797381923,
@@ -2714,23 +2728,9 @@
    "t": 1797372921,
    "reason": "risk engine: quiet_hours (17:15 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "USDCHF",
-   "decision": "NO_TRADE",
-   "t": 1797372024,
-   "reason": "risk engine: quiet_hours (17:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
-  },
-  {
-   "symbol": "USDCAD",
-   "decision": "NO_TRADE",
-   "t": 1797372020,
-   "reason": "risk engine: quiet_hours (17:00 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 12112,
+ "decisions_total": 12114,
  "shift": {
   "started": "2026-12-15 19:30 UTC",
   "decision_mode": "dual_ai",
@@ -2755,25 +2755,25 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 0,
+   "calls_today": 6,
    "last_call": {
-    "t": 1797368017,
+    "t": 1797382865,
     "role": "judge",
-    "model": "~recursive/flint-latest:free",
-    "status": "WRONG_MODEL",
+    "model": "~z-ai/glm-latest:free",
+    "status": "SEAT_RESTING",
     "ok": false,
-    "error": "requested ~recursive/flint-latest:free, served recursive/flint-v1.1:free: discarded, and this model is not used again",
-    "request_id": "d143e4a60ea74787bc92a5a32f20dacb",
-    "provider_id": "gen-1797367656-bMEquSy99wYueuE5nEHz",
-    "attempts": 1,
-    "latency_ms": 361225.6,
+    "error": "the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it",
+    "request_id": null,
+    "provider_id": null,
+    "attempts": 0,
+    "latency_ms": 0.0,
     "cached": false,
-    "tokens": 35552,
+    "tokens": null,
     "cost": null,
     "tried": []
    },
    "key": {
-    "checked": 1797367535,
+    "checked": 1797382824,
     "ok": true,
     "is_free_tier": false,
     "usage_at_start": 9.559150864,
@@ -2786,7 +2786,7 @@
    "data_policy": null,
    "vision_model": "meta/muse-ember-1.1:free",
    "judge_model": "~z-ai/glm-latest:free",
-   "verifier_model": "~recursive/flint-latest:free",
+   "verifier_model": "z-ai/glm-5.3:free",
    "selection": {
     "vision": [
      {
@@ -2844,29 +2844,16 @@
       "expires": null
      },
      {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "~recursive",
-      "expires": null
-     },
-     {
-      "id": "~z-ai/glm-latest:free",
-      "name": "Z.ai: GLM Latest (free)",
-      "score": 27.0,
+      "id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "score": 25.0,
       "context": 1048576,
       "image": false,
-      "intelligence_index": null,
+      "intelligence_index": 32.0,
       "params_b": null,
       "structured": true,
       "reasoning": true,
-      "family": "~z-ai",
+      "family": "z-ai",
       "expires": null
      },
      {
@@ -2894,33 +2881,33 @@
       "reasoning": false,
       "family": "scaledown",
       "expires": null
+     },
+     {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "score": 0.0,
+      "context": 1000000,
+      "image": true,
+      "intelligence_index": 14.0,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "nvidia",
+      "expires": null
      }
     ],
     "verifier": [
      {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "~recursive",
-      "expires": null
-     },
-     {
-      "id": "~z-ai/glm-latest:free",
-      "name": "Z.ai: GLM Latest (free)",
-      "score": 27.0,
+      "id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "score": 25.0,
       "context": 1048576,
       "image": false,
-      "intelligence_index": null,
+      "intelligence_index": 32.0,
       "params_b": null,
       "structured": true,
       "reasoning": true,
-      "family": "~z-ai",
+      "family": "z-ai",
       "expires": null
      },
      {
@@ -2961,17 +2948,36 @@
       "reasoning": true,
       "family": "nvidia",
       "expires": null
+     },
+     {
+      "id": "recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
+      "score": -3.0,
+      "context": 262144,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "recursive",
+      "expires": null
      }
     ],
     "free_total": 9,
-    "catalog_total": 470,
-    "refreshed": 1797367656.500558,
+    "catalog_total": 473,
+    "refreshed": 1797382865.106836,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
-    "cooldown": {},
+    "cooldown": {
+     "~z-ai/glm-latest:free": {
+      "until": 1797383154,
+      "why": "rate_limited",
+      "in_a_row": 1
+     }
+    },
     "excluded": {
      "~recursive/flint-latest:free": "served by recursive/flint-v1.1:free, not the requested free model"
     },
@@ -2992,8 +2998,8 @@
     },
     "active": false,
     "stopped": null,
-    "spent_total": null,
-    "spent_today": null,
+    "spent_total": 8.6012,
+    "spent_today": 0.0,
     "spent_by_this_process": 0.0,
     "reserved_unconfirmed": 0.0,
     "not_asked_because": {}
@@ -3004,7 +3010,7 @@
      "failed": 3
     },
     "meta/muse-ember-1.1:free": {
-     "ok": 6,
+     "ok": 8,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
@@ -3014,6 +3020,10 @@
     "recursive/flint-v1.1:free": {
      "ok": 0,
      "failed": 3
+    },
+    "~z-ai/glm-latest:free": {
+     "ok": 0,
+     "failed": 1
     }
    }
   },
@@ -3084,34 +3094,34 @@
     "last_bar_available": 1797364800
    },
    "USDCAD": {
-    "t": 1797365720,
-    "decision_id": "97313daac2b9a816d548ad08",
+    "t": 1797382820,
+    "decision_id": "50b7f93469bf16fdde54c812",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 30136,
-    "sha256": "75de4b6104c7706bcf15ad7e615ae7f46ad7f1e998ba2bdcd5cb221b4b577497",
-    "as_of": 1797365720,
+    "bytes": 30065,
+    "sha256": "d79470863f2654fbd3de92eb6ac71a89b96926834cefdb891d2b9776f2c41870",
+    "as_of": 1797382820,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1797361200,
-    "last_bar_available": 1797364800
+    "last_bar_open": 1797379200,
+    "last_bar_available": 1797382800
    },
    "USDCHF": {
-    "t": 1797366571,
-    "decision_id": "1f58a2c784de29d559dbd33e",
+    "t": 1797382854,
+    "decision_id": "6ad80513a2168868de0ae32e",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 29704,
-    "sha256": "70f473a2464ff9aad700fc1b68e58a9fab510386cb3c11915058a1fe1cda1d5b",
-    "as_of": 1797366571,
+    "bytes": 29864,
+    "sha256": "c523b7b293b14c93a599a00c8ea47f7d844bdb9fee8b11a88ea056f99a1c98b3",
+    "as_of": 1797382854,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1797361200,
-    "last_bar_available": 1797364800
+    "last_bar_open": 1797379200,
+    "last_bar_available": 1797382800
    },
    "NZDUSD": {
     "t": 1797367519,
@@ -3145,23 +3155,83 @@
    }
   },
   "last_analysis": {
-   "decision_id": "898c2ed86e2fba502d095bfd",
-   "symbol": "AUDUSD",
-   "t": 1797381923,
+   "decision_id": "6ad80513a2168868de0ae32e",
+   "symbol": "USDCHF",
+   "t": 1797382854,
    "decision": "NO_TRADE",
-   "reason": "blocked before consulting the model: DATA_QUALITY: latest bar closed 225 minutes ago; STALE_DATA: last closed bar is 225 minutes old",
+   "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "blocked before consulting the model: DATA_QUALITY: latest bar closed 225 minutes ago; STALE_DATA: last closed bar is 225 minutes old",
-    "rule": "NOT_ASKED"
+    "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+    "rule": "TRADER2_UNAVAILABLE"
    },
-   "models": {},
-   "trader1": null,
+   "models": {
+    "trader1": "meta/muse-ember-1.1:free",
+    "trader2": "~z-ai/glm-latest:free"
+   },
+   "trader1": {
+    "confidence": 54,
+    "direction": "BUY",
+    "entry": 0.86738,
+    "invalidation": 0.86595,
+    "liquidity": "PDH highs 0.86878/0.86925/0.8694 were swept bearish, limiting upside chase; sell-side liquidity below 0.86648-0.86599 support was swept, favouring a dip-buy bounce toward PDH",
+    "market_structure": "H4 UP HH+HL with bullish BOS at 0.86805; H1 RANGE mixed, recent bearish CHOCH at 0.86747 and LL 0.8665, but price has reclaimed 0.86747 after a bullish low sweep 1 bar ago",
+    "momentum": "H1 20-bar change +0.9 ATR but 5-bar -0.44 ATR; M15/M5 flat after pullback, low volatility ATR percentile 26, no fresh bearish displacement",
+    "reason": "H4 uptrend intact and price swept H1 lows then reclaimed the CHOCH level, making a bounce to PDH more likely than a breakdown. Desk BUY history is poor, but that sample was largely in falling conditions and is insufficient on USDCHF; the present uptrend cause differs, so confidence stays low. ASIA/H1 conditions have also lost after costs, keeping this a marginal, low-confidence buy.",
+    "reversal_probability": 45,
+    "risk_reward": 1.41,
+    "stop_loss": 0.86595,
+    "take_profit": 0.8694,
+    "trend": "H4 and D1 trending up, H1 ranging; buy the H4 uptrend pullback rather than sell into it at mid-range"
+   },
    "trader2": null,
    "verifier": null,
-   "chart": null,
-   "calls": [],
-   "trader1_input": null,
+   "chart": {
+    "annotate_version": "chart-annotate-1.0.0",
+    "as_of": 1797382854,
+    "bytes": 29864,
+    "execution_timeframe": "H1",
+    "height": 1000,
+    "higher_timeframe": "H4",
+    "last_bar_available": 1797382800,
+    "last_bar_open": 1797379200,
+    "sha256": "c523b7b293b14c93a599a00c8ea47f7d844bdb9fee8b11a88ea056f99a1c98b3",
+    "version": "chart-render-1.0.0",
+    "width": 1280
+   },
+   "calls": [
+    {
+     "attempts": 1,
+     "cached": false,
+     "cost": 0.0,
+     "error": null,
+     "latency_ms": 7462.7,
+     "model": "meta/muse-ember-1.1:free",
+     "ok": true,
+     "provider_id": "gen-1797382857-6sgBe0mDpGQk7TlgoGHh",
+     "request_id": "3fbb1b37c64f43ef9630bdf5e5cdc9eb",
+     "role": "vision",
+     "status": "OK",
+     "tokens": 17894,
+     "tried": []
+    },
+    {
+     "attempts": 0,
+     "cached": false,
+     "cost": null,
+     "error": "the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it",
+     "latency_ms": 0.0,
+     "model": "~z-ai/glm-latest:free",
+     "ok": false,
+     "provider_id": null,
+     "request_id": null,
+     "role": "judge",
+     "status": "SEAT_RESTING",
+     "tokens": null,
+     "tried": []
+    }
+   ],
+   "trader1_input": "image",
    "version": "dual-ai-1.21.0",
    "time_machine": null,
    "senior": null,
@@ -3169,6 +3239,174 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "6ad80513a2168868de0ae32e",
+    "symbol": "USDCHF",
+    "t": 1797382854,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (SEAT_RESTING: the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "meta/muse-ember-1.1:free",
+     "trader2": "~z-ai/glm-latest:free"
+    },
+    "trader1": {
+     "confidence": 54,
+     "direction": "BUY",
+     "entry": 0.86738,
+     "invalidation": 0.86595,
+     "liquidity": "PDH highs 0.86878/0.86925/0.8694 were swept bearish, limiting upside chase; sell-side liquidity below 0.86648-0.86599 support was swept, favouring a dip-buy bounce toward PDH",
+     "market_structure": "H4 UP HH+HL with bullish BOS at 0.86805; H1 RANGE mixed, recent bearish CHOCH at 0.86747 and LL 0.8665, but price has reclaimed 0.86747 after a bullish low sweep 1 bar ago",
+     "momentum": "H1 20-bar change +0.9 ATR but 5-bar -0.44 ATR; M15/M5 flat after pullback, low volatility ATR percentile 26, no fresh bearish displacement",
+     "reason": "H4 uptrend intact and price swept H1 lows then reclaimed the CHOCH level, making a bounce to PDH more likely than a breakdown. Desk BUY history is poor, but that sample was largely in falling conditions and is insufficient on USDCHF; the present uptrend cause differs, so confidence stays low. ASIA/H1 conditions have also lost after costs, keeping this a marginal, low-confidence buy.",
+     "reversal_probability": 45,
+     "risk_reward": 1.41,
+     "stop_loss": 0.86595,
+     "take_profit": 0.8694,
+     "trend": "H4 and D1 trending up, H1 ranging; buy the H4 uptrend pullback rather than sell into it at mid-range"
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797382854,
+     "bytes": 29864,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797382800,
+     "last_bar_open": 1797379200,
+     "sha256": "c523b7b293b14c93a599a00c8ea47f7d844bdb9fee8b11a88ea056f99a1c98b3",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 7462.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797382857-6sgBe0mDpGQk7TlgoGHh",
+      "request_id": "3fbb1b37c64f43ef9630bdf5e5cdc9eb",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 17894,
+      "tried": []
+     },
+     {
+      "attempts": 0,
+      "cached": false,
+      "cost": null,
+      "error": "the seat's model ~z-ai/glm-latest:free is resting (rate_limited) for 289 s more; no other model stands in for it",
+      "latency_ms": 0.0,
+      "model": "~z-ai/glm-latest:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": null,
+      "role": "judge",
+      "status": "SEAT_RESTING",
+      "tokens": null,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "50b7f93469bf16fdde54c812",
+    "symbol": "USDCAD",
+    "t": 1797382820,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and ther",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "meta/muse-ember-1.1:free",
+     "trader2": "~z-ai/glm-latest:free"
+    },
+    "trader1": {
+     "confidence": 55,
+     "direction": "BUY",
+     "entry": 1.44207,
+     "invalidation": 1.43985,
+     "liquidity": "Bullish sweeps of lows at 1.441 twice, buy-side EQH liquidity at 1.4448 / PWH above as magnet; sell-side below 1.4392 still intact",
+     "market_structure": "H1 UP HH+HL with HL at 1.4396 after LL sweep at 1.4392; H4 RANGE but bullish BOS above 1.44147, price in upper half of range",
+     "momentum": "H1 last bar +0.57 ATR, M5/M15 20-bar gains, recovery from 1.4396 HL toward supply zone",
+     "reason": "BUY continuation on H1 HH+HL and H4 bullish BOS after bullish low sweeps, targeting EQH/PWH liquidity at 1.4448. Desk BUY losses were concentrated in falling-major conditions; here trend and structure are up, though Asia/H1 history and tested supply above keep confidence low. A break below 1.44016 support toward the 1.4396 HL invalidates.",
+     "reversal_probability": 42,
+     "risk_reward": 1.28,
+     "stop_loss": 1.43985,
+     "take_profit": 1.4449,
+     "trend": "H1 uptrend and regime TRENDING_UP; H4 mixed/range with bullish breaks, not a downtrend"
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797382820,
+     "bytes": 30065,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797382800,
+     "last_bar_open": 1797379200,
+     "sha256": "d79470863f2654fbd3de92eb6ac71a89b96926834cefdb891d2b9776f2c41870",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 12710.7,
+      "model": "meta/muse-ember-1.1:free",
+      "ok": true,
+      "provider_id": "gen-1797382824-qArp0BoyqI4Osr2x1GYX",
+      "request_id": "8fad577393b1449bb03725c2c45af24a",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 18587,
+      "tried": []
+     },
+     {
+      "attempts": 4,
+      "cached": false,
+      "cost": null,
+      "error": "HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+      "latency_ms": 17472.9,
+      "model": "~z-ai/glm-latest:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": "733de760dae046ca910eb44e08fc4441",
+      "role": "judge",
+      "status": "RATE_LIMITED",
+      "tokens": null,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "898c2ed86e2fba502d095bfd",
     "symbol": "AUDUSD",
@@ -3394,54 +3632,6 @@
     "consensus": {
      "outcome": "NO_TRADE",
      "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "98de4b6562c4d5107c264c64",
-    "symbol": "USDCHF",
-    "t": 1797377419,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: quiet_hours (18:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: quiet_hours (18:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "4dc89d26a899101a71078bee",
-    "symbol": "USDCAD",
-    "t": 1797377416,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: quiet_hours (18:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: quiet_hours (18:30 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
      "rule": "NOT_ASKED"
     },
     "models": {},
@@ -4156,7 +4346,7 @@
     "NOT_ASKED": 6763,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 73,
-    "TRADER2_UNAVAILABLE": 778
+    "TRADER2_UNAVAILABLE": 780
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4167,7 +4357,7 @@
    },
    "agreement_rate": 0.148,
    "decisions_with_both_traders": 3276,
-   "unavailable": 8501
+   "unavailable": 8503
   },
   "recent_trades": [
    {
@@ -4894,8 +5084,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797381918,
+  "last_cycle": 1797382818,
   "last_cycle_error": null,
-  "cycles": 20
+  "cycles": 21
  }
 }
