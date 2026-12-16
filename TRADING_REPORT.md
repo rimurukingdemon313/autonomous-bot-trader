@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $195,232.96، يعني من البداية -$4,767.04. آخر يوم (2026-12-15) طلع -$533.61. بهالتشغيل صارت 2 مشكلة، مكتوبة تحت. الجلسة اللي بياناتها ناقصة ما تنطبق، وتنتظر لحد ما توصل كاملة. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
 
-Updated 2026-12-16 09:57 UTC · sessions run: 52 · recorded: 52 · last: 2026-12-15 · desk-ledger-1.1.0
+Updated 2026-12-16 12:21 UTC · sessions run: 52 · recorded: 52 · last: 2026-12-15 · desk-ledger-1.1.0
 
 **Problems this run.** A session whose data is incomplete is not applied, and nothing is filled in for it: it waits, with every session after it, for the first run that reads it complete, and is then applied in order.
 
