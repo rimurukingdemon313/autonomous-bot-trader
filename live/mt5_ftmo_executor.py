@@ -44,7 +44,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.6.0"  # 1.6.0: TightGuard for phase1/phase2; an account keeps its stored profile
+VERSION = "ftmo-mt5-executor-1.7.0"  # 1.7.0: the funded profile trades at 0.80x
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -68,7 +68,7 @@ TIGHT_GUARD = ((-0.058, 0.20), (-0.042, 0.45), (-0.025, 0.70))
 PROFILES = {
     "phase1": {"mult": 1.60, "shield": TIGHT_GUARD, "daily": -0.034, "total": -0.075, "target": 0.08},
     "phase2": {"mult": 1.35, "shield": TIGHT_GUARD, "daily": -0.034, "total": -0.075, "target": 0.05},
-    "funded": {"mult": 1.00, "shield": ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75)), "daily": -0.034,
+    "funded": {"mult": 0.80, "shield": ((-0.075, 0.25), (-0.055, 0.50), (-0.040, 0.75)), "daily": -0.034,
                "total": -0.075, "target": None},
 }
 TARGET_BUFFER = 0.002  # of the initial balance, above the target

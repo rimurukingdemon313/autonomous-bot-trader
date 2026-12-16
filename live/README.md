@@ -56,13 +56,16 @@ account's fixed size and its own protections. Other strategies refuse a profile,
 |---|---|---|---|---|---|
 | phase1 | 1.60x | TightGuard: 0.70x at -2.5%, 0.45x at -4.2%, 0.20x at -5.8% | -3.4% | -7.5% | +8% |
 | phase2 | 1.35x | TightGuard: 0.70x at -2.5%, 0.45x at -4.2%, 0.20x at -5.8% | -3.4% | -7.5% | +5% |
-| funded | 1.00x | 0.75x at -4.0%, 0.50x at -5.5%, 0.25x at -7.5% | -3.4% | -7.5% | none |
+| funded | 0.80x | 0.75x at -4.0%, 0.50x at -5.5%, 0.25x at -7.5% | -3.4% | -7.5% | none |
 
 TightGuard (1.6.0, the owner's, first written on the VPS session's `aegis-profiles` branch) replaced phase1's and
 phase2's first throttle (0.65x at -5.0%, 0.35x at -6.8%); it only scales down earlier and further. An account
 keeps its profile: a run that names none (a lost `profile.txt`, a forgotten `--profile`) uses the one stored in
 its state, never the looser default stops, and naming another profile switches it, journaled. An unknown stored
-profile stops the run. A profile always trades TLT and IWM at zero and never moves their weight elsewhere. The multiplier is chosen by the
+profile stops the run. The funded profile trades at 0.80x since 1.7.0 (the owner, 2026-12-16): in the twelve-month
+bootstrap of `research/results/AEGIS-CHALLENGE` it lost the account in 3% of years against 8-11% at 1.00x, for a
+median return about 1-2 points lower. A profile always trades TLT and IWM at zero and never moves their weight
+elsewhere. The multiplier is chosen by the
 operator for the whole phase; the account's results can only throttle or stop it, never raise it.
 
 **Target lock (1.5.0).** In phase1 and phase2 the bot checks the target on every run (every 15 minutes, inside the

@@ -555,7 +555,7 @@ def test_phase1_sizes_at_1_6x_and_never_trades_tlt_or_iwm(tmp_path):
 
 
 def test_phase2_and_funded_multipliers(tmp_path):
-    for profile, lots in (("phase2", -4.56), ("funded", -3.38)):  # 1.35x and 1.00x of -$20,300 at $6,000 a lot
+    for profile, lots in (("phase2", -4.56), ("funded", -2.70)):  # 1.35x and 0.80x of -$20,300 at $6,000 a lot
         mt5, root = FakeMT5(), tmp_path / profile
         root.mkdir()
         go(mt5, root, profile=profile)
@@ -698,7 +698,7 @@ def prof(mt5, root, profile, now=FRI, strategy="AEGIS_SAFE", dry=False, weights=
 
 def test_the_profiles_are_the_owners_numbers():
     P = ex.PROFILES
-    assert {k: v["mult"] for k, v in P.items()} == {"phase1": 1.60, "phase2": 1.35, "funded": 1.00}
+    assert {k: v["mult"] for k, v in P.items()} == {"phase1": 1.60, "phase2": 1.35, "funded": 0.80}
     assert all((v["daily"], v["total"]) == (-0.034, -0.075) for v in P.values())
     assert {k: v["target"] for k, v in P.items()} == {"phase1": 0.08, "phase2": 0.05, "funded": None}
     assert ex.PROFILE_ZEROED == ("TLT", "IWM")
@@ -710,7 +710,7 @@ def test_the_profiles_are_the_owners_numbers():
 
 
 @pytest.mark.parametrize("profile,oil,btc", [("phase1", -4.26, -0.17), ("phase2", -3.60, -0.15),
-                                             ("funded", -2.66, -0.11), (None, -2.66, -0.11)])
+                                             ("funded", -2.13, -0.08), (None, -2.66, -0.11)])
 def test_a_profile_multiplies_the_records_weights(tmp_path, profile, oil, btc):
     mt5 = FakeMT5()
     prof(mt5, tmp_path, profile)  # phase1: $100,000 x 0.16 x 1.60 = $25,600 of oil at $6,000 a lot -> 4.26

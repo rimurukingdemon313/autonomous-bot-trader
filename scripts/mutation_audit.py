@@ -1733,6 +1733,7 @@ MUTANTS = [
     ('ftmo-target-buffer', 'the lock leaves room for the cost of closing', 'live/mt5_ftmo_executor.py', '    level = init * (1.0 + target + TARGET_BUFFER)', '    level = init * (1.0 + target)', ['tests/test_mt5_ftmo_executor.py::test_phase1_locks_its_target_closes_everything_and_stays_stopped']),
     ('ftmo-target-halt-kind', 'a target halt is read back, not treated as unreadable', 'live/mt5_ftmo_executor.py', '("daily", "total", "guard", "target")', '("daily", "total", "guard")', ['tests/test_mt5_ftmo_executor.py::test_phase1_locks_its_target_closes_everything_and_stays_stopped']),
     ('ftmo-target-funded', 'a funded account has no target', 'live/mt5_ftmo_executor.py', '               "total": -0.075, "target": None},', '               "total": -0.075, "target": 0.08},', ['tests/test_mt5_ftmo_executor.py::test_phase2_locks_at_5_percent_and_funded_never_locks']),
+    ('ftmo-funded-size', 'the funded profile trades at 0.80x', 'live/mt5_ftmo_executor.py', '    "funded": {"mult": 0.80, "shield":', '    "funded": {"mult": 1.00, "shield":', ['tests/test_mt5_ftmo_executor.py::test_phase2_and_funded_multipliers']),
 ]
 
 
