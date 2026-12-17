@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-17 11:17 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-17 20:36 UTC from the committed record · research-report-1.1.0
 
 ## Today (2026-12-17, UTC)
 
@@ -37,14 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-17 11:17 UTC, FAILED (the critic gave no usable answer (TIMEOUT: no answer within 240 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking))); nothing is recorded unreviewed)
-- Last successful idea step: 2026-12-16 00:47 UTC
+- Last cycle: 2026-12-17 20:36 UTC, OK
+- Last successful idea step: 2026-12-17 20:36 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 106 ideas: DROPPED_POWER 28, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
+- All time: 109 ideas: DROPPED_POWER 31, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- none
+- **DROPPED_POWER**: EMFX-TSM: time-series momentum across a 20-currency emerging-market FX book (em-fx-daily, swing). even at its claimed strength it expects t 2.683 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: CTRY-REV: weekly cross-sectional reversal across 30+ country ETFs as one liquidity-provision book (us-etf-broad-daily, swing). even at its claimed strength it expects t 2.236 against a bar of 3.9398: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 62 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 4 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: RAM-1: the Ramadan mood effect across Muslim-country index CFDs as one pooled book (equity-index-daily, position). even at its claimed strength it expects t 1.789 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 56 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 3 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
