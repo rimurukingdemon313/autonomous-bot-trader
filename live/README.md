@@ -46,7 +46,9 @@ scheduled task (`FTMO_Demo_Bot_demo2`); the hourly log sync copies every account
 terminal installed with `/portable` keeps its saved login in its own folder: add `portable` as a fourth argument
 (it becomes a second line of `terminal.txt`), so a closed terminal is reopened in portable mode and logged in.
 
-An unknown name is refused, never replaced by the default. One account follows one strategy.
+An unknown name is refused, never replaced by the default. One account follows one strategy: a run for another
+strategy is refused after the kill switches, which it checks with the account's own profile, and it never
+stores the profile it named (1.8.1).
 
 **AEGIS_SAFE profiles (1.4.0).** `--profile phase1|phase2|funded`, or the one word in that account's
 `profile.txt` (`live/accounts/NAME/profile.txt`, or `live/profile.txt` for the first account), sets an AEGIS_SAFE

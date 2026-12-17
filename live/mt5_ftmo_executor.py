@@ -46,7 +46,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.8.0"  # 1.8.0: the FundingPips blend (AEGIS_HYDRA_BLEND) and its fp_* profiles
+VERSION = "ftmo-mt5-executor-1.8.1"  # 1.8.1: a run for another strategy never changes the account's profile
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -753,12 +753,18 @@ class Run:
                        "server": acc.server})
         settled = self.reconcile()
         stored = self.state.get("profile")
-        if self.profile is None and stored is not None:
+        own = self.state.get("strategy") == self.strategy
+        if stored is not None and (self.profile is None or not own):
             # A run that does not name the profile keeps the account's own: a lost profile.txt or a forgotten
             # --profile must never fall back to the looser default stops and drop the target lock.
             if stored not in ALL_PROFILES:
                 raise SafetyStop(f"the account's stored profile {stored!r} is refused: one of {sorted(ALL_PROFILES)}")
             self.use_profile(stored)
+        elif not own:
+            self.use_profile(None)
+        # A run for another strategy is refused below, after the kill switches. Until then it is checked with the
+        # account's own profile and never stores the one it named: a mistaken command must not leave the account
+        # with another profile's looser stops, or with a profile its own strategy then refuses.
         if stored != self.profile:
             f.journal({"kind": "profile", "from": stored, "to": self.profile})
             self.state["profile"] = self.profile

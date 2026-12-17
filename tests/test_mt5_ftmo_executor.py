@@ -1080,6 +1080,31 @@ def test_the_blend_is_refused_on_an_account_started_with_another_strategy(tmp_pa
     assert not mt5.sent
 
 
+def test_a_run_for_another_strategy_keeps_the_accounts_profile_and_its_stops(tmp_path):
+    started(tmp_path, strategy="AEGIS_SAFE", profile="phase1", day={"id": "2026-12-11", "reference": 100_000.0})
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="one account follows one strategy"):
+        blend(mt5, tmp_path)  # a mistaken command on account #2, not a dry run
+    assert json.loads((tmp_path / ex.FILES["state"]).read_text())["profile"] == "phase1" and not mt5.sent
+    journal = tmp_path / ex.FILES["journal"]
+    assert not journal.exists() or all(json.loads(x)["kind"] != "profile" for x in journal.read_text().splitlines())
+    mt5.hold("USOIL.cash", -3.0)
+    mt5.acc.equity = 96_500.0  # -3.5% today: past phase1's -3.4%, short of fp_phase1's -4.3%
+    r = blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert r["status"].startswith("KILL (daily)") and r["profile"] == "phase1" and mt5.positions == []
+
+
+def test_a_run_for_another_strategy_never_stores_the_profile_it_named(tmp_path):
+    started(tmp_path, strategy="HYDRA_V2_SAFE")  # account #1 today: no profile
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="one account follows one strategy"):
+        blend(mt5, tmp_path)
+    assert "profile" not in json.loads((tmp_path / ex.FILES["state"]).read_text())
+    hv2 = book(rule="HYDRA-V2-SAFE", version="hydra-v2-book-1.0.0", weights={"USO": -0.20})
+    r = go(mt5, tmp_path, strategy="HYDRA_V2_SAFE", B=hv2, now=FRI + timedelta(minutes=15))
+    assert r["status"].startswith("rebalanced") and r["profile"] is None and mt5.net("USOIL.cash") < 0
+
+
 def test_a_blend_dry_run_prints_the_plan_and_the_multiplier_and_sends_nothing(tmp_path):
     mt5 = FakeMT5()
     bars(mt5, "USOIL.cash", alt(0.04))
