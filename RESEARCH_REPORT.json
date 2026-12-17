@@ -470,7 +470,7 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "engine": {
   "built": [],
   "by_decision": {
@@ -479,20 +479,20 @@
    "REJECTED_BY_CRITIC": 57
   },
   "integrity": {
-   "at": "2026-12-16T23:05:46.832871+00:00",
-   "cycle": "2026-12-16",
+   "at": "2026-12-17T11:17:40.645198+00:00",
+   "cycle": "2026-12-17",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-16T00:47:42.865609+00:00",
-   "cycle": "2026-12-16",
+   "at": "2026-12-17T11:17:40.645198+00:00",
+   "cycle": "2026-12-17",
    "detail": {
     "attempts": [
      {
-      "model": "meta/muse-ember-1.1:free",
+      "model": "z-ai/glm-5.3:free",
       "role": "researcher",
       "status": "OK"
      },
@@ -507,18 +507,25 @@
       "status": "WRONG_MODEL"
      },
      {
+      "model": "~z-ai/glm-latest:free",
+      "role": "critic",
+      "status": "WRONG_MODEL"
+     },
+     {
+      "model": "scaledown/toolcall-fast:free",
+      "role": "critic",
+      "status": "HTTP_400"
+     },
+     {
       "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "role": "critic",
-      "status": "OK"
+      "status": "TIMEOUT"
      }
     ],
-    "ideas": [
-     "470a1ba2077cf1b4e0f8",
-     "20e93225cfb7ae2cd43d",
-     "134ae43ee3aabb09105f"
-    ]
+    "ideas": [],
+    "why": "FAILED: the critic gave no usable answer (TIMEOUT: no answer within 240 s (last: INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking))); nothing is recorded unreviewed"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -1281,143 +1288,10 @@
     "years_of_fresh_data": 16
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-16T00:47:42.865609+00:00",
-    "claimed_sharpe_annual": 0.55,
-    "conditions_flag": null,
-    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "critic_category": null,
-    "critic_reason": "No repeat of a tested family, has a clear economic mechanism, data exists, can be tested cleanly, meets all conditions, and claimed Sharpe is plausible.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-16",
-    "data_source": "BIS real effective exchange rates (monthly, free) lagged one month; daily EM FX CFD prices for execution and returns",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "Lothian & Taylor (1996, Journal of International Money and Finance) and Rogoff (1996, JEP): PPP deviations revert with multi-year half-lives; subsequent BIS-based studies find slow mean reversion in real exchange rates, strongest for large deviations. Claimed Sharpe is net of monthly CFD spreads, which are small relative to monthly moves.",
-    "fingerprint": "470a1ba2077cf1b4e0f8",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Who loses: momentum and carry traders who push EM currencies far from purchasing-power parity during dollar squeezes, and exporters/importers forced to transact at distorted rates. Central banks defending competitiveness and inflation targets eventually lean against large real misalignments, and Dornbusch overshooting unwinds. The premium persists because PPP reversion is slow (half-life years), capital controls and thin EM FX liquidity deter arbitrage capital, and a swap-free CFD holder earns only the price move, not interest, so crowded carry positioning is not competed away by this account type.",
-    "mechanism_class": "macro and policy",
-    "needs_short_or_leverage": "Needs short selling (short the 4 overvalued currencies); no leverage required beyond the long/short pair.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.55,
-     "expected_t": 2.75,
-     "p_pass": 0.401,
-     "plan": {
-      "independent_instruments_needed": 2,
-      "ways": [
-       "about 30 years of fresh data at the claimed strength, against the 25 it has",
-       "or the same mechanism on about 2 independent instruments over those 25 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 29.8
-     },
-     "years": 25
-    },
-    "proposer": "meta/muse-ember-1.1:free",
-    "rule": "Monthly, one pooled book of 12 EM currencies (BRL, MXN, CLP, COP, ZAR, TRY, PLN, HUF, CZK, INR, KRW, IDR) versus USD. Signal: BIS CPI-based real effective exchange rate, 3-month average lagged one month, expressed as deviation from its trailing 10-year mean in standard deviations. At each month-end go long the 4 most undervalued (lowest REER deviation) currencies and short the 4 most overvalued, equal notional, dollar-neutral; hold one month, rebalance monthly. No leverage beyond 1x gross per leg pair. Exit only at monthly rebalance.",
-    "source": "engine",
-    "title": "EM FX real-exchange-rate valuation reversion as one dollar-neutral book",
-    "universe": "em-fx-daily",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 2.75 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 30 years of fresh data at the claimed strength, against the 25 it has; or the same mechanism on about 2 independent instruments over those 25 years, tested as one book",
-    "why_new": "em-fx-daily has 0 tests here. Short-term (5-day) EM FX reversal was queued/dropped for power; this is a different mechanism and horizon: slow PPP valuation using BIS REER levels, monthly rebalancing, 12 currencies as one book over 25 years, answering the power problem by breadth and length rather than daily reversal.",
-    "years_of_fresh_data": 25
-   },
-   {
-    "at": "2026-12-16T00:47:42.865609+00:00",
-    "claimed_sharpe_annual": 0.6,
-    "conditions_flag": null,
-    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "critic_category": null,
-    "critic_reason": "No repeat of a tested family, has a clear economic mechanism, data exists, can be tested cleanly, meets all conditions, and claimed Sharpe is plausible.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-16",
-    "data_source": "LME daily warehouse stocks (published free with lag) aggregated to month-end; metals futures daily prices",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "Gorton, Hayashi & Rouwenhorst (2013, in Commodity Futures and Spot Prices) and related inventory studies: low inventories relative to trend predict higher subsequent commodity spot/futures returns, consistent with scarcity and convenience yield. Claimed Sharpe is net of monthly rebalancing costs on liquid metal CFDs.",
-    "fingerprint": "20e93225cfb7ae2cd43d",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Who loses: consumers and merchants who must buy metal when exchange stocks are drawn down, and producers/merchants forced to hedge or liquidate inventory. Falling LME stocks signal physical tightness that futures curves and distant traders incorporate slowly; rising stocks signal slack physical demand. Inventory holders are forced/willing transactors whose hedging and stocking decisions reveal scarcity before it is fully in price, and the effect persists because physical delivery, warehousing and regional premia segment arbitrage.",
-    "mechanism_class": "information diffusion",
-    "needs_short_or_leverage": "Needs neither short selling nor leverage; long-only or cash.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.6,
-     "expected_t": 2.546,
-     "p_pass": 0.325,
-     "plan": {
-      "independent_instruments_needed": 2,
-      "ways": [
-       "about 25 years of fresh data at the claimed strength, against the 18 it has",
-       "or the same mechanism on about 2 independent instruments over those 18 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 25.0
-     },
-     "years": 18
-    },
-    "proposer": "meta/muse-ember-1.1:free",
-    "rule": "Monthly, one pooled long-only book across 6 LME metals (copper, aluminium, zinc, nickel, lead, tin) using metal futures/CFD prices. Signal at month-end: LME total stocks divided by trailing 5-year average stocks for that metal, lagged one week. Hold equal-notional long positions only in metals with stocks/5y-average below 0.9; hold cash in others; no shorts. Rebalance monthly, exit at next rebalance. If fewer than 2 metals qualify, hold the single lowest-ratio metal.",
-    "source": "engine",
-    "title": "LME metal inventories predict next-month metal returns, pooled across metals",
-    "universe": "metals-futures-daily",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 2.546 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 18 it has; or the same mechanism on about 2 independent instruments over those 18 years, tested as one book",
-    "why_new": "metals-futures-daily has 0 tests here. Prior metals work here was term-structure premium (queued) and open-interest liquidation reversal (queued); neither used LME physical stock levels. This uses a new fundamental data source, pooled across 6 metals as one book, monthly low turnover.",
-    "years_of_fresh_data": 18
-   },
-   {
-    "at": "2026-12-16T00:47:42.865609+00:00",
-    "claimed_sharpe_annual": 0.5,
-    "conditions_flag": null,
-    "critic": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "critic_category": null,
-    "critic_reason": "No repeat of a tested family, has a clear economic mechanism, data exists, can be tested cleanly, meets all conditions, and claimed Sharpe is plausible.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-16",
-    "data_source": "FRED 10-year breakeven inflation rate (daily, free); broad commodity futures daily prices",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "Erb & Harvey (2006, Financial Analysts Journal) on tactical commodity allocation and subsequent inflation-hedging literature: commodities are the canonical inflation hedge and respond to rising inflation expectations with a lag as hedging mandates rebalance. Claimed Sharpe is the net long-only timing Sharpe after monthly CFD costs, deliberately below gross in-sample figures.",
-    "fingerprint": "134ae43ee3aabb09105f",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Who loses: nominal-asset holders and liability hedgers forced to buy inflation protection when inflation expectations rise, plus producers/consumers hedging input costs. When US breakeven inflation rises, pension LDI programmes, insurers and commodity index investors increase real-asset exposure with a lag due to mandate and committee rebalancing, pushing broad commodity futures up the following month. The flow is mandate-driven and slow, not a chart pattern, and persists because inflation-hedging mandates are structural.",
-    "mechanism_class": "cross-asset linkage",
-    "needs_short_or_leverage": "Needs neither short selling nor leverage; long-only or cash.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.5,
-     "expected_t": 2.236,
-     "p_pass": 0.222,
-     "plan": {
-      "independent_instruments_needed": 2,
-      "ways": [
-       "about 36 years of fresh data at the claimed strength, against the 20 it has",
-       "or the same mechanism on about 2 independent instruments over those 20 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 36.0
-     },
-     "years": 20
-    },
-    "proposer": "meta/muse-ember-1.1:free",
-    "rule": "Monthly, one pooled long-only book across 12 commodity futures (WTI, Brent, heating oil, natural gas, gold, silver, copper, aluminium, corn, wheat, soybeans, coffee) via CFDs. Signal: change over the prior month in the US 10-year breakeven inflation rate (FRED, lagged one day). If the change is positive, hold equal-notional long positions in all 12 for the next month; if zero or negative, hold cash. Rebalance monthly only; no shorts, no leverage.",
-    "source": "engine",
-    "title": "Rising breakeven inflation predicts broad commodity futures next month",
-    "universe": "new:broad-commodity-futures",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book",
-    "why_new": "No test here used breakeven-inflation changes as a cross-asset timing signal for a broad commodity book. Energy term-structure (ENG-1) and metals term-structure (queued) are curve signals within one complex; this is a macro cross-asset signal pooled across 12 futures as one monthly book, with 20 years of TIPS breakeven history not used in prior tests here.",
-    "years_of_fresh_data": 20
-   }
-  ],
+  "today": [],
   "total": 106
  },
- "generated": "2026-12-16T23:05:46.832871+00:00",
+ "generated": "2026-12-17T11:17:40.645198+00:00",
  "recent_verdicts": [
   {
    "evidence": {
