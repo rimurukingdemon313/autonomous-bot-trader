@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-17 08:00 UTC**, run 1686, version `radar-1.0.0`. State from: cache. Quotes this hour: 2389.
+Updated **2026-12-17 09:00 UTC**, run 1687, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2026-12-17 08:00 UTC**, run 1686, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 70.5
+- days: 70.54
 - run_coverage: 0.9959
 - closed_positions: 468
 - open_positions: 3
 - utilisation: 0.2663
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5983
-- book_excess_pct: -4.8222
-- ann_excess_deployed_pct: -94.06
-- ann_excess_deployed_costs_x1.5_pct: -173.097
-- ann_excess_deployed_costs_x2_pct: -252.134
+- book_pnl_pct: -4.5634
+- book_excess_pct: -4.7875
+- ann_excess_deployed_pct: -93.321
+- ann_excess_deployed_costs_x1.5_pct: -172.305
+- ann_excess_deployed_costs_x2_pct: -251.289
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.2479
+- book_excess_without_best_coin_pct: -5.2133
 - max_dd_pct: 4.7451
-- t_excess_daily: -5.124
+- t_excess_daily: -5.066
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 593.7 | 77.2 | 17.0 | **653.9** |
-| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 7.7 | 0.0 | 16.5 | **-8.8** |
-| FRAX | mexc | gate | 2026-12-17 00:00 | 79.4% | 8.2 | -18.2 | 17.0 | **-27.0** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 603.3 | 96.0 | 17.0 | **682.3** |
+| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 7.8 | 0.4 | 16.5 | **-8.3** |
+| FRAX | mexc | gate | 2026-12-17 00:00 | 79.4% | 9.4 | 21.3 | 17.0 | **13.7** |
 
 ## Closed positions (468)
 
@@ -80,7 +80,7 @@ Updated **2026-12-17 08:00 UTC**, run 1686, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | gate | mexc | 453.3% | 844.0% |
-| FRAX | mexc | gate | 89.0% | 63.8% |
+| BTW | gate | mexc | 455.9% | 836.5% |
+| FRAX | mexc | gate | 91.3% | 159.7% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
