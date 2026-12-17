@@ -77,6 +77,42 @@ trading days is not checked by the bot: read the firm's rules before buying.
 
 Why these numbers and not others: `research/results/AEGIS-CHALLENGE/README.md`.
 
+**FundingPips blend (1.8.0).** `--strategy AEGIS_HYDRA_BLEND --profile fp_phase1|fp_phase2|fp_funded_fast|fp_funded_safe`
+(or the profile's word in `profile.txt`): the owner's FundingPips 2-Step Standard family (2026-12-17; the firm's
+own limits are 5% a day and 10% static). Its weights are half AEGIS_SAFE's and half HYDRA_V2_SAFE's record weights,
+on QQQ, SPY, GLD, SLV, USO and bitcoin; TLT and IWM are zero and never moved onto another market. Both records are
+read: if they have booked different sessions, or either is not fresh, nothing is traded and positions are held. The
+blend trades only under one of its own profiles; the AEGIS_SAFE profiles are refused with it, and its profiles
+with any other strategy.
+
+| profile | multiplier | PLock (latched) | drawdown guard (from the initial balance) | daily stop | total stop | target lock |
+|---|---|---|---|---|---|---|
+| fp_phase1 | 3.00x | 1.50x from +6.0% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +8% (at +8.2%) |
+| fp_phase2 | 2.50x | 1.30x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
+| fp_funded_fast | 1.20x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
+| fp_funded_safe | 1.00x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
+
+The multiplier only ever comes down from the profile's own:
+
+- **PLock** latches on the first run (every 15 minutes) that sees equity at or above its level, journaled, and holds
+  for the rest of the phase: falling back below the level never restores the larger size, which would raise risk
+  after a loss. The lower size is traded from the next rebalance.
+- **The volatility ceiling** (every fp profile, the funded ones included, since it can only lower the size): at each
+  rebalance, pvol is the standard deviation (n-1) of the last 20 daily returns of the base blend, that is the
+  weights about to be held, before any multiplier, applied to the account's own MT5 daily closes (D1, read from
+  position 1, so the bar still forming is never used) on the days all of its markets have a completed bar. If
+  multiplier x pvol is above 1.45%, the multiplier becomes 1.45% / pvol. It measures the position about to be held,
+  not the different one held a month ago. With fewer than 20 such returns, a market with no symbol, or bars that
+  cannot be read, the multiplier is at most 1.00x, and the log's notes say why. MT5 loads daily history on demand:
+  if a dry run says the bars cannot be read, open a D1 chart of each symbol once.
+- The drawdown guard and the stops then apply as for the other profiles.
+
+A blend's paper columns in the CSV stay empty: no single paper record matches it. One account follows one strategy,
+so an account started with AEGIS_SAFE refuses the blend: a challenge is a fresh demo account in its own folder.
+
+What these numbers did on history (in-sample, both strategies were designed after seeing those years):
+`research/results/FP-BLEND/README.md`.
+
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
 `US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`). A market with no such symbol (TLT everywhere; US2000 where

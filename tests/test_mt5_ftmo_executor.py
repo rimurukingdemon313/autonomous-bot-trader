@@ -8,7 +8,7 @@ import csv
 import hashlib
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -601,7 +601,7 @@ def test_the_profile_total_stop_is_7_5_percent(tmp_path):
 
 
 def test_a_profile_is_refused_for_other_strategies_and_unknown_names(tmp_path):
-    with pytest.raises(ex.SafetyStop, match="AEGIS_SAFE only"):
+    with pytest.raises(ex.SafetyStop, match="refused with HYDRA_V2_SAFE: it is defined for AEGIS_SAFE only"):
         go(FakeMT5(), tmp_path, strategy="HYDRA_V2_SAFE", profile="phase1")
     with pytest.raises(ex.SafetyStop, match="unknown profile"):
         go(FakeMT5(), tmp_path, profile="phase3")
@@ -805,3 +805,286 @@ def test_a_profile_never_opens_a_live_account(tmp_path):
     with pytest.raises(ex.SafetyStop):
         prof(mt5, tmp_path, "phase1")
     assert not mt5.sent
+
+
+# ---------- the FundingPips blend and its fp_* profiles (1.8.0) ----------
+
+BLEND = "AEGIS_HYDRA_BLEND"
+AEGIS_W = {"IBIT": -0.10, "USO": -0.16, "TLT": 0.24, "IWM": 0.02, "SPY": 0.04}
+HV2_W = {"USO": -0.20, "TLT": 0.30, "GLD": 0.06, "IWM": 0.03}
+OIL = ({"USO": -0.20, "TLT": 0.24}, {"USO": -0.20, "TLT": 0.30, "IWM": 0.02})  # the blend: oil -0.20 and nothing else
+
+
+def two(aegis=None, hv2=None, last=("2026-12-10", "2026-12-10"), today=("2026-12-11", "2026-12-11"), waiting=((), ())):
+    """The two records the blend reads, each from its own data branch."""
+    A = book(weights=AEGIS_W if aegis is None else aegis, last=last[0], today=today[0], waiting=waiting[0])
+    H = book(rule="HYDRA-V2-SAFE", version="hydra-v2-book-1.0.0", weights=HV2_W if hv2 is None else hv2,
+             last=last[1], today=today[1], waiting=waiting[1])
+    return {f"{ex.REPO_RAW}/aegis-book-data/book.json": A, f"{ex.REPO_RAW}/hydra-v2-book-data/book.json": H}
+
+
+MON_OIL = two(*OIL, last=("2026-12-11", "2026-12-11"), today=("2026-12-12", "2026-12-12"))
+
+
+def blend(mt5, root, profile="fp_phase1", now=FRI, books=None, dry=False, printed=None):
+    B = two(*OIL) if books is None else books
+    return ex.run(mt5, BLEND, now, root, dry_run=dry, fetch=lambda u: json.dumps(B[u]).encode(), sleep=lambda s: None,
+                  out=(printed.append if printed is not None else (lambda s: None)), profile=profile)
+
+
+def alt(x, n=25):
+    """Daily returns +x, -x, +x...: over any 20 of them, 10 of each sign."""
+    return [x if i % 2 == 0 else -x for i in range(n)]
+
+
+def bars(mt5, symbol, returns, last=date(2026, 12, 11), forming=None):
+    """Weekday daily bars: closes from 100 moved by `returns`, the last completed one on the weekday before `last`,
+    then the bar still forming on `last` (its close `forming`, else unchanged)."""
+    ds = [ex.previous_weekday(last)]
+    while len(ds) < len(returns) + 1:
+        ds.append(ex.previous_weekday(ds[-1]))
+    closes = [100.0]
+    for r in returns:
+        closes.append(closes[-1] * (1 + r))
+    stamp = lambda d: int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp())  # noqa: E731
+    mt5.rates[symbol] = [(stamp(d), c) for d, c in zip(ds[::-1], closes)] + [(stamp(last), forming or closes[-1])]
+
+
+def test_the_blend_is_half_of_each_record_on_six_markets(tmp_path):
+    mt5 = FakeMT5()  # no daily bars on this account: the multiplier is at most 1.00x
+    r = blend(mt5, tmp_path, books=two())
+    # bitcoin -0.05, oil -0.18, S&P +0.02, gold +0.03 of $100,000; TLT and IWM are zero and moved nowhere
+    assert (mt5.net("BTCUSD"), mt5.net("USOIL.cash"), mt5.net("US500.cash"), mt5.net("XAUUSD")) == (-0.05, -3.0, 0.33,
+                                                                                                     0.01)
+    assert mt5.net("US2000.cash") == 0 and not any("TLT" in n or "IWM" in n for n in r["notes"])
+    row = rows(tmp_path)[-1]
+    assert row["strategy"] == "AEGIS_HYDRA_BLEND (fp_phase1)"
+    assert row["record_version"] == "aegis-book-1.0.0+hydra-v2-book-1.0.0" and row["paper_equity"] == ""
+    assert json.loads(row["weights"]) == pytest.approx({"IBIT": -0.05, "USO": -0.18, "SPY": 0.02, "GLD": 0.03})
+    assert "at most 1.00x" in row["notes"]
+
+
+@pytest.mark.parametrize("books,says", [
+    (two(last=("2026-12-10", "2026-12-09")), "different sessions"),  # both ran today; one has no Thursday
+    (two(waiting=((), ("2026-12-10",))), "not fresh"),
+    (two(today=("2026-12-10", "2026-12-11")), "not fresh"),
+])
+def test_both_records_must_have_booked_the_same_fresh_session(tmp_path, books, says):
+    mt5 = FakeMT5()
+    assert says in blend(mt5, tmp_path, books=books)["status"] and mt5.sent == []
+
+
+def test_records_on_different_sessions_are_not_even_planned(tmp_path):
+    mt5 = FakeMT5()
+    r = blend(mt5, tmp_path, books=two(last=("2026-12-10", "2026-12-09")), dry=True)
+    assert "different sessions" in r["status"] and "legs" not in r and mt5.sent == []
+
+
+def test_the_volatility_ceiling_caps_the_multiplier_on_completed_bars_only(tmp_path):
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.04), forming=150.0)  # the bar still forming is never read
+    r = blend(mt5, tmp_path)
+    # pvol = 0.20 x 4% x sqrt(20/19) = 0.821% a day; 1.45% / 0.821% = 1.77x: $100,000 x -0.20 x 1.77 -> 5.88 lots
+    assert mt5.net("USOIL.cash") == -5.88
+    assert any("multiplier is 1.77x" in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("move", [0.02, 0.001])
+def test_a_calm_blend_keeps_the_profiles_multiplier_and_never_more(tmp_path, move):
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(move))  # 3.00 x 0.41% = 1.23% a day, under the ceiling; calmer never raises it
+    r = blend(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == -10.0 and any("stays 3.00x" in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("returns,why", [(alt(0.02, 19), "only 19 daily returns"), (None, "cannot be read")])
+def test_without_20_daily_returns_the_multiplier_is_at_most_1x(tmp_path, returns, why):
+    mt5 = FakeMT5()
+    if returns is not None:
+        bars(mt5, "USOIL.cash", returns)
+    r = blend(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == -3.33 and any(why in n and "at most 1.00x" in n for n in r["notes"])
+
+
+def test_the_ceiling_measures_the_blend_with_its_signs(tmp_path):
+    mt5 = FakeMT5()
+    for sym in ("US500.cash", "US100.cash"):
+        bars(mt5, sym, alt(0.04))
+    hedge = {"SPY": 0.15, "QQQ": -0.15}  # the same moves, held long and short: the blend does not move at all
+    blend(mt5, tmp_path, books=two(hedge, hedge))
+    assert mt5.net("US500.cash") == 7.5 and mt5.net("US100.cash") == -2.25  # 3.00x: $45,000 each way
+
+
+def test_plock_latches_the_lower_multiplier_for_the_rest_of_the_phase(tmp_path):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 106_000.0})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = 106_000.0  # +6.0%: PLock
+    r = blend(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == -5.3  # $106,000 x -0.20 x 1.50 = -$31,800
+    assert any("PLock" in n and "1.50x" in n for n in r["notes"])
+    lines = [json.loads(x) for x in (tmp_path / ex.FILES["journal"]).read_text().splitlines()]
+    assert [x["profile"] for x in lines if x["kind"] == "plock"] == ["fp_phase1"]
+    mt5.acc.equity = 104_000.0  # Monday: back under +6%, and still 1.50x
+    bars(mt5, "USOIL.cash", alt(0.02), last=date(2026, 12, 14))
+    blend(mt5, tmp_path, now=MON, books=MON_OIL)
+    assert mt5.net("USOIL.cash") == -5.2  # $104,000 x -0.20 x 1.50 = -$31,200
+
+
+def test_below_the_plock_level_the_full_multiplier_stays(tmp_path):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 105_999.0})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = 105_999.0
+    blend(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == -10.59  # $105,999 x -0.20 x 3.00 = -$63,599
+    assert "plock" not in json.loads((tmp_path / ex.FILES["state"]).read_text())
+
+
+@pytest.mark.parametrize("equity,lots", [(103_500.0, -4.48), (103_499.0, -8.62)])
+def test_fp_phase2_plock_is_1_30x_from_3_5_percent(tmp_path, equity, lots):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": equity})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = equity
+    blend(mt5, tmp_path, profile="fp_phase2")  # 1.30x: -$26,910; 2.50x: -$51,750
+    assert mt5.net("USOIL.cash") == lots
+
+
+@pytest.mark.parametrize("profile,equity,locked", [("fp_phase1", 108_199.0, False), ("fp_phase1", 108_200.0, True),
+                                                   ("fp_phase2", 105_199.0, False), ("fp_phase2", 105_200.0, True),
+                                                   ("fp_funded_fast", 125_000.0, False),
+                                                   ("fp_funded_safe", 125_000.0, False)])
+def test_the_fp_targets_lock_at_8_2_and_5_2_percent_and_funded_never(tmp_path, profile, equity, locked):
+    started(tmp_path, strategy=BLEND)
+    mt5 = FakeMT5()
+    mt5.acc.equity = equity
+    assert blend(mt5, tmp_path, profile=profile)["status"].startswith("TARGET REACHED") is locked
+
+
+@pytest.mark.parametrize("profile", sorted(ex.FP_PROFILES))
+def test_the_fp_daily_stop_is_4_3_percent(tmp_path, profile):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 100_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 95_701.0
+    assert "already executed" in blend(mt5, tmp_path, profile=profile)["status"]
+    mt5.acc.equity = 95_700.0
+    assert "KILL (daily)" in blend(mt5, tmp_path, profile=profile)["status"] and not mt5.positions
+
+
+@pytest.mark.parametrize("profile", sorted(ex.FP_PROFILES))
+def test_the_fp_total_stop_is_9_4_percent_and_latches(tmp_path, profile):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 91_000.0}, executed_session="2026-12-10")
+    mt5 = FakeMT5(balance=91_000.0)
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 90_601.0
+    assert "already executed" in blend(mt5, tmp_path, profile=profile)["status"]
+    mt5.acc.equity = 90_600.0
+    assert "KILL (total)" in blend(mt5, tmp_path, profile=profile)["status"] and not mt5.positions
+    assert json.loads((tmp_path / ex.FILES["halt"]).read_text())["kind"] == "total"
+
+
+def test_the_fp_guards_only_scale_down():
+    g, fs = ex.FP_GUARD, ex.FP_FUNDED_SHIELD
+    assert [ex.shield_scale(e, 100_000, g) for e in (100_000, 96_801, 96_800, 94_801, 94_800, 92_801, 92_800,
+                                                     80_000)] == [1.0, 1.0, 0.75, 0.75, 0.55, 0.55, 0.35, 0.35]
+    assert [ex.shield_scale(e, 100_000, fs) for e in (95_001, 95_000, 93_001, 93_000)] == [1.0, 0.65, 0.65, 0.45]
+
+
+def test_the_fp_guard_is_applied_to_the_orders(tmp_path):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 96_000.0})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = 96_000.0  # -4%: 0.75x
+    blend(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == -7.2  # $96,000 x -0.20 x 3.00 x 0.75 = -$43,200
+
+
+@pytest.mark.parametrize("profile,lots", [("fp_funded_fast", -4.0), ("fp_funded_safe", -3.33)])
+def test_the_funded_modes_trade_at_1_20x_and_1_00x(tmp_path, profile, lots):
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    blend(mt5, tmp_path, profile=profile)
+    assert mt5.net("USOIL.cash") == lots
+
+
+def test_the_fp_profiles_are_the_owners_numbers():
+    P = ex.FP_PROFILES
+    assert {k: v["mult"] for k, v in P.items()} == {"fp_phase1": 3.00, "fp_phase2": 2.50, "fp_funded_fast": 1.20,
+                                                    "fp_funded_safe": 1.00}
+    assert {k: v["plock"] for k, v in P.items()} == {"fp_phase1": (0.060, 1.50), "fp_phase2": (0.035, 1.30),
+                                                     "fp_funded_fast": None, "fp_funded_safe": None}
+    assert {k: v["target"] for k, v in P.items()} == {"fp_phase1": 0.08, "fp_phase2": 0.05, "fp_funded_fast": None,
+                                                      "fp_funded_safe": None}
+    assert all((v["daily"], v["total"], v["ceiling"]) == (-0.043, -0.094, 0.0145) for v in P.values())
+    assert P["fp_phase1"]["shield"] == P["fp_phase2"]["shield"] == ex.FP_GUARD
+    assert P["fp_funded_fast"]["shield"] == P["fp_funded_safe"]["shield"] == ex.FP_FUNDED_SHIELD
+    assert ex.BLENDS == {BLEND: (("AEGIS_SAFE", 0.5), ("HYDRA_V2_SAFE", 0.5))}
+    assert sorted(ex.BLEND_MARKETS) == ["GLD", "IBIT", "QQQ", "SLV", "SPY", "USO"]
+    assert (ex.VOL_DAYS, ex.COLD_MULT) == (20, 1.00)
+    assert ex.ALL_PROFILES == {**ex.PROFILES, **P} and set(ex.PROFILES) == {"phase1", "phase2", "funded"}
+    assert {k for k, v in ex.PROFILE_OWNER.items() if v == BLEND} == set(P)
+
+
+def test_the_fp_profiles_never_raise_risk_from_account_state():
+    for p in ex.FP_PROFILES.values():
+        assert all(lv < 0 and 0 < sc < 1 for lv, sc in p["shield"])
+        assert p["plock"] is None or p["plock"][1] < p["mult"]
+        assert ex.COLD_MULT <= p["mult"]
+
+
+@pytest.mark.parametrize("profile,strategy,says", [("fp_phase1", "AEGIS_SAFE", "refused with AEGIS_SAFE"),
+                                                   ("phase1", BLEND, "refused with AEGIS_HYDRA_BLEND"),
+                                                   ("fp_funded_safe", "HYDRA_V2_SAFE", "refused with HYDRA_V2_SAFE")])
+def test_a_profile_is_refused_with_another_strategy(tmp_path, profile, strategy, says):
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match=says):
+        ex.run(mt5, strategy, FRI, tmp_path, fetch=lambda u: json.dumps(two(*OIL)[u]).encode(), sleep=lambda s: None,
+               out=lambda s: None, profile=profile)
+    assert not mt5.sent
+
+
+def test_the_blend_needs_one_of_its_profiles_and_its_kill_switch_runs_first(tmp_path):
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 100_000.0})
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="only under one of its own profiles"):
+        blend(mt5, tmp_path, profile=None)
+    assert not mt5.sent
+    mt5.hold("USOIL.cash", -1.0)
+    mt5.acc.equity = 96_000.0  # with no profile the default -3.8% applies, and it still fires
+    assert blend(mt5, tmp_path, profile=None, now=FRI + timedelta(minutes=15))["status"].startswith("KILL (daily)")
+
+
+def test_a_stored_profile_of_another_strategy_stops_the_run(tmp_path):
+    started(tmp_path, strategy=BLEND, profile="phase1")  # an AEGIS_SAFE profile in a blend account's state
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="defined for AEGIS_SAFE only, not AEGIS_HYDRA_BLEND"):
+        blend(mt5, tmp_path, profile=None)
+    assert not mt5.sent
+
+
+def test_a_blend_run_that_does_not_name_the_profile_keeps_it(tmp_path):
+    started(tmp_path, strategy=BLEND, profile="fp_funded_safe")
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    r = blend(mt5, tmp_path, profile=None)
+    assert r["profile"] == "fp_funded_safe" and mt5.net("USOIL.cash") == -3.33
+
+
+def test_the_blend_is_refused_on_an_account_started_with_another_strategy(tmp_path):
+    started(tmp_path, strategy="AEGIS_SAFE", profile="phase1")  # account #2 today
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="one account follows one strategy"):
+        blend(mt5, tmp_path, dry=True)
+    assert not mt5.sent
+
+
+def test_a_blend_dry_run_prints_the_plan_and_the_multiplier_and_sends_nothing(tmp_path):
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.04))
+    printed = []
+    r = blend(mt5, tmp_path, dry=True, printed=printed)
+    assert mt5.sent == [] and list(tmp_path.iterdir()) == []
+    assert {(leg["symbol"], leg["side"], leg["volume"]) for leg in r["legs"]} == {("USOIL.cash", "sell", 5.88)}
+    assert "DRY RUN AEGIS_HYDRA_BLEND" in printed[0] and "multiplier is 1.77x" in printed[0]

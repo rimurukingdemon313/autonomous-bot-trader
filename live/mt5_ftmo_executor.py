@@ -21,6 +21,7 @@ happens once per paper session, inside the US session (15:00-19:30 UTC, Monday t
 that session.
 
     python live/mt5_ftmo_executor.py --strategy AEGIS_SAFE --dry-run   reads everything, prints the plan, sends nothing
+    python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --profile fp_phase1 --dry-run
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ import math
 import os
 import random
 import re
+import statistics
 import sys
 import time as _time
 import urllib.request
@@ -44,7 +46,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.7.0"  # 1.7.0: the funded profile trades at 0.80x
+VERSION = "ftmo-mt5-executor-1.8.0"  # 1.8.0: the FundingPips blend (AEGIS_HYDRA_BLEND) and its fp_* profiles
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -57,7 +59,6 @@ SHIELD = ((-0.075, 0.25), (-0.050, 0.50))  # the handoff's drawdown shield, from
 # the account's results: the multiplier is fixed for the whole phase, and everything that follows from adverse state
 # (the drawdown throttle, the two stops) only ever scales down or stops. Markets the profile does not trade (TLT, IWM)
 # are always zero, so no weight is moved onto another market.
-PROFILE_STRATEGIES = ("AEGIS_SAFE",)
 PROFILE_ZEROED = ("TLT", "IWM")
 # A challenge phase is passed once its target is reached: the bot then closes everything and stops, so a reached
 # target is never given back and the closed balance shows it. The lock fires a little above the target so the cost
@@ -72,6 +73,35 @@ PROFILES = {
                "total": -0.075, "target": None},
 }
 TARGET_BUFFER = 0.002  # of the initial balance, above the target
+# The owner's FundingPips 2-Step Standard family (2026-12-17, relayed by the VPS session; the firm's own limits are
+# 5% a day and 10% static). Its weights are half AEGIS_SAFE's and half HYDRA_V2_SAFE's record weights, on the six
+# markets both brokers carry: TLT and IWM are zero, never moved onto another market. Both records must have booked
+# the same session and both must be fresh, or nothing is traded.
+# Its multiplier only ever comes down from the profile's own. PLock lowers it for the rest of the phase once equity
+# has reached the profit level: a latch, because falling back below the level must never restore the larger size.
+# The volatility ceiling keeps multiplier x pvol at or below 1.45% a day, where pvol is the standard deviation of the
+# last 20 completed daily returns of the base blend (the weights about to be held, before any multiplier, on the
+# account's own daily bars). While those 20 returns cannot be read, the multiplier is at most 1.00x.
+BLENDS = {"AEGIS_HYDRA_BLEND": (("AEGIS_SAFE", 0.5), ("HYDRA_V2_SAFE", 0.5))}
+BLEND_MARKETS = ("QQQ", "SPY", "GLD", "SLV", "USO", "IBIT")
+FP_GUARD = ((-0.072, 0.35), (-0.052, 0.55), (-0.032, 0.75))  # from the initial balance: for the firm's 10%
+FP_FUNDED_SHIELD = ((-0.070, 0.45), (-0.050, 0.65))
+VOL_CEILING = 0.0145  # a day: multiplier x pvol
+VOL_DAYS = 20
+VOL_BARS = 60  # completed daily bars read per symbol: bitcoin's weekends leave about 40 weekdays, so 20 shared returns
+COLD_MULT = 1.00  # the most a profile with a ceiling trades at while its 20 returns cannot be read
+FP_PROFILES = {
+    "fp_phase1": {"mult": 3.00, "plock": (0.060, 1.50), "ceiling": VOL_CEILING, "shield": FP_GUARD, "daily": -0.043,
+                  "total": -0.094, "target": 0.08},
+    "fp_phase2": {"mult": 2.50, "plock": (0.035, 1.30), "ceiling": VOL_CEILING, "shield": FP_GUARD, "daily": -0.043,
+                  "total": -0.094, "target": 0.05},
+    "fp_funded_fast": {"mult": 1.20, "plock": None, "ceiling": VOL_CEILING, "shield": FP_FUNDED_SHIELD,
+                       "daily": -0.043, "total": -0.094, "target": None},
+    "fp_funded_safe": {"mult": 1.00, "plock": None, "ceiling": VOL_CEILING, "shield": FP_FUNDED_SHIELD,
+                       "daily": -0.043, "total": -0.094, "target": None},
+}
+ALL_PROFILES = {**PROFILES, **FP_PROFILES}
+PROFILE_OWNER = {**{k: "AEGIS_SAFE" for k in PROFILES}, **{k: "AEGIS_HYDRA_BLEND" for k in FP_PROFILES}}
 MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
 WINDOW_UTC = (time(15, 0), time(19, 30))  # inside the US cash session in winter (14:30-21:00) and summer (13:30-20:00)
 MAX_TICK_LAG_S = 300  # a symbol whose last tick is this much older than the freshest one is treated as closed
@@ -234,6 +264,26 @@ def read_record(book: dict, strategy: str, now: datetime) -> dict:
             "paper_equity": float(paper) if isinstance(paper, (int, float)) and math.isfinite(paper) else None}
 
 
+def read_blend(strategy: str, now: datetime, fetch=None, sleep=_time.sleep) -> dict:
+    """A blend's weights: each part's record is read and checked on its own (read_record), then added by its share
+    on BLEND_MARKETS only. Fresh only when every part is fresh and all of them have booked the same session."""
+    parts = [(s, share, read_record(fetch_record(STRATEGIES[s][0], fetch, sleep), s, now))
+             for s, share in BLENDS[strategy]]
+    sessions = {r["session"] for _, _, r in parts}
+    w: dict[str, float] = {}
+    for _, share, r in parts:
+        for a, v in r["weights"].items():
+            if a in BLEND_MARKETS:
+                w[a] = w.get(a, 0.0) + share * v
+    same = len(sessions) == 1
+    return {"session": next(iter(sessions)) if same else ", ".join(f"{s} {r['session']}" for s, _, r in parts),
+            "weights": {a: v for a, v in w.items() if v}, "same": same,
+            "fresh": same and all(r["fresh"] for _, _, r in parts),
+            "today": ", ".join(r["today"] for _, _, r in parts),
+            "waiting": sorted({d for _, _, r in parts for d in r["waiting"]}),
+            "version": "+".join(r["version"] for _, _, r in parts), "paper_equity": None}
+
+
 # ---------- the account ----------
 
 def check_demo(mt5) -> object:
@@ -312,6 +362,50 @@ def shield_scale(equity: float, initial: float, levels=SHIELD) -> float:
         if equity <= initial * (1.0 + level) + EPS:
             return scale
     return 1.0
+
+
+def daily_closes(mt5, sym: str) -> dict | None:
+    """The symbol's last VOL_BARS completed daily closes, by date. They are read from position 1: position 0 is the
+    bar still forming, which is never used. An unreadable or impossible price makes the whole series unknown."""
+    try:
+        rates = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_D1, 1, VOL_BARS)
+    except Exception:  # noqa: BLE001 - a failed read only ever leaves the multiplier lower
+        return None
+    if rates is None:
+        return None
+    out = {}
+    try:
+        for r in rates:
+            c = float(r["close"])
+            if not math.isfinite(c) or c <= 0:
+                return None
+            out[datetime.fromtimestamp(int(r["time"]), timezone.utc).date().isoformat()] = c
+    except (KeyError, TypeError, ValueError, IndexError, OverflowError, OSError):
+        return None
+    return out
+
+
+def blend_vol(mt5, weights: dict, found: dict) -> tuple[float | None, str]:
+    """pvol: the standard deviation (n-1) of the last VOL_DAYS daily returns of the base blend, that is the weights
+    about to be held, before any multiplier, applied to each day's close-to-close returns on the days every one of
+    its markets has a completed bar. None, with the reason, when it cannot be measured."""
+    live = {a: w for a, w in weights.items() if w}
+    if not live:
+        return 0.0, "no position"
+    closes = {}
+    for a in sorted(live):
+        sym = found.get(a)
+        if sym is None:
+            return None, f"{a} has no symbol on this account"
+        c = daily_closes(mt5, sym)
+        if c is None:
+            return None, f"the daily bars of {sym} cannot be read"
+        closes[a] = c
+    days = sorted(set.intersection(*(set(c) for c in closes.values())))[-(VOL_DAYS + 1):]
+    if len(days) < VOL_DAYS + 1:
+        return None, f"only {max(len(days) - 1, 0)} daily returns shared by its markets, fewer than {VOL_DAYS}"
+    rets = [sum(w * (closes[a][d1] / closes[a][d0] - 1.0) for a, w in live.items()) for d0, d1 in zip(days, days[1:])]
+    return statistics.stdev(rets), f"{VOL_DAYS} returns to {days[-1]}"
 
 
 def resolve_symbols(mt5, assets) -> tuple[dict, list]:
@@ -479,10 +573,44 @@ class Run:
     def use_profile(self, profile: str | None) -> None:
         """The profile's size, throttle, stops and target, or the defaults without one. Sets nothing else."""
         self.profile = profile
-        p = PROFILES[profile] if profile else {"mult": 1.0, "shield": SHIELD, "daily": DAILY_KILL_PCT,
-                                               "total": TOTAL_KILL_PCT, "target": None}
+        p = ALL_PROFILES[profile] if profile else {"mult": 1.0, "shield": SHIELD, "daily": DAILY_KILL_PCT,
+                                                   "total": TOTAL_KILL_PCT, "target": None}
         self.mult, self.levels, self.daily_pct, self.total_pct = p["mult"], p["shield"], p["daily"], p["total"]
         self.target = p["target"]
+        self.plock, self.ceiling = p.get("plock"), p.get("ceiling")
+
+    def note_plock(self, acc) -> None:
+        """PLock: the first reading at or above the profile's profit level latches its lower multiplier for the rest
+        of the phase. A fall back below the level never clears it: that would raise the size after a loss."""
+        if self.plock is None or self.profile in (self.state.get("plock") or {}):
+            return
+        level = self.state["initial_balance"] * (1.0 + self.plock[0])
+        if float(acc.equity) >= level - EPS:
+            self.state.setdefault("plock", {})[self.profile] = {"at": self.now.isoformat(), "equity": float(acc.equity)}
+            self.f.journal({"kind": "plock", "profile": self.profile, "level": round(level, 2),
+                            "equity": float(acc.equity), "multiplier": self.plock[1]})
+
+    def multiplier(self, base: dict, found: dict, notes: list) -> float:
+        """This rebalance's multiplier: the profile's own, lowered by PLock once it has latched and by the volatility
+        ceiling. Never above the profile's own."""
+        m = self.mult
+        if self.plock is not None and self.profile in (self.state.get("plock") or {}):
+            m = min(m, self.plock[1])
+            notes.append(f"PLock: +{100 * self.plock[0]:.1f}% was reached, so the multiplier is {m:.2f}x for the rest "
+                         "of this phase")
+        if self.ceiling is not None:
+            pvol, why = blend_vol(self.mt5, base, found)
+            if pvol is None:
+                m = min(m, COLD_MULT)
+                notes.append(f"volatility ceiling: {why}, so the multiplier is at most {COLD_MULT:.2f}x")
+            elif pvol > 0 and m * pvol > self.ceiling:
+                m = self.ceiling / pvol
+                notes.append(f"volatility ceiling: the base blend moved {100 * pvol:.2f}% a day ({why}), so the "
+                             f"multiplier is {m:.2f}x")
+            else:
+                notes.append(f"volatility ceiling: the base blend moved {100 * pvol:.2f}% a day ({why}), so the "
+                             f"multiplier stays {m:.2f}x")
+        return m
 
     def send(self, leg: Leg, ident: str) -> str:
         """One order, sent once: final checks, the intent saved first, then exactly one order_send."""
@@ -628,14 +756,15 @@ class Run:
         if self.profile is None and stored is not None:
             # A run that does not name the profile keeps the account's own: a lost profile.txt or a forgotten
             # --profile must never fall back to the looser default stops and drop the target lock.
-            if stored not in PROFILES:
-                raise SafetyStop(f"the account's stored profile {stored!r} is refused: one of {sorted(PROFILES)}")
+            if stored not in ALL_PROFILES:
+                raise SafetyStop(f"the account's stored profile {stored!r} is refused: one of {sorted(ALL_PROFILES)}")
             self.use_profile(stored)
         if stored != self.profile:
             f.journal({"kind": "profile", "from": stored, "to": self.profile})
             self.state["profile"] = self.profile
         kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct) or \
             target_status(self.state, acc, self.target)
+        self.note_plock(acc)
         f.save_state(self.state)
         if halt and halt["kind"] == "daily" and halt.get("until_day") != prague_day(now):
             f.clear_halt()
@@ -661,10 +790,23 @@ class Run:
         if self.state.get("strategy") != self.strategy:  # checked after the kill switches, which always run
             raise SafetyStop(f"this account was started with {self.state.get('strategy')}, not {self.strategy}: one "
                              "account follows one strategy, so its record is never mixed")
+        if self.profile is not None and PROFILE_OWNER[self.profile] != self.strategy:
+            raise SafetyStop(f"the account's profile {self.profile} is defined for {PROFILE_OWNER[self.profile]} "
+                             f"only, not {self.strategy}")
+        if self.profile is None and self.strategy in BLENDS:
+            raise SafetyStop(f"{self.strategy} is traded only under one of its own profiles "
+                             f"({', '.join(k for k, v in PROFILE_OWNER.items() if v == self.strategy)}): none was "
+                             "named and the account has none stored")
         window = in_window(now)
         if not window and not f.dry:
             return {"status": "outside the rebalance window (15:00-19:30 UTC, Monday to Friday)"}
-        rec = read_record(fetch_record(STRATEGIES[self.strategy][0], fetch, sleep), self.strategy, now)
+        if self.strategy in BLENDS:
+            rec = read_blend(self.strategy, now, fetch, sleep)
+            if not rec["same"]:
+                return {"status": f"the records have booked different sessions ({rec['session']}): nothing is traded "
+                                  "until both have booked the same one"}
+        else:
+            rec = read_record(fetch_record(STRATEGIES[self.strategy][0], fetch, sleep), self.strategy, now)
         if not f.dry:
             if not rec["fresh"]:
                 return {"status": f"the record is not fresh yet (last {rec['session']}, ran on {rec['today']}, "
@@ -683,16 +825,19 @@ class Run:
                              "True): switch on the Algo Trading button in MT5")
         scale = shield_scale(float(acc.equity), self.state["initial_balance"], self.levels)
         weights = rec["weights"]
-        if self.profile:  # the profile's markets only, each scaled by its fixed multiplier
-            weights = {a: (0.0 if a in PROFILE_ZEROED else w * self.mult) for a, w in weights.items()}
         found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)))
+        notes: list[str] = []
+        if self.profile:  # the profile's markets only, each scaled by the profile's multiplier
+            weights = {a: (0.0 if a in PROFILE_ZEROED else w) for a, w in weights.items()}
+            mult = self.multiplier(weights, found, notes)
+            weights = {a: w * mult for a, w in weights.items()}
         sym_asset = {s: a for a, s in found.items()}
         mine = [p for p in read_positions(mt5) if p.magic == MAGIC_NUMBER]
         ticks = {s: mt5.symbol_info_tick(s) for s in set(found.values()) | {p.symbol for p in mine}}
         fresh_t = max((t.time for t in ticks.values() if t is not None), default=None)
         attempt = self.state.get("attempt", {}).get(rec["session"], 0) + 1
         stamp = rec["session"].replace("-", "")
-        legs_all, notes, temporary = [], [], False
+        legs_all, temporary = [], False
         if algo_off:
             notes.append("Algo Trading is OFF in MT5: switch it on, or no order can be sent")
         unknown = [a for a in weights if a not in FTMO_SYMBOL_MAP]
@@ -771,14 +916,14 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         out=print, terminal: str | None = None, portable: bool = False, profile: str | None = None) -> dict:
     """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
     Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open."""
-    if strategy not in STRATEGIES:
-        raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES)} (never replaced by a default)")
-    if profile is not None and profile not in PROFILES:
-        raise SafetyStop(f"unknown profile {profile!r} refused: one of {sorted(PROFILES)} (never replaced by a "
+    if strategy not in STRATEGIES and strategy not in BLENDS:
+        raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES) + sorted(BLENDS)} (never replaced "
+                         "by a default)")
+    if profile is not None and profile not in ALL_PROFILES:
+        raise SafetyStop(f"unknown profile {profile!r} refused: one of {sorted(ALL_PROFILES)} (never replaced by a "
                          "default)")
-    if profile is not None and strategy not in PROFILE_STRATEGIES:
-        raise SafetyStop(f"profile {profile} refused with {strategy}: it is defined for {', '.join(PROFILE_STRATEGIES)} "
-                         "only")
+    if profile is not None and PROFILE_OWNER[profile] != strategy:
+        raise SafetyStop(f"profile {profile} refused with {strategy}: it is defined for {PROFILE_OWNER[profile]} only")
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
     files = Files(root, dry_run)
@@ -848,14 +993,16 @@ def _terminal_lines(root: Path) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="FTMO MT5 DEMO executor for one paper record")
-    ap.add_argument("--strategy", default=os.environ.get("BOT_STRATEGY", DEFAULT_STRATEGY), help=str(sorted(STRATEGIES)))
+    ap.add_argument("--strategy", default=os.environ.get("BOT_STRATEGY", DEFAULT_STRATEGY),
+                    help=str(sorted(STRATEGIES) + sorted(BLENDS)))
     ap.add_argument("--dry-run", action="store_true", help="read everything and print the plan; send nothing")
     ap.add_argument("--terminal", default=None, help="path to terminal64.exe, when more than one MT5 is installed")
     ap.add_argument("--account", default=None, help="a second (third...) account: its files go to live/accounts/NAME")
     ap.add_argument("--portable", action="store_true", help="the terminal was installed with /portable")
-    ap.add_argument("--profile", default=None, choices=sorted(PROFILES),  # else profile.txt in the account folder
-                    help="AEGIS_SAFE only: phase1 (1.60x), phase2 (1.35x) or funded (1.00x), with its own throttle "
-                         "and stops (daily -3.4%%, total -7.5%%)")
+    ap.add_argument("--profile", default=None, choices=sorted(ALL_PROFILES),  # else profile.txt in the account folder
+                    help="AEGIS_SAFE: phase1 (1.60x), phase2 (1.35x) or funded (0.80x), stops -3.4%% / -7.5%%. "
+                         "AEGIS_HYDRA_BLEND: fp_phase1 (3.00x), fp_phase2 (2.50x), fp_funded_fast (1.20x) or "
+                         "fp_funded_safe (1.00x), stops -4.3%% / -9.4%%; see live/README.md")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")

@@ -44,6 +44,7 @@ class FakeMT5:
     ORDER_FILLING_FOK, ORDER_FILLING_IOC, ORDER_FILLING_RETURN = 0, 1, 2
     SYMBOL_TRADE_MODE_DISABLED, SYMBOL_TRADE_MODE_CLOSEONLY, SYMBOL_TRADE_MODE_FULL = 0, 3, 4
     TRADE_RETCODE_DONE = 10009
+    TIMEFRAME_D1 = 16408
 
     def __init__(self, server="FTMO-Demo", mode=0, balance=100_000.0, symbols=SYMBOLS):
         self.acc = NS(server=server, trade_mode=mode, balance=balance, equity=balance, currency="USD",
@@ -52,6 +53,7 @@ class FakeMT5:
         self.t = 1_765_000_000  # the server's tick clock
         self.syms, self.ticks = {}, {}
         self.positions, self.deals, self.sent = [], [], []
+        self.rates = {}  # symbol -> [(unix time, close), ...] oldest first; the last bar is the one still forming
         self.hook = None
         self.account_fail = self.positions_fail = False
         self.inited = False
@@ -101,6 +103,15 @@ class FakeMT5:
 
     def symbol_info_tick(self, name):
         return self.ticks.get(name)
+
+    def copy_rates_from_pos(self, symbol, timeframe, start_pos, count):
+        """Like MT5: position 0 is the newest bar (the one still forming), and the bars come back oldest first."""
+        assert timeframe == self.TIMEFRAME_D1, "only daily bars are read"
+        bars = self.rates.get(symbol)
+        if bars is None:
+            return None
+        end = len(bars) - start_pos
+        return [{"time": t, "close": c} for t, c in bars[max(0, end - count):max(0, end)]]
 
     def positions_get(self):
         return None if self.positions_fail else tuple(self.positions)
