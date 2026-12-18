@@ -2,14 +2,15 @@
 
 **PAPER TRADING · NOT REAL MONEY · NOT A BACKTEST · NOT VALIDATED.** TRINITY-MASTER traded forward by the system from 2026-11-23, sized by the risk engine as an unvalidated rule. Backtest figures, the design book and the red team are never added here.
 
-**بالعربي:** الرصيد $200,488، من البداية $488. المحقّق $0، غير المحقّق $488. الصفقات المسكّرة 0 (ربحت 0، خسرت 0). أكبر نزول $3.
+**بالعربي:** الرصيد $201,665، من البداية $1,665. المحقّق $0، غير المحقّق $1,665. الصفقات المسكّرة 0 (ربحت 0، خسرت 0). أكبر نزول $3.
 
-Updated 2026-12-18 01:47 UTC · trinity-desk-1.0.0 · desk-ledger-1.1.0
+Updated 2026-12-18 06:43 UTC · trinity-desk-1.0.0 · desk-ledger-1.1.0
 
 ## Daily
 
 | Day | Equity at the close | Net | Closed: won / lost |
 |---|---|---|---|
+| 2026-12-17 | $201,665 | $1,177 | 0 / 0 |
 | 2026-12-16 | $200,488 | $490 | 0 / 0 |
 | 2026-12-15 | $199,998 | -$2 | 0 / 0 |
 | 2026-12-14 | $200,000 | $0 | 0 / 0 |
@@ -33,9 +34,9 @@ Updated 2026-12-18 01:47 UTC · trinity-desk-1.0.0 · desk-ledger-1.1.0
 | | |
 |---|---|
 | Starting equity | $200,000 |
-| Equity now | $200,488 ($488) |
+| Equity now | $201,665 ($1,665) |
 | Realized (closed trades) | $0 |
-| Unrealized (open, at the last close) | $488 |
+| Unrealized (open, at the last close) | $1,665 |
 | Closed trades | 0: 0 won, 0 lost |
 | Maximum drawdown (intraday lows included) | $3 |
 
@@ -44,11 +45,11 @@ Updated 2026-12-18 01:47 UTC · trinity-desk-1.0.0 · desk-ledger-1.1.0
 | Month | Net | Of $4,000 |
 |---|---|---|
 | 2026-11 | $0 | 0.0% |
-| 2026-12 | $488 | 12.2% |
+| 2026-12 | $1,665 | 41.6% |
 
 ## Every trade (the permanent ledger, never reset)
 
 | Status | Instrument | Opened | Closed | Entry | Exit or mark | Qty | Net | Exit | Signal |
 |---|---|---|---|---|---|---|---|---|---|
-| OPEN | NAS100 | 2026-12-15 21:00 UTC | — | 25,729.33 | 26,251.93 | 0.6 | $314 | — | TRINITY-MASTER BUY at the 2026-12-15 rebalance: QQQ weight 0.4068 (EXPERIMENTAL: sized by the risk engine, not by the weight) |
-| OPEN | US500 | 2026-12-15 21:00 UTC | — | 6,893.81 | 6,973.83 | 2.18 | $174 | — | TRINITY-MASTER BUY at the 2026-12-15 rebalance: SPY weight 0.4424 (EXPERIMENTAL: sized by the risk engine, not by the weight) |
+| OPEN | NAS100 | 2026-12-15 21:00 UTC | — | 25,729.33 | 27,405.54 | 0.6 | $1,006 | — | TRINITY-MASTER BUY at the 2026-12-15 rebalance: QQQ weight 0.4068 (EXPERIMENTAL: sized by the risk engine, not by the weight) |
+| OPEN | US500 | 2026-12-15 21:00 UTC | — | 6,893.81 | 7,196.35 | 2.18 | $660 | — | TRINITY-MASTER BUY at the 2026-12-15 rebalance: SPY weight 0.4424 (EXPERIMENTAL: sized by the risk engine, not by the weight) |

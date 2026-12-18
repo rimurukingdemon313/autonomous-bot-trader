@@ -1,24 +1,24 @@
 # TRINITY DESK · TRINITY-MASTER on paper · PAPER ONLY · NOT REAL MONEY · NOT VALIDATED
 
-**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $200,488، يعني من البداية $488. الماسكهم هسه: NAS100، US500. إعادة التوازن الجاية: 2027-01-05. هذا ورق، مو فلوس حقيقية.
+**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $201,665، يعني من البداية $1,665. الماسكهم هسه: NAS100، US500. إعادة التوازن الجاية: 2027-01-05. هذا ورق، مو فلوس حقيقية.
 
 **What this is.** The owner's TRINITY-MASTER (research/external/trinity/), traded on paper so its record starts now. It is **EXPERIMENTAL**: its 20-year figures come from a backtest on 288 dates its author chose, and on real daily prices they did not hold as stated (research/results/TRINITY-MASTER-redteam.json, docs/TRINITY.md). The risk engine sizes every position as it sizes any unvalidated rule: at most 0.25% of the starting balance lost at its stop. No DEMO, no live account, no real money.
 
 | | |
 |---|---|
 | Account | TRINITY-PAPER-200K: $200,000 paper, from 2026-11-23 |
-| Equity | $200,488 (P/L $488); balance $200,000 |
+| Equity | $201,665 (P/L $1,665); balance $200,000 |
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
-| Last session | 2026-12-16; next rebalance about 2027-01-05 |
-| Updated | 2026-12-18T01:47:52.726436+00:00 |
+| Last session | 2026-12-17; next rebalance about 2027-01-05 |
+| Updated | 2026-12-18T06:43:12.026179+00:00 |
 
 ## Positions
 
 | Instrument | Qty | Entry | Last close | Stop | P/L | Notional |
 |---|---|---|---|---|---|---|
-| NAS100 | 0.6 | 25,729.33 | 26,251.93 | 24,905.17 | $314 | $15,751 |
-| US500 | 2.18 | 6,893.81 | 6,973.83 | 6,672.87 | $174 | $15,203 |
+| NAS100 | 0.6 | 25,729.33 | 27,405.54 | 24,905.17 | $1,006 | $16,443 |
+| US500 | 2.18 | 6,893.81 | 7,196.35 | 6,672.87 | $660 | $15,688 |
 
 ## Rebalances (the last twelve)
 
@@ -29,19 +29,7 @@
 
 ## The design book: the package's weights at their own size (measured, never traded)
 
-From 2026-11-23: equity $202,450 (P/L $2,450), worst fall at the lows -$2,521. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
-
-## Data problems
-
-- CL=F 2026-12-17: no close ({'o': 78.69000244140625, 'h': 80.66999816894531, 'l': 80.30999755859375, 'c': None, 'v': 4840.0, 'adj': None})
-- DBC 2026-12-17: no close ({'o': 28.950000762939453, 'h': 29.204999923706055, 'l': 28.93000030517578, 'c': None, 'v': 605917.0, 'adj': None})
-- GC=F 2026-12-17: no close ({'o': 3675.699951171875, 'h': 3727.199951171875, 'l': 3704.39990234375, 'c': None, 'v': 8320.0, 'adj': None})
-- GLD 2026-12-17: no close ({'o': 335.739990234375, 'h': 340.5, 'l': 335.2250061035156, 'c': None, 'v': 7484725.0, 'adj': None})
-- QQQ 2026-12-17: no close ({'o': 650.7319946289062, 'h': 667.6799926757812, 'l': 650.1900024414062, 'c': None, 'v': 58032734.0, 'adj': None})
-- SPY 2026-12-17: no close ({'o': 704.9099731445312, 'h': 719.239990234375, 'l': 704.8699951171875, 'c': None, 'v': 74581650.0, 'adj': None})
-- TLT 2026-12-17: no close ({'o': 80.91500091552734, 'h': 80.9800033569336, 'l': 80.56500244140625, 'c': None, 'v': 52474343.0, 'adj': None})
-- USO 2026-12-17: no close ({'o': 135.83999633789062, 'h': 137.39999389648438, 'l': 135.36000061035156, 'c': None, 'v': 1850578.0, 'adj': None})
-- UUP 2026-12-17: no close ({'o': 30.420000076293945, 'h': 30.460100173950195, 'l': 30.329999923706055, 'c': None, 'v': 3545502.0, 'adj': None})
+From 2026-11-23: equity $209,099 (P/L $9,099), worst fall at the lows -$4,069. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
 
 ## How it trades
 
