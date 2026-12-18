@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-18 12:00 UTC**, run 1714, version `radar-1.0.0`. State from: cache. Quotes this hour: 2395.
+Updated **2026-12-18 13:00 UTC**, run 1715, version `radar-1.0.0`. State from: cache. Quotes this hour: 2395.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2026-12-18 12:00 UTC**, run 1714, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 71.67
+- days: 71.71
 - run_coverage: 0.9959
 - closed_positions: 469
 - open_positions: 3
 - utilisation: 0.267
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5111
-- book_excess_pct: -4.7388
-- ann_excess_deployed_pct: -90.696
-- ann_excess_deployed_costs_x1.5_pct: -168.411
-- ann_excess_deployed_costs_x2_pct: -246.126
+- book_pnl_pct: -4.4961
+- book_excess_pct: -4.7239
+- ann_excess_deployed_pct: -90.353
+- ann_excess_deployed_costs_x1.5_pct: -168.017
+- ann_excess_deployed_costs_x2_pct: -245.68
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.1646
+- book_excess_without_best_coin_pct: -5.1497
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.976
+- t_excess_daily: -4.951
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 752.3 | 107.1 | 17.0 | **842.4** |
-| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 11.5 | -1.9 | 16.5 | **-6.9** |
-| POWER | mexc | gate | 2026-12-17 10:00 | 37.5% | 8.3 | -15.4 | 17.0 | **-24.1** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 755.7 | 107.5 | 17.0 | **846.2** |
+| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 11.7 | 7.8 | 16.5 | **3.0** |
+| POWER | mexc | gate | 2026-12-17 10:00 | 37.5% | 8.4 | 0.8 | 17.0 | **-7.8** |
 
 ## Closed positions (469)
 
