@@ -84,12 +84,15 @@ res = {}
 for name, mult, plock, target in (("fp_phase1 3.00x", 3.0, (0.06, 1.5), 0.08), ("2.50x", 2.5, (0.06, 1.5), 0.08),
                                   ("2.00x", 2.0, (0.06, 1.5), 0.08), ("1.60x", 1.6, (0.06, 1.5), 0.08),
                                   ("1.00x", 1.0, None, 0.08),
-                                  ("fp_phase2 2.50x", 2.5, (0.035, 1.3), 0.05), ("phase2 at 1.30x", 1.3, None, 0.05)):
+                                  ("fp_phase2 2.50x", 2.5, (0.035, 1.3), 0.05), ("phase2 at 1.30x", 1.3, None, 0.05),
+                                  ("fp_phase1_balanced 1.80x", 1.8, (0.06, 1.5), 0.08),
+                                  ("1.80x without PLock", 1.8, None, 0.08),
+                                  ("fp_phase2_balanced 1.30x", 1.3, (0.035, 1.0), 0.05)):
     res[name] = phase(mult, plock, target)
     print(name, json.dumps(res[name]), flush=True)
 # How often a single day would have gone past -4.3% / -5% at the start of a challenge (equity = initial)
 y = np.array([d[:4] for d in days])
-for mult in (1.0, 2.0, 3.0):
+for mult in (1.0, 1.3, 1.8, 2.0, 3.0):
     m = np.where((PV > 0) & (mult * PV > CEIL), CEIL / np.where(PV > 0, PV, 1), mult)
     worst = m * RA
     for lo, hi in (("2008", "2019"), ("2020", "2026")):

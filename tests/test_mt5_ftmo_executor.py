@@ -951,8 +951,61 @@ def test_fp_phase2_plock_is_1_30x_from_3_5_percent(tmp_path, equity, lots):
     assert mt5.net("USOIL.cash") == lots
 
 
+@pytest.mark.parametrize("profile,returns,lots,says", [
+    ("fp_phase1_balanced", alt(0.02), -6.0, "stays 1.80x"),  # 1.80 x 0.41% = 0.74% a day, under the ceiling
+    ("fp_phase1_balanced", alt(0.04), -5.88, "multiplier is 1.77x"),  # 1.80 x 0.82% = 1.48%: capped at 1.77x
+    ("fp_phase2_balanced", alt(0.02), -4.33, "stays 1.30x"),
+    ("fp_phase2_balanced", alt(0.04), -4.33, "stays 1.30x"),  # 1.30 x 0.82% = 1.07%, under the ceiling
+    ("fp_phase1_balanced", None, -3.33, "at most 1.00x"),  # no daily bars: 1.00x, as for every fp profile
+])
+def test_the_balanced_pair_trades_at_1_80x_and_1_30x_under_the_same_ceiling(tmp_path, profile, returns, lots, says):
+    mt5 = FakeMT5()
+    if returns is not None:
+        bars(mt5, "USOIL.cash", returns)
+    r = blend(mt5, tmp_path, profile=profile)
+    assert mt5.net("USOIL.cash") == lots and any(says in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("profile,level,locked_lots,below_lots,later_lots", [
+    ("fp_phase1_balanced", 106_000.0, -5.3, -6.35, -5.2),  # 1.50x from +6.0%, else 1.80x
+    ("fp_phase2_balanced", 103_500.0, -3.45, -4.48, -3.4),  # 1.00x from +3.5%, else 1.30x
+])
+def test_the_balanced_plock_lowers_the_size_and_latches(tmp_path, profile, level, locked_lots, below_lots, later_lots):
+    root = tmp_path / "below"
+    root.mkdir()
+    started(root, strategy=BLEND, day={"id": "2026-12-11", "reference": level - 1})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = level - 1  # a dollar short of the level: the full multiplier
+    blend(mt5, root, profile=profile)
+    assert mt5.net("USOIL.cash") == below_lots
+    started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": level})
+    mt5 = FakeMT5()
+    bars(mt5, "USOIL.cash", alt(0.02))
+    mt5.acc.equity = level
+    r = blend(mt5, tmp_path, profile=profile)
+    assert mt5.net("USOIL.cash") == locked_lots and any("PLock" in n for n in r["notes"])
+    mt5.acc.equity = 104_000.0 if profile == "fp_phase1_balanced" else 102_000.0  # Monday: below, and still lowered
+    bars(mt5, "USOIL.cash", alt(0.02), last=date(2026, 12, 14))
+    blend(mt5, tmp_path, profile=profile, now=MON, books=MON_OIL)
+    assert mt5.net("USOIL.cash") == later_lots
+
+
+def test_the_balanced_pair_is_its_phase_profile_with_a_lower_size():
+    P = ex.FP_PROFILES
+    for bal, base in (("fp_phase1_balanced", "fp_phase1"), ("fp_phase2_balanced", "fp_phase2")):
+        same = {k: v for k, v in P[base].items() if k not in ("mult", "plock")}
+        assert {k: v for k, v in P[bal].items() if k not in ("mult", "plock")} == same
+        assert P[bal]["plock"][0] == P[base]["plock"][0]  # the same PLock level
+        assert P[bal]["plock"][1] < P[bal]["mult"] < P[base]["mult"]
+
+
 @pytest.mark.parametrize("profile,equity,locked", [("fp_phase1", 108_199.0, False), ("fp_phase1", 108_200.0, True),
                                                    ("fp_phase2", 105_199.0, False), ("fp_phase2", 105_200.0, True),
+                                                   ("fp_phase1_balanced", 108_199.0, False),
+                                                   ("fp_phase1_balanced", 108_200.0, True),
+                                                   ("fp_phase2_balanced", 105_199.0, False),
+                                                   ("fp_phase2_balanced", 105_200.0, True),
                                                    ("fp_funded_fast", 125_000.0, False),
                                                    ("fp_funded_safe", 125_000.0, False)])
 def test_the_fp_targets_lock_at_8_2_and_5_2_percent_and_funded_never(tmp_path, profile, equity, locked):
@@ -992,13 +1045,15 @@ def test_the_fp_guards_only_scale_down():
     assert [ex.shield_scale(e, 100_000, fs) for e in (95_001, 95_000, 93_001, 93_000)] == [1.0, 0.65, 0.65, 0.45]
 
 
-def test_the_fp_guard_is_applied_to_the_orders(tmp_path):
+@pytest.mark.parametrize("profile,lots", [("fp_phase1", -7.2), ("fp_phase1_balanced", -4.32),
+                                          ("fp_phase2_balanced", -3.12)])
+def test_the_fp_guard_is_applied_to_the_orders(tmp_path, profile, lots):
     started(tmp_path, strategy=BLEND, day={"id": "2026-12-11", "reference": 96_000.0})
     mt5 = FakeMT5()
     bars(mt5, "USOIL.cash", alt(0.02))
     mt5.acc.equity = 96_000.0  # -4%: 0.75x
-    blend(mt5, tmp_path)
-    assert mt5.net("USOIL.cash") == -7.2  # $96,000 x -0.20 x 3.00 x 0.75 = -$43,200
+    blend(mt5, tmp_path, profile=profile)
+    assert mt5.net("USOIL.cash") == lots  # $96,000 x -0.20 x 0.75 x 3.00 / 1.80 / 1.30
 
 
 @pytest.mark.parametrize("profile,lots", [("fp_funded_fast", -4.0), ("fp_funded_safe", -3.33)])
@@ -1012,13 +1067,18 @@ def test_the_funded_modes_trade_at_1_20x_and_1_00x(tmp_path, profile, lots):
 def test_the_fp_profiles_are_the_owners_numbers():
     P = ex.FP_PROFILES
     assert {k: v["mult"] for k, v in P.items()} == {"fp_phase1": 3.00, "fp_phase2": 2.50, "fp_funded_fast": 1.20,
-                                                    "fp_funded_safe": 1.00}
+                                                    "fp_funded_safe": 1.00, "fp_phase1_balanced": 1.80,
+                                                    "fp_phase2_balanced": 1.30}
     assert {k: v["plock"] for k, v in P.items()} == {"fp_phase1": (0.060, 1.50), "fp_phase2": (0.035, 1.30),
-                                                     "fp_funded_fast": None, "fp_funded_safe": None}
+                                                     "fp_funded_fast": None, "fp_funded_safe": None,
+                                                     "fp_phase1_balanced": (0.060, 1.50),
+                                                     "fp_phase2_balanced": (0.035, 1.00)}
     assert {k: v["target"] for k, v in P.items()} == {"fp_phase1": 0.08, "fp_phase2": 0.05, "fp_funded_fast": None,
-                                                      "fp_funded_safe": None}
+                                                      "fp_funded_safe": None, "fp_phase1_balanced": 0.08,
+                                                      "fp_phase2_balanced": 0.05}
     assert all((v["daily"], v["total"], v["ceiling"]) == (-0.043, -0.094, 0.0145) for v in P.values())
     assert P["fp_phase1"]["shield"] == P["fp_phase2"]["shield"] == ex.FP_GUARD
+    assert P["fp_phase1_balanced"]["shield"] == P["fp_phase2_balanced"]["shield"] == ex.FP_GUARD
     assert P["fp_funded_fast"]["shield"] == P["fp_funded_safe"]["shield"] == ex.FP_FUNDED_SHIELD
     assert ex.BLENDS == {BLEND: (("AEGIS_SAFE", 0.5), ("HYDRA_V2_SAFE", 0.5))}
     assert sorted(ex.BLEND_MARKETS) == ["GLD", "IBIT", "QQQ", "SLV", "SPY", "USO"]
@@ -1036,7 +1096,8 @@ def test_the_fp_profiles_never_raise_risk_from_account_state():
 
 @pytest.mark.parametrize("profile,strategy,says", [("fp_phase1", "AEGIS_SAFE", "refused with AEGIS_SAFE"),
                                                    ("phase1", BLEND, "refused with AEGIS_HYDRA_BLEND"),
-                                                   ("fp_funded_safe", "HYDRA_V2_SAFE", "refused with HYDRA_V2_SAFE")])
+                                                   ("fp_funded_safe", "HYDRA_V2_SAFE", "refused with HYDRA_V2_SAFE"),
+                                                   ("fp_phase1_balanced", "AEGIS_SAFE", "refused with AEGIS_SAFE")])
 def test_a_profile_is_refused_with_another_strategy(tmp_path, profile, strategy, says):
     mt5 = FakeMT5()
     with pytest.raises(ex.SafetyStop, match=says):

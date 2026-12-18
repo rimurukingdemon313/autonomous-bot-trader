@@ -79,8 +79,8 @@ trading days is not checked by the bot: read the firm's rules before buying.
 
 Why these numbers and not others: `research/results/AEGIS-CHALLENGE/README.md`.
 
-**FundingPips blend (1.8.0).** `--strategy AEGIS_HYDRA_BLEND --profile fp_phase1|fp_phase2|fp_funded_fast|fp_funded_safe`
-(or the profile's word in `profile.txt`): the owner's FundingPips 2-Step Standard family (2026-12-17; the firm's
+**FundingPips blend (1.8.0).** `--strategy AEGIS_HYDRA_BLEND --profile fp_phase1|fp_phase2|fp_phase1_balanced|`
+`fp_phase2_balanced|fp_funded_fast|fp_funded_safe` (or the profile's word in `profile.txt`): the owner's FundingPips 2-Step Standard family (2026-12-17; the firm's
 own limits are 5% a day and 10% static). Its weights are half AEGIS_SAFE's and half HYDRA_V2_SAFE's record weights,
 on QQQ, SPY, GLD, SLV, USO and bitcoin; TLT and IWM are zero and never moved onto another market. Both records are
 read: if they have booked different sessions, or either is not fresh, nothing is traded and positions are held. The
@@ -91,8 +91,14 @@ with any other strategy.
 |---|---|---|---|---|---|---|
 | fp_phase1 | 3.00x | 1.50x from +6.0% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +8% (at +8.2%) |
 | fp_phase2 | 2.50x | 1.30x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
+| fp_phase1_balanced | 1.80x | 1.50x from +6.0% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +8% (at +8.2%) |
+| fp_phase2_balanced | 1.30x | 1.00x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
 | fp_funded_fast | 1.20x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
 | fp_funded_safe | 1.00x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
+
+The balanced pair (1.9.0, the owner, 2026-12-18) is meant for a paid challenge, after a demo run: each is its
+phase's profile with a lower multiplier and a PLock size below that multiplier (1.30x would have locked
+fp_phase2_balanced at its own size, doing nothing); everything else is that profile's, by construction.
 
 The multiplier only ever comes down from the profile's own:
 

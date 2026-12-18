@@ -21,7 +21,7 @@ happens once per paper session, inside the US session (15:00-19:30 UTC, Monday t
 that session.
 
     python live/mt5_ftmo_executor.py --strategy AEGIS_SAFE --dry-run   reads everything, prints the plan, sends nothing
-    python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --profile fp_phase1 --dry-run
+    python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --profile fp_phase1_balanced --dry-run
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.8.1"  # 1.8.1: a run for another strategy never changes the account's profile
+VERSION = "ftmo-mt5-executor-1.9.0"  # 1.9.0: the balanced pair, fp_phase1_balanced 1.80x and fp_phase2_balanced 1.30x
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -100,6 +100,11 @@ FP_PROFILES = {
     "fp_funded_safe": {"mult": 1.00, "plock": None, "ceiling": VOL_CEILING, "shield": FP_FUNDED_SHIELD,
                        "daily": -0.043, "total": -0.094, "target": None},
 }
+# The balanced pair (the owner, 2026-12-18, relayed by the VPS session), meant for a paid challenge: each is its phase's
+# profile with a lower multiplier and a PLock size below that multiplier, so the latch still lowers it. Everything else
+# (the ceiling, the guard, the stops, the target and the PLock level) is that profile's, by construction.
+FP_PROFILES["fp_phase1_balanced"] = {**FP_PROFILES["fp_phase1"], "mult": 1.80, "plock": (0.060, 1.50)}
+FP_PROFILES["fp_phase2_balanced"] = {**FP_PROFILES["fp_phase2"], "mult": 1.30, "plock": (0.035, 1.00)}
 ALL_PROFILES = {**PROFILES, **FP_PROFILES}
 PROFILE_OWNER = {**{k: "AEGIS_SAFE" for k in PROFILES}, **{k: "AEGIS_HYDRA_BLEND" for k in FP_PROFILES}}
 MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
@@ -1007,8 +1012,9 @@ def main(argv=None) -> int:
     ap.add_argument("--portable", action="store_true", help="the terminal was installed with /portable")
     ap.add_argument("--profile", default=None, choices=sorted(ALL_PROFILES),  # else profile.txt in the account folder
                     help="AEGIS_SAFE: phase1 (1.60x), phase2 (1.35x) or funded (0.80x), stops -3.4%% / -7.5%%. "
-                         "AEGIS_HYDRA_BLEND: fp_phase1 (3.00x), fp_phase2 (2.50x), fp_funded_fast (1.20x) or "
-                         "fp_funded_safe (1.00x), stops -4.3%% / -9.4%%; see live/README.md")
+                         "AEGIS_HYDRA_BLEND: fp_phase1 (3.00x), fp_phase2 (2.50x), fp_phase1_balanced (1.80x), "
+                         "fp_phase2_balanced (1.30x), fp_funded_fast (1.20x) or fp_funded_safe (1.00x), stops -4.3%% / "
+                         "-9.4%%; see live/README.md")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
