@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-18 16:00 UTC**, run 1718, version `radar-1.0.0`. State from: cache. Quotes this hour: 2395.
+Updated **2026-12-18 17:00 UTC**, run 1719, version `radar-1.0.0`. State from: cache. Quotes this hour: 2368.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,28 +17,29 @@ Updated **2026-12-18 16:00 UTC**, run 1718, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 71.83
+- days: 71.88
 - run_coverage: 0.9959
 - closed_positions: 470
-- open_positions: 2
+- open_positions: 3
 - utilisation: 0.267
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5065
-- book_excess_pct: -4.7262
-- ann_excess_deployed_pct: -90.219
-- ann_excess_deployed_costs_x1.5_pct: -167.73
-- ann_excess_deployed_costs_x2_pct: -245.242
+- book_pnl_pct: -4.4932
+- book_excess_pct: -4.7216
+- ann_excess_deployed_pct: -90.091
+- ann_excess_deployed_costs_x1.5_pct: -167.731
+- ann_excess_deployed_costs_x2_pct: -245.371
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.152
+- book_excess_without_best_coin_pct: -5.1473
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.969
+- t_excess_daily: -4.947
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 766.8 | 100.6 | 17.0 | **850.4** |
-| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 12.3 | -3.8 | 16.5 | **-8.0** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 769.6 | 131.6 | 17.0 | **884.1** |
+| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 12.3 | 5.9 | 16.5 | **1.8** |
+| O | mexc | gate | 2026-12-18 17:00 | 27.7% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (470)
 
@@ -79,5 +80,6 @@ Updated **2026-12-18 16:00 UTC**, run 1718, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
+| O | mexc | gate | 27.7% | 318.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
