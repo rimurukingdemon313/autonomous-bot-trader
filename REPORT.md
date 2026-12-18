@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-18 05:00 UTC**, run 1707, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
+Updated **2026-12-18 06:00 UTC**, run 1708, version `radar-1.0.0`. State from: cache. Quotes this hour: 2390.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2026-12-18 05:00 UTC**, run 1707, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 71.38
+- days: 71.42
 - run_coverage: 0.9959
 - closed_positions: 469
 - open_positions: 3
-- utilisation: 0.2668
+- utilisation: 0.2669
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.5065
-- book_excess_pct: -4.7333
-- ann_excess_deployed_pct: -91.009
-- ann_excess_deployed_costs_x1.5_pct: -169.082
-- ann_excess_deployed_costs_x2_pct: -247.155
+- book_pnl_pct: -4.5121
+- book_excess_pct: -4.739
+- ann_excess_deployed_pct: -91.059
+- ann_excess_deployed_costs_x1.5_pct: -169.08
+- ann_excess_deployed_costs_x2_pct: -247.102
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.1591
+- book_excess_without_best_coin_pct: -5.1648
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.967
+- t_excess_daily: -4.976
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 734.6 | 122.3 | 17.0 | **839.9** |
-| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 11.1 | 7.4 | 16.5 | **2.0** |
-| POWER | mexc | gate | 2026-12-17 10:00 | 37.5% | 4.4 | -8.7 | 17.0 | **-21.3** |
+| BTW | gate | mexc | 2026-12-13 03:00 | 255.2% | 735.0 | 111.1 | 17.0 | **829.1** |
+| LIT | mexc | hyperliquid | 2026-12-16 12:00 | 33.1% | 11.2 | 1.7 | 16.5 | **-3.6** |
+| POWER | mexc | gate | 2026-12-17 10:00 | 37.5% | 4.8 | -3.9 | 17.0 | **-16.2** |
 
 ## Closed positions (469)
 
