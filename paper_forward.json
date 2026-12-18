@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPJPY",
+   "decision": "NO_TRADE",
+   "t": 1797569891,
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
+   "data_flags": []
+  },
+  {
    "symbol": "EURJPY",
    "decision": "NO_TRADE",
    "t": 1797569118,
@@ -2705,16 +2712,9 @@
    "t": 1797555620,
    "reason": "Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to us",
    "data_flags": []
-  },
-  {
-   "symbol": "AUDJPY",
-   "decision": "NO_TRADE",
-   "t": 1797554723,
-   "reason": "risk engine: quiet_hours (19:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 12476,
+ "decisions_total": 12477,
  "shift": {
   "started": "2026-12-18 03:28 UTC",
   "decision_mode": "dual_ai",
@@ -2739,20 +2739,20 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 30,
+   "calls_today": 32,
    "last_call": {
-    "t": 1797569891,
+    "t": 1797570038,
     "role": "judge",
-    "model": "recursive/flint-v1.1:free",
-    "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-    "ok": false,
+    "model": "z-ai/glm-5.3:free",
+    "status": "OK",
+    "ok": true,
     "error": null,
-    "request_id": "5025981c929d4e3583a05f86fa589043",
-    "provider_id": "gen-1797569235-U2RyKTpYszuldJ2y8fWa",
-    "attempts": 1,
-    "latency_ms": 656599.7,
+    "request_id": "0f175e5864734c68a63b0d5338ae0a61",
+    "provider_id": "gen-1797570026-58fSf6yVt0Raym1Kp5Ag",
+    "attempts": 2,
+    "latency_ms": 17425.9,
     "cached": false,
-    "tokens": 34560,
+    "tokens": 19894,
     "cost": 0.0,
     "tried": []
    },
@@ -2936,7 +2936,7 @@
     ],
     "free_total": 8,
     "catalog_total": 472,
-    "refreshed": 1797569895.9052536,
+    "refreshed": 1797570020.7523098,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
@@ -2969,11 +2969,11 @@
    },
    "model_stats": {
     "nvidia/nemotron-3.5-super-vl:free": {
-     "ok": 8,
+     "ok": 9,
      "failed": 0
     },
     "z-ai/glm-5.3:free": {
-     "ok": 1,
+     "ok": 2,
      "failed": 4
     },
     "recursive/flint-v1.1:free": {
@@ -3125,47 +3125,67 @@
    }
   },
   "last_analysis": {
-   "decision_id": "c0f85010dd43e96a396b4cb6",
-   "symbol": "EURJPY",
-   "t": 1797569118,
+   "decision_id": "dacc9084a86287c767a68b70",
+   "symbol": "GBPJPY",
+   "t": 1797569891,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
    "consensus": {
+    "agreed": "SELL",
+    "desk_confidence": 0.45,
+    "direction": null,
+    "floor": 65,
+    "levels_from": null,
+    "more_confident": "trader1",
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
-    "rule": "TRADER2_UNAVAILABLE"
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
+    "rule": "LOW_CONFIDENCE"
    },
    "models": {
     "trader1": "nvidia/nemotron-3.5-super-vl:free",
-    "trader2": "recursive/flint-v1.1:free"
+    "trader2": "z-ai/glm-5.3:free"
    },
    "trader1": {
-    "confidence": 55,
+    "confidence": 50,
     "direction": "SELL",
-    "entry": 172.7515,
-    "invalidation": 172.98,
-    "liquidity": "Bullish sweep of lows at 172.98 failed; EQH above at 174.133/174.395; downside target at prior-day low 172.446",
-    "market_structure": "H4 downtrend (LH+LL); H1 bearish CHoCH at 172.98 after HH/HL sequence; last H1 structure break bearish",
-    "momentum": "Bearish displacement 15 bars ago; recent CHoCH bearish; H1 still shows HH+HL but breaking down",
-    "reason": "H4 is in a downtrend (LH+LL) and H1 just printed a bearish CHoCH at 172.98, so the last structure break favors SELL. Price is below an untested supply order block (172.827\u2013173.194), making a rally into resistance unlikely. EURJPY BUYs have lost strongly in this desk's record (21.7% win rate), while SELLs aligned with the last H1 break perform better. Stop above 172.98 invalidates the bearish break; target at the prior-day low 172.446 offers ~1.34:1 within the holding window.",
-    "reversal_probability": 45,
-    "risk_reward": 1.34,
-    "stop_loss": 172.98,
-    "take_profit": 172.446,
-    "trend": "H4 DOWN; H1 UP but failing; regime TRANSITION with trend_direction -1"
+    "entry": 205.98,
+    "invalidation": 206.4,
+    "liquidity": "Price is at today's low near 205.991 with support at 205.465; liquidity above includes EQH at 208.115/208.595/208.89 and an untested supply order block at 206.929-207.071; recent bearish sweeps at 206.662.",
+    "market_structure": "H4 downtrend with bearish BOS at 206.873 and 206.189; H1 shows HH/HL but the last structure break was a bearish CHoCH at 206.829, leaving structure mixed but bearish-biased.",
+    "momentum": "Bearish displacement 15 bars ago and recent M15/H1 bars breaking below the 03:00 low of 205.991; short-term momentum favors downside continuation from current levels.",
+    "reason": "SELL aligns with the H4 downtrend and the most recent bearish H1 CHoCH at 206.829; desk memory shows SELL loses less than BUY under these exact conditions. Price is at today's low with bearish displacement and swept highs at 206.662, favoring a breakdown toward the prior-day low at 205.417. A stop above 206.40 invalidates the bearish structure by reclaiming local resistance. Historical expectancy is negative across all conditions, so confidence is kept low despite the directional edge.",
+    "reversal_probability": 40,
+    "risk_reward": 1.33,
+    "stop_loss": 206.4,
+    "take_profit": 205.42,
+    "trend": "H4 DOWN (LH+LL), H1 mixed but last break bearish; regime is TRENDING_DOWN with HIGH volatility (91st percentile)."
    },
-   "trader2": null,
+   "trader2": {
+    "confidence": 45,
+    "direction": "SELL",
+    "entry": 205.9795,
+    "invalidation": 206.4,
+    "liquidity": "Price sits at today's low (205.991) just above the round 206.0; bearish sweeps of highs at 206.662 and equal highs at 206.526/206.667 above; support at 205.465 and prior-day low 205.417 below.",
+    "market_structure": "H4 downtrend (LH+LL) with bearish BOS at 206.873 and 206.189; M5 and M15 both show fresh bearish BOS below 205.991 with untested supply overhead (206.038-206.192 M15 OB); H1 is mixed (HH/HL) but its last break was a bearish CHoCH at 206.829.",
+    "momentum": "Bearish displacement 15 bars ago on H1 and a fresh M15/M5 breakdown through 205.991 in the last hour; short-term momentum is clearly down, though the last M1 bars show a small bounce off the low.",
+    "reason": "The H4 downtrend, fresh bearish BOS on M5/M15 below 205.991, and swept highs at 206.662 make SELL the stronger side, targeting the prior-day low at 205.417. Desk memory is a headwind, not a help: GBPJPY sells win only 29.5% (-0.155 R), and HIGH_VOL/ASIA/H1 conditions all lose after costs, so confidence stays low. The BOJ press conference 91 minutes away adds event risk to a JPY short into thin Asia liquidity. I take the sell with a stop above the 206.38-206.40 resistance that would reclaim local structure, but the negative expectancy under exactly these conditions keeps this at 45.",
+    "reversal_probability": 40,
+    "risk_reward": 1.33,
+    "stop_loss": 206.4,
+    "take_profit": 205.42,
+    "trend": "H4 DOWN, regime TRENDING_DOWN, volatility HIGH (91st percentile ATR)."
+   },
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797569118,
-    "bytes": 29649,
+    "as_of": 1797569891,
+    "bytes": 30036,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1797566400,
     "last_bar_open": 1797562800,
-    "sha256": "3294c181ed8fe3429bd2bcbc8dea7f5e240f828a6413d6e1455ff76d9a5c526c",
+    "sha256": "e222e17ac8e58dc07401cd1fa618cee321d1230396d9d4b211b9edcdd7e5123b",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3175,40 +3195,334 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 113170.3,
+     "latency_ms": 124841.7,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "ok": true,
-     "provider_id": "gen-1797569122-h6rqha9OrmgILennOXwH",
-     "request_id": "a708f8d4d5b948c680a8318c54d637b1",
+     "provider_id": "gen-1797569896-c5kDsPKJkgG53zY7hBz1",
+     "request_id": "4c644c9a898e479093911453da95994b",
      "role": "vision",
      "status": "OK",
-     "tokens": 26559,
+     "tokens": 28393,
      "tried": []
     },
     {
-     "attempts": 1,
+     "attempts": 2,
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 656599.7,
-     "model": "recursive/flint-v1.1:free",
-     "ok": false,
-     "provider_id": "gen-1797569235-U2RyKTpYszuldJ2y8fWa",
-     "request_id": "5025981c929d4e3583a05f86fa589043",
+     "latency_ms": 17425.9,
+     "model": "z-ai/glm-5.3:free",
+     "ok": true,
+     "provider_id": "gen-1797570026-58fSf6yVt0Raym1Kp5Ag",
+     "request_id": "0f175e5864734c68a63b0d5338ae0a61",
      "role": "judge",
-     "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-     "tokens": 34560,
+     "status": "OK",
+     "tokens": 19894,
      "tried": []
     }
    ],
    "trader1_input": "image",
    "version": "dual-ai-1.21.0",
-   "time_machine": null,
+   "time_machine": {
+    "based_on": "713 H1 bars, 2026-11-05 to 2026-12-18, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+    "entry": 205.9795,
+    "fan": {
+     "columns": [
+      "hour",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95"
+     ],
+     "rows": [
+      [
+       2,
+       205.741577,
+       205.900889,
+       205.998451,
+       206.096936,
+       206.252337
+      ],
+      [
+       4,
+       205.545457,
+       205.837948,
+       206.02907,
+       206.202474,
+       206.462553
+      ],
+      [
+       6,
+       205.358953,
+       205.783003,
+       206.06476,
+       206.319978,
+       206.697571
+      ],
+      [
+       8,
+       205.209068,
+       205.715898,
+       206.047235,
+       206.365002,
+       206.807126
+      ],
+      [
+       10,
+       204.958482,
+       205.594867,
+       205.966577,
+       206.32547,
+       206.826566
+      ],
+      [
+       12,
+       204.785974,
+       205.463127,
+       205.873343,
+       206.289946,
+       206.851009
+      ],
+      [
+       14,
+       204.709671,
+       205.424466,
+       205.870882,
+       206.310044,
+       206.930932
+      ],
+      [
+       16,
+       204.702922,
+       205.421982,
+       205.894441,
+       206.349658,
+       206.982879
+      ]
+     ]
+    },
+    "hours": 16,
+    "mean_r": -0.0036,
+    "mean_r_after_costs": -0.0845,
+    "neither": 0.0918,
+    "replays": 10000,
+    "reward_risk": 1.331,
+    "seed": 3670839428,
+    "side": "SELL",
+    "stop": 206.4,
+    "stop_first": 0.5243,
+    "target": 205.42,
+    "target_first": 0.3839,
+    "target_share_of_decided": 0.4227,
+    "verdict": "close to break-even",
+    "version": "time-machine-1.0.0",
+    "win_rate_needed": 0.4638
+   },
    "senior": null,
    "senior_shadow": null,
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "dacc9084a86287c767a68b70",
+    "symbol": "GBPJPY",
+    "t": 1797569891,
+    "decision": "NO_TRADE",
+    "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
+    "consensus": {
+     "agreed": "SELL",
+     "desk_confidence": 0.45,
+     "direction": null,
+     "floor": 65,
+     "levels_from": null,
+     "more_confident": "trader1",
+     "outcome": "NO_TRADE",
+     "reason": "both traders chose SELL, but not both at 65 or more (Trader 1 50, Trader 2 45): no trade unless both are that sure; followed forward in shadow, not traded",
+     "rule": "LOW_CONFIDENCE"
+    },
+    "models": {
+     "trader1": "nvidia/nemotron-3.5-super-vl:free",
+     "trader2": "z-ai/glm-5.3:free"
+    },
+    "trader1": {
+     "confidence": 50,
+     "direction": "SELL",
+     "entry": 205.98,
+     "invalidation": 206.4,
+     "liquidity": "Price is at today's low near 205.991 with support at 205.465; liquidity above includes EQH at 208.115/208.595/208.89 and an untested supply order block at 206.929-207.071; recent bearish sweeps at 206.662.",
+     "market_structure": "H4 downtrend with bearish BOS at 206.873 and 206.189; H1 shows HH/HL but the last structure break was a bearish CHoCH at 206.829, leaving structure mixed but bearish-biased.",
+     "momentum": "Bearish displacement 15 bars ago and recent M15/H1 bars breaking below the 03:00 low of 205.991; short-term momentum favors downside continuation from current levels.",
+     "reason": "SELL aligns with the H4 downtrend and the most recent bearish H1 CHoCH at 206.829; desk memory shows SELL loses less than BUY under these exact conditions. Price is at today's low with bearish displacement and swept highs at 206.662, favoring a breakdown toward the prior-day low at 205.417. A stop above 206.40 invalidates the bearish structure by reclaiming local resistance. Historical expectancy is negative across all conditions, so confidence is kept low despite the directional edge.",
+     "reversal_probability": 40,
+     "risk_reward": 1.33,
+     "stop_loss": 206.4,
+     "take_profit": 205.42,
+     "trend": "H4 DOWN (LH+LL), H1 mixed but last break bearish; regime is TRENDING_DOWN with HIGH volatility (91st percentile)."
+    },
+    "trader2": {
+     "confidence": 45,
+     "direction": "SELL",
+     "entry": 205.9795,
+     "invalidation": 206.4,
+     "liquidity": "Price sits at today's low (205.991) just above the round 206.0; bearish sweeps of highs at 206.662 and equal highs at 206.526/206.667 above; support at 205.465 and prior-day low 205.417 below.",
+     "market_structure": "H4 downtrend (LH+LL) with bearish BOS at 206.873 and 206.189; M5 and M15 both show fresh bearish BOS below 205.991 with untested supply overhead (206.038-206.192 M15 OB); H1 is mixed (HH/HL) but its last break was a bearish CHoCH at 206.829.",
+     "momentum": "Bearish displacement 15 bars ago on H1 and a fresh M15/M5 breakdown through 205.991 in the last hour; short-term momentum is clearly down, though the last M1 bars show a small bounce off the low.",
+     "reason": "The H4 downtrend, fresh bearish BOS on M5/M15 below 205.991, and swept highs at 206.662 make SELL the stronger side, targeting the prior-day low at 205.417. Desk memory is a headwind, not a help: GBPJPY sells win only 29.5% (-0.155 R), and HIGH_VOL/ASIA/H1 conditions all lose after costs, so confidence stays low. The BOJ press conference 91 minutes away adds event risk to a JPY short into thin Asia liquidity. I take the sell with a stop above the 206.38-206.40 resistance that would reclaim local structure, but the negative expectancy under exactly these conditions keeps this at 45.",
+     "reversal_probability": 40,
+     "risk_reward": 1.33,
+     "stop_loss": 206.4,
+     "take_profit": 205.42,
+     "trend": "H4 DOWN, regime TRENDING_DOWN, volatility HIGH (91st percentile ATR)."
+    },
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797569891,
+     "bytes": 30036,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797566400,
+     "last_bar_open": 1797562800,
+     "sha256": "e222e17ac8e58dc07401cd1fa618cee321d1230396d9d4b211b9edcdd7e5123b",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 124841.7,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "ok": true,
+      "provider_id": "gen-1797569896-c5kDsPKJkgG53zY7hBz1",
+      "request_id": "4c644c9a898e479093911453da95994b",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 28393,
+      "tried": []
+     },
+     {
+      "attempts": 2,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 17425.9,
+      "model": "z-ai/glm-5.3:free",
+      "ok": true,
+      "provider_id": "gen-1797570026-58fSf6yVt0Raym1Kp5Ag",
+      "request_id": "0f175e5864734c68a63b0d5338ae0a61",
+      "role": "judge",
+      "status": "OK",
+      "tokens": 19894,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": {
+     "based_on": "713 H1 bars, 2026-11-05 to 2026-12-18, each hour drawn from the same hour of day plus or minus 1; a simulation of the recent past, not a forecast",
+     "entry": 205.9795,
+     "fan": {
+      "columns": [
+       "hour",
+       "p05",
+       "p25",
+       "p50",
+       "p75",
+       "p95"
+      ],
+      "rows": [
+       [
+        2,
+        205.741577,
+        205.900889,
+        205.998451,
+        206.096936,
+        206.252337
+       ],
+       [
+        4,
+        205.545457,
+        205.837948,
+        206.02907,
+        206.202474,
+        206.462553
+       ],
+       [
+        6,
+        205.358953,
+        205.783003,
+        206.06476,
+        206.319978,
+        206.697571
+       ],
+       [
+        8,
+        205.209068,
+        205.715898,
+        206.047235,
+        206.365002,
+        206.807126
+       ],
+       [
+        10,
+        204.958482,
+        205.594867,
+        205.966577,
+        206.32547,
+        206.826566
+       ],
+       [
+        12,
+        204.785974,
+        205.463127,
+        205.873343,
+        206.289946,
+        206.851009
+       ],
+       [
+        14,
+        204.709671,
+        205.424466,
+        205.870882,
+        206.310044,
+        206.930932
+       ],
+       [
+        16,
+        204.702922,
+        205.421982,
+        205.894441,
+        206.349658,
+        206.982879
+       ]
+      ]
+     },
+     "hours": 16,
+     "mean_r": -0.0036,
+     "mean_r_after_costs": -0.0845,
+     "neither": 0.0918,
+     "replays": 10000,
+     "reward_risk": 1.331,
+     "seed": 3670839428,
+     "side": "SELL",
+     "stop": 206.4,
+     "stop_first": 0.5243,
+     "target": 205.42,
+     "target_first": 0.3839,
+     "target_share_of_decided": 0.4227,
+     "verdict": "close to break-even",
+     "version": "time-machine-1.0.0",
+     "win_rate_needed": 0.4638
+    },
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "c0f85010dd43e96a396b4cb6",
     "symbol": "EURJPY",
@@ -4205,30 +4519,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "f5bbb17cd9256c09d3ce73f0",
-    "symbol": "AUDJPY",
-    "t": 1797562997,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: news (High-impact release JPY BOJ Policy Rate in 26 min; High-impact release JPY Monetary Policy Statement in 26 min: no new position from 30 min before to 30 min after): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: news (High-impact release JPY BOJ Policy Rate in 26 min; High-impact release JPY Monetary Policy Statement in 26 min: no new position from 30 min before to 30 min after): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4771,21 +5061,21 @@
     "rate": 0.386
    },
    "debate_pick_if_taken": {
-    "n": 508,
+    "n": 509,
     "sample": "adequate",
-    "win_rate": 0.378,
-    "expectancy_r": -0.125,
-    "total_r": -63.42,
-    "profit_factor_r": 0.813,
+    "win_rate": 0.377,
+    "expectancy_r": -0.127,
+    "total_r": -64.49,
+    "profit_factor_r": 0.81,
     "note": "on a disagreement (not traded), the side the shadow debate picked, followed forward as if taken, after costs: what standing aside skipped"
    },
    "debate_losing_side_if_taken": {
-    "n": 513,
+    "n": 514,
     "sample": "adequate",
-    "win_rate": 0.368,
-    "expectancy_r": -0.198,
-    "total_r": -101.68,
-    "profit_factor_r": 0.71,
+    "win_rate": 0.37,
+    "expectancy_r": -0.196,
+    "total_r": -100.51,
+    "profit_factor_r": 0.714,
     "note": "the side the debate rejected, followed forward as if taken, after costs: if it does better than the side picked, the debate is choosing the wrong side"
    },
    "trader2_levels_in_shadow": {
@@ -4808,11 +5098,11 @@
     "note": "since dual-ai 1.10.0 a trade is on Trader 1's levels; the same agreement on Trader 2's own levels, followed forward and never traded. difference_r > 0 would mean Trader 2's levels did better"
    },
    "low_confidence_in_shadow": {
-    "n": 2170,
+    "n": 2173,
     "sample": "adequate",
     "win_rate": 0.398,
     "expectancy_r": -0.059,
-    "total_r": -127.93,
+    "total_r": -128.95,
     "profit_factor_r": 0.909,
     "note": "since dual-ai 1.12.0 an agreement is a trade only when both traders state 65 or more; the agreements below, followed forward as the trades they would have been, after costs. Doing better than the trades taken would mean the floor costs money"
    },
@@ -4924,7 +5214,7 @@
     "AGREE": 485,
     "DEBATE": 5,
     "DISAGREE": 653,
-    "LOW_CONFIDENCE": 2248,
+    "LOW_CONFIDENCE": 2249,
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 6899,
     "SENIOR_VETO": 11,
@@ -4939,7 +5229,7 @@
     "note": "from dual-ai 1.20.0 to 1.21.0 (2026-11-04 and 05) the senior judged each agreement below the floor in shadow (never traded); counts only. It approved none, and CONF-2 was abandoned on that count before any outcome was read"
    },
    "agreement_rate": 0.143,
-   "decisions_with_both_traders": 3391,
+   "decisions_with_both_traders": 3392,
    "unavailable": 8750
   },
   "recent_trades": [
@@ -5667,8 +5957,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797567316,
+  "last_cycle": 1797569117,
   "last_cycle_error": null,
-  "cycles": 4
+  "cycles": 5
  }
 }
