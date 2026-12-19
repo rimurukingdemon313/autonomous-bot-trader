@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-18 20:34 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-19 10:21 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-18, UTC)
+## Today (2026-12-19, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-18 10:50 UTC, OK
-- Last successful idea step: 2026-12-18 10:50 UTC
+- Last cycle: 2026-12-19 10:21 UTC, OK
+- Last successful idea step: 2026-12-19 10:21 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 112 ideas: DROPPED_POWER 34, QUEUED_FOR_BUILD 21, REJECTED_BY_CRITIC 57
+- All time: 115 ideas: DROPPED_POWER 35, QUEUED_FOR_BUILD 23, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **DROPPED_POWER**: EM FX central bank intervention follow-through as one book (em-fx-daily, swing). even at its claimed strength it expects t 1.118 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 8 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Volatility-managed country equity ETFs as one book (multi-asset-etf, position). even at its claimed strength it expects t 1.5 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 4 independent instruments over those 9 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Post-gap continuation bias as one book (equity-index-daily, intraday). even at its claimed strength it expects t 1.0 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 4 it has; or the same mechanism on about 9 independent instruments over those 4 years, tested as one book Class: INSUFFICIENT_POWER.
+- **QUEUED_FOR_BUILD**: RAM-1B: Ramadan mood effect across Muslim-market index CFDs as one pooled book (new:muslim-index-cfds, swing). at its claimed strength it expects t 4.472 against 3.0 (passes 93% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **DROPPED_POWER**: SECR-30B: sector lead-lag across thirty US sector ETFs as one book (us-etf-broad-daily, swing). even at its claimed strength it expects t 3.9 against a bar of 3.9398: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 9 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 2 independent instruments over those 9 years, tested as one book Class: INSUFFICIENT_POWER.
+- **QUEUED_FOR_BUILD**: BEI-COM-1B: rising breakeven inflation into broad commodity CFDs as one book (multi-asset-long, swing). at its claimed strength it expects t 5.367 against 3.0 (passes 99% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -71,6 +71,8 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Metals open-interest liquidation reversal as one pooled book (metals-futures-daily; queued 2026-12-15; claimed net Sharpe 0.8 over 18 fresh years): Brunnermeier & Pedersen (2009, Review of Financial Studies) on liquidity spirals and forced trading; no direct published test of this exact open-interest-collapse reversal rule, so the claimed Sharpe is an expectation, not a cited result.
 - China import-demand diffusion into commodity-linked EM currencies (em-fx-daily; queued 2026-12-15; claimed net Sharpe 0.75 over 20 fresh years): Chen, Rogoff & Rossi (2010, Journal of International Economics) document commodity currencies responding to commodity prices with lags; no published test of China import-volume acceleration as a cross-sectional EM FX signal, so the claimed Sharpe is an expectation.
 - Asian retail margin-liquidation capitulation in Taiwan and Korea indices (new:asia-margin-index-daily; queued 2026-12-15; claimed net Sharpe 0.85 over 16 fresh years): none: a new idea
+- RAM-1B: Ramadan mood effect across Muslim-market index CFDs as one pooled book (new:muslim-index-cfds; queued 2026-12-19; claimed net Sharpe 1.0 over 20 fresh years): RAM-1, proposed here and dropped before any test for lack of power ONLY; its mechanism (peer-reviewed Ramadan-effect calendar studies of Muslim-market indices) was accepted, only the single-market power failed.
+- BEI-COM-1B: rising breakeven inflation into broad commodity CFDs as one book (multi-asset-long; queued 2026-12-19; claimed net Sharpe 1.2 over 20 fresh years): Rising breakeven inflation predicts broad commodity futures next month, proposed here and dropped before any test for lack of power ONLY (about 36 years of fresh data needed against the 20 it has, or about two independent instruments over those 20 years as one book); mechanism accepted, power failed.
 
 ## Validation status
 
