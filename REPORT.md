@@ -11,7 +11,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
 | Last session | 2026-12-17; next rebalance about 2027-01-05 |
-| Updated | 2026-12-18T13:25:49.953721+00:00 |
+| Updated | 2026-12-19T01:41:53.937657+00:00 |
 
 ## Positions
 
@@ -30,6 +30,16 @@
 ## The design book: the package's weights at their own size (measured, never traded)
 
 From 2026-11-23: equity $209,099 (P/L $9,099), worst fall at the lows -$4,069. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
+
+## Data problems
+
+- DBC 2026-12-18: no close ({'o': 29.09000015258789, 'h': 29.229999542236328, 'l': 29.09000015258789, 'c': None, 'v': 366447.0, 'adj': None})
+- GLD 2026-12-18: no close ({'o': 333.29998779296875, 'h': 335.510009765625, 'l': 332.19000244140625, 'c': None, 'v': 9554287.0, 'adj': None})
+- QQQ 2026-12-18: no close ({'o': 664.8800048828125, 'h': 677.9000244140625, 'l': 663.3350219726562, 'c': None, 'v': 62632139.0, 'adj': None})
+- SPY 2026-12-18: no close ({'o': 716.969970703125, 'h': 728.4500122070312, 'l': 714.7000122070312, 'c': None, 'v': 99914002.0, 'adj': None})
+- TLT 2026-12-18: no close ({'o': 80.29000091552734, 'h': 80.40499877929688, 'l': 80.19999694824219, 'c': None, 'v': 31387961.0, 'adj': None})
+- USO 2026-12-18: no close ({'o': 136.38999938964844, 'h': 137.59010314941406, 'l': 136.07000732421875, 'c': None, 'v': 1605402.0, 'adj': None})
+- UUP 2026-12-18: no close ({'o': 30.440000534057617, 'h': 30.489999771118164, 'l': 30.41010093688965, 'c': None, 'v': 1737491.0, 'adj': None})
 
 ## How it trades
 
