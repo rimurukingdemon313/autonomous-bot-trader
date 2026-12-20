@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-19 19:52 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-20 10:27 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-19, UTC)
+## Today (2026-12-20, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-19 10:21 UTC, OK
+- Last cycle: 2026-12-20 10:27 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-19 10:21 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 115 ideas: DROPPED_POWER 35, QUEUED_FOR_BUILD 23, REJECTED_BY_CRITIC 57
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: RAM-1B: Ramadan mood effect across Muslim-market index CFDs as one pooled book (new:muslim-index-cfds, swing). at its claimed strength it expects t 4.472 against 3.0 (passes 93% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **DROPPED_POWER**: SECR-30B: sector lead-lag across thirty US sector ETFs as one book (us-etf-broad-daily, swing). even at its claimed strength it expects t 3.9 against a bar of 3.9398: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 9 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 2 independent instruments over those 9 years, tested as one book Class: INSUFFICIENT_POWER.
-- **QUEUED_FOR_BUILD**: BEI-COM-1B: rising breakeven inflation into broad commodity CFDs as one book (multi-asset-long, swing). at its claimed strength it expects t 5.367 against 3.0 (passes 99% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
