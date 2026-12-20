@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-20 12:00 UTC**, run 1762, version `radar-1.0.0`. State from: cache. Quotes this hour: 2340.
+Updated **2026-12-20 13:00 UTC**, run 1763, version `radar-1.0.0`. State from: cache. Quotes this hour: 2340.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-20 12:00 UTC**, run 1762, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 73.67
+- days: 73.71
 - run_coverage: 0.996
 - closed_positions: 487
 - open_positions: 1
-- utilisation: 0.2662
+- utilisation: 0.2661
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.4322
-- book_excess_pct: -4.6483
-- ann_excess_deployed_pct: -86.765
-- ann_excess_deployed_costs_x1.5_pct: -165.116
-- ann_excess_deployed_costs_x2_pct: -243.467
+- book_pnl_pct: -4.451
+- book_excess_pct: -4.6671
+- ann_excess_deployed_pct: -87.098
+- ann_excess_deployed_costs_x1.5_pct: -165.432
+- ann_excess_deployed_costs_x2_pct: -243.767
 - best_coin: INIT
 - book_excess_without_best_coin_pct: -5.0129
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.548
+- t_excess_daily: -4.594
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| INIT | gate | mexc | 2026-12-19 22:00 | 62.3% | 165.8 | 9.7 | 17.0 | **158.5** |
+| INIT | gate | mexc | 2026-12-19 22:00 | 62.3% | 170.7 | -32.8 | 17.0 | **120.9** |
 
 ## Closed positions (487)
 
@@ -78,6 +78,6 @@ Updated **2026-12-20 12:00 UTC**, run 1762, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| INIT | gate | hyperliquid | 339.0% | 485.9% |
+| INIT | gate | hyperliquid | 350.3% | 819.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
