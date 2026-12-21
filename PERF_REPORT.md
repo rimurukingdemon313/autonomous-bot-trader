@@ -4,7 +4,7 @@
 
 **بالعربي:** مكتب TRND-1: الرصيد $195,711.51، المحقّق -$3,352.65، غير المحقّق -$935.83، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -4.48% من رأس ماله الورقي، 490 صفقة مسكّرة، الرابح منها 88. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-21 00:17 UTC · perf-1.0.1 · cycles so far: 152
+Updated 2026-12-21 00:55 UTC · perf-1.0.1 · cycles so far: 153
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -160,7 +160,7 @@ Concentration: the most traded coin (EVAA) is 14.2% of the positions; by count t
 
 ### The replay: the radar's frozen rules and the declared variants on the same stored quotes
 
-Stored hours in hand: 1102 (2026-11-04 23:00 UTC to 2026-12-21 00:00 UTC); days archived: 47; added this cycle: 2026-12-20.
+Stored hours in hand: 1102 (2026-11-04 23:00 UTC to 2026-12-21 00:00 UTC); days archived: 47; added this cycle: none.
 
 Fidelity: the replay of the original rules reproduces 311 of the radar's 311 real positions opened in these hours to the hundredth of a basis point (311 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
@@ -168,15 +168,15 @@ Earlier part 2026-11-07 22:00 UTC to 2026-11-29 00:00 UTC; later part to 2026-12
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
+| `all-three` | entry_now_apr=0.3, entry_trailing_apr=0.5, exit_now_apr=-1.0, trailing_entry_h=24 | 0.1645% | 60 | 0.1349% | 121 | 119 | 0.26 | 1.7370% | 3.11 |
 | `original` | nothing: the registered rules | -0.8422% | 109 | -1.6021% | 204 | 202 | -2.06 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -1.0102% | 131 | -0.1094% | 207 | 203 | -0.07 | 1.4927% | 1.02 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0461% | 45 | 0.2191% | 103 | 102 | 0.39 | 1.8212% | 4.28 |
 | `patient-exit` | exit_now_apr=-1.0 | -0.5161% | 98 | -1.1177% | 176 | 174 | -1.49 | 0.4844% | 1.32 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | 0.1645% | 60 | 0.1349% | 121 | 119 | 0.26 | 1.7370% | 3.11 |
+| `same-window` | trailing_entry_h=24 | -1.0102% | 131 | -0.1094% | 207 | 203 | -0.07 | 1.4927% | 1.02 |
+| `thick-entry` | entry_now_apr=0.3, entry_trailing_apr=0.5 | 0.0461% | 45 | 0.2191% | 103 | 102 | 0.39 | 1.8212% | 4.28 |
 
 Candidate, chosen on the earlier part only: `all-three` (4 variants compared). **INCONCLUSIVE**: the later part holds 23 days and 119 closed positions: 30 and 30 are needed before anything is judged.
 
-Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 no, without best coin no.
+Gates on the later part: beats the original yes, costs x1.5 no, enough days no, enough positions yes, excess over cash no, without best coin no.
 
 A variant is proposed as a registered challenger only when every gate holds. A proposal is a request for a preregistered forward test, never a replacement of the original.
 
