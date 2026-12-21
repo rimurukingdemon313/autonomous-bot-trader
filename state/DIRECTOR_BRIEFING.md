@@ -1,6 +1,6 @@
 # The research director's briefing
 
-Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-20 19:33 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
+Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-21 00:22 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
 
 ## 1. Results waiting for a review
 
@@ -66,20 +66,20 @@ The map covers one declared space only: each ranking a cross-sectional book may 
 
 ## 6. Sources
 
-347 on file; 347 are UNREAD (a title and an abstract are not a finding). The newest:
+399 on file; 399 are UNREAD (a title and an abstract are not a finding). The newest:
 
-- 2026-12-10 · Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost (http://arxiv.org/abs/2612.16166v1)
-- 2026-12-10 · Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach (http://arxiv.org/abs/2612.16128v1)
-- 2026-12-10 · Exact Simulation of the SABR Model: The General Case (http://arxiv.org/abs/2612.15979v1)
-- 2026-12-10 · rwa-lens: Web Provenance and Reader Verification for Address Roles in Tokenized Real-World Asset Analytics (http://arxiv.org/abs/2612.15955v1)
-- 2026-12-09 · Screening and Monitoring AI Agents in a Permissionless Market: Evidence from Two Snapshots of ERC-8004 on 13 Blockchains (http://arxiv.org/abs/2612.15892v1)
-- 2026-12-09 · Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance (http://arxiv.org/abs/2612.15702v1)
-- 2026-12-09 · When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise T (http://arxiv.org/abs/2612.14486v1)
-- 2026-12-08 · Semantic Dispersion in Earnings Conference Calls and Stock Market Reactions (http://arxiv.org/abs/2612.14020v1)
-- 2026-12-08 · Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths (http://arxiv.org/abs/2612.13072v1)
-- 2026-12-08 · Learning tilt intensity and direction in end-to-end portfolio optimization with dual-space governance (http://arxiv.org/abs/2612.12578v1)
-- 2026-12-08 · Invisible Hand Theorem at Walras's Bourse (http://arxiv.org/abs/2612.12276v1)
-- 2026-12-07 · Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework (http://arxiv.org/abs/2612.12087v1)
+- 2026-12-17 · AFPA: Alternating FBSDE--PINN Algorithm for Structural Carbon Allowance Pricing (http://arxiv.org/abs/2612.29093v1)
+- 2026-12-17 · Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests (http://arxiv.org/abs/2612.28838v1)
+- 2026-12-17 · Conic Reformulations and Lagrangian Decomposition for the Multiproduct Newsvendor Problem with a Fixed-Cost Budget Constraint (http://arxiv.org/abs/2612.28446v1)
+- 2026-12-17 · Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators (http://arxiv.org/abs/2612.28139v1)
+- 2026-12-16 · On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy (http://arxiv.org/abs/2612.26674v1)
+- 2026-12-16 · TickSSM 3: Nested Multi-Horizon Order-Flow Forecasting with Fused Continuous-Time Scans (http://arxiv.org/abs/2612.26164v1)
+- 2026-12-16 · Sequential Admission and Predictive Participation of Symbolic Rules in Self-Evolving Agents under Delayed Feedback (http://arxiv.org/abs/2612.26143v1)
+- 2026-12-16 · Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility (http://arxiv.org/abs/2612.25661v1)
+- 2026-12-16 · Bar construction, triple-barrier labelling and robust machine-learning prediction in cryptocurrency futures (https://doi.org/10.1080/23322039.2026.2749158)
+- 2026-12-15 · Field theory and intrinsic metric of the implied volatility surface (http://arxiv.org/abs/2612.25552v1)
+- 2026-12-15 · Real options with endogenous technical expiry: a hybrid numerical approach to LPG conversion (http://arxiv.org/abs/2612.24839v1)
+- 2026-12-14 · LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction (http://arxiv.org/abs/2612.23417v1)
 
 ## 7. How a hypothesis is submitted
 
