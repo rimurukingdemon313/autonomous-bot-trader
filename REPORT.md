@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-21 11:00 UTC**, run 1785, version `radar-1.0.0`. State from: cache. Quotes this hour: 2336.
+Updated **2026-12-21 12:00 UTC**, run 1786, version `radar-1.0.0`. State from: cache. Quotes this hour: 2337.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,32 +17,32 @@ Updated **2026-12-21 11:00 UTC**, run 1785, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 74.62
+- days: 74.67
 - run_coverage: 0.9961
-- closed_positions: 492
-- open_positions: 1
-- utilisation: 0.2656
+- closed_positions: 493
+- open_positions: 0
+- utilisation: 0.2655
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.269
-- book_excess_pct: -4.4886
-- ann_excess_deployed_pct: -82.884
-- ann_excess_deployed_costs_x1.5_pct: -161.201
-- ann_excess_deployed_costs_x2_pct: -239.517
+- book_pnl_pct: -4.2279
+- book_excess_pct: -4.4378
+- ann_excess_deployed_pct: -81.929
+- ann_excess_deployed_costs_x1.5_pct: -160.229
+- ann_excess_deployed_costs_x2_pct: -238.529
 - best_coin: INIT
 - book_excess_without_best_coin_pct: -4.8673
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.299
+- t_excess_daily: -4.216
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| INIT | gate | hyperliquid | 2026-12-20 18:00 | 416.7% | 199.8 | -59.2 | 19.5 | **121.1** |
 
-## Closed positions (492)
+## Closed positions (493)
 
 | Coin | Short | Long | Days | Reason | Net bp |
 |---|---|---|---|---|---|
+| INIT | gate | hyperliquid | 0.8 | rebalance | 203.3 |
 | BTW | gate | mexc | 0.4 | rebalance | 369.0 |
 | SKYAI | mexc | gate | 0.5 | rebalance | -38.9 |
 | BTW | gate | mexc | 0.2 | spread_reversed | 41.6 |
@@ -72,7 +72,6 @@ Updated **2026-12-21 11:00 UTC**, run 1785, version `radar-1.0.0`. State from: c
 | POWER | mexc | gate | 0.3 | rebalance | -9.7 |
 | FRAX | mexc | gate | 0.4 | spread_reversed | -31.1 |
 | EDEN | mexc | gate | 0.0 | spread_decayed | -40.3 |
-| STRK | hyperliquid | gate | 1.0 | spread_reversed | -16.5 |
 
 ## Top opportunities this hour (passing the entry rule)
 
