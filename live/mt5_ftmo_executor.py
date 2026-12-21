@@ -54,7 +54,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.10.0"  # 1.10.0: broker-side stops (--broker-sl) and the trading day's start (--day-start)
+VERSION = "ftmo-mt5-executor-1.10.1"  # 1.10.1: a stop request whose answer is lost is never sent again; the broker decides
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -135,6 +135,9 @@ FILL_WAIT_S = 0.5  # a terminal can list a new position a moment after its fill:
 REFRESH_RETRY_S = 3600  # a refresh that left a stop unmoved or unset (a market in its daily break, say) is redone then
 MAX_STOP_DISTANCE = 0.5  # of the price: no stop is placed further away than this
 NO_CHANGES, MARKET_CLOSED = 10025, 10018  # the stop is already there; the market is closed, so nothing can be done
+# What the broker's positions show after a stop request whose answer was lost (EXECUTION_CONTRACT.md section 2):
+# the stop asked for, no position any more, another stop, or none at all.
+STOP_SEEN, STOP_GONE, STOP_OTHER, STOP_NONE = "seen", "gone", "other", "none"
 # Where the firm's trading day starts, for the daily stop (1.10.0): see day_offset. Prague's midnight is the default.
 DAY_START_RE = re.compile(r"utc([+-])(\d{1,2})(?::([0-5]\d))?")
 SETTINGS = {"broker_sl": False, "day_start": "prague"}  # an account's own settings and their defaults
@@ -237,9 +240,11 @@ def us_summer(now: datetime) -> bool:
 
 def day_offset(now: datetime, start: str = "prague") -> timedelta:
     """How far the firm's trading day runs ahead of UTC: the day rolls when UTC plus this reaches midnight.
-    prague: midnight in Prague, CET or CEST (FTMO, FundingPips). ny-close: 17:00 in New York, which is midnight on a
-    broker server kept at GMT+2, GMT+3 while New York is on summer time. utc+H, utc+H:MM, utc-H: midnight at that
-    fixed offset all year (utc+2 for "00:00 GMT+2"). Anything else is refused, never replaced by a default."""
+    prague: midnight in Prague, CET or CEST (FTMO). ny-close: 17:00 in New York, which is midnight on a broker server
+    kept at GMT+2, GMT+3 while New York is on summer time: FundingPips' day, whose daily loss resets at 00:00 platform
+    time, UTC+2 in winter and UTC+3 in summer (22:00 and 21:00 UTC), an hour before Prague's midnight. utc+H,
+    utc+H:MM, utc-H: midnight at that fixed offset all year (utc+2 for "00:00 GMT+2"). Anything else is refused,
+    never replaced by a default."""
     if start == "prague":
         return prague_offset(now)
     if start == "ny-close":
@@ -523,6 +528,15 @@ def _ceil_step(x: float, step: float) -> float:
     return round(math.ceil(x / step - 1e-9) * step, 8)
 
 
+def lost_answer_note(p, has_stop: bool) -> str:
+    """What the status and the log say about a position whose stop request lost its answer in this run."""
+    if has_stop:
+        return (f"{p.symbol} #{p.ticket}: the answer to its stop request was lost; the stop the broker shows stays until "
+                "the next run reads it again")
+    return (f"{p.symbol} #{p.ticket} has no stop: the answer to its stop request was lost and the broker shows none; it "
+            "is never closed on a guess, and the next run reads it again")
+
+
 def lots_for(usd: float, per_lot: float, info) -> float:
     """Signed lots for a signed notional, rounded toward less exposure; below the minimum is nothing."""
     step = info.volume_step if info.volume_step > 0 else info.volume_min
@@ -655,6 +669,7 @@ class Run:
         self.named = {"broker_sl": broker_sl, "day_start": day_start}  # None: the account keeps its own
         self.broker_sl, self.day_start = SETTINGS["broker_sl"], SETTINGS["day_start"]
         self.stop_note, self.sleep = "", _time.sleep
+        self.lost: set[int] = set()  # tickets whose stop request lost its answer in this run: none is sent again
         self.use_profile(profile)
 
     def use_profile(self, profile: str | None) -> None:
@@ -762,9 +777,10 @@ class Run:
         of its price away from the price it would close at, vol_i being its symbol's daily volatility (VOL_DAYS
         returns), with k such that sum(value_i x d_i) is the room above the nearer kill floor: every stop reached at
         once lands the account on that floor. Without every symbol's volatility, all positions get the same d. A
-        position whose stop cannot be set after STOP_TRIES attempts is closed, unless its market is closed. A refresh
-        that leaves any stop unmoved or unset is done again REFRESH_RETRY_S later. Returns a note for the log and the
-        status ("" when there was nothing to do)."""
+        position whose stop the broker refuses STOP_TRIES times is closed, unless its market is closed. A request whose
+        answer is lost is never sent again, and no other is sent for that position in this run: the broker's positions
+        decide, and a position is never closed on a guess. A refresh that leaves any stop unmoved or unset is done
+        again REFRESH_RETRY_S later. Returns a note for the log and the status ("" when there was nothing to do)."""
         mt5, f = self.mt5, self.f
         acc = check_demo(mt5)
         positions = read_positions(mt5)
@@ -797,6 +813,9 @@ class Run:
         k = room / budget if budget > 0 else 0.0
         plan = []
         for p, info, side, px, value in held:
+            if p.ticket in self.lost:  # its answer was lost earlier in this run: the next run reads it again
+                (kept if getattr(p, "sl", 0.0) else bad).append(lost_answer_note(p, bool(getattr(p, "sl", 0.0))))
+                continue
             d = min(k * vols[p.symbol], MAX_STOP_DISTANCE)
             sl = stop_price(side, px, d, info)
             was = float(getattr(p, "sl", 0.0) or 0.0)
@@ -814,9 +833,12 @@ class Run:
             return f"broker stops (dry run): {where}"
         for p, sl, was, _ in plan:
             rc = self.set_stop(p, sl, was)
-            if rc in DONE_RETCODES or rc == NO_CHANGES:
+            if rc in DONE_RETCODES or rc in (NO_CHANGES, STOP_SEEN, STOP_GONE):
                 continue
-            if was:
+            if rc in (STOP_OTHER, STOP_NONE):
+                self.lost.add(p.ticket)
+                (kept if rc == STOP_OTHER else bad).append(lost_answer_note(p, rc == STOP_OTHER))
+            elif was:
                 kept.append(f"{p.symbol} #{p.ticket}: the stop was not moved (retcode {rc}), so the earlier one stays")
             elif rc == MARKET_CLOSED:
                 bad.append(f"{p.symbol} #{p.ticket} has no stop and its market is closed")
@@ -847,8 +869,9 @@ class Run:
         return self.stop_note
 
     def set_stop(self, p, sl: float, was: float):
-        """One position's stop, by its ticket: a write that adds no exposure, so it may be tried up to STOP_TRIES
-        times, demo checked before each. A closed market is not tried again."""
+        """One position's stop, by its ticket, demo checked before each request. A request the broker refuses is tried
+        up to STOP_TRIES times; a closed market is not tried again. A request whose answer is lost (no reply, or a
+        retcode in AMBIGUOUS_RETCODES) is never sent again: what the broker's positions show is returned instead."""
         mt5 = self.mt5
         req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": p.symbol, "position": p.ticket, "sl": sl,
                "tp": float(getattr(p, "tp", 0.0) or 0.0)}
@@ -858,11 +881,32 @@ class Run:
             rc = getattr(mt5.order_send(req), "retcode", None)
             self.f.journal({"kind": "stop", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "was": was,
                             "retcode": rc, "try": k + 1})
+            if rc is None or rc in AMBIGUOUS_RETCODES:
+                return self.stop_after_lost_answer(p, sl, rc)
             if rc in DONE_RETCODES or rc in (NO_CHANGES, MARKET_CLOSED):
                 break
             if k + 1 < STOP_TRIES:
                 self.sleep(STOP_RETRY_S)
         return rc
+
+    def stop_after_lost_answer(self, p, sl: float, rc) -> str:
+        """The answer to a stop request was lost: the broker's own positions say what happened, and the request is
+        never sent again. Its stop there: STOP_SEEN. The position gone: STOP_GONE. Another stop: STOP_OTHER. None:
+        STOP_NONE."""
+        info = self.mt5.symbol_info(p.symbol)
+        step = (getattr(info, "trade_tick_size", 0.0) or 0.0) if info is not None else 0.0
+        now = next((q for q in read_positions(self.mt5) if q.ticket == p.ticket), None)
+        has = float(getattr(now, "sl", 0.0) or 0.0) if now is not None else 0.0
+        if now is None:
+            seen = STOP_GONE
+        elif has and abs(has - sl) <= max(0.5 * step, 1e-9):
+            seen = STOP_SEEN
+        else:
+            seen = STOP_OTHER if has else STOP_NONE
+        self.f.journal({"kind": "stop_unknown", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "retcode": rc,
+                        "found": seen, "sl_now": has if now is not None else None,
+                        "note": "a stop request whose answer was lost is never sent again; the broker's positions decide"})
+        return seen
 
     def reconcile(self) -> bool:
         """Unresolved intents: wait until they have settled, then let the broker's deals and positions decide."""

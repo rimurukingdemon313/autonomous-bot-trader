@@ -4,7 +4,8 @@
 وينفّذها على الحساب التجريبي مرة وحدة لكل جلسة، ويسجّل السبريد والتبييت الحقيقيين حتى نقارن ويّا السجل الورقي.
 يرفض أي حساب مو Demo. وإذا وصلت الخسارة 3.8% باليوم أو 8% كلياً، يسكّر كل الصفقات ويوقف.
 وإذا انشغّل `--broker-sl on`، يحط لكل صفقة وقف خسارة (Stop Loss) على سيرفر الوسيط نفسه خلال ثواني من فتحها، و`--day-start`
-يحدد وكت بداية اليوم اللي يتصفّر بيه حد الخسارة اليومي.
+يحدد وكت بداية اليوم اللي يتصفّر بيه حد الخسارة اليومي (لحساب FundingPips: `ny-close`، لأن يومهم يبدي 00:00 بتوقيت
+منصتهم، 22:00 UTC بالشتاء و21:00 UTC بالصيف، يعني قبل منتصف ليل براغ بساعة).
 
 `live/mt5_ftmo_executor.py` follows **one** paper record's daily weights on an MT5 **demo** account, so that the
 real spread, swap and commission can be measured against the paper record. It decides nothing about the market: the
@@ -142,15 +143,27 @@ stored one, `--broker-sl off` turns it off, a run for another strategy never cha
 - **A stop the broker will not take** is tried three times, a second apart, and the position is then closed
   (`NO STOP, CLOSED` in the status and the log). A position left without a stop, because its market is closed, its
   price cannot be read or its close failed, is named `UNPROTECTED`.
+- **A stop request whose answer is lost** (no reply, or a timeout, a processing error or no connection: 10008,
+  10011, 10012, 10031) is never sent again (1.10.1, EXECUTION_CONTRACT.md section 2). The broker's own positions are
+  read instead: the stop is there, done; the position is gone, nothing is left to do; another stop is there, it
+  stays; no stop at all, the position is `UNPROTECTED`. A position is never closed on a lost answer, no other
+  request is sent for it in that run, and the next run reads it again (and sends a new request if it still has no
+  stop). The journal records each such request as `stop_unknown` with what the broker showed.
 - **The cost.** One position's stop can be reached on its own while the account is still above its floor: that
   position is closed, and the next rebalance opens it again if the record still holds it. The kill switches are
   unchanged and still close everything at the floor.
 
 **The trading day's start (1.10.0).** `--day-start` says when the account's day begins, which is when the daily
-stop's reference resets and a daily halt expires: `prague` (midnight in Prague, CET or CEST: the default, as FTMO and
-FundingPips count), `ny-close` (17:00 in New York, which is midnight on a broker server at GMT+2, GMT+3 while New York
-is on summer time) or a fixed offset all year, `utc+H`, `utc-H` or `utc+H:MM` (`utc+2` for "00:00 GMT+2"). The
-account keeps it like its profile; an unknown value is refused, never replaced by Prague's.
+stop's reference resets and a daily halt expires: `prague` (midnight in Prague, CET or CEST: the default, as FTMO
+counts), `ny-close` (17:00 in New York, which is midnight on a broker server at GMT+2, GMT+3 while New York is on
+summer time) or a fixed offset all year, `utc+H`, `utc-H` or `utc+H:MM` (`utc+2` for "00:00 GMT+2"). The account
+keeps it like its profile; an unknown value is refused, never replaced by Prague's.
+
+A FundingPips account runs with `--day-start ny-close`. FundingPips' help centre puts its daily loss reset at 00:00
+platform time, UTC+2 in winter and UTC+3 in summer: 22:00 and 21:00 UTC, an hour before Prague's midnight all year.
+Under `prague` the bot would judge that hour against the previous day's reference and start its own day an hour late.
+`ny-close` follows the US summer-time dates; in the weeks where the US and EU dates differ, the countdown on the
+firm's dashboard is the authority.
 
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,

@@ -1308,6 +1308,83 @@ def test_a_position_that_takes_no_stop_and_cannot_be_closed_is_reported(tmp_path
         in r["status"]
 
 
+def lost(apply=False, gone=False, retcode=None):
+    """A stop request whose answer is lost: no reply at all (retcode None), or an ambiguous retcode. The server may
+    still have set the stop (apply), or the position may be gone meanwhile (gone)."""
+    def hook(m, req):
+        if req["action"] != SLTP:
+            return PASS
+        if apply:
+            p = m.pos(req["position"])
+            p.sl, p.tp = req["sl"], req["tp"]
+        if gone:
+            m.positions.remove(m.pos(req["position"]))
+        return None if retcode is None else NS(retcode=retcode, comment="Request timeout")
+    return hook
+
+
+def lost_found(root):
+    return [x["found"] for x in journal(root) if x["kind"] == "stop_unknown"]
+
+
+def test_a_stop_whose_answer_is_lost_is_never_sent_again_nor_its_position_closed_on_a_guess(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lost()
+    slept = []
+    r = sl_blend(mt5, tmp_path, slept=slept)
+    # one request, no reply: the broker's positions show no stop, so nothing more is sent in this run, not even by the
+    # refresh after the rebalance, and the position is kept
+    assert actions(mt5) == [DEAL, SLTP] and slept == []
+    (p,) = mt5.positions
+    assert (p.ticket, p.volume, p.sl) == (5001, 3.33, 0.0)
+    assert "UNPROTECTED: USOIL.cash #5001 has no stop: the answer to its stop request was lost and the broker shows " \
+        "none; it is never closed on a guess, and the next run reads it again" in r["status"]
+    assert "CLOSED" not in r["status"]
+    assert lost_found(tmp_path) == ["none"]
+    assert (state(tmp_path)["stops_day"], state(tmp_path)["stops_retry"]) == (None, "2026-12-11T16:30:00+00:00")
+
+
+def test_a_stop_set_whose_answer_was_lost_is_found_on_the_position(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lost(apply=True, retcode=10012)  # a timeout, but the server did set it
+    r = sl_blend(mt5, tmp_path)
+    (p,) = mt5.positions
+    assert actions(mt5) == [DEAL, SLTP] and p.sl == 72.91
+    assert "broker stops on 1 of 1 positions" in r["status"] and "UNPROTECTED" not in r["status"]
+    assert lost_found(tmp_path) == ["seen"] and state(tmp_path)["stops_day"] == "2026-12-11"
+
+
+def test_a_position_gone_while_its_stop_answer_was_lost_needs_nothing_more(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lost(gone=True, retcode=10031)  # no connection, and the position was closed meanwhile
+    r = sl_blend(mt5, tmp_path)
+    assert actions(mt5) == [DEAL, SLTP] and mt5.positions == []
+    assert "UNPROTECTED" not in r["status"] and "CLOSED" not in r["status"]
+    assert lost_found(tmp_path) == ["gone"]
+
+
+def test_a_moved_stop_whose_answer_was_lost_keeps_the_one_the_broker_shows(tmp_path):
+    on(tmp_path, stops_day="2026-12-10")  # yesterday's stops: today's are due
+    mt5 = FakeMT5()
+    t = mt5.hold("USOIL.cash", -3.33, sl=80.0)
+    mt5.hook = lost(retcode=10011)
+    r = sl_blend(mt5, tmp_path, now=datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc), broker_sl=None)
+    assert actions(mt5) == [SLTP] and mt5.pos(t).sl == 80.0
+    assert f"USOIL.cash #{t}: the answer to its stop request was lost; the stop the broker shows stays" in r["status"]
+    assert "UNPROTECTED" not in r["status"] and lost_found(tmp_path) == ["other"]
+
+
+def test_after_a_lost_answer_the_next_run_reads_the_position_and_sends_a_new_stop(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lost()
+    sl_blend(mt5, tmp_path)
+    mt5.hook = None
+    r = sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))  # the session is executed: only the stops are seen to
+    (p,) = mt5.positions
+    assert actions(mt5) == [DEAL, SLTP, SLTP] and p.sl == 72.91
+    assert "already executed" in r["status"] and "broker stops on 1 of 1 positions" in r["status"]
+
+
 def test_a_stop_the_market_would_not_move_is_tried_again_an_hour_later(tmp_path):
     on(tmp_path, stops_day="2026-12-10")  # yesterday's stops: today's are due
     mt5 = FakeMT5()
