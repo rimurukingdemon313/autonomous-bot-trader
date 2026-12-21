@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPUSD",
+   "decision": "NO_TRADE",
+   "t": 1797872420,
+   "reason": "Trader 1's model gave no usable answer (NO_FREE_MODEL: no FREE model qualifies): nobody stands in for it, and there is no decision on one trader alone",
+   "data_flags": []
+  },
+  {
+   "symbol": "EURUSD",
+   "decision": "NO_TRADE",
+   "t": 1797872415,
+   "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provi",
+   "data_flags": []
+  },
+  {
    "symbol": "AUDJPY",
    "decision": "NO_TRADE",
    "t": 1797871522,
@@ -2698,23 +2712,9 @@
    "t": 1797862518,
    "reason": "risk engine: trading_calendar (Monday 14:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "GBPJPY",
-   "decision": "NO_TRADE",
-   "t": 1797861620,
-   "reason": "risk engine: trading_calendar (Monday 14:00 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
-  },
-  {
-   "symbol": "EURJPY",
-   "decision": "NO_TRADE",
-   "t": 1797861616,
-   "reason": "risk engine: trading_calendar (Monday 14:00 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 13123,
+ "decisions_total": 13125,
  "shift": {
   "started": "2026-12-21 15:26 UTC",
   "decision_mode": "dual_ai",
@@ -2739,14 +2739,14 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 11,
+   "calls_today": 13,
    "last_call": {
-    "t": 1797871526,
+    "t": 1797872424,
     "role": "vision",
-    "model": "google/gemma-4-26b-a4b-it:free",
-    "status": "SEAT_RESTING",
+    "model": null,
+    "status": "NO_FREE_MODEL",
     "ok": false,
-    "error": "the seat's model google/gemma-4-26b-a4b-it:free is resting (rate_limited) for 295 s more; no other model stands in for it",
+    "error": "no FREE model qualifies",
     "request_id": null,
     "provider_id": null,
     "attempts": 0,
@@ -2768,8 +2768,8 @@
    },
    "paid_usage": null,
    "data_policy": null,
-   "vision_model": "google/gemma-4-31b-it:free",
-   "judge_model": "nvidia/nemotron-3.5-lightning:free",
+   "vision_model": "nvidia/nemotron-3.5-super-vl:free",
+   "judge_model": "google/gemma-4-26b-a4b-it:free",
    "verifier_model": "recursive/flint-v1.1:free",
    "selection": {
     "vision": [
@@ -2923,17 +2923,17 @@
     ],
     "free_total": 12,
     "catalog_total": 484,
-    "refreshed": 1797871526.7607903,
+    "refreshed": 1797872424.8319619,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
     "cooldown": {
-     "nvidia/nemotron-3.5-super-vl:free": {
-      "until": 1797872430,
-      "why": "failing",
-      "in_a_row": 2
+     "google/gemma-4-31b-it:free": {
+      "until": 1797873620,
+      "why": "rate_limited",
+      "in_a_row": 3
      }
     },
     "excluded": {},
@@ -2967,11 +2967,11 @@
     },
     "google/gemma-4-31b-it:free": {
      "ok": 0,
-     "failed": 2
+     "failed": 3
     },
     "google/gemma-4-26b-a4b-it:free": {
      "ok": 0,
-     "failed": 1
+     "failed": 2
     }
    }
   },
@@ -3100,35 +3100,65 @@
     "higher_timeframe": "H4",
     "last_bar_open": 1797865200,
     "last_bar_available": 1797868800
+   },
+   "EURUSD": {
+    "t": 1797872415,
+    "decision_id": "ee3ab72954952747cd0480b6",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30253,
+    "sha256": "71e87f2f0da73240d2b1cd2e7fe42d868904e6c7717ee105008cbc7e0ee12df0",
+    "as_of": 1797872415,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797868800,
+    "last_bar_available": 1797872400
+   },
+   "GBPUSD": {
+    "t": 1797872420,
+    "decision_id": "236249059ebecfdd0dbe5992",
+    "version": "chart-render-1.0.0",
+    "annotate_version": "chart-annotate-1.0.0",
+    "width": 1280,
+    "height": 1000,
+    "bytes": 30460,
+    "sha256": "bf26b0fe660199f8dff8ea9d06c3626b6460de134c1b8750253286d5b4409568",
+    "as_of": 1797872420,
+    "execution_timeframe": "H1",
+    "higher_timeframe": "H4",
+    "last_bar_open": 1797868800,
+    "last_bar_available": 1797872400
    }
   },
   "last_analysis": {
-   "decision_id": "a0ece9c060de9c02ee514b51",
-   "symbol": "AUDJPY",
-   "t": 1797871522,
+   "decision_id": "236249059ebecfdd0dbe5992",
+   "symbol": "GBPUSD",
+   "t": 1797872420,
    "decision": "NO_TRADE",
-   "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model google/gemma-4-26b-a4b-it:free is resting (rate_limited) for 295 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "Trader 1's model gave no usable answer (NO_FREE_MODEL: no FREE model qualifies): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model google/gemma-4-26b-a4b-it:free is resting (rate_limited) for 295 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
+    "reason": "Trader 1's model gave no usable answer (NO_FREE_MODEL: no FREE model qualifies): nobody stands in for it, and there is no decision on one trader alone",
     "rule": "TRADER1_UNAVAILABLE"
    },
    "models": {
-    "trader1": "google/gemma-4-26b-a4b-it:free"
+    "trader1": null
    },
    "trader1": null,
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1797871522,
-    "bytes": 30195,
+    "as_of": 1797872420,
+    "bytes": 30460,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
-    "last_bar_available": 1797868800,
-    "last_bar_open": 1797865200,
-    "sha256": "8fe0a3c818e2934c42bf6a6626200820484316198919a52789982dd120b0d121",
+    "last_bar_available": 1797872400,
+    "last_bar_open": 1797868800,
+    "sha256": "bf26b0fe660199f8dff8ea9d06c3626b6460de134c1b8750253286d5b4409568",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3137,14 +3167,14 @@
      "attempts": 0,
      "cached": false,
      "cost": null,
-     "error": "the seat's model google/gemma-4-26b-a4b-it:free is resting (rate_limited) for 295 s more; no other model stands in for it",
+     "error": "no FREE model qualifies",
      "latency_ms": 0.0,
-     "model": "google/gemma-4-26b-a4b-it:free",
+     "model": null,
      "ok": false,
      "provider_id": null,
      "request_id": null,
      "role": "vision",
-     "status": "SEAT_RESTING",
+     "status": "NO_FREE_MODEL",
      "tokens": null,
      "tried": []
     }
@@ -3157,6 +3187,119 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "236249059ebecfdd0dbe5992",
+    "symbol": "GBPUSD",
+    "t": 1797872420,
+    "decision": "NO_TRADE",
+    "reason": "Trader 1's model gave no usable answer (NO_FREE_MODEL: no FREE model qualifies): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 1's model gave no usable answer (NO_FREE_MODEL: no FREE model qualifies): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER1_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": null
+    },
+    "trader1": null,
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797872420,
+     "bytes": 30460,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797872400,
+     "last_bar_open": 1797868800,
+     "sha256": "bf26b0fe660199f8dff8ea9d06c3626b6460de134c1b8750253286d5b4409568",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 0,
+      "cached": false,
+      "cost": null,
+      "error": "no FREE model qualifies",
+      "latency_ms": 0.0,
+      "model": null,
+      "ok": false,
+      "provider_id": null,
+      "request_id": null,
+      "role": "vision",
+      "status": "NO_FREE_MODEL",
+      "tokens": null,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "ee3ab72954952747cd0480b6",
+    "symbol": "EURUSD",
+    "t": 1797872415,
+    "decision": "NO_TRADE",
+    "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER1_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "google/gemma-4-26b-a4b-it:free"
+    },
+    "trader1": null,
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1797872415,
+     "bytes": 30253,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1797872400,
+     "last_bar_open": 1797868800,
+     "sha256": "71e87f2f0da73240d2b1cd2e7fe42d868904e6c7717ee105008cbc7e0ee12df0",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": null,
+      "error": "HTTP 429: Provider returned error google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+      "latency_ms": 404.7,
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": "cb4939ab7db84d90bb4c6964080d8510",
+      "role": "vision",
+      "status": "RATE_LIMITED",
+      "tokens": null,
+      "tried": [
+       {
+        "model": "google/gemma-4-31b-it:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "a0ece9c060de9c02ee514b51",
     "symbol": "AUDJPY",
@@ -3632,54 +3775,6 @@
     "consensus": {
      "outcome": "NO_TRADE",
      "reason": "risk engine: trading_calendar (Monday 15:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "673d798c412b7c94ff3e79d9",
-    "symbol": "GBPUSD",
-    "t": 1797867023,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Monday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Monday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "61ac4c321b0a4a441fce4bdd",
-    "symbol": "EURUSD",
-    "t": 1797867018,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Monday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Monday 15:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
      "rule": "NOT_ASKED"
     },
     "models": {},
@@ -4393,7 +4488,7 @@
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 7424,
     "SENIOR_VETO": 11,
-    "TRADER1_UNAVAILABLE": 168,
+    "TRADER1_UNAVAILABLE": 170,
     "TRADER2_UNAVAILABLE": 915
    },
    "senior_shadow_reviews": {
@@ -4405,7 +4500,7 @@
    },
    "agreement_rate": 0.143,
    "decisions_with_both_traders": 3394,
-   "unavailable": 9394
+   "unavailable": 9396
   },
   "recent_trades": [
    {
@@ -5132,8 +5227,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1797871517,
+  "last_cycle": 1797872415,
   "last_cycle_error": null,
-  "cycles": 6
+  "cycles": 7
  }
 }
