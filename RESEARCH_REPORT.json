@@ -470,7 +470,7 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "engine": {
   "built": [],
   "by_decision": {
@@ -479,36 +479,48 @@
    "REJECTED_BY_CRITIC": 59
   },
   "integrity": {
-   "at": "2026-12-20T20:08:05.782561+00:00",
-   "cycle": "2026-12-20",
+   "at": "2026-12-21T12:23:20.692766+00:00",
+   "cycle": "2026-12-21",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-20T20:08:05.782561+00:00",
-   "cycle": "2026-12-20",
+   "at": "2026-12-21T12:23:20.692766+00:00",
+   "cycle": "2026-12-21",
    "detail": {
     "attempts": [
      {
       "model": "recursive/flint-v1.1:free",
       "role": "researcher",
-      "status": "OK"
+      "status": "TIMEOUT"
+     },
+     {
+      "model": "~recursive/flint-latest:free",
+      "role": "researcher",
+      "status": "WRONG_MODEL"
+     },
+     {
+      "model": "prime-intellect/intellect-4:free",
+      "role": "researcher",
+      "status": "BUDGET"
      },
      {
       "model": "z-ai/glm-5.3:free",
-      "role": "critic",
-      "status": "OK"
+      "role": "researcher",
+      "status": "BUDGET"
+     },
+     {
+      "model": "~z-ai/glm-latest:free",
+      "role": "researcher",
+      "status": "BUDGET"
      }
     ],
-    "ideas": [
-     "e0cbb49460e596e3ccc0",
-     "6464c1be2c3bdcda0ce6",
-     "31a7381a0198346a2db7"
-    ]
+    "ideas": [],
+    "why": "FAILED: the proposer gave no usable answer (BUDGET: daily call budget 20 reached)"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -1343,115 +1355,10 @@
     "years_of_fresh_data": 20
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-20T20:08:05.782561+00:00",
-    "claimed_sharpe_annual": 1.5,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": "data_cannot_be_had",
-    "critic_reason": "The rule keys on a daily count of margin-call liquidations in energy futures; no exchange or free source publishes margin-call liquidation counts, and the cited CBOT source does not carry them. Without that count the rule cannot be built or tested.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-20",
-    "data_source": "CBOT",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "e0cbb49460e596e3ccc0",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_DATA",
-    "mechanism": "Leveraged energy futures holders are forced to sell into falling prices to meet margin calls; the forced selling depresses the affected contracts and the cascade persists because further margin calls trigger more selling.",
-    "mechanism_class": "forced flows",
-    "needs_short_or_leverage": "No short selling or leverage is required; the rule is long only.",
-    "power": null,
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "Entry: at the close of the day when the count of margin-call liquidations in the energy futures book exceeds its 95th percentile over the past 252 days; Exit: at the close of the day when the count falls below its 5th percentile; Position: long the basket equally across the spanned instruments; the rule spans 4 energy futures instruments as one book.",
-    "source": "engine",
-    "title": "Forced deleveraging cascade in a pooled energy futures book",
-    "universe": "energy-futures-eia",
-    "version": "research-engine-1.2.0",
-    "why": "The rule keys on a daily count of margin-call liquidations in energy futures; no exchange or free source publishes margin-call liquidation counts, and the cited CBOT source does not carry them. Without that count the rule cannot be built or tested.",
-    "why_new": "New mechanism: forced deleveraging cascade; new data: energy futures daily history; the rule spans 4 instruments as one book, giving many times the data.",
-    "years_of_fresh_data": 10
-   },
-   {
-    "at": "2026-12-20T20:08:05.782561+00:00",
-    "claimed_sharpe_annual": 1.0,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": null,
-    "critic_reason": "The EM FX intervention follow-through family was dropped for lack of power ONLY, and this version answers it exactly as the registry prescribed: the same mechanism on 8 independent currencies tested as one book. Short selling is allowed. Statistics decide.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-20",
-    "data_source": "IMF",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "6464c1be2c3bdcda0ce6",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "When a central bank intervenes in its currency, the intervention is known to affect the currency; the effect persists as the market digests the intervention.",
-    "mechanism_class": "structural or regulatory",
-    "needs_short_or_leverage": "Short selling is required; no leverage is used.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 1.0,
-     "expected_t": 2.236,
-     "p_pass": 0.222,
-     "plan": {
-      "independent_instruments_needed": 2,
-      "ways": [
-       "about 9 years of fresh data at the claimed strength, against the 5 it has",
-       "or the same mechanism on about 2 independent instruments over those 5 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 9.0
-     },
-     "years": 5
-    },
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "Entry: at the close of the day after the intervention date; Exit: at the close of the day 10 days later; Position: short the affected EM FX pair; the rule spans 8 EM FX currencies as one book.",
-    "source": "engine",
-    "title": "Central bank intervention in a pooled EM FX book",
-    "universe": "em-fx-daily",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 9 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 2 independent instruments over those 5 years, tested as one book",
-    "why_new": "New market: em-fx-daily; the rule spans 8 currencies as one book, answering the lack of power (more instruments as one book).",
-    "years_of_fresh_data": 5
-   },
-   {
-    "at": "2026-12-20T20:08:05.782561+00:00",
-    "claimed_sharpe_annual": 1.2,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": "repeats_closed_family",
-    "critic_reason": "Volatility-managed exposure is a closed family: VOLM-1 already measured the return-to-volatility relation (alpha t 1.27 over 1995-2021), the flows-from-volatility-targeting-funds version was dropped as the same data, and several volatility-managed country-ETF books were already rejected as repeats. This adds no new evidence.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-20",
-    "data_source": "CBOE",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": "volatility-managed exposure (VOLM-1)",
-    "evidence": "none: a new idea",
-    "fingerprint": "31a7381a0198346a2db7",
-    "horizon": "swing",
-    "idea_class": "REPEATS_CLOSED_FAMILY",
-    "mechanism": "When volatility-targeting funds de-risk after volatility spikes, the forced selling depresses the affected equities; the effect persists as the market digests the reduced demand.",
-    "mechanism_class": "volatility",
-    "needs_short_or_leverage": "No short selling or leverage is required; the rule reduces exposure only.",
-    "power": null,
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "Entry: at the close of the day when the market's own volatility exceeds its 95th percentile over the past 252 days; Exit: at the close of the day when volatility falls below its 5th percentile; Position: reduce exposure to the affected ETFs; the rule spans 4 country equity ETFs as one book.",
-    "source": "engine",
-    "title": "Volatility-targeting de-risking shock in a pooled country equity book",
-    "universe": "multi-asset-etf",
-    "version": "research-engine-1.2.0",
-    "why": "Volatility-managed exposure is a closed family: VOLM-1 already measured the return-to-volatility relation (alpha t 1.27 over 1995-2021), the flows-from-volatility-targeting-funds version was dropped as the same data, and several volatility-managed country-ETF books were already rejected as repeats. This adds no new evidence.",
-    "why_new": "New mechanism: volatility-targeting de-risking; new data: country equity ETF daily history; the rule spans 4 instruments as one book, giving many times the data.",
-    "years_of_fresh_data": 10
-   }
-  ],
+  "today": [],
   "total": 118
  },
- "generated": "2026-12-20T20:08:05.782561+00:00",
+ "generated": "2026-12-21T12:23:20.692766+00:00",
  "recent_verdicts": [
   {
    "evidence": {
