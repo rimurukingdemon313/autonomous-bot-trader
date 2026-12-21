@@ -1,7 +1,8 @@
 """A stand-in for the MetaTrader5 package: one MT5 demo account in memory, hedging like the prop-firm accounts. It
 replaces the terminal and the network, never the executor's logic. Orders fill at the quoted price; a request that
 names a position closes that much of it by ticket; anything else opens a new position; every fill leaves a deal
-that carries its comment, swap and commission."""
+that carries its comment, swap and commission. A stop-loss request (TRADE_ACTION_SLTP) sets a position's stop, as
+the broker's server keeps it; equity is never marked to market: a test sets it."""
 
 from __future__ import annotations
 
@@ -39,7 +40,7 @@ class FakeMT5:
     ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_TRADE_MODE_CONTEST, ACCOUNT_TRADE_MODE_REAL = 0, 1, 2
     ORDER_TYPE_BUY, ORDER_TYPE_SELL = 0, 1
     POSITION_TYPE_BUY, POSITION_TYPE_SELL = 0, 1
-    TRADE_ACTION_DEAL = 1
+    TRADE_ACTION_DEAL, TRADE_ACTION_SLTP = 1, 6
     ORDER_TIME_GTC = 0
     ORDER_FILLING_FOK, ORDER_FILLING_IOC, ORDER_FILLING_RETURN = 0, 1, 2
     SYMBOL_TRADE_MODE_DISABLED, SYMBOL_TRADE_MODE_CLOSEONLY, SYMBOL_TRADE_MODE_FULL = 0, 3, 4
@@ -56,23 +57,28 @@ class FakeMT5:
         self.rates = {}  # symbol -> [(unix time, close), ...] oldest first; the last bar is the one still forming
         self.hook = None
         self.account_fail = self.positions_fail = False
+        self.late = 0  # reads that do not list the newest position yet, as a terminal can list a fill a moment late
         self.inited = False
         self._ticket = 5000
         for name, (price, size, value) in symbols.items():
             self.add(name, price, size, value)
 
-    def add(self, name, price, size, value, spread_bps=2.0, trade_mode=4):
+    def add(self, name, price, size, value, spread_bps=2.0, trade_mode=4, stops_level=0):
         half = price * spread_bps / 2e4
         self.syms[name] = NS(name=name, visible=True, trade_mode=trade_mode, volume_min=0.01, volume_step=0.01,
-                             volume_max=1000.0, trade_tick_size=size, trade_tick_value=value, filling_mode=1)
+                             volume_max=1000.0, trade_tick_size=size, trade_tick_value=value, filling_mode=1,
+                             point=size, trade_stops_level=stops_level)
         self.ticks[name] = NS(bid=price - half, ask=price + half, time=self.t)
 
-    def hold(self, symbol, lots, magic=20261210, swap=0.0):
-        """An open position already on the account: lots > 0 long, < 0 short."""
+    def hold(self, symbol, lots, magic=20261210, swap=0.0, sl=0.0):
+        """An open position already on the account: lots > 0 long, < 0 short; sl its stop on the server, 0 for none."""
         self._ticket += 1
         self.positions.append(NS(ticket=self._ticket, symbol=symbol, type=0 if lots > 0 else 1, volume=abs(lots),
-                                 magic=magic, swap=swap, price_open=0.0, time=self.t))
+                                 magic=magic, swap=swap, price_open=0.0, time=self.t, sl=sl, tp=0.0))
         return self._ticket
+
+    def pos(self, ticket):
+        return next(p for p in self.positions if p.ticket == ticket)
 
     def net(self, symbol, magic=20261210):
         return round(sum((1 if p.type == 0 else -1) * p.volume for p in self.positions
@@ -114,7 +120,12 @@ class FakeMT5:
         return [{"time": t, "close": c} for t, c in bars[max(0, end - count):max(0, end)]]
 
     def positions_get(self):
-        return None if self.positions_fail else tuple(self.positions)
+        if self.positions_fail:
+            return None
+        if self.late:
+            self.late -= 1
+            return tuple(self.positions[:-1])
+        return tuple(self.positions)
 
     def history_deals_get(self, date_from, date_to):
         return tuple(self.deals)
@@ -126,6 +137,17 @@ class FakeMT5:
             r = self.hook(self, req)
             if r is not PASS:
                 return r
+        if req["action"] == self.TRADE_ACTION_SLTP:
+            p = self.pos(req["position"])
+            assert p.symbol == req["symbol"], "a stop for another symbol's position"
+            side = 1 if p.type == 0 else -1
+            t = self.ticks[p.symbol]
+            assert (req["sl"] < t.bid) if side > 0 else (req["sl"] > t.ask), "a stop on the wrong side of the price"
+            s = self.syms[p.symbol]
+            if abs(req["sl"] - (t.bid if side > 0 else t.ask)) < s.trade_stops_level * s.point - 1e-9:
+                return NS(retcode=10016, comment="Invalid stops")  # nearer than the broker's stop level
+            p.sl, p.tp = req["sl"], req["tp"]
+            return NS(retcode=10009, comment="Request executed")
         return self.fill(req)
 
     def fill(self, req):

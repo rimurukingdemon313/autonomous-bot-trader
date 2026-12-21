@@ -20,8 +20,16 @@ Run it every 15 minutes (live/setup_ftmo_vps.bat schedules that). Every run chec
 happens once per paper session, inside the US session (15:00-19:30 UTC, Monday to Friday), once the record has booked
 that session.
 
+Two settings belong to an account, like its profile: a run that names one stores it, a run that does not keeps it.
+--broker-sl on gives every position a stop loss held on the broker's server, set right after each fill (some firms,
+CTI among them, require one within 60 seconds); the stops are placed so that all of them reached together land on
+the nearer kill floor, and a position whose stop the broker will not take is closed. Off by default. --day-start says
+when the account's trading day begins, which is when the daily stop's reference resets: prague (Prague midnight, the
+default), ny-close (17:00 New York) or a fixed utc+H / utc-H / utc+H:MM.
+
     python live/mt5_ftmo_executor.py --strategy AEGIS_SAFE --dry-run   reads everything, prints the plan, sends nothing
     python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --profile fp_phase1_balanced --dry-run
+    python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --broker-sl on --day-start utc+2 --dry-run
 """
 
 from __future__ import annotations
@@ -46,7 +54,7 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.9.0"  # 1.9.0: the balanced pair, fp_phase1_balanced 1.80x and fp_phase2_balanced 1.30x
+VERSION = "ftmo-mt5-executor-1.10.0"  # 1.10.0: broker-side stops (--broker-sl) and the trading day's start (--day-start)
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -116,6 +124,20 @@ LIVE_MARKERS = ("live", "real")  # ...and never Exness-MT5Real... or anything li
 EPS = 1e-6  # dollars: a limit is reached AT its level, whatever the floating-point rounding of the level
 AMBIGUOUS_RETCODES = (10008, 10011, 10012, 10031)  # placed-not-filled, processing error, timeout, no connection
 DONE_RETCODES = (10009, 10010)  # done, done partially
+# Broker-side stops (1.10.0, the owner, 2026-12-21): a firm that wants a visible stop loss on the broker's server on
+# every trade within 60 seconds of opening it (City Traders Imperium). Off unless the account turns them on. Every
+# open position's stop sits k x its own daily volatility from the price it would close at, with k chosen so that if
+# every position reached its stop together the account would land on its nearer kill floor, never below it (a price
+# gap can still jump a stop). A stop the broker will not take closes its position: none is kept without one.
+STOP_TRIES = 3  # attempts at one position's stop in one run
+STOP_RETRY_S = 1.0  # seconds between them
+FILL_WAIT_S = 0.5  # a terminal can list a new position a moment after its fill: it is then looked for once more
+REFRESH_RETRY_S = 3600  # a refresh that left a stop unmoved or unset (a market in its daily break, say) is redone then
+MAX_STOP_DISTANCE = 0.5  # of the price: no stop is placed further away than this
+NO_CHANGES, MARKET_CLOSED = 10025, 10018  # the stop is already there; the market is closed, so nothing can be done
+# Where the firm's trading day starts, for the daily stop (1.10.0): see day_offset. Prague's midnight is the default.
+DAY_START_RE = re.compile(r"utc([+-])(\d{1,2})(?::([0-5]\d))?")
+SETTINGS = {"broker_sl": False, "day_start": "prague"}  # an account's own settings and their defaults
 REPO_RAW = "https://raw.githubusercontent.com/rimurukingdemon313/autonomous-bot-trader"
 
 # name -> (data branch, record version prefix, the record's name for it)
@@ -200,9 +222,44 @@ def prague_offset(now: datetime) -> timedelta:
     return timedelta(hours=2 if start <= now < end else 1)
 
 
+def _nth_sunday(year: int, month: int, n: int) -> date:
+    d = date(year, month, 1)
+    return d + timedelta(days=(6 - d.weekday()) % 7 + 7 * (n - 1))
+
+
+def us_summer(now: datetime) -> bool:
+    """New York's summer time by the US rule: from 07:00 UTC on the second Sunday of March (02:00 EST) to 06:00 UTC on
+    the first Sunday of November (02:00 EDT)."""
+    start = datetime.combine(_nth_sunday(now.year, 3, 2), time(7), tzinfo=timezone.utc)
+    end = datetime.combine(_nth_sunday(now.year, 11, 1), time(6), tzinfo=timezone.utc)
+    return start <= now < end
+
+
+def day_offset(now: datetime, start: str = "prague") -> timedelta:
+    """How far the firm's trading day runs ahead of UTC: the day rolls when UTC plus this reaches midnight.
+    prague: midnight in Prague, CET or CEST (FTMO, FundingPips). ny-close: 17:00 in New York, which is midnight on a
+    broker server kept at GMT+2, GMT+3 while New York is on summer time. utc+H, utc+H:MM, utc-H: midnight at that
+    fixed offset all year (utc+2 for "00:00 GMT+2"). Anything else is refused, never replaced by a default."""
+    if start == "prague":
+        return prague_offset(now)
+    if start == "ny-close":
+        return timedelta(hours=3 if us_summer(now) else 2)
+    m = DAY_START_RE.fullmatch(start) if isinstance(start, str) else None
+    if m is None or int(m.group(2)) > 14:
+        raise SafetyStop(f"day start {start!r} refused: prague, ny-close, or a fixed offset such as utc+2, utc+5:30 or "
+                         "utc-5")
+    off = timedelta(hours=int(m.group(2)), minutes=int(m.group(3) or 0))
+    return off if m.group(1) == "+" else -off
+
+
+def trading_day(now: datetime, start: str = "prague") -> str:
+    """The firm's trading day: its daily loss limit resets when this date changes."""
+    return (now + day_offset(now, start)).date().isoformat()
+
+
 def prague_day(now: datetime) -> str:
     """FTMO's trading day: the calendar date in Prague. Its daily loss limit resets at Prague midnight."""
-    return (now + prague_offset(now)).date().isoformat()
+    return trading_day(now, "prague")
 
 
 def in_window(now: datetime) -> bool:
@@ -326,13 +383,13 @@ def sign_of(p, mt5) -> int:
 
 
 def kill_status(state: dict, acc, now: datetime, daily_pct: float = DAILY_KILL_PCT,
-                total_pct: float = TOTAL_KILL_PCT) -> tuple[str, str] | None:
+                total_pct: float = TOTAL_KILL_PCT, start: str = "prague") -> tuple[str, str] | None:
     """FTMO-style limits, tighter than FTMO's: a daily floor 3.8% of the initial balance below the day's reference,
     and a total floor 8% below the initial balance. The reference is the highest of the day's first balance and
-    equity and the previous day's last reading, rolled at Prague midnight."""
+    equity and the previous day's last reading, rolled when the firm's day starts (Prague midnight by default)."""
     init = state["initial_balance"]
     bal, eq = float(acc.balance), float(acc.equity)
-    day = prague_day(now)
+    day = trading_day(now, start)
     if (state.get("day") or {}).get("id") != day:
         prev = state.get("last_obs")
         cands = [bal, eq] + ([prev["equity"], prev["balance"]] if prev else [])
@@ -411,6 +468,27 @@ def blend_vol(mt5, weights: dict, found: dict) -> tuple[float | None, str]:
         return None, f"only {max(len(days) - 1, 0)} daily returns shared by its markets, fewer than {VOL_DAYS}"
     rets = [sum(w * (closes[a][d1] / closes[a][d0] - 1.0) for a, w in live.items()) for d0, d1 in zip(days, days[1:])]
     return statistics.stdev(rets), f"{VOL_DAYS} returns to {days[-1]}"
+
+
+def symbol_vol(mt5, sym: str) -> float | None:
+    """The standard deviation (n-1) of the symbol's last VOL_DAYS completed daily returns; None when unknown."""
+    c = daily_closes(mt5, sym)
+    days = sorted(c)[-(VOL_DAYS + 1):] if c else []
+    if len(days) < VOL_DAYS + 1:
+        return None
+    v = statistics.stdev([c[d1] / c[d0] - 1.0 for d0, d1 in zip(days, days[1:])])
+    return v if v > 0 else None
+
+
+def stop_price(side: int, px: float, d: float, info) -> float:
+    """A stop d of the price away from px on the losing side (side +1 long, -1 short). Rounded to the tick toward the
+    price, so it never loses more than its share; then held at least the broker's stop level, and one tick, away."""
+    point = getattr(info, "point", 0.0) or 0.0
+    step = getattr(info, "trade_tick_size", 0.0) or point
+    near = max((getattr(info, "trade_stops_level", 0) or 0) * point, step)
+    if side > 0:
+        return min(_ceil_step(px * (1.0 - d), step), _floor_step(px - near, step))
+    return max(_floor_step(px * (1.0 + d), step), _ceil_step(px + near, step))
 
 
 def resolve_symbols(mt5, assets) -> tuple[dict, list]:
@@ -568,11 +646,15 @@ class Files:
 # ---------- the run ----------
 
 class Run:
-    def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print, profile: str | None = None):
+    def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print, profile: str | None = None,
+                 broker_sl: bool | None = None, day_start: str | None = None):
         self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
         self.state: dict = {}
         self.sent = self.done = 0
         self.orders: list[dict] = []
+        self.named = {"broker_sl": broker_sl, "day_start": day_start}  # None: the account keeps its own
+        self.broker_sl, self.day_start = SETTINGS["broker_sl"], SETTINGS["day_start"]
+        self.stop_note, self.sleep = "", _time.sleep
         self.use_profile(profile)
 
     def use_profile(self, profile: str | None) -> None:
@@ -623,7 +705,7 @@ class Run:
         acc = check_demo(mt5)  # the fourth check point: immediately before submission
         if leg.adds:
             kill = kill_status(dict(self.state, day=self.state.get("day"), last_obs=self.state.get("last_obs")),
-                               acc, self.now, self.daily_pct, self.total_pct) or \
+                               acc, self.now, self.daily_pct, self.total_pct, self.day_start) or \
                 target_status(self.state, acc, self.target)
             if kill:
                 raise SafetyStop(f"a kill switch is reached before submission: {kill[1]}")
@@ -672,6 +754,115 @@ class Run:
         self.f.journal({"kind": "result", **rec})
         self.f.save_state(self.state)
         return "done" if ok else f"rejected ({rc})"
+
+    def protect(self, force: bool) -> str:
+        """--broker-sl on: every open position on the account, the bot's and any other, carries a stop loss on the
+        broker's server. A missing stop is set at once, and then every stop is moved to today's level, as it is with
+        force (after a rebalance, and on the first run of a new trading day). Position i's stop sits d_i = k x vol_i
+        of its price away from the price it would close at, vol_i being its symbol's daily volatility (VOL_DAYS
+        returns), with k such that sum(value_i x d_i) is the room above the nearer kill floor: every stop reached at
+        once lands the account on that floor. Without every symbol's volatility, all positions get the same d. A
+        position whose stop cannot be set after STOP_TRIES attempts is closed, unless its market is closed. A refresh
+        that leaves any stop unmoved or unset is done again REFRESH_RETRY_S later. Returns a note for the log and the
+        status ("" when there was nothing to do)."""
+        mt5, f = self.mt5, self.f
+        acc = check_demo(mt5)
+        positions = read_positions(mt5)
+        missing = [p for p in positions if not getattr(p, "sl", 0.0)]
+        force = force or bool(missing)
+        if not positions or not force:
+            return ""
+        init, ref = self.state["initial_balance"], self.state["day"]["reference"]
+        floor = max(ref + self.daily_pct * init, init * (1.0 + self.total_pct))
+        room = max(float(acc.equity) - floor, 0.0)
+        held, kept, bad, closed = [], [], [], []  # kept: a stop left where it was; bad: a position left without one
+        for p in positions:
+            info, tick = mt5.symbol_info(p.symbol), mt5.symbol_info_tick(p.symbol)
+            side = sign_of(p, mt5)
+            px = (tick.bid if side > 0 else tick.ask) if tick is not None else 0.0
+            tv = (getattr(info, "trade_tick_value", 0.0) or 0.0) if info is not None else 0.0
+            ts = (getattr(info, "trade_tick_size", 0.0) or 0.0) if info is not None else 0.0
+            if px <= 0 or tv <= 0 or ts <= 0:
+                if getattr(p, "sl", 0.0):
+                    kept.append(f"{p.symbol} #{p.ticket}: no price or contract value, so its stop is left as it is")
+                else:
+                    bad.append(f"{p.symbol} #{p.ticket} has no stop, and no price or contract value to place one")
+                continue
+            held.append((p, info, side, px, p.volume * px * tv / ts))
+        vols = {s: symbol_vol(mt5, s) for s in sorted({h[0].symbol for h in held})}
+        same = not all(vols.values())
+        if same:
+            vols = dict.fromkeys(vols, 1.0)  # one distance for every position
+        budget = sum(value * vols[p.symbol] for p, _, _, _, value in held)
+        k = room / budget if budget > 0 else 0.0
+        plan = []
+        for p, info, side, px, value in held:
+            d = min(k * vols[p.symbol], MAX_STOP_DISTANCE)
+            sl = stop_price(side, px, d, info)
+            was = float(getattr(p, "sl", 0.0) or 0.0)
+            if not was or abs(was - sl) >= 0.5 * info.trade_tick_size:
+                plan.append((p, sl, was, d))
+        plan.sort(key=lambda x: bool(x[2]))  # a position without a stop first: its 60 seconds run from its fill
+        f.journal({"kind": "stops", "room": round(room, 2), "floor": round(floor, 2), "k": k, "same_distance": same,
+                   "vols": vols})
+        where = ", ".join(f"{p.symbol} {100 * min(k * vols[p.symbol], MAX_STOP_DISTANCE):.1f}%"
+                          for p, _, _, _, _ in held)
+        if f.dry:
+            self.out("\n".join([f"DRY RUN broker stops: room {room:,.2f} above the floor {floor:,.2f}"] +
+                               [f"  {p.symbol} #{p.ticket}: stop {was or 'none'} -> {sl}" for p, sl, was, _ in plan] +
+                               [f"  {x}" for x in bad + kept]))
+            return f"broker stops (dry run): {where}"
+        for p, sl, was, _ in plan:
+            rc = self.set_stop(p, sl, was)
+            if rc in DONE_RETCODES or rc == NO_CHANGES:
+                continue
+            if was:
+                kept.append(f"{p.symbol} #{p.ticket}: the stop was not moved (retcode {rc}), so the earlier one stays")
+            elif rc == MARKET_CLOSED:
+                bad.append(f"{p.symbol} #{p.ticket} has no stop and its market is closed")
+            else:
+                n = self.state.get("stop_close", 0) + 1
+                self.state["stop_close"] = n
+                f.save_state(self.state)
+                r = self.send(Leg(p.symbol, p.symbol, "sell" if sign_of(p, mt5) > 0 else "buy", p.volume, p.ticket,
+                                  False), f"S{n}:{p.ticket}")
+                if r == "done":
+                    closed.append(f"{p.symbol} #{p.ticket} took no stop (retcode {rc}), so it was closed")
+                else:
+                    bad.append(f"{p.symbol} #{p.ticket} took no stop (retcode {rc}) and could not be closed ({r})")
+        complete = not (kept or bad or closed)
+        self.state["stops_day"] = self.state["day"]["id"] if complete else None
+        if complete:
+            self.state.pop("stops_retry", None)
+        else:  # a market in its daily break or closed for the weekend reopens; a closed position frees its share
+            self.state["stops_retry"] = (self.now + timedelta(seconds=REFRESH_RETRY_S)).isoformat()
+        f.save_state(self.state)
+        after = read_positions(mt5)
+        have = sum(1 for p in after if getattr(p, "sl", 0.0))
+        self.stop_note = "; ".join(
+            ([f"UNPROTECTED: {'; '.join(bad)}"] if bad else []) +
+            ([f"NO STOP, CLOSED: {'; '.join(closed)}"] if closed else []) +
+            [f"broker stops on {have} of {len(after)} positions" +
+             (f" ({where} from the price; all together land on the floor {floor:,.2f})" if held else "")] + kept)
+        return self.stop_note
+
+    def set_stop(self, p, sl: float, was: float):
+        """One position's stop, by its ticket: a write that adds no exposure, so it may be tried up to STOP_TRIES
+        times, demo checked before each. A closed market is not tried again."""
+        mt5 = self.mt5
+        req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": p.symbol, "position": p.ticket, "sl": sl,
+               "tp": float(getattr(p, "tp", 0.0) or 0.0)}
+        rc = None
+        for k in range(STOP_TRIES):
+            check_demo(mt5)
+            rc = getattr(mt5.order_send(req), "retcode", None)
+            self.f.journal({"kind": "stop", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "was": was,
+                            "retcode": rc, "try": k + 1})
+            if rc in DONE_RETCODES or rc in (NO_CHANGES, MARKET_CLOSED):
+                break
+            if k + 1 < STOP_TRIES:
+                self.sleep(STOP_RETRY_S)
+        return rc
 
     def reconcile(self) -> bool:
         """Unresolved intents: wait until they have settled, then let the broker's deals and positions decide."""
@@ -741,6 +932,7 @@ class Run:
 
     def go(self, fetch=None, sleep=_time.sleep) -> dict:
         mt5, f, now = self.mt5, self.f, self.now
+        self.sleep = sleep
         acc = check_demo(mt5)  # after connecting
         self.state = f.load_state()
         halt = f.load_halt()
@@ -773,17 +965,26 @@ class Run:
         if stored != self.profile:
             f.journal({"kind": "profile", "from": stored, "to": self.profile})
             self.state["profile"] = self.profile
-        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct) or \
+        # The account's settings work like its profile: a run that does not name one keeps the stored one, so a
+        # forgotten flag never drops the broker stops or moves the day back to Prague's; a run for another strategy
+        # never changes them; a change is journaled.
+        for key, named in self.named.items():
+            if own and named is not None and named != self.state.get(key, SETTINGS[key]):
+                f.journal({"kind": "setting", "name": key, "from": self.state.get(key, SETTINGS[key]), "to": named})
+                self.state[key] = named
+        self.broker_sl = bool(self.state.get("broker_sl", SETTINGS["broker_sl"]))
+        self.day_start = self.state.get("day_start", SETTINGS["day_start"])
+        kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct, self.day_start) or \
             target_status(self.state, acc, self.target)
         self.note_plock(acc)
         f.save_state(self.state)
-        if halt and halt["kind"] == "daily" and halt.get("until_day") != prague_day(now):
+        if halt and halt["kind"] == "daily" and halt.get("until_day") != trading_day(now, self.day_start):
             f.clear_halt()
             f.journal({"kind": "halt_expired", "halt": halt})
             halt = None
         if kill and (halt is None or (kill[0] == "total" and halt["kind"] != "total")):
             h = {"kind": kill[0], "reason": kill[1], "at": now.isoformat(),
-                 "until_day": prague_day(now) if kill[0] == "daily" else None}
+                 "until_day": trading_day(now, self.day_start) if kill[0] == "daily" else None}
             reached = kill[0] == "target"
             if f.dry:
                 return {"status": f"DRY RUN: the {'target lock' if reached else kill[0] + ' kill switch'} would fire: "
@@ -796,6 +997,13 @@ class Run:
             if not f.dry and read_positions(mt5):
                 self.flatten(f"still halted ({halt['kind']}): closing what is left")
             return {"status": f"halted ({halt['kind']}): {halt.get('reason')}"}
+        if self.broker_sl:  # every run, inside the window or not, before anything that may wait or refuse
+            retry = self.state.get("stops_retry")
+            due = self.state.get("stops_day") != self.state["day"]["id"] and \
+                (retry is None or now >= datetime.fromisoformat(retry))
+            note = self.protect(force=due)
+            if note and not f.dry:
+                f.log(self.row("STOPS", notes=note))
         if not settled:
             return {"status": "waiting for earlier orders to settle"}
         if self.state.get("strategy") != self.strategy:  # checked after the kill switches, which always run
@@ -907,6 +1115,12 @@ class Run:
                 self.out(f"{leg.side} {leg.volume} {leg.symbol}: {r}")
                 if r != "done":
                     skip_symbol.add(leg.symbol)  # a failed close is never followed by an opening on that symbol
+                elif leg.adds and self.broker_sl:  # its stop within seconds of the fill, before the next order
+                    if not self.protect(force=False):  # not listed yet: a terminal can list a fill a moment late
+                        self.sleep(FILL_WAIT_S)
+                        self.protect(force=False)
+            if self.broker_sl:
+                notes.append(self.protect(force=True) or "broker stops: no position")
         except AmbiguousExecution as exc:
             f.log(self.row("AMBIGUOUS", rec, scale, notes="; ".join(notes + [str(exc)])))
             raise
@@ -924,9 +1138,11 @@ class Run:
 
 
 def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
-        out=print, terminal: str | None = None, portable: bool = False, profile: str | None = None) -> dict:
+        out=print, terminal: str | None = None, portable: bool = False, profile: str | None = None,
+        broker_sl: bool | None = None, day_start: str | None = None) -> dict:
     """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
-    Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open."""
+    Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open.
+    broker_sl and day_start set the account's own settings; None keeps the ones it has."""
     if strategy not in STRATEGIES and strategy not in BLENDS:
         raise SafetyStop(f"unknown strategy {strategy!r}: one of {sorted(STRATEGIES) + sorted(BLENDS)} (never replaced "
                          "by a default)")
@@ -937,6 +1153,8 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         raise SafetyStop(f"profile {profile} refused with {strategy}: it is defined for {PROFILE_OWNER[profile]} only")
     if now.tzinfo is None:
         raise SafetyStop("the clock has no time zone: refused")
+    if day_start is not None:
+        day_offset(now, day_start)  # an unknown day start is refused before anything is read
     files = Files(root, dry_run)
     # A terminal installed with /portable keeps its saved login in its own folder: reopened without that flag it
     # would start logged out, so it is reopened the way it was installed.
@@ -946,10 +1164,12 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal installed and logged in, "
                          "with its password saved?")
     try:
-        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile)
+        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile, broker_sl, day_start)
         try:
             res = r.go(fetch, sleep)
             res.setdefault("profile", r.profile)  # the profile in force, stored or named
+            if r.stop_note:
+                res["status"] = f"{res['status']}; {r.stop_note}"
             return res
         except SafetyStop as exc:
             if exc.latch and not dry_run:
@@ -1015,6 +1235,12 @@ def main(argv=None) -> int:
                          "AEGIS_HYDRA_BLEND: fp_phase1 (3.00x), fp_phase2 (2.50x), fp_phase1_balanced (1.80x), "
                          "fp_phase2_balanced (1.30x), fp_funded_fast (1.20x) or fp_funded_safe (1.00x), stops -4.3%% / "
                          "-9.4%%; see live/README.md")
+    ap.add_argument("--broker-sl", default=None, choices=("on", "off"),
+                    help="a stop loss on the broker's server on every open position, set within seconds of each "
+                         "fill; kept by the account once set (default: the account's own, off for a new one)")
+    ap.add_argument("--day-start", default=None,
+                    help="when the firm's trading day starts, for the daily stop: prague (the default), ny-close, or "
+                         "a fixed offset such as utc+2; kept by the account once set")
     a = ap.parse_args(argv)
     if _mt5 is None:
         print("NO TRADE: the MetaTrader5 package is not installed (run live\\setup_ftmo_vps.bat on the Windows VPS)")
@@ -1029,7 +1255,8 @@ def main(argv=None) -> int:
     used = profile
     try:
         r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal_for(here, a.terminal),
-                portable=portable_for(here, a.portable), profile=profile)
+                portable=portable_for(here, a.portable), profile=profile,
+                broker_sl=None if a.broker_sl is None else a.broker_sl == "on", day_start=a.day_start)
         msg, code, used = r["status"], 0, r.get("profile", profile)
     except (SafetyStop, AmbiguousExecution) as exc:
         msg, code = f"NO TRADE: {exc}", 1

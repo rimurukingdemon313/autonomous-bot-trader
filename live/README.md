@@ -3,6 +3,8 @@
 **بالعربي:** بوت يربط سجل ورقي واحد بحساب تجريبي (Demo) على MT5، سواء FTMO أو Exness. يقرا أوزان السجل الورقي من GitHub،
 وينفّذها على الحساب التجريبي مرة وحدة لكل جلسة، ويسجّل السبريد والتبييت الحقيقيين حتى نقارن ويّا السجل الورقي.
 يرفض أي حساب مو Demo. وإذا وصلت الخسارة 3.8% باليوم أو 8% كلياً، يسكّر كل الصفقات ويوقف.
+وإذا انشغّل `--broker-sl on`، يحط لكل صفقة وقف خسارة (Stop Loss) على سيرفر الوسيط نفسه خلال ثواني من فتحها، و`--day-start`
+يحدد وكت بداية اليوم اللي يتصفّر بيه حد الخسارة اليومي.
 
 `live/mt5_ftmo_executor.py` follows **one** paper record's daily weights on an MT5 **demo** account, so that the
 real spread, swap and commission can be measured against the paper record. It decides nothing about the market: the
@@ -23,8 +25,8 @@ below.
    evidence stops the run; a contradiction also writes a halt that only a person can clear.
 2. **Kill switches**, tighter than FTMO's own 5% and 10%:
    - **daily**: equity at or below the day's reference less 3.8% of the initial balance closes every position on
-     the account and stops for the rest of the FTMO day (it resets at midnight, Prague time). The reference is the
-     highest of the day's first balance and equity and the previous day's last reading;
+     the account and stops for the rest of the FTMO day (it resets at midnight, Prague time, or when `--day-start`
+     says). The reference is the highest of the day's first balance and equity and the previous day's last reading;
    - **total**: equity at or below 92% of the initial balance closes everything and stops until a person deletes
      `ftmo_halt.json`.
 3. **Rebalance**, once per paper session, between **15:00 and 19:30 UTC, Monday to Friday** (inside the US session
@@ -121,6 +123,35 @@ so an account started with AEGIS_SAFE refuses the blend: a challenge is a fresh 
 What these numbers did on history (in-sample, both strategies were designed after seeing those years):
 `research/results/FP-BLEND/README.md`.
 
+**Broker-side stops (1.10.0, the owner, 2026-12-21).** `--broker-sl on` gives every open position on the account,
+the bot's and any other, a stop loss held on the broker's server, as City Traders Imperium requires within 60 seconds
+of each trade. Off by default. The account keeps the setting like its profile: a run that does not name it keeps the
+stored one, `--broker-sl off` turns it off, a run for another strategy never changes it, and a change is journaled.
+
+- **Where.** Position i's stop sits d_i = k x vol_i from the price it would close at (the bid for a long, the ask
+  for a short), vol_i being its symbol's daily volatility (the standard deviation of its last 20 daily returns, from
+  the account's own D1 closes). k is chosen so that if every stop were reached together, the account would land on
+  the nearer of today's floor and the total floor, never below them (a price gap can still jump a stop). Without 20
+  returns for every symbol, every position gets the same distance. No stop is further than 50% of the price or
+  nearer than the broker's stop level; each is rounded to the tick toward the price.
+- **When.** Right after each fill, before the next order is sent (a fill the terminal lists late is looked for again
+  half a second later); on every run, inside the rebalance window or not, for any position without a stop, one
+  opened by hand included; and every stop moves to the new level after each rebalance and on the first run of each
+  trading day. A refresh that leaves a stop where it was (a market in its daily break, or closed) is done again an
+  hour later.
+- **A stop the broker will not take** is tried three times, a second apart, and the position is then closed
+  (`NO STOP, CLOSED` in the status and the log). A position left without a stop, because its market is closed, its
+  price cannot be read or its close failed, is named `UNPROTECTED`.
+- **The cost.** One position's stop can be reached on its own while the account is still above its floor: that
+  position is closed, and the next rebalance opens it again if the record still holds it. The kill switches are
+  unchanged and still close everything at the floor.
+
+**The trading day's start (1.10.0).** `--day-start` says when the account's day begins, which is when the daily
+stop's reference resets and a daily halt expires: `prague` (midnight in Prague, CET or CEST: the default, as FTMO and
+FundingPips count), `ny-close` (17:00 in New York, which is midnight on a broker server at GMT+2, GMT+3 while New York
+is on summer time) or a fixed offset all year, `utc+H`, `utc-H` or `utc+H:MM` (`utc+2` for "00:00 GMT+2"). The
+account keeps it like its profile; an unknown value is refused, never replaced by Prague's.
+
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
 `US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`). A market with no such symbol (TLT everywhere; US2000 where
@@ -154,10 +185,10 @@ Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live
 
 | File | What |
 |---|---|
-| `ftmo_demo_log.csv` | one row per rebalance or kill: balance, equity, scale, each order's bid, ask, spread, fill, slippage and latency, swap and commission paid so far, the paper record's equity and both returns since the demo started |
-| `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, append-only |
-| `ftmo_state.json` | the initial balance, the day's reference, the session last executed. Unreadable: nothing is sent. Deleting it starts the account over and resets the initial balance |
-| `ftmo_halt.json` | present = halted. A daily halt expires at the next Prague midnight; a total or demo-check halt stays until a person deletes it |
+| `ftmo_demo_log.csv` | one row per rebalance, kill or change of broker stops (`STOPS`): balance, equity, scale, each order's bid, ask, spread, fill, slippage and latency, swap and commission paid so far, the paper record's equity and both returns since the demo started |
+| `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, every broker stop sent and its answer, and every change of profile or setting, append-only |
+| `ftmo_state.json` | the initial balance, the day's reference, the session last executed, the account's profile and settings (broker stops, day start). Unreadable: nothing is sent. Deleting it starts the account over and resets the initial balance |
+| `ftmo_halt.json` | present = halted. A daily halt expires when the account's next trading day starts (Prague midnight unless `--day-start` says otherwise); a total or demo-check halt stays until a person deletes it |
 | `ftmo_last_run.txt` | the last run's time and status, to see that it is alive |
 
 ## What changed from the handoff, and why
