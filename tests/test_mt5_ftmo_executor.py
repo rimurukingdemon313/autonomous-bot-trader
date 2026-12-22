@@ -351,6 +351,15 @@ def test_a_damaged_state_is_replaced_by_its_copy_and_the_kill_switch_works(tmp_p
     assert json.loads((tmp_path / ex.FILES["state"]).read_text())["initial_balance"] == 100_000.0  # whole again
 
 
+def test_the_copy_keeps_the_days_reference_that_the_start_record_does_not(tmp_path):
+    mt5 = FakeMT5()
+    mt5.acc.equity = 101_000.0  # the day's reference: today's floor is $97,200, not $96,200
+    go(mt5, tmp_path)
+    zeros(tmp_path, "state")
+    mt5.acc.equity = 97_200.0
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL (daily)")
+
+
 @pytest.mark.parametrize("how", ["damaged", "deleted"])
 def test_the_initial_balance_is_never_taken_from_the_account_again(tmp_path, how):
     mt5 = FakeMT5()
