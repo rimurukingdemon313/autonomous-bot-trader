@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from live import mt5_ftmo_executor as ex
 from live import sync_logs as sl
 
 NOW = datetime(2026, 12, 11, 16, 0, tzinfo=timezone.utc)
@@ -92,3 +93,7 @@ def test_each_other_account_is_synced_in_its_own_folder(tmp_path):
 def test_a_folder_that_is_not_a_clone_is_skipped(tmp_path):
     (tmp_path / "live").mkdir()
     assert sl.sync(tmp_path / "live", NOW).startswith("skipped")
+
+
+def test_the_accounts_fingerprint_is_never_synced():
+    assert not {ex.FILES["account"], ex.FILES["lock"], ex.FILES["start"]} & set(sl.COPIED)

@@ -44,7 +44,9 @@ stop loss on a position the broker shows without one (a stop set twice is one
 stop), and a close by ticket of a position the broker still shows open. An
 order that opens is never sent again. (`live/mt5_ftmo_executor.py`, 1.11.0:
 a position without its stop is closed after 45 seconds, and a kill switch does
-not leave positions open because one answer was lost.)
+not leave positions open because one answer was lost. 1.12.0: the rest of an
+order filled in part is taken off the broker's book first, and what is missing
+is then planned again from the positions the broker shows.)
 
 ## 3. Intent before action
 

@@ -3,7 +3,8 @@ replaces the terminal and the network, never the executor's logic. Orders fill a
 names a position closes that much of it by ticket; anything else opens a new position; every fill leaves a deal
 that carries its comment, swap and commission. A stop loss, inside an opening order or in a request of its own
 (TRADE_ACTION_SLTP), is kept on the position as the broker's server keeps it. Closing turns the position's open profit
-into balance. Prices do not move and equity is never marked to market: a test sets them."""
+into balance. Prices do not move and equity is never marked to market: a test sets them. Quotes, deals, positions and
+bars carry the server's own clock (`t`), as MT5's do."""
 
 from __future__ import annotations
 
@@ -41,12 +42,14 @@ class FakeMT5:
     ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_TRADE_MODE_CONTEST, ACCOUNT_TRADE_MODE_REAL = 0, 1, 2
     ORDER_TYPE_BUY, ORDER_TYPE_SELL = 0, 1
     POSITION_TYPE_BUY, POSITION_TYPE_SELL = 0, 1
-    TRADE_ACTION_DEAL, TRADE_ACTION_SLTP = 1, 6
+    TRADE_ACTION_DEAL, TRADE_ACTION_SLTP, TRADE_ACTION_REMOVE = 1, 6, 8
+    DEAL_TYPE_BUY, DEAL_TYPE_SELL, DEAL_TYPE_BALANCE = 0, 1, 2
+    DEAL_ENTRY_IN, DEAL_ENTRY_OUT, DEAL_ENTRY_INOUT, DEAL_ENTRY_OUT_BY = 0, 1, 2, 3
     ORDER_TIME_GTC = 0
     ORDER_FILLING_FOK, ORDER_FILLING_IOC, ORDER_FILLING_RETURN = 0, 1, 2
     SYMBOL_TRADE_MODE_DISABLED, SYMBOL_TRADE_MODE_CLOSEONLY, SYMBOL_TRADE_MODE_FULL = 0, 3, 4
     TRADE_RETCODE_DONE = 10009
-    TIMEFRAME_D1 = 16408
+    TIMEFRAME_M1, TIMEFRAME_D1 = 1, 16408
 
     def __init__(self, server="FTMO-Demo", mode=0, balance=100_000.0, symbols=SYMBOLS):
         self.acc = NS(server=server, trade_mode=mode, balance=balance, equity=balance, currency="USD",
@@ -55,7 +58,11 @@ class FakeMT5:
         self.t = 1_765_000_000  # the server's tick clock
         self.syms, self.ticks = {}, {}
         self.positions, self.deals, self.sent = [], [], []
+        self.orders = []  # what is still working on the broker's book
         self.rates = {}  # symbol -> [(unix time, close), ...] oldest first; the last bar is the one still forming
+        self.minutes = {}  # the same for one-minute bars: the server's time a minute began, and its last bid
+        self.part = None  # a share: the next orders are filled only so far (10010)
+        self.rests = False  # True: the rest of such an order stays on the book instead of being cancelled
         self.hook = None
         self.account_fail = self.positions_fail = False
         self.blind = 0  # account_info() gives nothing this many times, then answers again
@@ -127,6 +134,17 @@ class FakeMT5:
         end = len(bars) - start_pos
         return [{"time": t, "close": c} for t, c in bars[max(0, end - count):max(0, end)]]
 
+    def copy_rates_from(self, symbol, timeframe, date_from, count):
+        """Like MT5: the last `count` bars that began at date_from or before it, oldest first."""
+        assert timeframe == self.TIMEFRAME_M1, "only one-minute bars are read from a date"
+        bars = self.minutes.get(symbol)
+        if bars is None:
+            return None
+        return [{"time": t, "close": c} for t, c in bars if t <= date_from][-count:]
+
+    def orders_get(self):
+        return tuple(self.orders)
+
     def positions_get(self):
         if self.positions_fail:
             return None
@@ -145,6 +163,9 @@ class FakeMT5:
             r = self.hook(self, req)
             if r is not PASS:
                 return r
+        if req["action"] == self.TRADE_ACTION_REMOVE:
+            self.orders = [o for o in self.orders if o.ticket != req["order"]]
+            return NS(retcode=10009, comment="Request executed")
         if req["action"] == self.TRADE_ACTION_SLTP:
             p = self.pos(req["position"])
             assert p.symbol == req["symbol"], "a stop for another symbol's position"
@@ -159,7 +180,18 @@ class FakeMT5:
         return self.fill(req)
 
     def fill(self, req):
+        if self.part is not None:  # filled in part
+            asked, req = req, {**req, "volume": max(round(self.part * req["volume"], 2), 0.01)}
+            part, self.part = self.part, None
+            r = self.fill(req)
+            self.part = part
+            if self.rests:
+                self._ticket += 1
+                self.orders.append(NS(ticket=self._ticket, symbol=req["symbol"], magic=req["magic"],
+                                      volume_current=round(asked["volume"] - req["volume"], 8)))
+            return NS(**{**vars(r), "retcode": 10010}) if r.retcode == 10009 else r
         side = 1 if req["type"] == self.ORDER_TYPE_BUY else -1
+        won = swap = 0.0
         if "position" in req:
             p = next(p for p in self.positions if p.ticket == req["position"])
             assert (1 if p.type == 0 else -1) == -side, "a close must be on the other side of its position"
@@ -167,6 +199,7 @@ class FakeMT5:
             assert "sl" not in req, "a close carries no stop"
             part = req["volume"] / p.volume  # its share of the open profit and swap becomes balance
             self.acc.balance = round(self.acc.balance + part * (p.profit + p.swap), 2)
+            won, swap = part * p.profit, part * p.swap
             p.profit, p.swap = p.profit * (1 - part), p.swap * (1 - part)
             p.volume = round(p.volume - req["volume"], 8)
             if p.volume <= 1e-9:
@@ -180,6 +213,8 @@ class FakeMT5:
                     return NS(retcode=10016, comment="Invalid stops")  # nothing is opened
             self.hold(req["symbol"], side * req["volume"], magic=req["magic"], sl=sl if self.takes_sl else 0.0)
         self.deals.append(NS(symbol=req["symbol"], magic=req["magic"], comment=req["comment"], volume=req["volume"],
-                             price=req["price"], swap=0.0, commission=0.0, fee=0.0))
+                             price=req["price"], swap=swap, commission=0.0, fee=0.0, profit=won, time=self.t,
+                             type=req["type"], entry=self.DEAL_ENTRY_OUT if "position" in req else self.DEAL_ENTRY_IN,
+                             position_id=req.get("position", self._ticket)))
         return NS(retcode=10009, price=req["price"], volume=req["volume"], deal=len(self.deals),
                   order=len(self.deals), comment="Request executed")

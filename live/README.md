@@ -7,6 +7,8 @@
 تنغلق. ويراقب الرصيد المغلق ويّا الإكوتي، لأن بعض الشركات تحسب الصفقات المغلقة بس. و`--day-start`
 يحدد وكت بداية اليوم اللي يتصفّر بيه حد الخسارة اليومي (لحساب FundingPips: `ny-close`، لأن يومهم يبدي 00:00 بتوقيت
 منصتهم، 22:00 UTC بالشتاء و21:00 UTC بالصيف، يعني قبل منتصف ليل براغ بساعة).
+وقبل الويكند والعطل يقرّب الستوبات ويصغّر المراكز إذا لازم، لأن فجوة الافتتاح تطفر فوك الستوب. كل مجلد لحساب واحد
+بس، وتشغيلة وحدة بنفس الوكت. والحساب اللي مو Demo ما ينفتح إلا إذا الأمر نفسه سمّاه بالرمز الخاص بيه (`--live-account`).
 
 `live/mt5_ftmo_executor.py` follows **one** paper record's daily weights on an MT5 **demo** account, so that the
 real spread, swap and commission can be measured against the paper record. It decides nothing about the market: the
@@ -24,11 +26,14 @@ below.
    `demo` or `trial`, as FTMO's `FTMO-Demo...` and Exness's `Exness-MT5Trial...` do, and neither `live` nor `real`,
    so `Exness-MT5Real...` is refused), and the broker's own account record must say `ACCOUNT_TRADE_MODE_DEMO`.
    Checked when the run starts, after connecting, before orders are built and before every order is sent. Missing
-   evidence stops the run; a contradiction also writes a halt that only a person can clear.
+   evidence stops the run; a contradiction also writes a halt that only a person can clear. A balance or an equity of
+   0, which a terminal can show just after it starts, is no reading (1.12.0). An account that is not a demo is traded
+   only when the run names it: see below.
 2. **Kill switches**, tighter than FTMO's own 5% and 10%:
    - **daily**: equity at or below the day's reference less 3.8% of the initial balance closes every position on
      the account and stops for the rest of the FTMO day (it resets at midnight, Prague time, or when `--day-start`
-     says). The reference is the highest of the day's first balance and equity and the previous day's last reading;
+     says). The reference is the highest of the day's first balance and equity, the previous day's last reading and
+     both at the very moment the day began (1.12.0, below);
    - **total**: equity at or below 92% of the initial balance closes everything and stops until a person deletes
      `ftmo_halt.json`.
 
@@ -44,7 +49,11 @@ below.
    changes under $250 are left alone. Everything that closes goes first, the profits before the losses. A close that
    is refused, or a market held or wanted that has no quote, is tried again by the next runs of the window (1.11.0);
    an opening that is refused is not. A close filled in part is not done yet: the next run closes the rest before
-   the other side is opened.
+   the other side is opened. An opening filled in part keeps its stop, the rest of its order is taken off the
+   broker's book, and the next runs of the window ask for what is missing (1.12.0). Nothing is planned while an
+   earlier order of the bot is still on that book, while the terminal is not connected, or while a position seen
+   before is missing from the broker's list without a deal that closed it: a terminal that has just started can show
+   an empty list, and the book would be opened twice. (If it is really gone, take `held` out of `ftmo_state.json`.)
 
 | Strategy (`--strategy`) | Record read |
 |---|---|
@@ -63,6 +72,27 @@ terminal installed with `/portable` keeps its saved login in its own folder: add
 An unknown name is refused, never replaced by the default. One account follows one strategy: a run for another
 strategy is refused after the kill switches, which it checks with the account's own profile, and it never
 stores the profile it named (1.8.1).
+
+**One folder, one account, one run (1.12.0).** The first run a folder accepts writes `ftmo_account.json`: a salted hash
+of the account's number, never the number. From then on, a terminal that is logged in to any other account stops the
+run before a position is read (a kill switch would close that account's trades), without a halt, so the bot goes on by
+itself once the right account is back. A second folder of the same copy is refused an account that has one. And while
+one run works on an account, a second one does nothing and says so: two at once would each open what the record asks
+for. That lock is the system's own, so a run that dies lets go of it; a run ends itself after 13 minutes, and one that
+still holds the account after 14 is not waited for.
+
+**An account that is not a demo (1.12.0, the owner, 2026-12-22).** Refused by default, whatever it is. A prop firm's
+server name may hold neither `demo` nor `trial`, so a run can name one account:
+
+1. `python live\mt5_ftmo_executor.py --account NAME --lock-account` gives the folder to the account the terminal is
+   logged in to and prints its token, such as `real-3f9c...`: what the broker calls the account (`demo`, `contest` or
+   `real`) and a fingerprint of its number and server. It sends nothing.
+2. `--live-account TOKEN` on the bot's command trades that account and no other. The token is compared whole, at every
+   point where the demo signals are; another number, server or kind of account is refused. Nothing keeps the flag: a
+   run without it trades a demo only. An account that is a demo by both signals refuses it, so no demo's task carries it.
+
+`ALLOW_LIVE_ACCOUNT` stays `False`, and the build still refuses to run if it is edited. The status of such a run begins
+with `LIVE ACCOUNT, not a demo`.
 
 **AEGIS_SAFE profiles (1.4.0).** `--profile phase1|phase2|funded`, or the one word in that account's
 `profile.txt` (`live/accounts/NAME/profile.txt`, or `live/profile.txt` for the first account), sets an AEGIS_SAFE
@@ -111,6 +141,9 @@ with any other strategy.
 | cti_phase2 | 1.30x | 1.00x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
 | fp_funded_fast | 1.20x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
 | fp_funded_safe | 1.00x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
+| bf_phase1 | 1.35x | 1.10x from +6.0% | TightGuard: 0.70x at -2.5%, 0.45x at -4.2%, 0.20x at -5.8% | -3.4% | -7.5% | +8% (at +8.2%) |
+| bf_phase2 | 1.05x | 0.80x from +3.5% | TightGuard | -3.4% | -7.5% | +5% (at +5.2%) |
+| bf_funded | 0.80x | none | TightGuard | -3.4% | -7.5% | none |
 
 The balanced pair (1.9.0, the owner, 2026-12-18) is meant for a paid challenge, after a demo run: each is its
 phase's profile with a lower multiplier and a PLock size below that multiplier (1.30x would have locked
@@ -119,6 +152,14 @@ fp_phase2_balanced at its own size, doing nothing); everything else is that prof
 The CTI pair (1.11.0, the owner, 2026-12-22) is the balanced pair with City Traders Imperium's 2-Step targets, 10% then
 5%: under an 8% target the bot would stop, and call the phase passed, two points short. The other firms' profiles are
 unchanged.
+
+The `bf_` profiles (1.12.0, the owner, 2026-12-22) are a preset for BrightFunded's 2-Step, whose limits are 4% a day and
+8% static. No account uses them unless `--profile` names one.
+
+**A firm's preset brings its settings (1.12.0).** Under `cti_phase1` and `cti_phase2` an account that has none of its own
+gets `--broker-sl on` and `--day-start ny-close,utc+2`; under the `bf_` profiles, `--broker-sl on` and `prague`. A run
+that names a setting decides, and what the account has stored is kept. An account that begins on a default nobody named
+says so in its status (`ON DEFAULTS NOBODY NAMED`).
 
 The multiplier only ever comes down from the profile's own:
 
@@ -131,7 +172,8 @@ The multiplier only ever comes down from the profile's own:
   position 1, so the bar still forming is never used) on the days all of its markets have a completed bar. If
   multiplier x pvol is above 1.45%, the multiplier becomes 1.45% / pvol. It measures the position about to be held,
   not the different one held a month ago. With fewer than 20 such returns, a market with no symbol, or bars that
-  cannot be read, the multiplier is at most 1.00x, and the log's notes say why. MT5 loads daily history on demand:
+  cannot be read or end more than a week ago (1.12.0), the multiplier is at most 1.00x, and the log's notes say why.
+  MT5 loads daily history on demand:
   if a dry run says the bars cannot be read, open a D1 chart of each symbol once.
 - The drawdown guard and the stops then apply as for the other profiles.
 
@@ -174,6 +216,24 @@ stored one, `--broker-sl off` turns it off, a run for another strategy never cha
   position is closed, and the next rebalance opens it again if the record still holds it. The kill switches are
   unchanged and still close everything at the floor.
 
+**Before a weekend or a holiday (1.12.0, the audit of 2026-12-22).** An opening gap jumps a stop. So, with `--broker-sl on`,
+around a closure (a weekend, Good Friday, Christmas and New Year's Day):
+
+- the stops share 3.5% of the initial balance instead of 4.3% (the same part of any other profile's daily stop),
+  measured from the equity the closure begins with: from 16:30 UTC on the last day, and once more in its last hour, when
+  the markets can still take them. Until the closure is over a stop only moves toward the price, so bitcoin's, which
+  trades on, never costs more than was counted on the last evening;
+- the last rebalance keeps the book small enough for a bad gap to end above the day's stop: 2.2 times each position's
+  value x its market's daily volatility, all of them against the book. The worst weekend since 2008 took 2.1 times that
+  sum (6 May 2019, of 988). The next rebalance sizes the book as usual;
+- the closed balance is held against the floor of the day after the closure as well, while profits can still be banked;
+- a market that is shut is asked once a day, not every hour.
+
+Replayed on 2008-2026 daily bars (in-sample, overlapping starts), phase 1 of the balanced pair with a 10% target passed a
+5% day or 10% in all on equity in 0.2% and 3.5% of its starts (2008-2019 and 2020-2026) without this and in none with
+it, and on the closed balance in 1.0% and 1.6% without it and in 0.5% and none with it. It reached the target as often:
+83.8% and 77.8% without, 83.6% and 81.4% with.
+
 **The closed balance (1.11.0, the audit of 2026-12-22).** Some firms count their limits on closed trades: City Traders
 Imperium's own pages say its 5% and 10% are measured on the balance, not on open profit or loss. Equity can then be
 well while the closed balance is not, because losses get closed while profits stay open. Three rules keep it inside:
@@ -192,14 +252,27 @@ and 13% of phase 1 attempts (2008-2019 and 2020-2026) would have broken a firm's
 these rules, and under 1% with them, for about two banked books a year. A second replay ran this file's own code on
 72 monthly starts of phase 1, without swap, with looks inside each day and in the nightly break: 6 of the 72 broke
 the closed balance without the rules and 1 with them (the opening gap of 24 August 2015), for about three banked
-books a year. One case stays open: on a weekend the winners' markets are closed, so nothing is banked, and bitcoin's
-stops alone can take the closed balance past its floor (seen once, with random weights and injected faults).
+books a year. The case it left open, bitcoin's stops alone on a weekend while the winners' markets are shut, is what the
+rules before a closure (above) are for. While the winners' markets are shut nothing is banked: over a closure, and for
+the hour a market in its nightly break is given to take its new stop.
 
 **The trading day's start (1.10.0).** `--day-start` says when the account's day begins, which is when the daily
 stop's reference resets and a daily halt expires: `prague` (midnight in Prague, CET or CEST: the default, as FTMO
 counts), `ny-close` (17:00 in New York, which is midnight on a broker server at GMT+2, GMT+3 while New York is on
 summer time) or a fixed offset all year, `utc+H`, `utc-H` or `utc+H:MM` (`utc+2` for "00:00 GMT+2"). The account
 keeps it like its profile; an unknown value is refused, never replaced by Prague's.
+
+**Several day starts (1.12.0).** `--day-start ny-close,utc+2` follows both: each has its own reference, the higher floor
+counts at every moment, and a daily halt lasts until both have passed. In winter they are one moment. From mid-March to
+early November they are an hour apart (21:00 and 22:00 UTC), and a firm that writes "00:00 GMT+2" may mean either: with
+both, neither reading can be broken. CTI's preset uses it.
+
+**The moment the day begins (1.12.0).** The firm counts from the balance and equity of that moment; a run comes up to 15
+minutes later, or hours later if the server was down. The first run of a day therefore works both out again from the
+broker's own records: every deal since is taken back, and every position is priced at the last one-minute close before
+that moment. It is believed only when the same sum for the last reading before the day began gives what was read then,
+and it can only raise the reference. The journal keeps it (`day_start`), or says why it could not be told (`unknown`):
+the readings on both sides then count alone, as before.
 
 A FundingPips account runs with `--day-start ny-close`. FundingPips' help centre puts its daily loss reset at 00:00
 platform time, UTC+2 in winter and UTC+3 in summer: 22:00 and 21:00 UTC, an hour before Prague's midnight all year.
@@ -244,6 +317,8 @@ Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live
 | `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, every broker stop sent and its answer, and every change of profile or setting, each with the time it was written (`utc`), append-only |
 | `ftmo_state.json`, `ftmo_state.bak.json` | the initial balance, the day's reference and first closed balance, the session last executed, the account's profile and settings (broker stops, day start). The second is a copy: each is flushed to the disk before it takes the old one's place, so a power cut leaves one of them whole, and a damaged or missing state is taken from the copy (`state_restored` in the journal) |
 | `ftmo_start.json` | the account's first run, written once: its initial balance and strategy. With both files above gone, the initial balance still comes from here, never from the account a second time: after a loss that would move the total floor below the firm's. Only deleting all three starts an account over |
+| `ftmo_account.json` | whose folder this is (1.12.0): a salted hash of the account's number. Never synced to GitHub. Deleting it gives the folder to the account of the next run |
+| `ftmo_run.lock` | held by the run that is working (1.12.0); its time is when that run began |
 | `ftmo_halt.json` | present = halted. A daily halt expires when the account's next trading day starts (Prague midnight unless `--day-start` says otherwise); a total or demo-check halt stays until a person deletes it |
 | `ftmo_last_run.txt` | the last run's time and status, to see that it is alive |
 
@@ -262,7 +337,7 @@ Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live
 | TLT falls back to `US10Y.cash` or `TNOTE` | a 10-year note future is traded as if it were a 20-year bond fund | no stand-in: a missing TLT is skipped and reported |
 | demo checked once, from `trade_mode` only | one signal, at one point | two signals at four points |
 | spread, swap paid and the gap to the paper record promised | the code logged none of them | all logged (above) |
-| `ALLOW_LIVE_ACCOUNT = True` unlocks live | an edited constant trades real money | this build refuses to run if it is ever True |
+| `ALLOW_LIVE_ACCOUNT = True` unlocks live | an edited constant trades real money | this build refuses to run if it is ever True; an account that is not a demo is traded only by a run that names it (`--live-account`) |
 
 ## What this is not
 
