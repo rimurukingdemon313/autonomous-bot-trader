@@ -18,6 +18,14 @@ TASK = ('<?xml version="1.0" encoding="UTF-16"?>\n<Task><Author>WIN-PRETEND\\Adm
         '<UserId>S-1-5-21-111-222-333-500</UserId><Arguments>--account fp1 --broker-sl on</Arguments></Task>\n')
 
 
+ROAMING = "Users/Administrator/AppData/Roaming/MetaQuotes/Terminal"
+
+
+def ini(number, server=SERVER):
+    """The settings MT5 writes itself, in its own encoding."""
+    return f"[Common]\r\nLogin={number}\r\nServer={server}\r\n[Charts]\r\n".encode("utf-16")
+
+
 def git(where, *a):
     r = subprocess.run(["git", "-C", str(where), "-c", "user.name=t", "-c", "user.email=t@localhost", *a], capture_output=True,
                        text=True, check=True)
@@ -49,7 +57,13 @@ class World:
             "trading_bot_fp1/live/mt5_ftmo_executor.py": 'VERSION = "ftmo-mt5-executor-1.12.0"\n',
             "trading_bot_fp1/live/accounts/fp1/ftmo_state.json": '{"initial_balance": 100000, "held": ["1797973200"]}\n',
             "trading_bot_fp1/live/accounts/fp1/ftmo_journal.jsonl": json.dumps({"kind": "start", "server": SERVER}) + "\n",
-            "trading_bot_fp1/live/accounts/fp1/ftmo_account.json": '{"salt": "s", "hash": "h"}\n',
+            "trading_bot_fp1/live/accounts/fp1/ftmo_account.json": json.dumps(
+                {"salt": "s", "login": hashlib.sha256(f"s|{LOGIN4}".encode()).hexdigest()}),
+            "trading_bot/.env": f"EXNESS_LOGIN_SHA256={hashlib.sha256(LOGIN1.encode()).hexdigest()}\n",
+            f"{ROAMING}/A1/origin.txt": "C:\\Program Files\\MetaTrader 5 EXNESS".encode("utf-16"),
+            f"{ROAMING}/A1/config/common.ini": ini(LOGIN1), f"{ROAMING}/B2/origin.txt": "C:\\Some other\\MT5".encode("utf-16"),
+            f"{ROAMING}/B2/config/common.ini": ini("59988"),
+            "MT5_ACCOUNT2/config/common.ini": ini(LOGIN2), "MT5_fp1/config/common.ini": ini(LOGIN4),
             "trading_bot_fp1/live/accounts/fp1/ftmo_run.lock": "",
             "trading_bot_fp1/live/accounts/fp1/terminal.txt": "C:/MT5_fp1/terminal64.exe\n",
         })
@@ -68,13 +82,13 @@ class World:
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-q", "-m", "2026-12-19")
         git(self.repo, "push", "-q", "origin", f"HEAD:refs/heads/{b.BRANCH}")
-        self.secret({"account1": LOGIN1, "account2": LOGIN2, "fp1": LOGIN4})
+        self.secret()
         self.now, self.task = EVENING, TASK
         self.cfg = b.Config(self.c, self.repo, self.home / "backup_private.json", self.home / "backup_status.txt", "WIN-PRETEND",
                             lambda: self.now, lambda: {"FTMO_Demo_Bot_fp1": self.task}, lambda: {"system/pip_freeze.txt": "numpy==1\n"})
 
-    def secret(self, never):
-        put(self.home, {"backup_private.json": json.dumps({"never": never, "mask": {"<owner>": ["Someone"], "<city>": ["Sometown"]}})})
+    def secret(self, **k):
+        put(self.home, {"backup_private.json": json.dumps(k or {"mask": {"<owner>": ["Someone"], "<city>": ["Sometown"]}})})
 
     def run(self, *a, code=0):
         assert b.main(list(a), self.cfg) == code
@@ -198,22 +212,64 @@ def test_the_guide_in_the_backups_own_folder_goes_along(w):
     assert w.there()["README.md"] == "how to build 1.12.0 again\n" and "stray.txt" not in w.there()
 
 
-@pytest.mark.parametrize("never", [None, {}, {"account1": LOGIN1, "account2": LOGIN2}, {"account1": "", "account2": LOGIN2, "fp1": LOGIN4},
-                                   {"account1": "1", "account2": LOGIN2, "fp1": LOGIN4}])
-def test_without_the_list_of_what_is_private_nothing_is_pushed(w, never):
+@pytest.mark.parametrize("secret", [None, {"mask": {}}, {"never": {}}, {"mask": {"<owner>": []}}, {"mask": {"<owner>": ["S"]}}])
+def test_without_the_list_of_what_is_private_nothing_is_pushed(w, secret):
     head = w.head()
-    if never is None:
+    if secret is None:
         w.cfg.private.unlink()
     else:
-        w.secret(never)
+        w.secret(**secret)
     assert "PROBLEM: backup_private.json" in w.run(code=1) and w.head() == head
 
 
-def test_a_new_account_needs_its_number_on_the_list_first(w):
+@pytest.mark.parametrize("name, whose", [(f"{ROAMING}/A1/config/common.ini", "account1"), ("MT5_ACCOUNT2/config/common.ini", "account2"),
+                                         ("MT5_fp1/config/common.ini", "fp1"), ("trading_bot_fp1/live/accounts/fp1/terminal.txt", "fp1")])
+@pytest.mark.parametrize("how", ["gone", "without a number"])
+def test_without_an_accounts_number_nothing_is_pushed(w, name, whose, how):
+    head = w.head()
+    (w.c / name).unlink() if how == "gone" else put(w.c, {name: ""})
+    status = w.run(code=1)
+    assert f"the number of {whose} could not be read" in status and w.head() == head
+
+
+@pytest.mark.parametrize("name", [f"{ROAMING}/A1/config/common.ini", "MT5_fp1/config/common.ini"])
+def test_a_terminal_on_another_account_pushes_nothing(w, name):
+    head = w.head()
+    put(w.c, {name: ini("59988")})  # then its own number would not be looked for
+    status = w.run(code=1)
+    assert "no terminal is logged in to the account that" in status and "59988" not in status and w.head() == head
+
+
+def test_no_number_is_written_down_here(w):
+    w.run()
+    for f in (w.cfg.private, w.cfg.status, *(p for p in w.repo.rglob("*") if p.is_file() and ".git" not in p.parts)):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        assert not any(n in text for n in (LOGIN1, LOGIN2, LOGIN4)), f
+
+
+def test_a_new_account_needs_its_terminal_first(w):
     put(w.c, {"trading_bot_fp1/live/accounts/firm1/ftmo_state.json": "{}\n"})
-    assert "has no number for firm1" in w.run(code=1)
-    w.secret({"account1": LOGIN1, "account2": LOGIN2, "fp1": LOGIN4, "firm1": "5667788"})
+    assert "the number of firm1 could not be read" in w.run(code=1)
+    put(w.c, {"trading_bot_fp1/live/accounts/firm1/terminal.txt": "C:\\MT5_firm1\\terminal64.exe\nportable\n",
+              "MT5_firm1/config/common.ini": ini("5667788", "Firm-Server"), "Users/Administrator/ClaudeBot/check_all.py": "# Firm-Server\n"})
     assert " OK" in w.run() and w.there()["trading_bot_fp1/live/accounts/firm1/ftmo_state.json"] == "{}\n"
+    assert w.there()["ClaudeBot/check_all.py"] == "# <broker-server>\n"
+    put(w.c, {"Users/Administrator/ClaudeBot/check_all.py": "5667788\n"})
+    assert "ClaudeBot/check_all.py: firm1" in w.run(code=1)
+
+
+@pytest.mark.parametrize("name", ["ClaudeBot/MASTER_PLAN_v3.0.md", "ClaudeBot/plans/MASTER_PLAN_v3.0_source.md",
+                                  "claude/memory/master-plan-v2.md", "claude/memory/server-security-private.md"])
+def test_a_plan_or_a_private_note_is_never_taken(w, name):
+    here = {"ClaudeBot": w.home / "ClaudeBot", "claude": w.home / ".claude/projects/C--Users-Administrator"}[name.split("/")[0]]
+    put(here, {name.split("/", 1)[1]: "for this server only\n"})
+    assert "NEW" not in w.run() and "not found here, or never taken" in w.run("--add", name, code=1)
+    put(w.repo, {name: "an old one\n"})  # nor again, when the branch has an old one
+    git(w.repo, "add", "-f", name)
+    git(w.repo, "commit", "-q", "-m", "as it was")
+    w.now += timedelta(hours=24)
+    w.run("--auto")
+    assert w.there()[name] == "an old one\n"
 
 
 def test_a_push_that_fails_is_said_and_sent_again(w):

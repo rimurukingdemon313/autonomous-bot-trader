@@ -7,10 +7,13 @@
 
 Anyone can read that branch, so three things guard it:
 - a file is taken only if the branch has it already, if it is one of the known files of an account's folder, or with
-  --add. Any other new file is named in the status and stays here;
+  --add. Any other new file is named in the status and stays here. The owner's plans and the notes named *-private.md
+  are never taken, not even with --add;
 - the broker's server, the owner's name, this machine's name and its user id are masked;
-- nothing is pushed while any file holds a login, a password, a key, a mail address or a public IP address. This server's
-  own are in PRIVATE, which never leaves it. Without that list, or with an account that is not on it, nothing is pushed.
+- nothing is pushed while any file holds a login, a password, a key, a mail address or a public IP address. Each account's
+  number is read on every run where MT5 itself keeps it and is written nowhere: the owner's rule is that it stands in no
+  other file. The names to mask are in PRIVATE, which never leaves this server. Without that list, or with an account
+  whose number cannot be read, nothing is pushed.
 
 It only reads what it backs up. It never writes into a bot's folder, never talks to MT5 and never forces a push.
 """
@@ -19,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import html
 import json
 import os
@@ -35,8 +39,9 @@ TASK_NAMES = "^(Exness|FTMO|Claude|VPS)_"
 MAX_BYTES = 5_000_000
 MARK = "LAST_BACKUP.txt"
 # Never taken, whatever else is said: they hold a login, a password or what leads to one (ftmo_account.json: the salt).
+# And the owner's order of 2026-12-21: the plan stays on this server ("ولا ترفعه للريبو العام أبداً"), so no plan is taken again.
 KEPT_OUT = ("*.env", ".credentials.json", "history.jsonl", "ftmo_account.json", "ftmo_run.lock", "ftmo_hang.txt", "*.tmp",
-            "accounts.dat", "common.ini", "backup_private.json")
+            "accounts.dat", "common.ini", "backup_private.json", "*-private.md", "master_plan*", "master-plan*")
 ACCOUNT_FILES = ("ftmo_state.json", "ftmo_state.bak.json", "ftmo_start.json", "ftmo_halt.json", "ftmo_journal.jsonl",
                  "ftmo_demo_log.csv", "ftmo_last_run.txt")
 
@@ -68,8 +73,10 @@ PLACES = [
     Place("trading_bot*/live/accounts/*", "", ("terminal.txt", "symbols.txt"), True, known=True),
     Place("trading_bot*/live/accounts/*", "", ACCOUNT_FILES, False, known=True),
 ]
-ACCOUNTS = "trading_bot*/live/accounts/*"  # each folder's name must be in PRIVATE's "never", with the account's number
-OTHER_ACCOUNTS = ("account1", "account2")  # and these, whose folders are elsewhere
+# The terminal of each account: its number and its server are in the common.ini that MT5 writes itself.
+TERMINALS = {"account1": "Program Files/MetaTrader 5 EXNESS", "account2": "MT5_ACCOUNT2"}
+ACCOUNTS = "trading_bot*/live/accounts/*"  # each of these folders names its terminal in terminal.txt
+DATA = H + "AppData/Roaming/MetaQuotes/Terminal/*"  # of a terminal that is not portable: origin.txt says whose it is
 ENV_FILES = ("trading_bot*/.env", "trading_bot*/*.env", "MT5_*/.env", "MT5_*/*.env", "trading_bot*/live/accounts/*/*.env")
 
 MAIL_OK = ("noreply@anthropic.com", "support@citytradersimperium.com", "git@github.com")
@@ -131,17 +138,51 @@ def windows_system() -> dict:
 # ---------- what must stay here ----------
 
 
+def below(cfg: Config, windows_path: str) -> Path:
+    """C:\\MT5_fp1 as a folder below the drive."""
+    return cfg.drive / windows_path.strip().replace("\\", "/").partition(":")[2].strip("/")
+
+
+def login_of(cfg: Config, terminal: Path) -> tuple[str, str]:
+    """The number and the server in the terminal's own common.ini, in its folder (portable) or in its data folder."""
+    data = [d for d in sorted(cfg.drive.glob(DATA)) if (d / "origin.txt").is_file()
+            and below(cfg, text_of((d / "origin.txt").read_bytes())[0].lstrip("\ufeff")) == terminal]
+    for d in [terminal, *data]:
+        f = d / "config" / "common.ini"
+        if f.is_file():
+            own = dict(re.findall(r"(?m)^(Login|Server)=(.*?)\s*$", text_of(f.read_bytes())[0]))
+            return own.get("Login", ""), own.get("Server", "")
+    return "", ""
+
+
 def read_private(cfg: Config) -> dict:
-    """{"never": {name: word}, "mask": {label: [words]}} from PRIVATE, with what the .env files say added."""
+    """{"never": {name: word}, "mask": {label: [words]}}: the names from PRIVATE, each account's number and server from
+    its MT5, and what the .env files say."""
     try:
         d = json.loads(cfg.private.read_text(encoding="utf-8-sig"))
-        never, mask = dict(d["never"]), {k: list(v) for k, v in d["mask"].items()}
+        never, mask = dict(d.get("never", {})), {k: list(v) for k, v in d["mask"].items()}
+        if not any(mask.values()):
+            raise ValueError
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise Problem(f"{cfg.private.name} cannot be read ({type(exc).__name__}): nothing is pushed without it") from None
-    need = list(OTHER_ACCOUNTS) + [p.name for p in sorted(cfg.drive.glob(ACCOUNTS)) if p.is_dir()]
-    lack = [n for n in need if not str(never.get(n, "")).strip()]
+    terminals, hashes = {k: cfg.drive / v for k, v in TERMINALS.items()}, []
+    for f in sorted(p for p in cfg.drive.glob(ACCOUNTS) if p.is_dir()):
+        lines = (f / "terminal.txt").read_text(encoding="utf-8-sig").splitlines() if (f / "terminal.txt").is_file() else []
+        terminals[f.name] = below(cfg, lines[0]).parent if lines else None
+        if (f / "ftmo_account.json").is_file():  # whose folder it is: a terminal can be logged in to another account
+            k = json.loads((f / "ftmo_account.json").read_text(encoding="utf-8"))
+            hashes.append((f.name, k["login"], lambda n, salt=k["salt"]: hashlib.sha256(f"{salt}|{n}".encode()).hexdigest()))
+    lack = []
+    for name, terminal in terminals.items():
+        number, server = login_of(cfg, terminal) if terminal else ("", "")
+        if re.fullmatch(r"\d{5,12}", number):
+            never[name] = number
+        else:
+            lack.append(name)
+        if server:
+            mask.setdefault("<broker-server>", []).append(server)
     if lack:
-        raise Problem(f"{cfg.private.name} has no number for {', '.join(lack)}: nothing is pushed without it")
+        raise Problem(f"the number of {', '.join(lack)} could not be read from its MT5: nothing is pushed without it")
     for f in sorted({f for g in ENV_FILES for f in cfg.drive.glob(g)}):
         try:
             text = f.read_text(encoding="utf-8-sig")
@@ -152,10 +193,16 @@ def read_private(cfg: Config) -> dict:
             value = value.strip().strip("\"'")
             if not eq or key.startswith("#") or len(value) < 4:
                 continue
+            if re.search(r"(?i)login_sha256", key):
+                hashes.append((f.name, value.lower(), lambda n: hashlib.sha256(n.encode()).hexdigest()))
             if re.search(r"(?i)server", key):
                 mask.setdefault("<broker-server>", []).append(value)
             elif re.search(r"(?i)login|pass|pwd|token|secret|key|sha", key):
                 never[f"{f.name}: {key.strip()}"] = value
+    numbers = [never[n] for n in terminals]
+    for whose, want, of in hashes:
+        if want not in {of(n) for n in numbers}:
+            raise Problem(f"no terminal is logged in to the account that {whose} belongs to: nothing is pushed without its number")
     words = [str(w) for w in never.values()] + [str(w) for v in mask.values() for w in v]
     if any(len(w.strip()) < 3 for w in words):
         raise Problem(f"{cfg.private.name} holds a word of less than 3 letters")
