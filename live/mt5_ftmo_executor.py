@@ -1239,16 +1239,21 @@ class Run:
 
     def check_list(self, positions) -> None:
         """A terminal that has just started can show no position, or not all of them yet, and a book taken for empty
-        would be opened a second time. So a position the bot saw before and does not see now must have a deal that
-        closed it; until then nothing is planned (unlisted), and what was seen is remembered."""
+        would be opened a second time. So a position the bot saw before and does not see now must have been closed by
+        its deals, all of its lots: one that was only reduced has a closing deal too. Until then nothing is planned
+        (unlisted), and what was seen is remembered."""
         now, before = {str(p.ticket) for p in positions}, set(self.state.get("held") or ())
         if before - now:
             deals = self.mt5.history_deals_get(datetime(2000, 1, 1, tzinfo=timezone.utc), self.now + timedelta(days=2))
-            closed = {str(getattr(d, "position_id", "")) for d in deals or () if d.entry != self.mt5.DEAL_ENTRY_IN}
-            lost = before - now - closed
+            lots: dict[str, float] = {}  # what the deals of each position leave open: bought less sold
+            for d in deals or ():
+                if d.type in (self.mt5.DEAL_TYPE_BUY, self.mt5.DEAL_TYPE_SELL):
+                    side = 1 if d.type == self.mt5.DEAL_TYPE_BUY else -1
+                    lots[str(d.position_id)] = lots.get(str(d.position_id), 0.0) + side * d.volume
+            lost = {t for t in before - now if abs(lots.get(t, 1.0)) > 1e-6}
             if lost:
-                self.unlisted = (f"{len(lost)} position(s) seen before are not on the broker's list, and no deal "
-                                 "closed them: the terminal may not have loaded yet")
+                self.unlisted = (f"{len(lost)} position(s) seen before are not on the broker's list, and their deals "
+                                 "do not close them: the terminal may not have loaded yet")
                 return
         self.state["held"] = sorted(now)
 

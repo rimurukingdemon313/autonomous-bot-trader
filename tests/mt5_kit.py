@@ -80,10 +80,14 @@ class FakeMT5:
                              point=size, trade_stops_level=stops_level)
         self.ticks[name] = NS(bid=price - half, ask=price + half, time=self.t)
 
-    def hold(self, symbol, lots, magic=20261210, swap=0.0, sl=0.0, profit=0.0):
+    def hold(self, symbol, lots, magic=20261210, swap=0.0, sl=0.0, profit=0.0, deal=True):
         """An open position already on the account: lots > 0 long, < 0 short; sl its stop on the server, 0 for none;
-        profit its open profit or loss."""
+        profit its open profit or loss. Like any position, it was opened by a deal."""
         self._ticket += 1
+        if deal:
+            self.deals.append(NS(symbol=symbol, magic=magic, comment="", volume=abs(lots), price=0.0, swap=0.0,
+                                 commission=0.0, fee=0.0, profit=0.0, time=self.t, type=0 if lots > 0 else 1,
+                                 entry=self.DEAL_ENTRY_IN, position_id=self._ticket))
         self.positions.append(NS(ticket=self._ticket, symbol=symbol, type=0 if lots > 0 else 1, volume=abs(lots),
                                  magic=magic, swap=swap, profit=profit, price_open=0.0, time=self.t,
                                  time_msc=1000 * self.t, sl=sl, tp=0.0))
@@ -211,7 +215,8 @@ class FakeMT5:
                 assert (sl < px) if side > 0 else (sl > px), "a stop on the wrong side of the price"
                 if abs(sl - px) < s.trade_stops_level * s.point - 1e-9:
                     return NS(retcode=10016, comment="Invalid stops")  # nothing is opened
-            self.hold(req["symbol"], side * req["volume"], magic=req["magic"], sl=sl if self.takes_sl else 0.0)
+            self.hold(req["symbol"], side * req["volume"], magic=req["magic"], sl=sl if self.takes_sl else 0.0,
+                      deal=False)
         self.deals.append(NS(symbol=req["symbol"], magic=req["magic"], comment=req["comment"], volume=req["volume"],
                              price=req["price"], swap=swap, commission=0.0, fee=0.0, profit=won, time=self.t,
                              type=req["type"], entry=self.DEAL_ENTRY_OUT if "position" in req else self.DEAL_ENTRY_IN,

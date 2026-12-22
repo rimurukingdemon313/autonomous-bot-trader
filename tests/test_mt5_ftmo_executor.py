@@ -2577,6 +2577,8 @@ def night(root, last=LAST, ahead=2, **extra):
         t.time = mt5.t
     mt5.hold("USOIL.cash", -5.0, profit=700.0)
     mt5.hold("BTCUSD", 0.2, profit=200.0)
+    for d in mt5.deals:
+        d.time -= 86_400  # opened yesterday
     mt5.acc.equity = 100_900.0
     midnight = int(datetime(2026, 12, 11, tzinfo=timezone.utc).timestamp()) + 3600 * (ahead - 2)
     mt5.minutes = {s: [(midnight - 240, a), (midnight - 60, b), (midnight, c)] for s, a, b, c in (
@@ -2613,7 +2615,7 @@ def test_what_was_closed_since_the_day_began_was_still_open_then(tmp_path, kind,
     mt5 = night(tmp_path, last={"t": LAST["t"], "equity": last, "balance": 100_100.0})
     deal = dict(symbol="XAUUSD", magic=0, comment="[sl]", volume=0.1, price=price, swap=0.0, commission=0.0, fee=0.0,
                 profit=-100.0, type=kind, entry=1, position_id=77)
-    mt5.deals = [NS(**deal, time=mt5.t - 420), NS(**{**deal, "profit": -9_000.0}, time=mt5.t - 86_400)]  # yesterday's
+    mt5.deals += [NS(**deal, time=mt5.t - 420), NS(**{**deal, "profit": -9_000.0}, time=mt5.t - 86_400)]  # yesterday's
     sl_blend(mt5, tmp_path, now=NIGHT, broker_sl=None)
     d = state(tmp_path)["day"]
     assert d["reference"] == pytest.approx(100_100.0 + 947.0 + 801.8 + then) and d["balance"] == pytest.approx(100_100.0)
@@ -2634,9 +2636,9 @@ def test_an_equity_that_cannot_be_told_changes_nothing(tmp_path, what):
         mt5.history_deals_get = lambda a, b: None
     if what in ("opened since", "another balance"):
         opened = what == "opened since"
-        mt5.deals = [NS(symbol="XAUUSD", magic=0, comment="", volume=0.1, price=2_590.0, swap=0.0, commission=0.0,
-                        fee=0.0, profit=0.0 if opened else -50.0, type=0, entry=0 if opened else 1, position_id=77,
-                        time=mt5.t - 420)]
+        mt5.deals.append(NS(symbol="XAUUSD", magic=0, comment="", volume=0.1, price=2_590.0, swap=0.0, commission=0.0,
+                            fee=0.0, profit=0.0 if opened else -50.0, type=0, entry=0 if opened else 1, position_id=77,
+                            time=mt5.t - 420))
     if what == "another equity":
         mt5.positions[0].profit += 2_000.0
     if what == "an error":
@@ -2908,13 +2910,30 @@ def test_what_was_opened_before_a_crash_is_remembered(tmp_path):
     assert n == 1 and mt5.positions == []
 
 
-def test_a_position_that_a_deal_closed_is_gone(tmp_path):
+def reach_stop(mt5, p, volume=None):
+    """The broker's server closes a position, or a part of it, at its stop."""
+    mt5.fill({"type": 1 - p.type, "position": p.ticket, "symbol": p.symbol, "volume": volume or p.volume, "price": p.sl,
+              "magic": 0, "comment": "[sl]"})
+
+
+def test_a_position_that_its_deals_closed_is_gone(tmp_path):
     mt5 = FakeMT5()
     sl_blend(mt5, tmp_path)
-    (p,) = mt5.positions
-    mt5.fill({"type": 0, "position": p.ticket, "symbol": p.symbol, "volume": p.volume, "price": p.sl, "magic": 0,
-              "comment": "[sl]"})  # its stop was reached
+    reach_stop(mt5, mt5.positions[0], volume=1.0)  # filled in two parts
+    reach_stop(mt5, mt5.positions[0])
+    assert mt5.positions == []
     assert "rebalanced" in sl_blend(mt5, tmp_path, now=MON, books=MON_OIL)["status"] and mt5.net("USOIL.cash") == -3.33
+
+
+def test_a_position_that_was_only_reduced_is_not_taken_for_closed(tmp_path):
+    mt5 = FakeMT5()
+    sl_blend(mt5, tmp_path)
+    reach_stop(mt5, mt5.positions[0], volume=0.83)  # as a rebalance reduces one: a closing deal, and 2.50 lots left
+    held, n = list(mt5.positions), len(mt5.sent)
+    mt5.positions.clear()
+    with pytest.raises(ex.SafetyStop, match="not on the broker's list"):
+        sl_blend(mt5, tmp_path, now=MON, books=MON_OIL)
+    assert len(mt5.sent) == n and held[0].volume == 2.5
 
 
 def test_a_terminal_without_its_broker_trades_nothing(tmp_path):
