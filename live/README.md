@@ -78,8 +78,9 @@ of the account's number, never the number. From then on, a terminal that is logg
 run before a position is read (a kill switch would close that account's trades), without a halt, so the bot goes on by
 itself once the right account is back. A second folder of the same copy is refused an account that has one. And while
 one run works on an account, a second one does nothing and says so: two at once would each open what the record asks
-for. That lock is the system's own, so a run that dies lets go of it; a run ends itself after 13 minutes, and one that
-still holds the account after 14 is not waited for.
+for. That lock is the system's own, so a run that dies lets go of it. A run ends itself after 13 minutes, also when it
+hangs inside a call to MT5 (`ftmo_hang.txt` then says where), and one that still holds the account after 14 is not waited
+for.
 
 **An account that is not a demo (1.12.0, the owner, 2026-12-22).** Refused by default, whatever it is. A prop firm's
 server name may hold neither `demo` nor `trial`, so a run can name one account:
@@ -226,15 +227,17 @@ around a closure (a weekend, Good Friday, Christmas and New Year's Day):
   counted on the last evening;
 - the last rebalance keeps the book small enough for a bad gap to end above the kill floor: 2.2 times each position's
   value x its market's daily volatility, all of them against the book. The worst weekend since 2008 took 2.1 times that
-  sum (6 May 2019, of 988). At 1.80x that cuts about one weekend in five, to 0.87 of its size at the median. The next
-  rebalance sizes the book as usual;
+  sum by one count (6 May 2019) and 2.3 by another (5 August 2024); a book cut to fit then loses 4.5%, still inside a
+  firm's 5%. The next rebalance sizes the book as usual;
 - the closed balance is held against the floor of the day after the closure as well, while profits can still be banked;
 - a market that is shut is asked once a day, not every hour.
 
-Replayed on 2008-2026 daily bars (in-sample, overlapping starts), phase 1 of the balanced pair with a 10% target passed a
-5% day or 10% in all on equity in 0.2% and 3.5% of its starts (2008-2019 and 2020-2026) without this and in none with
-it, and on the closed balance in 1.0% and 1.6% without it and in 0.5% and none with it. It reached the target as often:
-83.8% and 77.8% without, 83.6% and 81.4% with.
+Two replays of phase 1 (in-sample, overlapping starts) say what this is worth. On daily bars of 2008-2026, with every
+market at its worst of the day at the same time, it passed a 5% day or 10% in all on equity in 0.2% and 3.5% of its starts
+(2008-2019 and 2020-2026) without these rules and in none with them, and reached a 10% target as often (83.8% and 77.8% without, 83.6%
+and 81.4% with). In a replay of this file's own code on 108 monthly starts of 2008-2025 they changed no result: no start
+came near a firm's line with them or without. There they cut the size before 6 to 11% of the closures and cost about $360
+a year on a funded $100,000. They are insurance against a gap worse than any in those years.
 
 **The closed balance (1.11.0, the audit of 2026-12-22).** Some firms count their limits on closed trades: City Traders
 Imperium's own pages say its 5% and 10% are measured on the balance, not on open profit or loss. Equity can then be
@@ -328,6 +331,7 @@ Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live
 | `ftmo_start.json` | the account's first run, written once: its initial balance and strategy. With both files above gone, the initial balance still comes from here, never from the account a second time: after a loss that would move the total floor below the firm's. Only deleting all three starts an account over |
 | `ftmo_account.json` | whose folder this is (1.12.0): a salted hash of the account's number. Never synced to GitHub. Deleting it gives the folder to the account of the next run |
 | `ftmo_run.lock` | held by the run that is working (1.12.0); its time is when that run began |
+| `ftmo_hang.txt` | empty, unless a run hung inside MT5 and was ended (1.12.0): then where it hung |
 | `ftmo_halt.json` | present = halted. A daily halt expires when the account's next trading day starts (Prague midnight unless `--day-start` says otherwise); a total or demo-check halt stays until a person deletes it |
 | `ftmo_last_run.txt` | the last run's time and status, to see that it is alive |
 

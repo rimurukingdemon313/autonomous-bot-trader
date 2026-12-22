@@ -38,7 +38,7 @@ separated by commas, are all followed and the strictest counts. The reference is
 out from the broker's own deals and prices when the run comes later.
 
 Before a weekend or a holiday (1.12.0) the stops move nearer, 3.5% of the initial balance instead of 4.3%, and the last
-rebalance keeps the book small enough for the worst weekend gap since 2008: a gap jumps a stop.
+rebalance keeps the book small enough for a gap about as bad as any since 2008: a gap jumps a stop.
 
 The limits hold for the closed balance too, which some firms count instead of equity (CTI's pages: closed trades
 only). When the losing positions, closed at their stops, could take it past its floor while the winners stay open, the
@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import faulthandler
 import hashlib
 import json
 import math
@@ -189,9 +190,10 @@ INVALID_STOPS = 10016  # the broker refuses an order because of the stop inside 
 # New York half day these markets shut at 17:00 UTC at the earliest) and once more in its last hour (closure).
 GAP_FROM = time(16, 30)
 GAP_SHARE = 3.5 / 4.3
-# The last rebalance before a closure also keeps the book small enough for a bad gap to end above the day's stop: the
+# The last rebalance before a closure also keeps the book small enough for a bad gap to end above the kill floor. The
 # worst weekend opening of this blend since 2008 cost 2.1 times the sum of each position's value x its own daily
-# volatility (6 May 2019, of 988 weekends; in-sample).
+# volatility by one count (6 May 2019) and 2.3 by another (5 August 2024): a book cut to fit 2.2 loses 4.5% then, still
+# inside a firm's 5% (in-sample).
 GAP_STRESS = 2.2
 GAP_VOL = 0.03  # a day: what a market is taken to move when its own volatility cannot be read
 # What the broker's positions show after a request to move a stop whose answer was lost (EXECUTION_CONTRACT.md
@@ -202,6 +204,7 @@ CLOSE_TRIES = 5  # requests for one position in one run
 CLOSE_WAIT_S = 3.0  # between two passes over what is still open
 CLOSE_LIMIT_S = 120.0  # the longest one run keeps closing; the next run goes on
 READ_TRIES, READ_RETRY_S = 5, 1.0  # a read that gives nothing is asked again; an order that adds never is
+LIST_TRIES, LIST_WAIT_S = 10, 2.0  # a list that lacks a position is given this long to load, before equity is believed
 WRITE_TRIES, WRITE_RETRY_S = 10, 0.2  # Windows refuses to replace a file while another program has it open
 # The closed balance (1.11.0). Below its floor, the bot's own, there is 0.6% or 0.7% of the initial balance to the
 # firm's line. A rebalance may leave at most CLOSED_SLACK of it to the projection in Run.closed_risk; later runs, whose
@@ -210,9 +213,11 @@ CLOSED_SLACK, CLOSED_LATE = 0.003, 0.004
 # Where the firm's trading day starts, for the daily stop (1.10.0): see day_offset. Prague's midnight is the default.
 DAY_START_RE = re.compile(r"utc([+-])(\d{1,2})(?::([0-5]\d))?")
 EXACT_SLACK = 0.003  # of the initial balance: how far a past equity worked out again may be from the one read then
-# One run at a time (1.12.0). A run ends itself after RUN_LIMIT_S, before the next one of the 15-minute schedule; one
-# that holds the account longer than LOCK_LIMIT_S all the same hangs, and the next run goes on without waiting for it.
-RUN_LIMIT_S, LOCK_LIMIT_S = 780.0, 840.0
+# One run at a time (1.12.0). A run ends itself after RUN_LIMIT_S, before the next one of the 15-minute schedule. The
+# MetaTrader5 package keeps Python's own lock while it waits, so no thread of Python can end a run that hangs inside it:
+# HANG_GRACE_S later the C runtime does. One that holds the account longer than LOCK_LIMIT_S all the same is not waited
+# for by the next run.
+RUN_LIMIT_S, HANG_GRACE_S, LOCK_LIMIT_S = 780.0, 20.0, 840.0
 SETTINGS = {"broker_sl": False, "day_start": "prague"}  # an account's own settings and their defaults
 REPO_RAW = "https://raw.githubusercontent.com/rimurukingdemon313/autonomous-bot-trader"
 
@@ -258,7 +263,7 @@ MAX_SPREAD_BPS = {"QQQ": 15.0, "SPY": 15.0, "IWM": 20.0, "GLD": 15.0, "SLV": 40.
 FILES = {"state": "ftmo_state.json", "backup": "ftmo_state.bak.json", "start": "ftmo_start.json",
          "account": "ftmo_account.json", "lock": "ftmo_run.lock",
          "halt": "ftmo_halt.json", "journal": "ftmo_journal.jsonl", "log": "ftmo_demo_log.csv",
-         "last_run": "ftmo_last_run.txt"}
+         "last_run": "ftmo_last_run.txt", "hang": "ftmo_hang.txt"}
 LOG_COLUMNS = ["utc_time", "version", "strategy", "event", "record_session", "record_version", "balance", "equity",
                "initial_balance", "day_reference", "scale", "swap_total_usd", "commission_total_usd", "paper_equity",
                "paper_return_since_demo_start", "demo_return_since_start", "orders_sent", "orders_done", "notes",
@@ -819,7 +824,8 @@ def symbols_for(root: Path) -> dict:
 
 def resolve_symbols(mt5, assets, own=None) -> tuple[dict, list]:
     """Each market's first symbol that the account has and does not disable for trading. A market with a name of its own
-    (symbols_for) has that one only: missing, it is reported like any other, never replaced."""
+    (symbols_for) has that one only: missing, it is reported like any other, never replaced. Two markets on one symbol
+    are refused: one would be traded with the other's weight."""
     found, missing = {}, []
     off = getattr(mt5, "SYMBOL_TRADE_MODE_DISABLED", 0)
     for a in assets:
@@ -831,6 +837,8 @@ def resolve_symbols(mt5, assets, own=None) -> tuple[dict, list]:
                 break
         else:
             missing.append(a)
+    if len(set(found.values())) < len(found):
+        raise SafetyStop(f"two markets have the same symbol ({found}): check symbols.txt; nothing is traded")
     return found, missing
 
 
@@ -1242,6 +1250,7 @@ class Run:
         would be opened a second time. So a position the bot saw before and does not see now must have been closed by
         its deals, all of its lots: one that was only reduced has a closing deal too. Until then nothing is planned
         (unlisted), and what was seen is remembered."""
+        self.unlisted = ""
         now, before = {str(p.ticket) for p in positions}, set(self.state.get("held") or ())
         if before - now:
             deals = self.mt5.history_deals_get(datetime(2000, 1, 1, tzinfo=timezone.utc), self.now + timedelta(days=2))
@@ -1857,6 +1866,12 @@ class Run:
                              f"{FILES['halt']} on purpose.")
         positions = self.positions()
         self.check_list(positions)
+        for _ in range(LIST_TRIES):  # the terminal works equity out from this list: short of a profit, it could look
+            if not self.unlisted:    # like a loss that is none, and fire a kill switch for nothing
+                break
+            sleep(LIST_WAIT_S)
+            acc, positions = self.demo(), self.positions()
+            self.check_list(positions)
         if "initial_balance" not in self.state:
             if positions:
                 raise SafetyStop("first run, but the account already has open positions: the initial balance cannot "
@@ -1974,7 +1989,7 @@ class Run:
         return self.rebalance(rec, window)
 
     def fit_gap(self, acc, weights: dict, scale: float, found: dict, notes: list) -> dict:
-        """The last rebalance before a closure: the weights, made small enough for a gap like the worst since 2008
+        """The last rebalance before a closure: the weights, made small enough for a gap about as bad as any since 2008
         (GAP_STRESS x each market's daily volatility, all of them against the book) to end above the kill floor of the
         closure's own days. It only ever makes them smaller; the next rebalance after it sizes the book as usual."""
         init, eq = self.state["initial_balance"], float(acc.equity)
@@ -1984,8 +1999,8 @@ class Run:
         if gap <= max(room, 0.0):
             return weights
         part = max(room, 0.0) / gap
-        notes.append(f"before the closure: a gap like the worst since 2008 would take {gap:,.0f} from this book and the "
-                     f"day's stop is {room:,.0f} away, so it is held at {part:.2f} of its size")
+        notes.append(f"before the closure: a gap about as bad as any since 2008 would take {gap:,.0f} from this book and "
+                     f"the kill floor is {room:,.0f} away, so it is held at {part:.2f} of its size")
         return {a: w * part for a, w in weights.items()}
 
     def remember(self) -> None:
@@ -2005,18 +2020,20 @@ class Run:
         if algo_off and not f.dry:
             raise SafetyStop("Algo Trading is off (terminal_info().trade_allowed or account_info().trade_expert is not "
                              "True): switch on the Algo Trading button in MT5")
-        blind = self.unlisted or ("" if getattr(ti, "connected", True) else
-                                  "the terminal is not connected to its broker")
         if not f.dry and window:
-            if blind:
-                raise SafetyStop(f"{blind}: nothing is traded")
+            if not getattr(ti, "connected", True):
+                raise SafetyStop("the terminal is not connected to its broker: nothing is traded")
             if not self.clear_orders():
                 return {"status": "an earlier order of this bot is still on the broker's book, or the book cannot be "
                                   "read: nothing is traded until it is gone"}
+        listed = self.positions()  # what the orders are planned from
+        self.check_list(listed)
+        if self.unlisted and not f.dry and window:
+            raise SafetyStop(f"{self.unlisted}: nothing is traded")
         scale = shield_scale(float(acc.equity), self.state["initial_balance"], self.levels)
         weights = rec["weights"]
         found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)), symbols_for(f.root))
-        notes: list[str] = [blind] if blind else []
+        notes: list[str] = [self.unlisted] if self.unlisted else []
         if self.profile:  # the profile's markets only, each scaled by the profile's multiplier
             weights = {a: (0.0 if a in PROFILE_ZEROED else w) for a, w in weights.items()}
             mult = self.multiplier(weights, found, notes)
@@ -2024,7 +2041,7 @@ class Run:
         if self.broker_sl and closed_day(self.now.date() + timedelta(days=1)):
             weights = self.fit_gap(acc, weights, scale, found, notes)
         sym_asset = {s: a for a, s in found.items()}
-        mine = [p for p in self.positions() if p.magic == MAGIC_NUMBER]
+        mine = [p for p in listed if p.magic == MAGIC_NUMBER]
         ticks = {s: mt5.symbol_info_tick(s) for s in set(found.values()) | {p.symbol for p in mine}}
         fresh_t = max((t.time for t in ticks.values() if t is not None), default=None)
         self.note_clock(ticks.values())
@@ -2357,6 +2374,12 @@ def main(argv=None) -> int:
     limit = threading.Timer(RUN_LIMIT_S, overdue)
     limit.daemon = True
     limit.start()
+    trace = None
+    try:  # where a run hung inside MT5 is written there
+        trace = open(here / FILES["hang"], "a", encoding="utf-8")
+        faulthandler.dump_traceback_later(RUN_LIMIT_S + HANG_GRACE_S, exit=True, file=trace)
+    except OSError as exc:
+        print(f"WARNING: {FILES['hang']} could not be opened: {exc}")
     try:
         r = run(_mt5, a.strategy, now, here, a.dry_run, terminal=terminal, portable=portable, profile=profile,
                 broker_sl=None if a.broker_sl is None else a.broker_sl == "on", day_start=a.day_start,
@@ -2366,6 +2389,9 @@ def main(argv=None) -> int:
         msg, code, used = f"NO TRADE: {exc}", 1, profile
     finally:
         limit.cancel()
+        faulthandler.cancel_dump_traceback_later()
+        if trace is not None:
+            trace.close()
     say(msg, used)
     return code
 

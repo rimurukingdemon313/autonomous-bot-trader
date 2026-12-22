@@ -6,6 +6,7 @@ from __future__ import annotations
 import ast
 import csv
 import hashlib
+import inspect
 import json
 import subprocess
 import sys
@@ -2487,6 +2488,28 @@ def test_a_run_that_does_not_end_is_ended(tmp_path, monkeypatch):
     assert codes == [3] and "NO TRADE: the run had not ended" in (tmp_path / ex.FILES["last_run"]).read_text()
 
 
+def test_a_run_that_hangs_inside_mt5_is_ended(tmp_path):
+    # The MetaTrader5 package keeps Python's lock while it waits, so no thread can stop a run that hangs in it.
+    code = """
+import ctypes, os, sys
+sys.path.insert(0, sys.argv[1])
+from live import mt5_ftmo_executor as ex
+from tests.mt5_kit import FakeMT5
+
+def hang(*a, **k):
+    ctypes.PyDLL("kernel32").Sleep(40_000) if os.name == "nt" else ctypes.PyDLL(None).sleep(40)
+
+ex._mt5, ex.run, ex.__file__ = FakeMT5(), hang, sys.argv[2]
+ex.RUN_LIMIT_S, ex.HANG_GRACE_S = 0.5, 0.5
+ex.main([])
+"""
+    t0 = ex._time.monotonic()
+    r = subprocess.run([sys.executable, "-c", code, str(ROOT), str(tmp_path / "x.py")], capture_output=True, text=True)
+    assert r.returncode == 1 and ex._time.monotonic() - t0 < 30
+    assert "in hang" in (tmp_path / ex.FILES["hang"]).read_text()  # and where it hung is kept
+    assert ex.RUN_LIMIT_S + ex.HANG_GRACE_S < ex.LOCK_LIMIT_S
+
+
 # ---------- the day begins (1.12.0) ----------
 
 SUMMER = datetime(2027, 7, 1, 21, 12, tzinfo=timezone.utc)  # Thursday: 00:12 at New York's close, 23:12 at GMT+2
@@ -2890,6 +2913,36 @@ def test_a_book_that_looks_empty_is_not_opened_a_second_time(tmp_path):
     assert mt5.net("USOIL.cash") == -3.33
 
 
+def test_the_list_the_orders_are_planned_from_is_the_one_checked(tmp_path):
+    mt5 = FakeMT5()
+    sl_blend(mt5, tmp_path)
+    n, real = len(mt5.sent), mt5.positions_get
+    mt5.positions_get = lambda: () if any(f.function == "rebalance" for f in inspect.stack()[1:6]) else real()
+    with pytest.raises(ex.SafetyStop, match="not on the broker's list"):  # every other read shows the position
+        sl_blend(mt5, tmp_path, now=MON, books=MON_OIL)
+    assert len(mt5.sent) == n and mt5.net("USOIL.cash") == -3.33
+
+
+def test_a_list_that_is_still_loading_fires_no_kill_switch(tmp_path):
+    mt5 = FakeMT5()
+    sl_blend(mt5, tmp_path)
+    held = list(mt5.positions)
+    mt5.positions.clear()
+    mt5.acc.equity = 95_000.0  # the open profit, $5,000, is not counted until the position is loaded
+
+    class Loading(list):
+        def append(self, s):
+            super().append(s)
+            if len(self) == 3:
+                mt5.positions[:], mt5.acc.equity = held, 100_000.0
+    waits = Loading()
+    r = sl_blend(mt5, tmp_path, now=NOON + timedelta(days=3), slept=waits)
+    assert "KILL" not in r["status"] and mt5.positions == held and waits[:3] == [ex.LIST_WAIT_S] * 3
+    mt5.positions.clear()
+    mt5.acc.equity = 95_000.0  # never explained: after LIST_TRIES the reading counts, as before
+    assert sl_blend(mt5, tmp_path, now=NOON + timedelta(days=3, minutes=15))["status"].startswith("KILL")
+
+
 def test_what_was_opened_before_a_crash_is_remembered(tmp_path):
     mt5 = FakeMT5()
 
@@ -3029,7 +3082,8 @@ def test_an_account_can_name_its_symbols_itself(tmp_path):
     assert r["status"].startswith("rebalanced") and "NOT TRADED, no such symbol on this account: USO" in r["status"]
 
 
-@pytest.mark.parametrize("text", ["OIL=XTIUSD", "USO", "USO=", "USO=A\nUSO=B", "USO=XTIUSD\nGLD=XTIUSD"])
+@pytest.mark.parametrize("text", ["OIL=XTIUSD", "USO", "USO=", "USO=A\nUSO=B", "USO=XTIUSD\nGLD=XTIUSD",
+                                  "USO=XAUUSD"])  # the last one is gold's own name
 def test_a_symbols_file_that_is_not_clear_trades_nothing(tmp_path, text):
     (tmp_path / "symbols.txt").write_text(text)
     mt5 = FakeMT5(symbols=CTI)
