@@ -252,7 +252,7 @@ def test_an_unreadable_account_sends_nothing_and_latches_nothing(tmp_path):
     assert mt5.sent == [] and not (tmp_path / ex.FILES["halt"]).exists()
 
 
-def test_a_corrupt_state_file_sends_nothing(tmp_path):
+def test_a_state_that_no_copy_can_replace_sends_nothing(tmp_path):
     (tmp_path / ex.FILES["state"]).write_text("{")
     mt5 = FakeMT5()
     with pytest.raises(ex.SafetyStop, match="kill-switch state is unknown"):
@@ -300,12 +300,118 @@ def test_the_record_must_be_the_one_expected(tmp_path, B, match):
     assert mt5.sent == []
 
 
-def test_persistence_failure_sends_nothing(tmp_path):
+def test_nothing_that_adds_is_sent_when_the_state_cannot_be_read_or_written(tmp_path, monkeypatch):
+    locked(monkeypatch)
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="without persistence"):
+        go(mt5, tmp_path)
+    assert mt5.sent == []
+    monkeypatch.undo()
     (tmp_path / ex.FILES["state"]).mkdir()
     mt5 = FakeMT5()
     with pytest.raises(ex.SafetyStop):
         go(mt5, tmp_path)
     assert mt5.sent == []
+
+
+def locked(monkeypatch, tries=10**6):
+    """Windows refuses to replace a file another program has open: the next `tries` replacements fail, then it works."""
+    real, left = ex.os.replace, [tries]
+
+    def replace(a, b):
+        if left[0] > 0:
+            left[0] -= 1
+            raise PermissionError(5, "Access is denied")
+        return real(a, b)
+    monkeypatch.setattr(ex.os, "replace", replace)
+    return left
+
+
+# ---------- a state a power cut cannot lose (1.11.0) ----------
+
+def zeros(root, *keys):
+    """What a hard reset can leave of a file that was just written: its size, and nothing in it."""
+    for key in keys:
+        f = Path(root) / ex.FILES[key]
+        f.write_bytes(b"\x00" * f.stat().st_size)
+
+
+def kinds(root):
+    return [json.loads(x)["kind"] for x in (Path(root) / ex.FILES["journal"]).read_text().splitlines()]
+
+
+def test_a_damaged_state_is_replaced_by_its_copy_and_the_kill_switch_works(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)
+    assert mt5.positions
+    zeros(tmp_path, "state")
+    mt5.acc.equity = 96_200.0  # the day's floor
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == [] and "state_restored" in kinds(tmp_path)
+    assert json.loads((tmp_path / ex.FILES["state"]).read_text())["initial_balance"] == 100_000.0  # whole again
+
+
+@pytest.mark.parametrize("how", ["damaged", "deleted"])
+def test_the_initial_balance_is_never_taken_from_the_account_again(tmp_path, how):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)
+    if how == "damaged":
+        zeros(tmp_path, "state", "backup")
+    else:
+        (tmp_path / ex.FILES["state"]).unlink()
+        (tmp_path / ex.FILES["backup"]).unlink()
+    mt5.acc.balance = mt5.acc.equity = 94_000.0  # taken from here, the total floor would fall from $92,000 to $86,480
+    r = go(mt5, tmp_path, now=MON, B=book(last="2026-12-11", today="2026-12-12"))
+    state = json.loads((tmp_path / ex.FILES["state"]).read_text())
+    assert state["initial_balance"] == 100_000.0 and state["strategy"] == "AEGIS_SAFE" and "KILL" not in r["status"]
+    mt5.acc.equity = 92_000.0
+    assert go(mt5, tmp_path, now=MON + timedelta(minutes=15))["status"].startswith("KILL (total)")
+
+
+def test_the_start_record_wins_over_a_changed_initial_balance(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)
+    f = tmp_path / ex.FILES["state"]
+    f.write_text(json.dumps({**json.loads(f.read_text()), "initial_balance": 94_000.0}))
+    go(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert json.loads(f.read_text())["initial_balance"] == 100_000.0 and "initial_restored" in kinds(tmp_path)
+
+
+def test_every_state_is_on_the_disk_before_it_takes_the_old_ones_place(tmp_path, monkeypatch):
+    calls = []
+    fsync, replace = ex.os.fsync, ex.os.replace
+    monkeypatch.setattr(ex.os, "fsync", lambda fd: (calls.append("fsync"), fsync(fd))[1])
+    monkeypatch.setattr(ex.os, "replace", lambda a, b: (calls.append(Path(b).name), replace(a, b))[1])
+    go(FakeMT5(), tmp_path)
+    assert calls[:6] == ["fsync", "ftmo_state.json", "fsync", "ftmo_state.bak.json", "fsync", "ftmo_start.json"]
+    assert calls[0::2] == ["fsync"] * (len(calls) // 2)  # each file, every time
+    assert calls[6:].count("ftmo_state.json") == calls[6:].count("ftmo_state.bak.json") and "ftmo_start.json" not in calls[6:]
+
+
+def test_a_file_another_program_holds_for_a_moment_is_written_all_the_same(tmp_path, monkeypatch):
+    left = locked(monkeypatch, tries=9)
+    mt5 = FakeMT5()
+    assert go(mt5, tmp_path)["status"].startswith("rebalanced") and left == [0]
+    assert (tmp_path / ex.FILES["state"]).exists()
+
+
+def test_a_state_that_stops_being_writable_stops_the_next_opening(tmp_path, monkeypatch):
+    mt5 = FakeMT5()
+
+    def hook(m, req):
+        if len(m.sent) == 1:
+            locked(monkeypatch)  # from the first fill on
+        return PASS
+    mt5.hook = hook
+    with pytest.raises(ex.SafetyStop, match="without persistence"):
+        go(mt5, tmp_path)
+    assert len(mt5.sent) == 1
+
+
+def test_a_read_that_fails_for_a_moment_is_asked_again(tmp_path):
+    mt5 = FakeMT5()
+    mt5.blind = 2
+    assert go(mt5, tmp_path)["status"].startswith("rebalanced")
 
 
 # ---------- the kill switches ----------
@@ -343,6 +449,132 @@ def test_a_once_a_day_run_still_catches_a_drop(tmp_path):
     mt5.acc.equity = 95_700.0  # Monday: 4.3% below Friday, with no run in between
     r = go(mt5, tmp_path, now=MON)
     assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+
+
+def three(root, **state):
+    """An account with three open positions that has just lost 4% today: past the default daily floor, $96,200."""
+    started(root, **{"day": {"id": "2026-12-11", "reference": 100_000.0}, "executed_session": "2026-12-10", **state})
+    mt5 = FakeMT5()
+    tickets = {"BTCUSD": mt5.hold("BTCUSD", 0.2, profit=-500.0), "USOIL.cash": mt5.hold("USOIL.cash", -5.0, profit=-4_300.0),
+               "US100.cash": mt5.hold("US100.cash", 1.0, profit=800.0)}
+    mt5.acc.equity = 96_000.0
+    return mt5, tickets
+
+
+def test_a_close_without_an_answer_does_not_keep_the_others_open(tmp_path):
+    mt5, t = three(tmp_path)
+    mt5.hook = lambda m, req: None if req["symbol"] == "BTCUSD" else PASS  # bitcoin's server never answers
+    r = go(mt5, tmp_path)
+    assert [p.symbol for p in mt5.positions] == ["BTCUSD"]
+    assert "KILL (daily)" in r["status"] and "STILL OPEN: 1 positions, the next run goes on" in r["status"]
+    assert [s["position"] for s in mt5.sent].count(t["BTCUSD"]) == ex.CLOSE_TRIES
+    assert [s["position"] for s in mt5.sent][:3] == [t["US100.cash"], t["BTCUSD"], t["USOIL.cash"]]  # the profit first
+    mt5.hook = None
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert mt5.positions == [] and "halted (daily)" in r["status"] and "STILL OPEN" not in r["status"]
+
+
+def test_a_close_done_although_its_answer_was_lost_is_not_asked_again(tmp_path):
+    mt5, _ = three(tmp_path)
+    mt5.hook = lambda m, req: (m.fill(req), None)[1] if len(m.sent) == 1 else PASS
+    r = go(mt5, tmp_path)
+    assert mt5.positions == [] and len(mt5.sent) == 3 and "STILL OPEN" not in r["status"]
+
+
+def test_an_unreadable_account_between_two_closes_does_not_stop_the_kill_switch(tmp_path):
+    for blind in (3, ex.READ_TRIES + 2):  # asked again at once; and past that, asked again on the next pass
+        root = tmp_path / str(blind)
+        root.mkdir()
+        mt5, _ = three(root)
+
+        def hook(m, req, n=blind):
+            if len(m.sent) == 1:
+                m.blind = n
+            return PASS
+        mt5.hook = hook
+        assert go(mt5, root)["status"].startswith("KILL (daily)") and mt5.positions == []
+
+
+def test_a_locked_file_never_holds_the_kill_switch_back(tmp_path, monkeypatch):
+    mt5, _ = three(tmp_path)
+    locked(monkeypatch)  # neither the state nor the halt can be written
+    r = go(mt5, tmp_path)
+    assert mt5.positions == [] and "KILL (daily)" in r["status"]
+    assert "ftmo_halt.json could not be written: the next run decides again" in r["status"]
+    monkeypatch.undo()
+    mt5.acc.balance = mt5.acc.equity  # the loss is closed; the floor is still where it was
+    assert "KILL (daily)" in go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"]
+    assert json.loads((tmp_path / ex.FILES["halt"]).read_text())["kind"] == "daily"
+
+
+def test_a_journal_that_cannot_be_written_stops_openings_and_never_a_close(tmp_path):
+    (tmp_path / ex.FILES["journal"]).mkdir()
+    mt5, _ = three(tmp_path)
+    assert go(mt5, tmp_path)["status"].startswith("KILL (daily)") and mt5.positions == []
+    root = tmp_path / "opening"
+    (root / ex.FILES["journal"]).mkdir(parents=True)
+    fresh = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="ftmo_journal.jsonl cannot be written"):
+        go(fresh, root)
+    assert fresh.sent == []
+
+
+def test_a_partly_filled_close_goes_on_until_the_position_is_gone(tmp_path):
+    mt5, t = three(tmp_path)
+
+    def hook(m, req):
+        if req.get("position") == t["USOIL.cash"] and req["volume"] > 1.0:
+            m.fill(dict(req, volume=2.0))
+            return NS(retcode=10010, price=req["price"], volume=2.0)  # done partially
+        return PASS
+    mt5.hook = hook
+    go(mt5, tmp_path)
+    assert mt5.positions == [] and [s["volume"] for s in mt5.sent if s["symbol"] == "USOIL.cash"] == [5.0, 3.0, 1.0]
+
+
+@pytest.mark.parametrize("sym", ["US100.cash", "USOIL.cash"])  # the first one to be closed, and the last
+def test_a_market_without_a_price_does_not_keep_the_others_open(tmp_path, sym):
+    mt5, _ = three(tmp_path)
+    tick = mt5.ticks[sym]
+    was, tick.bid, tick.ask = (tick.bid, tick.ask), 0.0, 0.0
+    r = go(mt5, tmp_path)
+    assert [p.symbol for p in mt5.positions] == [sym] and "STILL OPEN: 1 positions" in r["status"]
+    assert sym not in [s["symbol"] for s in mt5.sent]  # nothing is asked for at a price of zero
+    tick.bid, tick.ask = was
+    assert "STILL OPEN" not in go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"] and mt5.positions == []
+
+
+def test_an_unexpected_error_at_one_close_does_not_keep_the_others_open(tmp_path):
+    mt5, _ = three(tmp_path)
+
+    def hook(m, req):
+        if req["symbol"] == "US100.cash":  # the first one to be closed
+            raise ZeroDivisionError("nobody thought of this")
+        return PASS
+    mt5.hook = hook
+    r = go(mt5, tmp_path)
+    assert [p.symbol for p in mt5.positions] == ["US100.cash"] and "STILL OPEN: 1 positions" in r["status"]
+
+
+def test_a_closed_market_is_asked_once_a_run_and_the_rest_is_closed(tmp_path):
+    mt5, t = three(tmp_path)
+    mt5.hook = lambda m, req: NS(retcode=10018, comment="Market closed") if req["symbol"] == "USOIL.cash" else PASS
+    r = go(mt5, tmp_path)
+    assert [p.ticket for p in mt5.positions] == [t["USOIL.cash"]] and "STILL OPEN: 1" in r["status"]
+    assert [s["symbol"] for s in mt5.sent].count("USOIL.cash") == 1
+
+
+def test_closing_gives_up_for_this_run_after_two_minutes(tmp_path):
+    mt5, _ = three(tmp_path)
+    mt5.hook = lambda m, req: None
+    now = [0.0]
+
+    def clock():
+        now[0] += 50.0  # each look at the clock finds it 50 seconds further on
+        return now[0]
+    r = ex.run(mt5, "AEGIS_SAFE", FRI, tmp_path, fetch=lambda u: json.dumps(book()).encode(), sleep=lambda s: None,
+               out=lambda s: None, clock=clock)
+    assert "STILL OPEN: 3" in r["status"] and len(mt5.sent) == 6  # two passes, not CLOSE_TRIES of them
 
 
 def test_the_total_stop_latches_until_a_person_clears_it(tmp_path):
@@ -454,13 +686,200 @@ def test_the_intent_is_saved_before_the_order_is_sent(tmp_path):
     assert [len(s) for s in seen] == [1, 1] and seen[0][0].startswith("F1:20261210:")
 
 
-def test_a_definite_rejection_is_not_retried_in_the_session(tmp_path):
+def test_an_opening_that_is_rejected_is_not_retried_in_the_session(tmp_path):
     mt5 = FakeMT5()
     mt5.hook = lambda m, req: NS(retcode=10019, price=0.0, volume=0.0) if req["symbol"] == "USOIL.cash" else PASS
     go(mt5, tmp_path)
     n = len(mt5.sent)
     assert "already executed" in go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"]
     assert len(mt5.sent) == n and mt5.net("USOIL.cash") == 0
+
+
+@pytest.mark.parametrize("retcode", [10004, 10006, 10018, 10021])  # requote, rejected, market closed, no quotes
+def test_a_close_that_is_rejected_is_tried_again_in_the_window(tmp_path, retcode):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", 5.0)  # the record is short: this position must go
+    mt5.hook = lambda m, req: NS(retcode=retcode) if "position" in req else PASS
+    r = go(mt5, tmp_path)
+    assert mt5.net("USOIL.cash") == 5.0 and not r["complete"]  # and the short is not opened on top of it
+    assert any("USOIL.cash: its close was not done" in n for n in r["notes"])
+    mt5.hook = None
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["complete"] and mt5.net("USOIL.cash") == -3.38
+    assert "already executed" in go(mt5, tmp_path, now=FRI + timedelta(minutes=30))["status"]
+
+
+def test_a_close_filled_in_part_is_finished_before_the_other_side_is_opened(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", 5.0)  # the record is short: this position must go
+
+    def hook(m, req):
+        if len(m.sent) == 1:
+            m.fill(dict(req, volume=2.0))
+            return NS(retcode=10010, price=req["price"], volume=2.0)
+        return PASS
+    mt5.hook = hook
+    r = go(mt5, tmp_path)
+    oil = [(p.type, p.volume) for p in mt5.positions if p.symbol == "USOIL.cash"]
+    assert oil == [(0, 3.0)] and not r["complete"]  # the rest of the long, and no short beside it
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["complete"] and mt5.net("USOIL.cash") == -3.38
+
+
+def test_a_market_without_a_quote_is_tried_again_in_the_window_when_it_matters(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", 5.0)
+    quote = mt5.ticks.pop("USOIL.cash")
+    assert not go(mt5, tmp_path)["complete"] and mt5.net("USOIL.cash") == 5.0
+    mt5.ticks["USOIL.cash"] = quote
+    gold = mt5.ticks.pop("XAUUSD")  # neither held nor wanted: nothing waits for it
+    assert go(mt5, tmp_path, now=FRI + timedelta(minutes=15))["complete"] and mt5.net("USOIL.cash") == -3.38
+    assert gold is not None
+
+
+# ---------- the closed balance (1.11.0): some firms count closed trades only, CTI by its own pages ----------
+
+def test_a_reduction_closes_the_most_profitable_ticket_first(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    winner = mt5.hold("USOIL.cash", 2.0, profit=400.0)
+    loser = mt5.hold("USOIL.cash", 3.0, profit=-600.0)  # the newer one
+    go(mt5, tmp_path, B=book(weights={"USO": 0.18}))  # $18,000 at $6,000 a lot: 3 lots of the 5 stay
+    assert [(s["position"], s["volume"]) for s in mt5.sent] == [(winner, 2.0)] and mt5.acc.balance == 100_400.0
+    assert [p.ticket for p in mt5.positions] == [loser]
+
+
+def test_profits_are_closed_before_losses_and_both_before_anything_is_added(tmp_path):
+    started(tmp_path)
+    mt5 = FakeMT5()
+    loser = mt5.hold("BTCUSD", 0.10, profit=-500.0)
+    winner = mt5.hold("XAUUSD", 0.05, profit=700.0)
+    go(mt5, tmp_path, B=book(weights={"USO": -0.18}))
+    assert [(s["symbol"], s.get("position")) for s in mt5.sent] == [("XAUUSD", winner), ("BTCUSD", loser),
+                                                                    ("USOIL.cash", None)]
+
+
+def offset(root, oil=-5_000.0, btc=5_000.0, sl=True, **state):
+    """Oil is $5,000 down and bitcoin $5,000 up: equity and the closed balance are both the initial $100,000."""
+    on(root, **state)
+    mt5 = FakeMT5()
+    tickets = (mt5.hold("USOIL.cash", -5.0, profit=oil, sl=67.0 if sl else 0.0),
+               mt5.hold("BTCUSD", 0.2, profit=btc, sl=80_000.0 if sl else 0.0))
+    return mt5, tickets
+
+
+def test_open_profit_is_banked_when_the_losses_alone_would_take_the_closed_balance_past_its_floor(tmp_path):
+    mt5, (oil, btc) = offset(tmp_path, oil=-3_500.0, btc=3_500.0, sl=False, broker_sl=False)
+    closed = []
+    mt5.hook = lambda m, req: closed.append(m.acc.balance) or PASS
+    r = sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)
+    # Reduced to the record's sizes, what is left of oil would lose $5,206 at its stop while bitcoin stays open: the
+    # closed balance would be $95,200, past its floor ($95,700) by more than CLOSED_SLACK. The whole book is closed,
+    # the profit first, and opened again at those sizes: the closed balance is the equity again.
+    assert [s.get("position") for s in mt5.sent] == [btc, oil, None, None]
+    assert closed + [mt5.acc.balance] == [100_000.0, 103_500.0, 100_000.0, 100_000.0, 100_000.0]
+    assert (mt5.net("BTCUSD"), mt5.net("USOIL.cash")) == (0.11, -3.33) and all(p.profit == 0.0 for p in mt5.positions)
+    assert r["status"].startswith("rebalanced session 2026-12-10: 2 of 2 orders done") and "BANKED" in r["status"]
+    assert [x["event"] for x in rows(tmp_path)] == ["BANK", "REBALANCE"] and r["complete"]
+    assert not (tmp_path / ex.FILES["halt"]).exists() and len(orders(tmp_path, "BANK")) == len(orders(tmp_path)) == 2
+
+
+@pytest.mark.parametrize("oil,btc", [(-500.0, 500.0), (-5_000.0, -200.0)])  # small; and no profit left to bank
+def test_the_book_is_not_banked_without_need(tmp_path, oil, btc):
+    mt5, _ = offset(tmp_path, oil=oil, btc=btc, sl=False, broker_sl=False)
+    mt5.acc.equity = 100_000.0 + oil + btc if btc > 0 else 100_000.0
+    sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)
+    assert [x["event"] for x in rows(tmp_path)] == ["REBALANCE"] and all("position" in s for s in mt5.sent)
+
+
+def test_what_is_about_to_be_opened_counts_in_the_closed_balance(tmp_path):
+    # $3,000 of losses were closed today and bitcoin is $3,000 up. Oil is about to be sold: at its stop it would take
+    # the closed balance to about $94,100, past its floor ($95,700), so bitcoin's profit is banked first.
+    on(tmp_path, broker_sl=False, day={"id": "2026-12-11", "reference": 100_000.0, "balance": 100_000.0})
+    mt5 = FakeMT5(balance=97_000.0)
+    mt5.acc.equity = 100_000.0
+    btc = mt5.hold("BTCUSD", 0.11, profit=3_000.0)
+    sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)
+    assert [x["event"] for x in rows(tmp_path)] == ["BANK", "REBALANCE"] and mt5.sent[0]["position"] == btc
+    assert mt5.acc.balance == 100_000.0 and (mt5.net("BTCUSD"), mt5.net("USOIL.cash")) == (0.11, -3.33)
+
+
+NOON = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)  # outside the rebalance window
+
+
+def test_between_rebalances_the_stops_already_placed_are_what_is_counted(tmp_path):
+    # Oil, -$1,500, would lose 5 x 100 x (67.00 - 60.006) = $3,497 more at its stop: with bitcoin's $3,000 profit still
+    # open the closed balance would be $95,003, past its floor ($95,700) by more than CLOSED_LATE.
+    mt5, (oil, btc) = offset(tmp_path, oil=-1_500.0, btc=3_000.0, executed_session="2026-12-10")
+    mt5.acc.equity = 101_500.0
+    r = sl_blend(mt5, tmp_path, books=TWO, now=NOON, broker_sl=None)
+    assert "outside" in r["status"] and "BANKED: the losing positions, closed at their stops while the winners stay " \
+        "open, would take the closed balance to 95,003.00, past its floor 95,700.00" in r["status"]
+    assert [s["position"] for s in mt5.sent] == [btc, oil] and mt5.positions == []
+    assert not (tmp_path / ex.FILES["halt"]).exists() and state(tmp_path)["executed_session"] is None
+    sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)  # 15:30: the same session's book is opened again
+    assert mt5.net("USOIL.cash") < 0 < mt5.net("BTCUSD") and all(p.sl for p in mt5.positions)
+
+
+def test_the_closed_balance_is_watched_without_broker_stops_too(tmp_path):
+    for oil, banked in ((-4_600.0, False), (-5_000.0, True)):  # closed now, oil alone would leave $95,400 or $95,000
+        root = tmp_path / f"{oil:.0f}"
+        root.mkdir()
+        mt5, _ = offset(root, oil=oil, btc=-oil, sl=False, broker_sl=False, executed_session="2026-12-10")
+        assert ("BANKED" in sl_blend(mt5, root, books=TWO, now=NOON, broker_sl=None)["status"]) is banked
+        assert (mt5.positions == []) is banked
+
+
+def test_a_nearer_stop_needs_no_banking(tmp_path):
+    mt5, (oil, _) = offset(tmp_path, oil=-1_500.0, btc=3_000.0, executed_session="2026-12-10")
+    mt5.pos(oil).sl = 65.0  # $2,497 from here: $96,003, above the floor
+    mt5.acc.equity = 101_500.0
+    sl_blend(mt5, tmp_path, books=TWO, now=NOON, broker_sl=None)
+    assert mt5.sent == []
+
+
+def test_the_losers_wait_while_a_winners_market_is_closed(tmp_path):
+    mt5, (oil, btc) = offset(tmp_path, oil=5_000.0, btc=-5_000.0, executed_session="2026-12-10")
+    mt5.hook = lambda m, req: NS(retcode=10018) if req["symbol"] == "USOIL.cash" else PASS
+    r = sl_blend(mt5, tmp_path, books=TWO, now=NOON, broker_sl=None)
+    # closing bitcoin first would itself put the closed balance at $95,000: nothing but the winner is asked for
+    assert [s["position"] for s in mt5.sent] == [oil] and len(mt5.positions) == 2 and mt5.acc.balance == 100_000.0
+    assert "1 could not be closed yet, tried again in an hour" in r["status"]
+    sl_blend(mt5, tmp_path, books=TWO, now=NOON + timedelta(minutes=45), broker_sl=None)
+    assert len(mt5.sent) == 1
+    mt5.hook = None
+    sl_blend(mt5, tmp_path, books=TWO, now=NOON + timedelta(minutes=60), broker_sl=None)
+    assert [s["position"] for s in mt5.sent] == [oil, oil, btc] and mt5.positions == []
+    assert "bank_retry" not in state(tmp_path)
+
+
+def test_the_closed_floor_starts_from_the_days_closed_balance_not_from_its_reference(tmp_path):
+    # $6,000 of open profit at the day's start: the reference is $106,000 and its floor $101,700, above the closed
+    # balance. The closed balance is measured from its own start, $100,000, so nothing is wrong.
+    mt5, _ = offset(tmp_path, oil=2_000.0, btc=4_000.0, executed_session="2026-12-10",
+                    day={"id": "2026-12-11", "reference": 106_000.0, "balance": 100_000.0})
+    mt5.acc.equity = 106_000.0
+    sl_blend(mt5, tmp_path, books=TWO, now=NOON, broker_sl=None)
+    assert mt5.sent == [] and ex.closed_floor(state(tmp_path), -0.043, -0.094) == 95_700.0
+
+
+@pytest.mark.parametrize("day,closed", [
+    ({"id": "2026-12-10", "reference": 99_000.0, "balance": 99_000.0}, 98_000.0),  # a new day: the previous day's last
+    ({"id": "2026-12-11", "reference": 99_000.0}, 98_000.0),  # a day that 1.10 began kept no closed balance
+    ({"id": "2026-12-11", "reference": 99_000.0, "balance": 97_500.0}, 97_500.0),  # the same day: it stays
+])
+def test_the_days_first_closed_balance_is_kept(day, closed):
+    st = {"initial_balance": 100_000.0, "day": day, "last_obs": {"t": "", "equity": 98_500.0, "balance": 98_000.0}}
+    ex.kill_status(st, NS(balance=97_000.0, equity=98_600.0), FRI)
+    assert st["day"]["balance"] == closed
+
+
+def test_a_dry_run_says_it_would_bank_and_sends_nothing(tmp_path):
+    mt5, _ = offset(tmp_path)
+    printed = []
+    sl_blend(mt5, tmp_path, books=TWO, dry=True, printed=printed, broker_sl=None)
+    assert mt5.sent == [] and any("would bank the open profit" in x for x in printed)
 
 
 def test_a_closed_market_is_tried_again_later_in_the_window(tmp_path):
@@ -749,7 +1168,7 @@ def test_a_profiles_total_stop_is_7_5_percent_and_latches(tmp_path):
     assert "halted (total)" in prof(mt5, tmp_path, "phase1", now=MON)["status"]
 
 
-def test_a_profiles_stop_is_checked_again_before_an_order_that_adds(tmp_path):
+def test_a_profiles_stop_reached_between_two_orders_closes_everything_at_once(tmp_path):
     started(tmp_path, day={"id": "2026-12-11", "reference": 100_000.0})
     mt5 = FakeMT5()
 
@@ -757,9 +1176,11 @@ def test_a_profiles_stop_is_checked_again_before_an_order_that_adds(tmp_path):
         m.acc.equity = 96_500.0  # beyond the profile's -3.4%, short of the default -3.8%
         return PASS
     mt5.hook = drop
-    with pytest.raises(ex.SafetyStop, match="kill switch is reached before submission"):
-        prof(mt5, tmp_path, "phase1")
-    assert len(mt5.sent) == 1
+    r = prof(mt5, tmp_path, "phase1")
+    # bitcoin is sold and equity falls past the stop: oil is not sold, and bitcoin is closed in this same run
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+    assert [(s["symbol"], s.get("position")) for s in mt5.sent] == [("BTCUSD", None), ("BTCUSD", 5001)]
+    assert json.loads((tmp_path / ex.FILES["halt"]).read_text())["kind"] == "daily"
 
 
 def test_a_run_that_does_not_name_the_profile_keeps_it(tmp_path):
@@ -1068,14 +1489,16 @@ def test_the_fp_profiles_are_the_owners_numbers():
     P = ex.FP_PROFILES
     assert {k: v["mult"] for k, v in P.items()} == {"fp_phase1": 3.00, "fp_phase2": 2.50, "fp_funded_fast": 1.20,
                                                     "fp_funded_safe": 1.00, "fp_phase1_balanced": 1.80,
-                                                    "fp_phase2_balanced": 1.30}
+                                                    "fp_phase2_balanced": 1.30, "cti_phase1": 1.80, "cti_phase2": 1.30}
     assert {k: v["plock"] for k, v in P.items()} == {"fp_phase1": (0.060, 1.50), "fp_phase2": (0.035, 1.30),
                                                      "fp_funded_fast": None, "fp_funded_safe": None,
                                                      "fp_phase1_balanced": (0.060, 1.50),
-                                                     "fp_phase2_balanced": (0.035, 1.00)}
+                                                     "fp_phase2_balanced": (0.035, 1.00),
+                                                     "cti_phase1": (0.060, 1.50), "cti_phase2": (0.035, 1.00)}
     assert {k: v["target"] for k, v in P.items()} == {"fp_phase1": 0.08, "fp_phase2": 0.05, "fp_funded_fast": None,
                                                       "fp_funded_safe": None, "fp_phase1_balanced": 0.08,
-                                                      "fp_phase2_balanced": 0.05}
+                                                      "fp_phase2_balanced": 0.05, "cti_phase1": 0.10,
+                                                      "cti_phase2": 0.05}
     assert all((v["daily"], v["total"], v["ceiling"]) == (-0.043, -0.094, 0.0145) for v in P.values())
     assert P["fp_phase1"]["shield"] == P["fp_phase2"]["shield"] == ex.FP_GUARD
     assert P["fp_phase1_balanced"]["shield"] == P["fp_phase2_balanced"]["shield"] == ex.FP_GUARD
@@ -1176,19 +1599,36 @@ def test_a_blend_dry_run_prints_the_plan_and_the_multiplier_and_sends_nothing(tm
     assert "DRY RUN AEGIS_HYDRA_BLEND" in printed[0] and "multiplier is 1.77x" in printed[0]
 
 
-# ---------- broker-side stops and the trading day's start (1.10.0) ----------
+# ---------- City Traders Imperium's profiles (1.11.0) ----------
+
+def test_ctis_phase_1_asks_for_10_percent_and_no_other_profile_changes(tmp_path):
+    P = ex.FP_PROFILES
+    for cti, base, target in (("cti_phase1", "fp_phase1_balanced", 0.10), ("cti_phase2", "fp_phase2_balanced", 0.05)):
+        assert P[cti] == {**P[base], "target": target}  # the balanced pair's size, guard, stops and PLock
+    assert (P["fp_phase1_balanced"]["target"], P["fp_phase1"]["target"]) == (0.08, 0.08)
+    for equity, locked in ((108_200.0, False), (110_199.0, False), (110_200.0, True)):  # +10%, plus 0.2% to close
+        root = tmp_path / f"{equity:.0f}"
+        root.mkdir()
+        started(root, strategy=BLEND)
+        mt5 = FakeMT5()
+        mt5.acc.equity = equity
+        r = blend(mt5, root, profile="cti_phase1")
+        assert r["status"].startswith("TARGET REACHED") is locked, (equity, r["status"])
+
+
+# ---------- broker-side stops and the trading day's start (1.10.0; from 1.11.0 the stop is inside the order) ----------
 
 TWO = two({"USO": -0.20, "IBIT": 0.10}, {"USO": -0.20, "IBIT": 0.10})  # the blend: oil -0.20 and bitcoin +0.10
 DEAL, SLTP = FakeMT5.TRADE_ACTION_DEAL, FakeMT5.TRADE_ACTION_SLTP
 
 
 def sl_blend(mt5, root, now=FRI, books=None, broker_sl=True, day_start=None, dry=False, printed=None, slept=None,
-             strategy=BLEND, profile="fp_phase1_balanced"):
-    B = two(*OIL) if books is None else books
+             strategy=BLEND, profile="fp_phase1_balanced", clock=lambda: 0.0):
+    B = two(*OIL) if books is None else books  # the clock stands still: a wait counts for what it was asked to be
     return ex.run(mt5, strategy, now, root, dry_run=dry, fetch=lambda u: json.dumps(B[u]).encode(),
                   sleep=(slept.append if slept is not None else (lambda s: None)),
                   out=(printed.append if printed is not None else (lambda s: None)), profile=profile,
-                  broker_sl=broker_sl, day_start=day_start)
+                  broker_sl=broker_sl, day_start=day_start, clock=clock)
 
 
 def on(root, **extra):
@@ -1209,6 +1649,19 @@ def actions(mt5):
     return [s["action"] for s in mt5.sent]
 
 
+def orders(root, event="REBALANCE"):
+    """The orders of the last row of that kind in the log."""
+    return json.loads([x for x in rows(root) if x["event"] == event][-1]["orders"])
+
+
+def refusing(retcode):
+    """A broker that opens positions without the stop inside the order, and answers every stop request this way."""
+    mt5 = FakeMT5()
+    mt5.takes_sl = False
+    mt5.hook = lambda m, req: NS(retcode=retcode, comment="") if req["action"] == SLTP else PASS
+    return mt5
+
+
 def test_without_the_setting_no_stop_is_ever_sent(tmp_path):
     mt5 = FakeMT5()
     sl_blend(mt5, tmp_path, broker_sl=None)
@@ -1223,29 +1676,45 @@ def test_one_positions_stop_takes_the_whole_room_above_the_floor(tmp_path):
     # $95,700 (the reference less 4.3%), so the room is $4,300: d = 21.52%, stop 72.91 (60.006 x 1.2152, rounded
     # toward the price). Reached, it loses 3.33 x (72.91 - 60.006) x $100 = $4,297.03, landing on the floor.
     (p,) = mt5.positions
-    assert p.volume == 3.33 and p.sl == 72.91 and actions(mt5) == [DEAL, SLTP]
+    assert p.volume == 3.33 and p.sl == 72.91 and actions(mt5) == [DEAL]  # born with it: nothing else was asked for
+    assert mt5.sent[0]["sl"] == 72.91
     assert "broker stops on 1 of 1 positions (USOIL.cash 21.5% from the price" in r["status"]
     assert "floor 95,700.00" in rows(tmp_path)[-1]["notes"]
     assert [(x["from"], x["to"]) for x in journal(tmp_path) if x["kind"] == "setting"] == [(False, True)]
     assert state(tmp_path)["stops_day"] == "2026-12-11"
 
 
-def test_each_fill_gets_its_stop_before_the_next_order_and_together_they_land_on_the_floor(tmp_path):
+def test_each_order_carries_its_stop_and_together_they_land_on_the_floor(tmp_path):
     mt5 = FakeMT5()
     bars(mt5, "USOIL.cash", alt(0.01))
     bars(mt5, "BTCUSD", alt(0.03))  # three times oil's daily volatility
     sl_blend(mt5, tmp_path, books=TWO)  # 1.80x: oil 6.0 lots short, bitcoin 0.2 long
-    # bitcoin is bought first and gets its stop (alone, the whole room: 68,491.00) before oil is sold; then both
-    # stops move so that each sits k x its own volatility away: oil 4.78% (62.87), bitcoin 14.33% (77,092.04).
-    assert actions(mt5) == [DEAL, SLTP, DEAL, SLTP, SLTP]
-    assert mt5.sent[1]["sl"] == 68_491.0
-    assert [s["position"] for s in mt5.sent if s["action"] == SLTP] == [5001, 5002, 5001]  # the new stop first
+    # Each order leaves with its stop at the level of the book about to be held, k x its own volatility away:
+    # bitcoin 14.33% (77,092.04), oil 4.78% (62.87). Nothing has to be moved after.
+    assert actions(mt5) == [DEAL, DEAL] and [s["sl"] for s in mt5.sent] == [77_092.04, 62.87]
     oil = next(p for p in mt5.positions if p.symbol == "USOIL.cash")
     btc = next(p for p in mt5.positions if p.symbol == "BTCUSD")
     assert (oil.volume, oil.sl, btc.volume, btc.sl) == (6.0, 62.87, 0.2, 77_092.04)
     loss = 6.0 * (oil.sl - 60.006) * 100 + 0.2 * (89_991.0 - btc.sl)  # every stop reached at once
     assert 4_290.0 < loss <= 4_300.0  # the room above the floor, never more
     assert (89_991.0 - btc.sl) / 89_991.0 == pytest.approx(3 * (oil.sl - 60.006) / 60.006, rel=0.01)
+
+
+def test_the_stops_already_there_make_room_before_anything_is_opened(tmp_path):
+    on(tmp_path)
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", -3.33, sl=72.91)  # alone, its stop takes the whole room above the floor
+    at_risk = []
+
+    def hook(m, req):
+        if req["action"] == DEAL:  # what every stop, the new order's included, would lose together
+            at_risk.append(sum(p.volume * abs(p.sl - 60.006) * 100 for p in m.positions) + req["volume"] *
+                           (89_991.0 - req["sl"]))
+        return PASS
+    mt5.hook = hook
+    sl_blend(mt5, tmp_path, books=TWO)  # oil stays as it is, bitcoin is added
+    assert actions(mt5) == [SLTP, DEAL] and [s["symbol"] for s in mt5.sent] == ["USOIL.cash", "BTCUSD"]
+    assert len(at_risk) == 1 and 4_290.0 < at_risk[0] <= 4_300.0
 
 
 def test_a_position_without_a_stop_gets_one_on_the_next_run_inside_the_window_or_not(tmp_path):
@@ -1260,20 +1729,29 @@ def test_a_position_without_a_stop_gets_one_on_the_next_run_inside_the_window_or
     assert actions(mt5) == [SLTP]  # it has one, and it is the same day: nothing to do
 
 
+def test_a_missing_stop_is_set_before_the_others_move(tmp_path):
+    on(tmp_path, stops_day="2026-12-10")  # yesterday's stops: today's are due
+    mt5 = FakeMT5()
+    old = mt5.hold("BTCUSD", 0.1, sl=50_000.0)
+    bare = mt5.hold("USOIL.cash", -3.33)
+    sl_blend(mt5, tmp_path, now=datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc), broker_sl=None)
+    assert [s["position"] for s in mt5.sent] == [bare, old] and all(p.sl for p in mt5.positions)
+
+
 def test_every_stop_moves_to_the_new_days_level_once_a_day(tmp_path):
     mt5 = FakeMT5()
     sl_blend(mt5, tmp_path)  # Friday: 3.33 lots short, stop 72.91
     (p,) = mt5.positions
     mt5.acc.equity = 101_000.0
     sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))  # the same day: the stop stays
-    assert actions(mt5) == [DEAL, SLTP] and p.sl == 72.91
+    assert actions(mt5) == [DEAL] and p.sl == 72.91
     mt5.acc.equity = 100_500.0
     sl_blend(mt5, tmp_path, now=datetime(2026, 12, 11, 23, 15, tzinfo=timezone.utc))  # 00:15 in Prague: a new day
     # the new reference is the last reading, $101,000: the floor $96,700, the room $3,800, the stop 71.41
-    assert actions(mt5) == [DEAL, SLTP, SLTP] and p.sl == 71.41
+    assert actions(mt5) == [DEAL, SLTP] and p.sl == 71.41
     assert state(tmp_path)["stops_day"] == "2026-12-12" and rows(tmp_path)[-1]["event"] == "STOPS"
     sl_blend(mt5, tmp_path, now=datetime(2026, 12, 11, 23, 30, tzinfo=timezone.utc))
-    assert len(mt5.sent) == 3
+    assert len(mt5.sent) == 2
 
 
 def test_after_a_rebalance_that_only_reduces_every_stop_moves_to_the_new_book(tmp_path):
@@ -1286,24 +1764,28 @@ def test_after_a_rebalance_that_only_reduces_every_stop_moves_to_the_new_book(tm
 
 
 def test_a_position_that_takes_no_stop_is_closed(tmp_path):
-    mt5 = FakeMT5()
-    mt5.hook = lambda m, req: NS(retcode=10013, comment="Invalid request") if req["action"] == SLTP else PASS
+    mt5 = refusing(10013)
     slept = []
-    r = sl_blend(mt5, tmp_path, slept=slept)
+    r = sl_blend(mt5, tmp_path, books=TWO, slept=slept)
+    # bitcoin is opened without its stop and three requests for one are refused: it is closed, and oil is not opened
     assert actions(mt5) == [DEAL, SLTP, SLTP, SLTP, DEAL] and mt5.positions == []
-    assert mt5.sent[-1]["position"] == 5001 and slept == [ex.STOP_RETRY_S] * 2
-    assert "NO STOP, CLOSED: USOIL.cash #5001 took no stop (retcode 10013), so it was closed" in r["status"]
-    assert "UNPROTECTED" not in r["status"]
+    assert mt5.sent[-1]["position"] == 5001 and slept == [ex.STOP_POLL_S] * 5
+    assert "NO STOP, CLOSED: BTCUSD #5001 took no stop (retcode 10013), so it was closed" in r["status"]
+    assert "UNPROTECTED" not in r["status"] and any("nothing more is opened" in n for n in r["notes"])
     assert [x["id"] for x in journal(tmp_path) if x["kind"] == "intent"][-1] == "S1:5001"
+    n = len(mt5.sent)  # not opened and closed again every 15 minutes: each try would cost a spread
+    assert "already executed" in sl_blend(mt5, tmp_path, books=TWO, now=FRI + timedelta(minutes=15))["status"]
+    assert len(mt5.sent) == n
 
 
 def test_a_position_that_takes_no_stop_and_cannot_be_closed_is_reported(tmp_path):
-    mt5 = FakeMT5()
+    mt5 = refusing(10027)
     algo_off = NS(retcode=10027, comment="AutoTrading disabled by client")
     mt5.hook = lambda m, req: algo_off if req["action"] == SLTP or "position" in req else PASS
     r = sl_blend(mt5, tmp_path)
-    # after its fill, and again once every order is done: three tries at the stop, then the close, each time
-    assert mt5.net("USOIL.cash") == -3.33 and actions(mt5) == [DEAL] + [SLTP, SLTP, SLTP, DEAL] * 2
+    # after its fill, and again at the end of the run: three tries at the stop, then CLOSE_TRIES at the close
+    assert mt5.net("USOIL.cash") == -3.33
+    assert actions(mt5) == [DEAL] + ([SLTP] * 3 + [DEAL] * ex.CLOSE_TRIES) * 2
     assert "UNPROTECTED: USOIL.cash #5001 took no stop (retcode 10027) and could not be closed (rejected (10027))" \
         in r["status"]
 
@@ -1327,40 +1809,69 @@ def lost_found(root):
     return [x["found"] for x in journal(root) if x["kind"] == "stop_unknown"]
 
 
-def test_a_stop_whose_answer_is_lost_is_never_sent_again_nor_its_position_closed_on_a_guess(tmp_path):
-    mt5 = FakeMT5()
+def test_a_stop_request_without_an_answer_is_made_again_while_the_broker_shows_none(tmp_path):
+    # The broker opened the position without the stop inside the order, and the connection fails for the first two
+    # requests. The broker's list is read before each new one: it shows no stop, so asking again is no guess.
+    mt5 = refusing(10031)
+    mt5.hook = lambda m, req: NS(retcode=10031) if req["action"] == SLTP and actions(m).count(SLTP) < 3 else PASS
+    slept = []
+    r = sl_blend(mt5, tmp_path, slept=slept)
+    (p,) = mt5.positions
+    assert actions(mt5) == [DEAL, SLTP, SLTP, SLTP] and p.sl == 72.91 and sum(slept) == 3 * ex.STOP_POLL_S
+    assert "broker stops on 1 of 1 positions" in r["status"]
+    assert "UNPROTECTED" not in r["status"] and "CLOSED" not in r["status"]
+    assert orders(tmp_path)[0]["stop_after_s"] == 3.0 and state(tmp_path)["stops_day"] == "2026-12-11"
+
+
+def test_a_position_still_without_a_stop_after_45_seconds_is_closed(tmp_path):
+    mt5 = refusing(None)
     mt5.hook = lost()
     slept = []
     r = sl_blend(mt5, tmp_path, slept=slept)
-    # one request, no reply: the broker's positions show no stop, so nothing more is sent in this run, not even by the
-    # refresh after the rebalance, and the position is kept
-    assert actions(mt5) == [DEAL, SLTP] and slept == []
-    (p,) = mt5.positions
-    assert (p.ticket, p.volume, p.sl) == (5001, 3.33, 0.0)
-    assert "UNPROTECTED: USOIL.cash #5001 has no stop: the answer to its stop request was lost and the broker shows " \
-        "none; it is never closed on a guess, and the next run reads it again" in r["status"]
-    assert "CLOSED" not in r["status"]
-    assert lost_found(tmp_path) == ["none"]
-    assert (state(tmp_path)["stops_day"], state(tmp_path)["stops_retry"]) == (None, "2026-12-11T16:30:00+00:00")
+    # one request a second, none answered, the list never shows a stop: at 45 seconds the position is closed
+    assert actions(mt5) == [DEAL] + [SLTP] * 45 + [DEAL] and mt5.positions == []
+    assert mt5.sent[-1]["position"] == 5001 and ex.STOP_DEADLINE_S == 45.0 < 60.0
+    assert "NO STOP, CLOSED: USOIL.cash #5001 has no stop: its request got no answer (retcode None), so it was closed" \
+        in r["status"]
+    assert orders(tmp_path)[0]["stop_seen"] is None
+
+
+def test_the_45_seconds_run_on_the_clock_from_the_opening_order(tmp_path):
+    mt5 = refusing(None)
+    mt5.hook = lost()
+    ticks = iter(range(0, 10_000, 20))  # every look at the clock finds it 20 seconds further on
+    sl_blend(mt5, tmp_path, clock=lambda: next(ticks))
+    assert actions(mt5) == [DEAL, SLTP, SLTP, DEAL] and mt5.positions == []  # asked at 20 and 40 s, closed at 60
 
 
 def test_a_stop_set_whose_answer_was_lost_is_found_on_the_position(tmp_path):
-    mt5 = FakeMT5()
+    mt5 = refusing(10012)
     mt5.hook = lost(apply=True, retcode=10012)  # a timeout, but the server did set it
     r = sl_blend(mt5, tmp_path)
     (p,) = mt5.positions
-    assert actions(mt5) == [DEAL, SLTP] and p.sl == 72.91
+    assert actions(mt5) == [DEAL, SLTP] and p.sl == 72.91  # the list shows it: nothing is asked twice
     assert "broker stops on 1 of 1 positions" in r["status"] and "UNPROTECTED" not in r["status"]
-    assert lost_found(tmp_path) == ["seen"] and state(tmp_path)["stops_day"] == "2026-12-11"
+    assert state(tmp_path)["stops_day"] == "2026-12-11"
+
+
+@pytest.mark.parametrize("apply,gone,found,sl", [(True, False, "seen", 72.91), (False, True, "gone", None)])
+def test_a_stop_moved_or_a_position_gone_although_the_answer_was_lost(tmp_path, apply, gone, found, sl):
+    on(tmp_path, stops_day="2026-12-10")  # yesterday's stops: today's are due
+    mt5 = FakeMT5()
+    mt5.hold("USOIL.cash", -3.33, sl=80.0)
+    mt5.hook = lost(apply=apply, gone=gone, retcode=10012)
+    r = sl_blend(mt5, tmp_path, now=datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc), broker_sl=None)
+    assert actions(mt5) == [SLTP] and [p.sl for p in mt5.positions] == ([sl] if sl else [])
+    assert lost_found(tmp_path) == [found] and "UNPROTECTED" not in r["status"]
+    assert state(tmp_path)["stops_day"] == "2026-12-11"
 
 
 def test_a_position_gone_while_its_stop_answer_was_lost_needs_nothing_more(tmp_path):
-    mt5 = FakeMT5()
+    mt5 = refusing(10031)
     mt5.hook = lost(gone=True, retcode=10031)  # no connection, and the position was closed meanwhile
     r = sl_blend(mt5, tmp_path)
     assert actions(mt5) == [DEAL, SLTP] and mt5.positions == []
     assert "UNPROTECTED" not in r["status"] and "CLOSED" not in r["status"]
-    assert lost_found(tmp_path) == ["gone"]
 
 
 def test_a_moved_stop_whose_answer_was_lost_keeps_the_one_the_broker_shows(tmp_path):
@@ -1374,15 +1885,78 @@ def test_a_moved_stop_whose_answer_was_lost_keeps_the_one_the_broker_shows(tmp_p
     assert "UNPROTECTED" not in r["status"] and lost_found(tmp_path) == ["other"]
 
 
-def test_after_a_lost_answer_the_next_run_reads_the_position_and_sends_a_new_stop(tmp_path):
+def test_an_order_filled_although_its_answer_was_lost_has_its_stop_and_is_not_sent_again(tmp_path):
     mt5 = FakeMT5()
-    mt5.hook = lost()
-    sl_blend(mt5, tmp_path)
-    mt5.hook = None
-    r = sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))  # the session is executed: only the stops are seen to
+
+    def hook(m, req):  # the broker opens the first position, and its answer is lost
+        if len(m.sent) == 1:
+            m.fill(req)
+            return None
+        return PASS
+    mt5.hook = hook
+    with pytest.raises(ex.AmbiguousExecution) as e:
+        sl_blend(mt5, tmp_path, books=TWO)
     (p,) = mt5.positions
-    assert actions(mt5) == [DEAL, SLTP, SLTP] and p.sl == 72.91
-    assert "already executed" in r["status"] and "broker stops on 1 of 1 positions" in r["status"]
+    assert p.symbol == "BTCUSD" and p.sl and actions(mt5) == [DEAL] and "UNPROTECTED" not in str(e.value)
+    assert [x["ticket"] for x in journal(tmp_path) if x["kind"] == "opened"] == [p.ticket]  # seen with its stop
+    sl_blend(mt5, tmp_path, books=TWO, now=FRI + timedelta(minutes=15))
+    assert mt5.net("BTCUSD") == 0.11 and mt5.net("USOIL.cash") == -3.33 and all(q.sl for q in mt5.positions)
+
+
+def test_an_order_without_an_answer_gets_its_stop_even_from_a_broker_that_dropped_it(tmp_path):
+    mt5 = FakeMT5()
+    mt5.takes_sl = False
+    mt5.hook = lambda m, req: (m.fill(req), None)[1] if req["action"] == DEAL else PASS
+    with pytest.raises(ex.AmbiguousExecution):
+        sl_blend(mt5, tmp_path)
+    (p,) = mt5.positions
+    assert actions(mt5) == [DEAL, SLTP] and p.sl == 72.91  # in the same run, not 15 minutes later
+
+
+def test_a_crash_right_after_a_fill_leaves_a_position_with_its_stop(tmp_path):
+    class PowerCut(BaseException):
+        pass
+
+    def hook(m, req):
+        m.fill(req)
+        raise PowerCut
+    mt5 = FakeMT5()
+    mt5.hook = hook
+    with pytest.raises(PowerCut):
+        sl_blend(mt5, tmp_path)
+    (p,) = mt5.positions
+    assert p.sl == 72.91
+    mt5.hook = None
+    sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    assert mt5.net("USOIL.cash") == -3.33 and len(mt5.positions) == 1  # and it is not opened twice
+
+
+def test_an_order_refused_for_its_stop_opens_nothing_and_is_tried_again_in_the_window(tmp_path):
+    mt5 = FakeMT5()
+    mt5.hook = lambda m, req: NS(retcode=10016, comment="Invalid stops") if req["action"] == DEAL else PASS
+    r = sl_blend(mt5, tmp_path)
+    assert mt5.positions == [] and all("sl" in s for s in mt5.sent)  # never sent again without the stop
+    assert any("refused the order with its stop inside it" in n for n in r["notes"]) and not r["complete"]
+    mt5.hook = None
+    sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))
+    (p,) = mt5.positions
+    assert p.volume == 3.33 and p.sl == 72.91
+
+
+def test_the_times_of_a_fill_and_of_its_stop_are_kept(tmp_path):
+    mt5 = FakeMT5()
+
+    def hook(m, req):
+        m.late = 2  # the list shows the new position at the third look
+        return PASS
+    mt5.hook = hook
+    sl_blend(mt5, tmp_path)
+    (o,) = orders(tmp_path)
+    (x,) = [j for j in journal(tmp_path) if j["kind"] == "opened"]
+    assert o["sl"] == x["sl"] == 72.91 and o["stop_after_s"] == x["stop_after_s"] == 2.0
+    assert datetime.fromisoformat(o["answered"]) <= datetime.fromisoformat(o["stop_seen"])
+    assert (x["answered"], x["stop_seen"], x["opened_by_broker_ms"]) == (o["answered"], o["stop_seen"], 1000 * mt5.t)
+    assert all(datetime.fromisoformat(j["utc"]).tzinfo for j in journal(tmp_path))  # every line says when
 
 
 def test_a_stop_the_market_would_not_move_is_tried_again_an_hour_later(tmp_path):
@@ -1406,20 +1980,48 @@ def test_a_stop_the_market_would_not_move_is_tried_again_an_hour_later(tmp_path)
     assert len(mt5.sent) == 2
 
 
-def test_a_fill_the_terminal_lists_late_still_gets_its_stop_before_the_next_order(tmp_path):
+def test_nothing_else_is_sent_until_the_list_shows_the_new_position_with_its_stop(tmp_path):
     mt5 = FakeMT5()
-    bars(mt5, "USOIL.cash", alt(0.01))
-    bars(mt5, "BTCUSD", alt(0.03))
+    seen = []
 
     def late(m, req):
         if req["action"] == DEAL:
-            m.late = 1  # the first read after this fill does not list it yet
+            seen.append(len(m.positions) - bool(m.late))  # what the terminal lists when each order leaves
+            m.late = 5  # the first five looks after this fill do not find it
         return PASS
     mt5.hook = late
     slept = []
-    sl_blend(mt5, tmp_path, books=TWO, slept=slept)
-    assert actions(mt5) == [DEAL, SLTP, DEAL, SLTP, SLTP] and slept == [ex.FILL_WAIT_S] * 2
-    assert all(p.sl for p in mt5.positions)
+    r = sl_blend(mt5, tmp_path, books=TWO, slept=slept)
+    assert actions(mt5) == [DEAL, DEAL] and seen == [0, 1] and slept == [ex.STOP_POLL_S] * 10
+    assert all(p.sl for p in mt5.positions) and "UNPROTECTED" not in r["status"]
+
+
+def test_a_position_the_list_never_shows_is_reported_and_nothing_more_is_opened(tmp_path):
+    mt5 = FakeMT5()
+
+    def hook(m, req):
+        m.late = 10_000
+        return PASS
+    mt5.hook = hook
+    r = sl_blend(mt5, tmp_path, books=TWO)
+    assert actions(mt5) == [DEAL] and "UNPROTECTED: BTCUSD: its order was done with its stop" in r["status"]
+    n = len(mt5.sent)  # still not listed 15 minutes later: opening it again would double it
+    sl_blend(mt5, tmp_path, books=TWO, now=FRI + timedelta(minutes=15))
+    assert len(mt5.sent) == n
+
+
+def test_one_unreadable_answer_after_a_fill_does_not_end_the_run(tmp_path):
+    mt5 = FakeMT5()
+    mt5.takes_sl = False
+
+    def hook(m, req):
+        if req["action"] == DEAL:
+            m.blind = 3  # the account cannot be read for the next three tries
+        return PASS
+    mt5.hook = hook
+    r = sl_blend(mt5, tmp_path)
+    (p,) = mt5.positions
+    assert p.sl == 72.91 and r["status"].startswith("rebalanced")
 
 
 def test_a_position_with_no_price_and_no_stop_is_reported(tmp_path):
@@ -1434,8 +2036,7 @@ def test_a_position_with_no_price_and_no_stop_is_reported(tmp_path):
 
 
 def test_a_closed_market_keeps_the_position_and_says_it_has_no_stop(tmp_path):
-    mt5 = FakeMT5()
-    mt5.hook = lambda m, req: NS(retcode=10018, comment="Market closed") if req["action"] == SLTP else PASS
+    mt5 = refusing(10018)
     r = sl_blend(mt5, tmp_path)
     assert actions(mt5) == [DEAL, SLTP, SLTP] and mt5.net("USOIL.cash") == -3.33  # tried once a pass, never closed
     assert "UNPROTECTED: USOIL.cash #5001 has no stop and its market is closed" in r["status"]
@@ -1471,8 +2072,8 @@ def test_a_fill_keeps_its_stop_when_a_later_order_has_no_known_outcome(tmp_path)
     mt5.hook = lambda m, req: NS(retcode=10012) if req["action"] == DEAL and req["symbol"] == "USOIL.cash" else PASS
     with pytest.raises(ex.AmbiguousExecution):
         sl_blend(mt5, tmp_path, books=TWO)
-    (btc,) = mt5.positions  # bought, then its stop, then the oil order whose answer was lost
-    assert btc.symbol == "BTCUSD" and 0 < btc.sl < 89_991.0 and actions(mt5) == [DEAL, SLTP, DEAL]
+    (btc,) = mt5.positions  # bought with its stop, then the oil order whose answer was lost
+    assert btc.symbol == "BTCUSD" and 0 < btc.sl < 89_991.0 and actions(mt5) == [DEAL, DEAL]
 
 
 def test_the_account_keeps_its_broker_stops_until_a_run_turns_them_off(tmp_path):
@@ -1563,7 +2164,7 @@ def test_a_daily_halt_expires_when_the_accounts_day_starts(tmp_path):
 
 def test_the_check_before_each_order_uses_the_accounts_day_start(tmp_path):
     # At 15:30 UTC it is already Saturday at GMT+9: today's reference ($105,000) was set this morning, so the floor
-    # is $100,700. The first order's fill takes equity to $100,600, and the second order is refused.
+    # is $100,700. The first order's fill takes equity to $100,600: the kill switch fires before the second one.
     on(tmp_path, broker_sl=False, day_start="utc+9", day={"id": "2026-12-12", "reference": 105_000.0},
        last_obs={"t": "2026-12-11T15:15:00+00:00", "equity": 101_000.0, "balance": 100_000.0})
     mt5 = FakeMT5()
@@ -1573,6 +2174,6 @@ def test_the_check_before_each_order_uses_the_accounts_day_start(tmp_path):
         m.acc.equity = 100_600.0
         return PASS
     mt5.hook = drop
-    with pytest.raises(ex.SafetyStop, match="kill switch is reached before submission"):
-        sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)
-    assert len(mt5.sent) == 1
+    r = sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)
+    assert r["status"].startswith("KILL (daily)") and mt5.positions == []
+    assert [s["symbol"] for s in mt5.sent] == ["BTCUSD", "BTCUSD"]

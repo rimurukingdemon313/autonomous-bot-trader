@@ -1,8 +1,9 @@
 """A stand-in for the MetaTrader5 package: one MT5 demo account in memory, hedging like the prop-firm accounts. It
 replaces the terminal and the network, never the executor's logic. Orders fill at the quoted price; a request that
 names a position closes that much of it by ticket; anything else opens a new position; every fill leaves a deal
-that carries its comment, swap and commission. A stop-loss request (TRADE_ACTION_SLTP) sets a position's stop, as
-the broker's server keeps it; equity is never marked to market: a test sets it."""
+that carries its comment, swap and commission. A stop loss, inside an opening order or in a request of its own
+(TRADE_ACTION_SLTP), is kept on the position as the broker's server keeps it. Closing turns the position's open profit
+into balance. Prices do not move and equity is never marked to market: a test sets them."""
 
 from __future__ import annotations
 
@@ -57,7 +58,9 @@ class FakeMT5:
         self.rates = {}  # symbol -> [(unix time, close), ...] oldest first; the last bar is the one still forming
         self.hook = None
         self.account_fail = self.positions_fail = False
+        self.blind = 0  # account_info() gives nothing this many times, then answers again
         self.late = 0  # reads that do not list the newest position yet, as a terminal can list a fill a moment late
+        self.takes_sl = True  # False: a broker that opens the position but drops the stop inside the order
         self.inited = False
         self._ticket = 5000
         for name, (price, size, value) in symbols.items():
@@ -70,11 +73,13 @@ class FakeMT5:
                              point=size, trade_stops_level=stops_level)
         self.ticks[name] = NS(bid=price - half, ask=price + half, time=self.t)
 
-    def hold(self, symbol, lots, magic=20261210, swap=0.0, sl=0.0):
-        """An open position already on the account: lots > 0 long, < 0 short; sl its stop on the server, 0 for none."""
+    def hold(self, symbol, lots, magic=20261210, swap=0.0, sl=0.0, profit=0.0):
+        """An open position already on the account: lots > 0 long, < 0 short; sl its stop on the server, 0 for none;
+        profit its open profit or loss."""
         self._ticket += 1
         self.positions.append(NS(ticket=self._ticket, symbol=symbol, type=0 if lots > 0 else 1, volume=abs(lots),
-                                 magic=magic, swap=swap, price_open=0.0, time=self.t, sl=sl, tp=0.0))
+                                 magic=magic, swap=swap, profit=profit, price_open=0.0, time=self.t,
+                                 time_msc=1000 * self.t, sl=sl, tp=0.0))
         return self._ticket
 
     def pos(self, ticket):
@@ -96,6 +101,9 @@ class FakeMT5:
         return (1, "Success")
 
     def account_info(self):
+        if self.blind:
+            self.blind -= 1
+            return None
         return None if self.account_fail else self.acc
 
     def terminal_info(self):
@@ -156,11 +164,21 @@ class FakeMT5:
             p = next(p for p in self.positions if p.ticket == req["position"])
             assert (1 if p.type == 0 else -1) == -side, "a close must be on the other side of its position"
             assert req["volume"] <= p.volume + 1e-9, "a close larger than its position"
+            assert "sl" not in req, "a close carries no stop"
+            part = req["volume"] / p.volume  # its share of the open profit and swap becomes balance
+            self.acc.balance = round(self.acc.balance + part * (p.profit + p.swap), 2)
+            p.profit, p.swap = p.profit * (1 - part), p.swap * (1 - part)
             p.volume = round(p.volume - req["volume"], 8)
             if p.volume <= 1e-9:
                 self.positions.remove(p)
         else:
-            self.hold(req["symbol"], side * req["volume"], magic=req["magic"])
+            sl, t, s = req.get("sl", 0.0), self.ticks[req["symbol"]], self.syms[req["symbol"]]
+            if sl:
+                px = t.bid if side > 0 else t.ask
+                assert (sl < px) if side > 0 else (sl > px), "a stop on the wrong side of the price"
+                if abs(sl - px) < s.trade_stops_level * s.point - 1e-9:
+                    return NS(retcode=10016, comment="Invalid stops")  # nothing is opened
+            self.hold(req["symbol"], side * req["volume"], magic=req["magic"], sl=sl if self.takes_sl else 0.0)
         self.deals.append(NS(symbol=req["symbol"], magic=req["magic"], comment=req["comment"], volume=req["volume"],
                              price=req["price"], swap=0.0, commission=0.0, fee=0.0))
         return NS(retcode=10009, price=req["price"], volume=req["volume"], deal=len(self.deals),

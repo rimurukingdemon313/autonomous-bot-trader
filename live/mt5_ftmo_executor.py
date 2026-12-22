@@ -13,19 +13,25 @@ ours, the trade server the terminal is logged in to names a demo server (FTMO's 
 account record says ACCOUNT_TRADE_MODE_DEMO. Checked when the run starts, after connecting, before orders are built
 and again before every order is sent. A contradiction latches a halt that only a person can clear.
 
-Writes are never retried. Each order's intent is saved before it is sent. An order whose outcome is unknown stops the
-run; once it has had time to settle, the broker's own positions decide what happened.
+An order that adds exposure is sent once. Its intent is saved before it is sent, and one whose outcome is unknown
+stops the run; once it has had time to settle, the broker's own positions decide what happened. A close goes on until
+the broker's list shows the position gone: the list is read again before a second request, and neither an unanswered
+close nor a file that cannot be written keeps the other positions open.
 
 Run it every 15 minutes (live/setup_ftmo_vps.bat schedules that). Every run checks the kill switches. A rebalance
 happens once per paper session, inside the US session (15:00-19:30 UTC, Monday to Friday), once the record has booked
 that session.
 
 Two settings belong to an account, like its profile: a run that names one stores it, a run that does not keeps it.
---broker-sl on gives every position a stop loss held on the broker's server, set right after each fill (some firms,
-CTI among them, require one within 60 seconds); the stops are placed so that all of them reached together land on
-the nearer kill floor, and a position whose stop the broker will not take is closed. Off by default. --day-start says
-when the account's trading day begins, which is when the daily stop's reference resets: prague (Prague midnight, the
-default), ny-close (17:00 New York) or a fixed utc+H / utc-H / utc+H:MM.
+--broker-sl on gives every position a stop loss held on the broker's server, sent inside its opening order (some firms,
+CTI among them, require one within 60 seconds) and then looked for on the broker's list; a position without one 45
+seconds later is closed. The stops are placed so that all of them reached together land on the nearer kill floor. Off
+by default. --day-start says when the account's trading day begins, which is when the daily stop's reference resets:
+prague (Prague midnight, the default), ny-close (17:00 New York) or a fixed utc+H / utc-H / utc+H:MM.
+
+The limits hold for the closed balance too, which some firms count instead of equity (CTI's pages: closed trades
+only). When the losing positions, closed at their stops, could take it past its floor while the winners stay open, the
+whole book is closed, winners first, and opened again (BANK).
 
     python live/mt5_ftmo_executor.py --strategy AEGIS_SAFE --dry-run   reads everything, prints the plan, sends nothing
     python live/mt5_ftmo_executor.py --strategy AEGIS_HYDRA_BLEND --profile fp_phase1_balanced --dry-run
@@ -54,7 +60,9 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-VERSION = "ftmo-mt5-executor-1.10.1"  # 1.10.1: a stop request whose answer is lost is never sent again; the broker decides
+# 1.11.0, the audit of 2026-12-22: stops inside the opening order, limits on the closed balance too, closes that finish,
+# a state a power cut cannot lose, CTI's +10% phase 1, and a refused close tried again.
+VERSION = "ftmo-mt5-executor-1.11.0"
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: going live needs a new,
 # reviewed build and the owner's explicit approval, never an edited constant.
@@ -113,6 +121,10 @@ FP_PROFILES = {
 # (the ceiling, the guard, the stops, the target and the PLock level) is that profile's, by construction.
 FP_PROFILES["fp_phase1_balanced"] = {**FP_PROFILES["fp_phase1"], "mult": 1.80, "plock": (0.060, 1.50)}
 FP_PROFILES["fp_phase2_balanced"] = {**FP_PROFILES["fp_phase2"], "mult": 1.30, "plock": (0.035, 1.00)}
+# City Traders Imperium's 2-Step (the owner, 2026-12-22): phase 1 asks for 10%, phase 2 for 5%. Everything else is the
+# balanced pair's, by construction, and the other firms' profiles keep their own targets.
+FP_PROFILES["cti_phase1"] = {**FP_PROFILES["fp_phase1_balanced"], "target": 0.10}
+FP_PROFILES["cti_phase2"] = {**FP_PROFILES["fp_phase2_balanced"], "target": 0.05}
 ALL_PROFILES = {**PROFILES, **FP_PROFILES}
 PROFILE_OWNER = {**{k: "AEGIS_SAFE" for k in PROFILES}, **{k: "AEGIS_HYDRA_BLEND" for k in FP_PROFILES}}
 MIN_REBALANCE_DELTA_USD = 250.0  # smaller changes are left alone to save the spread
@@ -123,21 +135,36 @@ DEMO_MARKERS = ("demo", "trial")  # FTMO-Demo..., Exness-MT5Trial...
 LIVE_MARKERS = ("live", "real")  # ...and never Exness-MT5Real... or anything live
 EPS = 1e-6  # dollars: a limit is reached AT its level, whatever the floating-point rounding of the level
 AMBIGUOUS_RETCODES = (10008, 10011, 10012, 10031)  # placed-not-filled, processing error, timeout, no connection
-DONE_RETCODES = (10009, 10010)  # done, done partially
+PART_DONE = 10010
+DONE_RETCODES = (10009, PART_DONE)  # done, done partially
 # Broker-side stops (1.10.0, the owner, 2026-12-21): a firm that wants a visible stop loss on the broker's server on
 # every trade within 60 seconds of opening it (City Traders Imperium). Off unless the account turns them on. Every
 # open position's stop sits k x its own daily volatility from the price it would close at, with k chosen so that if
 # every position reached its stop together the account would land on its nearer kill floor, never below it (a price
-# gap can still jump a stop). A stop the broker will not take closes its position: none is kept without one.
-STOP_TRIES = 3  # attempts at one position's stop in one run
-STOP_RETRY_S = 1.0  # seconds between them
-FILL_WAIT_S = 0.5  # a terminal can list a new position a moment after its fill: it is then looked for once more
+# gap can still jump a stop). From 1.11.0 the stop travels inside the opening order, so no position is born without
+# one; the broker's list must show it by STOP_DEADLINE_S, or the position is closed.
+STOP_DEADLINE_S = 45.0  # seconds from an opening order, or from finding a position without a stop
+STOP_POLL_S = 1.0  # between two looks at the broker's list
+STOP_TRIES = 3  # refusals of one position's stop before the position is closed
+STOP_RETRY_S = 1.0  # seconds between two tries at moving a stop that is already there
+STOP_TOLERANCE = 0.01  # of its distance: a stop this close to its new level is not moved
 REFRESH_RETRY_S = 3600  # a refresh that left a stop unmoved or unset (a market in its daily break, say) is redone then
 MAX_STOP_DISTANCE = 0.5  # of the price: no stop is placed further away than this
 NO_CHANGES, MARKET_CLOSED = 10025, 10018  # the stop is already there; the market is closed, so nothing can be done
-# What the broker's positions show after a stop request whose answer was lost (EXECUTION_CONTRACT.md section 2):
-# the stop asked for, no position any more, another stop, or none at all.
+INVALID_STOPS = 10016  # the broker refuses an order because of the stop inside it
+# What the broker's positions show after a request to move a stop whose answer was lost (EXECUTION_CONTRACT.md
+# section 2): the stop asked for, no position any more, another stop, or none at all.
 STOP_SEEN, STOP_GONE, STOP_OTHER, STOP_NONE = "seen", "gone", "other", "none"
+# Closing (1.11.0): one close refused, unanswered or unreadable never keeps the other positions open.
+CLOSE_TRIES = 5  # requests for one position in one run
+CLOSE_WAIT_S = 3.0  # between two passes over what is still open
+CLOSE_LIMIT_S = 120.0  # the longest one run keeps closing; the next run goes on
+READ_TRIES, READ_RETRY_S = 5, 1.0  # a read that gives nothing is asked again; an order that adds never is
+WRITE_TRIES, WRITE_RETRY_S = 10, 0.2  # Windows refuses to replace a file while another program has it open
+# The closed balance (1.11.0). Below its floor, the bot's own, there is 0.6% or 0.7% of the initial balance to the
+# firm's line. A rebalance may leave at most CLOSED_SLACK of it to the projection in Run.closed_risk; later runs, whose
+# prices have moved a little, CLOSED_LATE, so a book that has just passed is not banked over a cent.
+CLOSED_SLACK, CLOSED_LATE = 0.003, 0.004
 # Where the firm's trading day starts, for the daily stop (1.10.0): see day_offset. Prague's midnight is the default.
 DAY_START_RE = re.compile(r"utc([+-])(\d{1,2})(?::([0-5]\d))?")
 SETTINGS = {"broker_sl": False, "day_start": "prague"}  # an account's own settings and their defaults
@@ -180,8 +207,9 @@ FTMO_SYMBOL_MAP = {
 # model: closing orders are never held back by it.
 MAX_SPREAD_BPS = {"QQQ": 15.0, "SPY": 15.0, "IWM": 20.0, "GLD": 15.0, "SLV": 40.0, "USO": 25.0, "TLT": 25.0,
                   "IBIT": 40.0}
-FILES = {"state": "ftmo_state.json", "halt": "ftmo_halt.json", "journal": "ftmo_journal.jsonl",
-         "log": "ftmo_demo_log.csv", "last_run": "ftmo_last_run.txt"}
+FILES = {"state": "ftmo_state.json", "backup": "ftmo_state.bak.json", "start": "ftmo_start.json",
+         "halt": "ftmo_halt.json", "journal": "ftmo_journal.jsonl", "log": "ftmo_demo_log.csv",
+         "last_run": "ftmo_last_run.txt"}
 LOG_COLUMNS = ["utc_time", "version", "strategy", "event", "record_session", "record_version", "balance", "equity",
                "initial_balance", "day_reference", "scale", "swap_total_usd", "commission_total_usd", "paper_equity",
                "paper_return_since_demo_start", "demo_return_since_start", "orders_sent", "orders_done", "notes",
@@ -196,6 +224,14 @@ class SafetyStop(RuntimeError):
         self.latch = latch  # True: the evidence contradicts demo, so a halt is written that only a person clears
 
 
+class KillReached(SafetyStop):
+    """A kill switch or the target was reached between two orders of a rebalance: it fires at once, not a run later."""
+
+    def __init__(self, kill: tuple[str, str]):
+        super().__init__(f"a kill switch is reached before submission: {kill[1]}")
+        self.kill = kill
+
+
 class AmbiguousExecution(RuntimeError):
     """An order's outcome is unknown. It is never sent again; the broker's positions decide what happened."""
 
@@ -208,9 +244,54 @@ class Leg:
     volume: float
     position: int | None  # the ticket being closed or reduced; None opens a new position
     adds: bool  # True only for a leg that adds exposure
+    pl: float = 0.0  # a close's open profit: it becomes closed balance, so the profits are closed first
+
+
+@dataclass
+class Held:
+    """An open position, the price it would close at, its value there and its open profit."""
+    p: object
+    info: object
+    side: int
+    px: float
+    value: float
+    pl: float
+
+
+@dataclass
+class Levels:
+    """Where today's stops sit (Run.stop_levels)."""
+    floor: float
+    room: float
+    k: float
+    vols: dict
+    same: bool  # one distance for every position: a symbol's volatility is unknown
+
+    def dist(self, sym: str) -> float:
+        return min(self.k * self.vols[sym], MAX_STOP_DISTANCE)
+
+
+class Timer:
+    """Seconds since it was made. A wait counts for at least what it was asked to be, so a loop that waits for a
+    deadline always reaches it."""
+
+    def __init__(self, clock, sleep):
+        self.clock, self.sleep, self.t0, self.slept = clock, sleep, clock(), 0.0
+
+    def wait(self, s: float) -> None:
+        self.sleep(s)
+        self.slept += s
+
+    def seconds(self) -> float:
+        return max(self.clock() - self.t0, self.slept)
 
 
 # ---------- time ----------
+
+def utc_now() -> str:
+    """The clock now, for the journal: when an order was answered, and when its stop was seen."""
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
 
 def _last_sunday(year: int, month: int) -> date:
     d = date(year, month, 31)  # March and October both have 31 days
@@ -353,11 +434,23 @@ def read_blend(strategy: str, now: datetime, fetch=None, sleep=_time.sleep) -> d
 
 # ---------- the account ----------
 
-def check_demo(mt5) -> object:
+def read_again(read, sleep):
+    """A read that gives nothing is asked again, READ_TRIES times in all: one lost answer must not end a run with a
+    kill switch half done. Nothing after that stays nothing."""
+    for k in range(READ_TRIES):
+        got = read()
+        if got is not None:
+            return got
+        if k + 1 < READ_TRIES:
+            sleep(READ_RETRY_S)
+    return None
+
+
+def check_demo(mt5, sleep=_time.sleep) -> object:
     """Both signals, read fresh each time. Returns the account record when both say demo."""
     if ALLOW_LIVE_ACCOUNT:
         raise SafetyStop("ALLOW_LIVE_ACCOUNT is True, but this build trades a DEMO account only: refused", latch=True)
-    acc = mt5.account_info()
+    acc = read_again(mt5.account_info, sleep)
     if acc is None:
         raise SafetyStop("the account could not be read (account_info() returned nothing): absence of evidence "
                          "fails, so nothing is sent")
@@ -374,9 +467,9 @@ def check_demo(mt5) -> object:
     return acc
 
 
-def read_positions(mt5) -> list:
+def read_positions(mt5, sleep=_time.sleep) -> list:
     """Every open position, or a stop: an unreadable book is never treated as an empty one."""
-    pos = mt5.positions_get()
+    pos = read_again(mt5.positions_get, sleep)
     if pos is None:
         raise SafetyStop("the open positions could not be read (positions_get() returned nothing): no order is sent "
                          "on a guess")
@@ -387,18 +480,30 @@ def sign_of(p, mt5) -> int:
     return 1 if p.type == mt5.POSITION_TYPE_BUY else -1
 
 
+def stop_of(p) -> float:
+    return float(getattr(p, "sl", 0.0) or 0.0)
+
+
+def profit_of(p) -> float:
+    """What closing the position now adds to the closed balance: its open profit and the swap it has run up."""
+    return float(getattr(p, "profit", 0.0) or 0.0) + float(getattr(p, "swap", 0.0) or 0.0)
+
+
 def kill_status(state: dict, acc, now: datetime, daily_pct: float = DAILY_KILL_PCT,
                 total_pct: float = TOTAL_KILL_PCT, start: str = "prague") -> tuple[str, str] | None:
     """FTMO-style limits, tighter than FTMO's: a daily floor 3.8% of the initial balance below the day's reference,
     and a total floor 8% below the initial balance. The reference is the highest of the day's first balance and
-    equity and the previous day's last reading, rolled when the firm's day starts (Prague midnight by default)."""
+    equity and the previous day's last reading, rolled when the firm's day starts (Prague midnight by default). The
+    day's first closed balance is kept beside it, for closed_floor."""
     init = state["initial_balance"]
     bal, eq = float(acc.balance), float(acc.equity)
-    day = trading_day(now, start)
+    day, prev = trading_day(now, start), state.get("last_obs")
+    closed = max([bal] + ([prev["balance"]] if prev else []))
     if (state.get("day") or {}).get("id") != day:
-        prev = state.get("last_obs")
         cands = [bal, eq] + ([prev["equity"], prev["balance"]] if prev else [])
-        state["day"] = {"id": day, "reference": max(cands)}
+        state["day"] = {"id": day, "reference": max(cands), "balance": closed}
+    elif "balance" not in state["day"]:  # a day that a version before 1.11.0 began
+        state["day"] = {**state["day"], "balance": closed}
     state["last_obs"] = {"t": now.isoformat(), "equity": eq, "balance": bal}
     ref = state["day"]["reference"]
     total_floor, daily_floor = init * (1.0 + total_pct), ref + daily_pct * init
@@ -409,6 +514,13 @@ def kill_status(state: dict, acc, now: datetime, daily_pct: float = DAILY_KILL_P
         return "daily", (f"equity {eq:,.2f} is at or below today's floor {daily_floor:,.2f} (the day's reference "
                          f"{ref:,.2f} less {-100 * daily_pct:.1f}% of the initial {init:,.2f})")
     return None
+
+
+def closed_floor(state: dict, daily_pct: float, total_pct: float) -> float:
+    """The lowest the closed balance may go: the nearer of the total floor and today's, which starts from the day's
+    first closed balance (not from the reference, which also counts open profit)."""
+    init = state["initial_balance"]
+    return max(state["day"]["balance"] + daily_pct * init, init * (1.0 + total_pct))
 
 
 def target_status(state: dict, acc, target: float | None) -> tuple[str, str] | None:
@@ -520,21 +632,17 @@ def notional_per_lot(info, tick) -> float | None:
     return 0.5 * (tick.bid + tick.ask) * tv / ts
 
 
+def closing_price(leg: Leg, tick) -> float:
+    """What the position an opening leg makes would close at now: the bid for a buy, the ask for a sell."""
+    return tick.bid if leg.side == "buy" else tick.ask
+
+
 def _floor_step(x: float, step: float) -> float:
     return round(math.floor(x / step + 1e-9) * step, 8)
 
 
 def _ceil_step(x: float, step: float) -> float:
     return round(math.ceil(x / step - 1e-9) * step, 8)
-
-
-def lost_answer_note(p, has_stop: bool) -> str:
-    """What the status and the log say about a position whose stop request lost its answer in this run."""
-    if has_stop:
-        return (f"{p.symbol} #{p.ticket}: the answer to its stop request was lost; the stop the broker shows stays until "
-                "the next run reads it again")
-    return (f"{p.symbol} #{p.ticket} has no stop: the answer to its stop request was lost and the broker shows none; it "
-            "is never closed on a guess, and the next run reads it again")
 
 
 def lots_for(usd: float, per_lot: float, info) -> float:
@@ -546,24 +654,28 @@ def lots_for(usd: float, per_lot: float, info) -> float:
 
 def plan_symbol(asset: str, sym: str, mine: list, target: float, info, mt5) -> list[Leg]:
     """Legs that take this symbol's positions to `target` signed lots, hedging-safe: a reduction closes part of an
-    existing position by its ticket, never by opening the other side. Opposite positions are closed first."""
+    existing position by its ticket, never by opening the other side. Opposite positions are closed first. Of several
+    on the same side the most profitable goes first: closing the newest first would turn the losses into closed
+    balance and leave the profits open, and some firms count the closed balance only."""
     want, side = abs(target), (1 if target > 0 else -1 if target < 0 else 0)
     legs = []
     for p in mine:
         if side == 0 or sign_of(p, mt5) != side:
-            legs.append(Leg(asset, sym, "sell" if sign_of(p, mt5) > 0 else "buy", p.volume, p.ticket, False))
+            legs.append(Leg(asset, sym, "sell" if sign_of(p, mt5) > 0 else "buy", p.volume, p.ticket, False,
+                            profit_of(p)))
     same = [p for p in mine if side != 0 and sign_of(p, mt5) == side]
     held = sum(p.volume for p in same)
     step = info.volume_step if info.volume_step > 0 else info.volume_min
     if held > want + 1e-9:
         excess = _ceil_step(held - want, step)  # rounded up: what stays open never exceeds the target
-        for p in sorted(same, key=lambda q: q.ticket, reverse=True):
+        for p in sorted(same, key=lambda q: (profit_of(q) / q.volume, q.ticket), reverse=True):
             if excess <= 1e-9:
                 break
             v = min(p.volume, excess)
             if p.volume - v < info.volume_min - 1e-9:
                 v = p.volume
-            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), p.ticket, False))
+            legs.append(Leg(asset, sym, "sell" if side > 0 else "buy", round(v, 8), p.ticket, False,
+                            profit_of(p) * v / p.volume))
             excess = round(excess - v, 8)
     elif want > held + 1e-9:
         need = min(_floor_step(want - held, step), info.volume_max)
@@ -584,62 +696,138 @@ def _filling(info, mt5) -> int:
 # ---------- files ----------
 
 class Files:
-    def __init__(self, root: Path, dry: bool):
-        self.root, self.dry = Path(root), dry
+    def __init__(self, root: Path, dry: bool, sleep=_time.sleep):
+        self.root, self.dry, self.sleep = Path(root), dry, sleep
         self.p = {k: self.root / v for k, v in FILES.items()}
+        self.restored = ""  # why the state came from a copy, when it did
+
+    def _read(self, key: str) -> dict | None:
+        """One JSON file: None when it is not there; OSError (another program has it open, tried again for a moment)
+        or ValueError when it cannot be read."""
+        if not self.p[key].exists():
+            return None
+        for k in range(WRITE_TRIES):
+            try:
+                text = self.p[key].read_text(encoding="utf-8")
+                break
+            except OSError:
+                if k + 1 == WRITE_TRIES:
+                    raise
+                self.sleep(WRITE_RETRY_S)
+        s = json.loads(text)
+        if not isinstance(s, dict):
+            raise ValueError("not an object")
+        return s
+
+    def _write(self, key: str, obj: dict) -> None:
+        """One JSON file, so that a power cut leaves the old one or the new one, never half of it: a temporary file is
+        on the disk before it takes the old one's place. Windows refuses that last step while another program has the
+        file open, for a moment, so it is tried again."""
+        tmp = self.p[key].with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(json.dumps(obj, indent=1, sort_keys=True))
+            f.flush()
+            os.fsync(f.fileno())
+        for k in range(WRITE_TRIES):
+            try:
+                os.replace(tmp, self.p[key])
+                return
+            except OSError:
+                if k + 1 == WRITE_TRIES:
+                    raise
+                self.sleep(WRITE_RETRY_S)
 
     def load_state(self) -> dict:
-        f = self.p["state"]
-        if not f.exists():
-            return {}
+        """The account's state, else its copy, else what the start record keeps. The initial balance is never read
+        from the account a second time: taken again after a loss, it would move the total floor below the firm's.
+        With none of the three the account is new; with none of them readable, nothing is sent."""
+        bad = []
+        for key in ("state", "backup"):
+            try:
+                s = self._read(key)
+                if s is not None and not isinstance(s.get("initial_balance"), (int, float)):
+                    raise ValueError("it holds no initial balance")
+            except (OSError, ValueError) as exc:
+                bad.append(f"{self.p[key].name} cannot be read ({exc})")
+                continue
+            if s is not None:
+                if key != "state":
+                    self.restored = "; ".join(bad) or f"{self.p['state'].name} was gone"
+                return s
+        start = self.start_record()
+        if start is not None:
+            self.restored = "; ".join(bad) or f"{self.p['state'].name} and its copy were gone"
+            return {k: start[k] for k in ("initial_balance", "strategy", "started") if k in start}
+        if bad:
+            raise SafetyStop(f"{'; '.join(bad)}, and no other copy is left: the kill-switch state is unknown, so "
+                             f"nothing is sent. Put a good copy of {self.p['state'].name} back; never delete it on a "
+                             "running account.")
+        return {}
+
+    def start_record(self) -> dict | None:
+        """The account's first run, written once: its initial balance and strategy. None when it is not there or
+        cannot be read; it is then written again from the state."""
         try:
-            s = json.loads(f.read_text(encoding="utf-8"))
-            if not isinstance(s, dict):
-                raise ValueError("not an object")
-            return s
-        except Exception as exc:  # noqa: BLE001
-            raise SafetyStop(f"{f.name} cannot be read ({exc}): the kill-switch state is unknown, so nothing is sent. "
-                             "Fix or delete it on purpose (deleting resets the initial balance).") from None
+            s = self._read("start")
+        except (OSError, ValueError):
+            return None
+        return s if s is not None and isinstance(s.get("initial_balance"), (int, float)) else None
 
     def save_state(self, s: dict) -> None:
+        """The state, then its copy: whenever the power goes, one of them is whole. And, once, the start record."""
         if self.dry:
             return
         try:
-            tmp = self.p["state"].with_suffix(".tmp")
-            tmp.write_text(json.dumps(s, indent=1, sort_keys=True), encoding="utf-8")
-            os.replace(tmp, self.p["state"])
+            self._write("state", s)
+            self._write("backup", s)
+            if "initial_balance" in s and self.start_record() is None:
+                self._write("start", {k: s[k] for k in ("initial_balance", "strategy", "started") if k in s})
         except OSError as exc:
-            raise SafetyStop(f"{self.p['state'].name} cannot be written ({exc}): without persistence nothing is "
-                             "sent") from None
+            raise SafetyStop(f"{self.p['state'].name} cannot be written ({exc}): without persistence nothing that adds "
+                             "is sent") from None
 
     def load_halt(self) -> dict | None:
-        f = self.p["halt"]
-        if not f.exists():
-            return None
         try:
-            h = json.loads(f.read_text(encoding="utf-8"))
-            if isinstance(h, dict) and h.get("kind") in ("daily", "total", "guard", "target"):
+            h = self._read("halt")
+            if h is None or h.get("kind") in ("daily", "total", "guard", "target"):
                 return h
-        except Exception:  # noqa: BLE001
+        except (OSError, ValueError):
             pass
-        return {"kind": "unreadable", "reason": f"{f.name} exists but cannot be read: treated as active"}
+        return {"kind": "unreadable", "reason": f"{self.p['halt'].name} exists but cannot be read: treated as active"}
 
-    def write_halt(self, h: dict) -> None:
-        if not self.dry:
-            self.p["halt"].write_text(json.dumps(h, indent=1, sort_keys=True), encoding="utf-8")
+    def write_halt(self, h: dict) -> bool:
+        """False when it could not be written: a kill switch closes the book all the same."""
+        if self.dry:
+            return True
+        try:
+            self._write("halt", h)
+            return True
+        except OSError as exc:
+            print(f"WARNING: {self.p['halt'].name} could not be written: {exc}")
+            return False
 
     def clear_halt(self) -> None:
-        if not self.dry and self.p["halt"].exists():
-            self.p["halt"].unlink()
+        """A halt that cannot be removed yet still blocks every order that adds (Run.send); the next run tries again."""
+        for _ in range(0 if self.dry else WRITE_TRIES):
+            try:
+                self.p["halt"].unlink(missing_ok=True)
+                return
+            except OSError:
+                self.sleep(WRITE_RETRY_S)
 
-    def journal(self, entry: dict) -> None:
+    def journal(self, entry: dict, strict: bool = False) -> None:
+        """One line, with the time it was written. An order that adds is not sent when its intent cannot be written
+        (strict); any other line that cannot be written is reported, never fatal."""
         if self.dry:
             return
         try:
             with open(self.p["journal"], "a", encoding="utf-8") as f:
-                f.write(json.dumps({"version": VERSION, **entry}, sort_keys=True) + "\n")
+                f.write(json.dumps({"version": VERSION, "utc": utc_now(), **entry}, sort_keys=True) + "\n")
         except OSError as exc:
-            raise SafetyStop(f"{self.p['journal'].name} cannot be written ({exc}): nothing is sent") from None
+            if strict:
+                raise SafetyStop(f"{self.p['journal'].name} cannot be written ({exc}): nothing that adds is "
+                                 "sent") from None
+            print(f"WARNING: {self.p['journal'].name} could not be written: {exc}")
 
     def log(self, row: dict) -> None:
         """The CSV for people to read. A failure to write it is reported, never fatal: the state and the journal
@@ -661,15 +849,19 @@ class Files:
 
 class Run:
     def __init__(self, mt5, strategy: str, now: datetime, files: Files, out=print, profile: str | None = None,
-                 broker_sl: bool | None = None, day_start: str | None = None):
+                 broker_sl: bool | None = None, day_start: str | None = None, clock=_time.monotonic):
         self.mt5, self.strategy, self.now, self.f, self.out = mt5, strategy, now, files, out
         self.state: dict = {}
         self.sent = self.done = 0
         self.orders: list[dict] = []
         self.named = {"broker_sl": broker_sl, "day_start": day_start}  # None: the account keeps its own
         self.broker_sl, self.day_start = SETTINGS["broker_sl"], SETTINGS["day_start"]
-        self.stop_note, self.sleep = "", _time.sleep
-        self.lost: set[int] = set()  # tickets whose stop request lost its answer in this run: none is sent again
+        self.sleep, self.clock = _time.sleep, clock
+        self.lv: Levels | None = None  # where the stops sit; an opening order takes its own from here
+        self.bare: dict = {}  # a position left without a stop in this run -> why
+        self.shut: list[str] = []  # the positions closed in this run because they had no stop
+        self.unseen: list[str] = []  # orders done whose position the terminal's list never showed
+        self.stop_note = self.bank_note = ""
         self.use_profile(profile)
 
     def use_profile(self, profile: str | None) -> None:
@@ -680,6 +872,27 @@ class Run:
         self.mult, self.levels, self.daily_pct, self.total_pct = p["mult"], p["shield"], p["daily"], p["total"]
         self.target = p["target"]
         self.plock, self.ceiling = p.get("plock"), p.get("ceiling")
+
+    def demo(self):
+        return check_demo(self.mt5, self.sleep)
+
+    def positions(self) -> list:
+        return read_positions(self.mt5, self.sleep)
+
+    def timer(self) -> Timer:
+        return Timer(self.clock, self.sleep)
+
+    def keep(self, strict: bool = True) -> bool:
+        """Saves the state. strict: an order that adds may follow, so a state that cannot be saved stops the run.
+        Otherwise (a kill switch, a stop, a close) it is reported, the run goes on and this returns False."""
+        try:
+            self.f.save_state(self.state)
+            return True
+        except SafetyStop as exc:
+            if strict:
+                raise
+            self.out(f"WARNING: {exc}; what only reduces risk goes on")
+            return False
 
     def note_plock(self, acc) -> None:
         """PLock: the first reading at or above the profile's profit level latches its lower multiplier for the rest
@@ -715,21 +928,23 @@ class Run:
         return m
 
     def send(self, leg: Leg, ident: str) -> str:
-        """One order, sent once: final checks, the intent saved first, then exactly one order_send."""
+        """One order, sent once: final checks, the intent saved first, then exactly one order_send. An order that adds
+        carries its stop loss inside it (--broker-sl on), so its position is never without one, and it is not sent
+        when its intent cannot be saved. A close is: it only ever reduces."""
         mt5 = self.mt5
-        acc = check_demo(mt5)  # the fourth check point: immediately before submission
+        acc = self.demo()  # the fourth check point: immediately before submission
         if leg.adds:
             kill = kill_status(dict(self.state, day=self.state.get("day"), last_obs=self.state.get("last_obs")),
                                acc, self.now, self.daily_pct, self.total_pct, self.day_start) or \
                 target_status(self.state, acc, self.target)
             if kill:
-                raise SafetyStop(f"a kill switch is reached before submission: {kill[1]}")
+                raise KillReached(kill)
             if self.f.load_halt() is not None:
                 raise SafetyStop("a halt was written during this run: nothing more that adds exposure is sent")
         if any(i["id"] == ident for i in self.state.get("unresolved", [])) or ident in self.state.get("sent_ids", []):
             raise SafetyStop(f"order {ident} was already sent: a second attempt with the same identity is refused")
         tick, info = mt5.symbol_info_tick(leg.symbol), mt5.symbol_info(leg.symbol)
-        if tick is None or info is None:
+        if tick is None or info is None or tick.bid <= 0 or tick.ask <= 0:
             return "skipped: no quote"
         price = tick.ask if leg.side == "buy" else tick.bid
         req = {"action": mt5.TRADE_ACTION_DEAL, "symbol": leg.symbol, "volume": leg.volume,
@@ -740,18 +955,22 @@ class Run:
             req["position"] = leg.position
         intent = {"id": ident, "t": self.now.isoformat(), "symbol": leg.symbol, "side": leg.side,
                   "volume": leg.volume, "position": leg.position}
+        if leg.adds and self.broker_sl:
+            req["sl"] = intent["sl"] = stop_price(1 if leg.side == "buy" else -1, closing_price(leg, tick),
+                                                  self.lv.dist(leg.symbol), info)
         self.state.setdefault("unresolved", []).append(intent)
-        self.f.save_state(self.state)
-        self.f.journal({"kind": "intent", **intent, "bid": tick.bid, "ask": tick.ask})
+        self.keep(strict=leg.adds)
+        self.f.journal({"kind": "intent", **intent, "bid": tick.bid, "ask": tick.ask}, strict=leg.adds)
         t0 = _time.perf_counter()
         res = mt5.order_send(req)
-        ms = round(1000 * (_time.perf_counter() - t0), 1)
+        ms, answered = round(1000 * (_time.perf_counter() - t0), 1), utc_now()
         self.sent += 1
         rc = getattr(res, "retcode", None)
+        stop = {"sl": req["sl"]} if "sl" in req else {}
         if res is None or rc in AMBIGUOUS_RETCODES:
             self.f.journal({"kind": "ambiguous", "id": ident, "retcode": rc, "latency_ms": ms})
             self.orders.append({"id": ident, "symbol": leg.symbol, "side": leg.side, "lots": leg.volume,
-                                "result": f"UNKNOWN ({rc})"})
+                                "result": f"UNKNOWN ({rc})", "answered": answered, **stop})
             raise AmbiguousExecution(f"order {ident} ({leg.side} {leg.volume} {leg.symbol}) has no known outcome "
                                      f"(retcode {rc}): it is never resent; the broker's positions will decide")
         self.state["unresolved"] = [i for i in self.state["unresolved"] if i["id"] != ident]
@@ -764,123 +983,219 @@ class Run:
         self.done += ok
         rec = {"id": ident, "symbol": leg.symbol, "side": leg.side, "lots": leg.volume, "bid": tick.bid,
                "ask": tick.ask, "spread_bps": round((tick.ask - tick.bid) / mid * 1e4, 2), "fill": fill,
-               "slippage_bps": slip, "latency_ms": ms, "retcode": rc, "result": "done" if ok else "rejected"}
+               "slippage_bps": slip, "latency_ms": ms, "retcode": rc, "result": "done" if ok else "rejected",
+               "answered": answered, **stop}
         self.orders.append(rec)
         self.f.journal({"kind": "result", **rec})
-        self.f.save_state(self.state)
+        self.keep(strict=False)  # the order is done either way; the next one that adds needs this saved first
+        if rc == PART_DONE and not leg.adds:
+            return f"filled in part ({rc})"  # the rest of the position is still open
         return "done" if ok else f"rejected ({rc})"
 
-    def protect(self, force: bool) -> str:
-        """--broker-sl on: every open position on the account, the bot's and any other, carries a stop loss on the
-        broker's server. A missing stop is set at once, and then every stop is moved to today's level, as it is with
-        force (after a rebalance, and on the first run of a new trading day). Position i's stop sits d_i = k x vol_i
-        of its price away from the price it would close at, vol_i being its symbol's daily volatility (VOL_DAYS
-        returns), with k such that sum(value_i x d_i) is the room above the nearer kill floor: every stop reached at
-        once lands the account on that floor. Without every symbol's volatility, all positions get the same d. A
-        position whose stop the broker refuses STOP_TRIES times is closed, unless its market is closed. A request whose
-        answer is lost is never sent again, and no other is sent for that position in this run: the broker's positions
-        decide, and a position is never closed on a guess. A refresh that leaves any stop unmoved or unset is done
-        again REFRESH_RETRY_S later. Returns a note for the log and the status ("" when there was nothing to do)."""
-        mt5, f = self.mt5, self.f
-        acc = check_demo(mt5)
-        positions = read_positions(mt5)
-        missing = [p for p in positions if not getattr(p, "sl", 0.0)]
-        force = force or bool(missing)
-        if not positions or not force:
-            return ""
-        init, ref = self.state["initial_balance"], self.state["day"]["reference"]
-        floor = max(ref + self.daily_pct * init, init * (1.0 + self.total_pct))
-        room = max(float(acc.equity) - floor, 0.0)
-        held, kept, bad, closed = [], [], [], []  # kept: a stop left where it was; bad: a position left without one
+    # ---- the stops on the broker's server ----
+
+    def book(self, positions) -> tuple[list[Held], list]:
+        """The positions with a price and a contract value, and those without."""
+        held, blind = [], []
         for p in positions:
-            info, tick = mt5.symbol_info(p.symbol), mt5.symbol_info_tick(p.symbol)
-            side = sign_of(p, mt5)
+            info, tick = self.mt5.symbol_info(p.symbol), self.mt5.symbol_info_tick(p.symbol)
+            side = sign_of(p, self.mt5)
             px = (tick.bid if side > 0 else tick.ask) if tick is not None else 0.0
             tv = (getattr(info, "trade_tick_value", 0.0) or 0.0) if info is not None else 0.0
             ts = (getattr(info, "trade_tick_size", 0.0) or 0.0) if info is not None else 0.0
             if px <= 0 or tv <= 0 or ts <= 0:
-                if getattr(p, "sl", 0.0):
-                    kept.append(f"{p.symbol} #{p.ticket}: no price or contract value, so its stop is left as it is")
-                else:
-                    bad.append(f"{p.symbol} #{p.ticket} has no stop, and no price or contract value to place one")
-                continue
-            held.append((p, info, side, px, p.volume * px * tv / ts))
-        vols = {s: symbol_vol(mt5, s) for s in sorted({h[0].symbol for h in held})}
+                blind.append(p)
+            else:
+                held.append(Held(p, info, side, px, p.volume * px * tv / ts, profit_of(p)))
+        return held, blind
+
+    def stop_levels(self, acc, pairs) -> Levels:
+        """Where the stops sit: d = k x vol of the price away from the price each position would close at, vol being
+        its symbol's daily volatility (VOL_DAYS returns), with k such that sum(value x d) over `pairs` (symbol, value)
+        is the room above the nearer kill floor: every stop reached at once lands the account on that floor. Without
+        every symbol's volatility all of them get the same d."""
+        init, ref = self.state["initial_balance"], self.state["day"]["reference"]
+        floor = max(ref + self.daily_pct * init, init * (1.0 + self.total_pct))
+        room = max(float(acc.equity) - floor, 0.0)
+        vols = {s: symbol_vol(self.mt5, s) for s in sorted({s for s, _ in pairs})}
         same = not all(vols.values())
         if same:
             vols = dict.fromkeys(vols, 1.0)  # one distance for every position
-        budget = sum(value * vols[p.symbol] for p, _, _, _, value in held)
-        k = room / budget if budget > 0 else 0.0
+        budget = sum(value * vols[s] for s, value in pairs)
+        return Levels(floor, room, room / budget if budget > 0 else 0.0, vols, same)
+
+    def protect(self, force: bool, coming=()) -> str:
+        """--broker-sl on: every open position on the account, the bot's and any other, carries a stop loss on the
+        broker's server. A missing one is seen to first (cover). With force (the first run of a trading day, around a
+        rebalance), or once one was missing, every stop is then moved to its level (stop_levels). `coming`: the (symbol,
+        value) of the orders about to be sent, so the stops already there make room for theirs first. A stop that is
+        there is moved with one request; if its answer is lost, what the broker shows stays (set_stop). A refresh
+        that leaves any stop unmoved or unset is done again REFRESH_RETRY_S later. Returns a note for the log and
+        the status, "" when there was nothing to do."""
+        f = self.f
+        self.bare = {}  # what an earlier pass had to leave is tried again
+        if any(not stop_of(p) for p in self.positions()):
+            if not f.dry:
+                self.cover()
+                self.stop_note = "; ".join(self.trouble())
+            force = True
+        positions = self.positions()
+        if not force or not (positions or coming):
+            return self.stop_note
+        acc = self.demo()
+        held, blind = self.book(positions)
+        lv = self.lv = self.stop_levels(acc, [(h.p.symbol, h.value) for h in held] + list(coming))
+        kept = [f"{p.symbol} #{p.ticket}: no price or contract value, so its stop is left as it is"
+                for p in blind if stop_of(p)]
         plan = []
-        for p, info, side, px, value in held:
-            if p.ticket in self.lost:  # its answer was lost earlier in this run: the next run reads it again
-                (kept if getattr(p, "sl", 0.0) else bad).append(lost_answer_note(p, bool(getattr(p, "sl", 0.0))))
-                continue
-            d = min(k * vols[p.symbol], MAX_STOP_DISTANCE)
-            sl = stop_price(side, px, d, info)
-            was = float(getattr(p, "sl", 0.0) or 0.0)
-            if not was or abs(was - sl) >= 0.5 * info.trade_tick_size:
-                plan.append((p, sl, was, d))
-        plan.sort(key=lambda x: bool(x[2]))  # a position without a stop first: its 60 seconds run from its fill
-        f.journal({"kind": "stops", "room": round(room, 2), "floor": round(floor, 2), "k": k, "same_distance": same,
-                   "vols": vols})
-        where = ", ".join(f"{p.symbol} {100 * min(k * vols[p.symbol], MAX_STOP_DISTANCE):.1f}%"
-                          for p, _, _, _, _ in held)
+        for h in held:
+            was, sl = stop_of(h.p), stop_price(h.side, h.px, lv.dist(h.p.symbol), h.info)
+            if (was or f.dry) and abs(was - sl) >= max(0.5 * h.info.trade_tick_size, STOP_TOLERANCE * abs(h.px - sl)):
+                plan.append((h.p, sl, was))
+        f.journal({"kind": "stops", "room": round(lv.room, 2), "floor": round(lv.floor, 2), "k": lv.k,
+                   "same_distance": lv.same, "vols": lv.vols})
+        where = ", ".join(f"{h.p.symbol} {100 * lv.dist(h.p.symbol):.1f}%" for h in held)
         if f.dry:
-            self.out("\n".join([f"DRY RUN broker stops: room {room:,.2f} above the floor {floor:,.2f}"] +
-                               [f"  {p.symbol} #{p.ticket}: stop {was or 'none'} -> {sl}" for p, sl, was, _ in plan] +
-                               [f"  {x}" for x in bad + kept]))
+            blank = [f"{p.symbol} #{p.ticket} has no stop, and no price or contract value to place one"
+                     for p in blind if not stop_of(p)]
+            self.out("\n".join([f"DRY RUN broker stops: room {lv.room:,.2f} above the floor {lv.floor:,.2f}"] +
+                               [f"  {p.symbol} #{p.ticket}: stop {was or 'none'} -> {sl}" for p, sl, was in plan] +
+                               [f"  {x}" for x in blank + kept]))
             return f"broker stops (dry run): {where}"
-        for p, sl, was, _ in plan:
+        for p, sl, was in plan:
             rc = self.set_stop(p, sl, was)
-            if rc in DONE_RETCODES or rc in (NO_CHANGES, STOP_SEEN, STOP_GONE):
-                continue
-            if rc in (STOP_OTHER, STOP_NONE):
-                self.lost.add(p.ticket)
-                (kept if rc == STOP_OTHER else bad).append(lost_answer_note(p, rc == STOP_OTHER))
-            elif was:
+            if rc == STOP_OTHER:
+                kept.append(f"{p.symbol} #{p.ticket}: the answer to its stop request was lost; the stop the broker "
+                            "shows stays until the next run reads it again")
+            elif rc not in DONE_RETCODES and rc not in (NO_CHANGES, STOP_SEEN, STOP_GONE, STOP_NONE):
                 kept.append(f"{p.symbol} #{p.ticket}: the stop was not moved (retcode {rc}), so the earlier one stays")
-            elif rc == MARKET_CLOSED:
-                bad.append(f"{p.symbol} #{p.ticket} has no stop and its market is closed")
-            else:
-                n = self.state.get("stop_close", 0) + 1
-                self.state["stop_close"] = n
-                f.save_state(self.state)
-                r = self.send(Leg(p.symbol, p.symbol, "sell" if sign_of(p, mt5) > 0 else "buy", p.volume, p.ticket,
-                                  False), f"S{n}:{p.ticket}")
-                if r == "done":
-                    closed.append(f"{p.symbol} #{p.ticket} took no stop (retcode {rc}), so it was closed")
-                else:
-                    bad.append(f"{p.symbol} #{p.ticket} took no stop (retcode {rc}) and could not be closed ({r})")
-        complete = not (kept or bad or closed)
+        if any(not stop_of(p) and p.ticket not in self.bare for p in self.positions()):  # a stop lost on the way
+            self.cover()
+        complete = not (kept or self.bare)
         self.state["stops_day"] = self.state["day"]["id"] if complete else None
         if complete:
             self.state.pop("stops_retry", None)
-        else:  # a market in its daily break or closed for the weekend reopens; a closed position frees its share
+        else:  # a market in its daily break or closed for the weekend reopens
             self.state["stops_retry"] = (self.now + timedelta(seconds=REFRESH_RETRY_S)).isoformat()
-        f.save_state(self.state)
-        after = read_positions(mt5)
-        have = sum(1 for p in after if getattr(p, "sl", 0.0))
+        self.keep(strict=False)
+        after = self.positions()
+        have = sum(1 for p in after if stop_of(p))
         self.stop_note = "; ".join(
-            ([f"UNPROTECTED: {'; '.join(bad)}"] if bad else []) +
-            ([f"NO STOP, CLOSED: {'; '.join(closed)}"] if closed else []) +
-            [f"broker stops on {have} of {len(after)} positions" +
-             (f" ({where} from the price; all together land on the floor {floor:,.2f})" if held else "")] + kept)
+            self.trouble() + ([f"broker stops on {have} of {len(after)} positions" + (
+                f" ({where} from the price; all together land on the floor {lv.floor:,.2f})" if held else "")]
+                if after else []) + kept)
         return self.stop_note
 
-    def set_stop(self, p, sl: float, was: float):
-        """One position's stop, by its ticket, demo checked before each request. A request the broker refuses is tried
-        up to STOP_TRIES times; a closed market is not tried again. A request whose answer is lost (no reply, or a
-        retcode in AMBIGUOUS_RETCODES) is never sent again: what the broker's positions show is returned instead."""
+    def trouble(self) -> list[str]:
+        """What the status must say about this run's stops, whatever else happened in it."""
+        bare = list(self.bare.values()) + self.unseen
+        return ([f"UNPROTECTED: {'; '.join(bare)}"] if bare else []) + \
+            ([f"NO STOP, CLOSED: {'; '.join(self.shut)}"] if self.shut else [])
+
+    def cover(self, timer: Timer | None = None) -> None:
+        """A position without a stop has one by STOP_DEADLINE_S, or is closed. The broker's own list is read before
+        every request: an unanswered one may have been carried out, and only a position still shown without a stop
+        gets a new one (a stop set twice is one stop). A stop refused STOP_TRIES times closes its position at once. A
+        closed market takes neither a stop nor a close: the position is kept and reported."""
+        timer, refused, why = timer or self.timer(), {}, {}
+        while True:
+            late = timer.seconds() >= STOP_DEADLINE_S
+            try:
+                naked = [p for p in self.positions() if not stop_of(p) and p.ticket not in self.bare]
+                if not naked:
+                    return
+                drop = [p for p in naked if late or refused.get(p.ticket, 0) >= STOP_TRIES]
+                asked = [p for p in naked if p not in drop]
+                if asked:
+                    acc = self.demo()
+                    held, _ = self.book(self.positions())
+                    lv = self.stop_levels(acc, [(h.p.symbol, h.value) for h in held])
+                for p in asked:
+                    h = next((h for h in held if h.p.ticket == p.ticket), None)
+                    if h is None:
+                        why[p.ticket] = "has no stop, and no price or contract value to place one"
+                        continue
+                    n = refused.get(p.ticket, 0)
+                    rc = self.ask_stop(p, stop_price(h.side, h.px, lv.dist(p.symbol), h.info), 0.0, n + 1)
+                    if rc == MARKET_CLOSED:
+                        self.bare[p.ticket] = f"{p.symbol} #{p.ticket} has no stop and its market is closed"
+                    elif rc is None or rc in AMBIGUOUS_RETCODES:
+                        why[p.ticket] = f"has no stop: its request got no answer (retcode {rc})"
+                    elif rc not in DONE_RETCODES and rc != NO_CHANGES:
+                        refused[p.ticket], why[p.ticket] = n + 1, f"took no stop (retcode {rc})"
+                if drop:
+                    self.drop(drop, why)  # closed, or left and reported
+                    if late:
+                        return  # each one without a stop has been through it: never past the deadline
+            except SafetyStop as exc:
+                if exc.latch or late:
+                    raise
+            timer.wait(STOP_POLL_S)
+
+    def drop(self, ps: list, why: dict) -> None:
+        """Closes positions that have no stop, and says so."""
+        n = self.state.get("stop_close", 0) + 1
+        self.state["stop_close"] = n
+        left = self.close({p.ticket for p in ps}, f"S{n}")
+        for p in ps:
+            text = f"{p.symbol} #{p.ticket} " + why.get(p.ticket, f"had no stop after {STOP_DEADLINE_S:.0f} s")
+            if p.ticket in left:
+                self.bare[p.ticket] = f"{text} and could not be closed ({left[p.ticket]})"
+            else:
+                self.shut.append(f"{text}, so it was closed")
+
+    def confirm(self, leg: Leg, before: dict, timer: Timer) -> bool:
+        """After an opening order, answered or not, and before anything else is sent: its position is looked for on
+        the broker's list until it is there with its stop. The journal and the log keep both times: a firm that wants
+        a stop within 60 seconds can be shown them. False when it was not seen so by STOP_DEADLINE_S."""
+        rec = self.orders[-1]
+        while True:
+            try:
+                new = [p for p in self.positions() if p.symbol == leg.symbol and
+                       p.volume > before.get(p.ticket, 0.0) + 1e-9]
+                if any(not stop_of(p) for p in new):  # the broker took the order but not its stop
+                    self.cover(timer)
+                    has = {p.ticket: stop_of(p) for p in self.positions()}
+                    if not all(has.get(p.ticket) for p in new):  # closed, or left and reported
+                        rec["stop_seen"] = None
+                        return False
+                    continue
+                if new:
+                    rec.update(stop_seen=utc_now(), stop_after_s=round(timer.seconds(), 1))
+                    self.f.journal({"kind": "opened", "id": rec["id"], "symbol": leg.symbol, "ticket": new[-1].ticket,
+                                    "answered": rec["answered"], "stop_seen": rec["stop_seen"],
+                                    "stop_after_s": rec["stop_after_s"], "sl": stop_of(new[-1]),
+                                    "opened_by_broker_ms": getattr(new[-1], "time_msc", None)})
+                    return True
+            except SafetyStop as exc:
+                if exc.latch:
+                    raise
+            if timer.seconds() >= STOP_DEADLINE_S:
+                rec["stop_seen"] = None
+                if rec["result"] == "done":
+                    self.unseen.append(f"{leg.symbol}: its order was done with its stop, but the position was not on "
+                                       f"the terminal's list {STOP_DEADLINE_S:.0f} s later")
+                return False
+            timer.wait(STOP_POLL_S)
+
+    def ask_stop(self, p, sl: float, was: float, n: int):
+        """One request for one position's stop, demo checked before it. Returns the retcode, None without an answer."""
         mt5 = self.mt5
+        self.demo()
         req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": p.symbol, "position": p.ticket, "sl": sl,
                "tp": float(getattr(p, "tp", 0.0) or 0.0)}
+        rc = getattr(mt5.order_send(req), "retcode", None)
+        self.f.journal({"kind": "stop", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "was": was, "retcode": rc,
+                        "try": n})
+        return rc
+
+    def set_stop(self, p, sl: float, was: float):
+        """Moves the stop a position already has. A request the broker refuses is tried up to STOP_TRIES times; a
+        closed market is not tried again. A request whose answer is lost is not sent again: what the broker's
+        positions show is returned instead, and the stop that is there stays."""
         rc = None
         for k in range(STOP_TRIES):
-            check_demo(mt5)
-            rc = getattr(mt5.order_send(req), "retcode", None)
-            self.f.journal({"kind": "stop", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "was": was,
-                            "retcode": rc, "try": k + 1})
+            rc = self.ask_stop(p, sl, was, k + 1)
             if rc is None or rc in AMBIGUOUS_RETCODES:
                 return self.stop_after_lost_answer(p, sl, rc)
             if rc in DONE_RETCODES or rc in (NO_CHANGES, MARKET_CLOSED):
@@ -890,13 +1205,12 @@ class Run:
         return rc
 
     def stop_after_lost_answer(self, p, sl: float, rc) -> str:
-        """The answer to a stop request was lost: the broker's own positions say what happened, and the request is
-        never sent again. Its stop there: STOP_SEEN. The position gone: STOP_GONE. Another stop: STOP_OTHER. None:
-        STOP_NONE."""
+        """The answer to a request to move a stop was lost: the broker's own positions say what happened. Its stop
+        there: STOP_SEEN. The position gone: STOP_GONE. Another stop: STOP_OTHER. None: STOP_NONE (then cover)."""
         info = self.mt5.symbol_info(p.symbol)
         step = (getattr(info, "trade_tick_size", 0.0) or 0.0) if info is not None else 0.0
-        now = next((q for q in read_positions(self.mt5) if q.ticket == p.ticket), None)
-        has = float(getattr(now, "sl", 0.0) or 0.0) if now is not None else 0.0
+        now = next((q for q in self.positions() if q.ticket == p.ticket), None)
+        has = stop_of(now) if now is not None else 0.0
         if now is None:
             seen = STOP_GONE
         elif has and abs(has - sl) <= max(0.5 * step, 1e-9):
@@ -905,8 +1219,136 @@ class Run:
             seen = STOP_OTHER if has else STOP_NONE
         self.f.journal({"kind": "stop_unknown", "ticket": p.ticket, "symbol": p.symbol, "sl": sl, "retcode": rc,
                         "found": seen, "sl_now": has if now is not None else None,
-                        "note": "a stop request whose answer was lost is never sent again; the broker's positions decide"})
+                        "note": "a request to move a stop whose answer was lost is not sent again; the broker's "
+                                "positions decide"})
         return seen
+
+    # ---- closing ----
+
+    def close(self, only: set | None, tag: str) -> dict:
+        """Closes the account's positions (all of them, or the tickets in `only`), the most profitable first, until
+        the broker's list shows none. A close that is refused, gets no answer or cannot be checked never keeps the
+        others open: it is asked again once the list has been read again, CLOSE_TRIES times at most and for
+        CLOSE_LIMIT_S in all. A close names its ticket, so asking again can never open anything. A closed market is
+        not asked twice in one run. An empty list is looked at twice: a position opened a moment ago can be listed
+        late. Returns what is still open: ticket -> the last answer about it."""
+        timer, asked, last, n, empty = self.timer(), {}, {}, 0, 0
+        while True:
+            try:
+                here = [p for p in self.positions() if only is None or p.ticket in only]
+            except SafetyStop as exc:
+                if exc.latch or timer.seconds() >= CLOSE_LIMIT_S:
+                    raise
+                timer.wait(CLOSE_WAIT_S)
+                continue
+            if not here and only is None and not empty:
+                empty = 1
+                timer.wait(STOP_POLL_S)
+                continue
+            todo = [p for p in sorted(here, key=profit_of, reverse=True) if asked.get(p.ticket, 0) < CLOSE_TRIES]
+            if not todo or timer.seconds() >= CLOSE_LIMIT_S:
+                return {p.ticket: last.get(p.ticket, "not tried") for p in here}
+            n += 1
+            for p in todo:
+                leg = Leg(p.symbol, p.symbol, "sell" if sign_of(p, self.mt5) > 0 else "buy", p.volume, p.ticket, False,
+                          profit_of(p))
+                try:
+                    r = self.send(leg, f"{tag}{'' if n == 1 else f'.{n}'}:{p.ticket}")
+                except AmbiguousExecution:
+                    r = "no answer"
+                except SafetyStop as exc:
+                    if exc.latch:
+                        raise
+                    r = f"not sent ({exc})"
+                except Exception as exc:  # noqa: BLE001 - whatever one position does, the others are still closed
+                    r = f"failed ({type(exc).__name__}: {exc})"
+                closed = r == f"rejected ({MARKET_CLOSED})"
+                asked[p.ticket], last[p.ticket] = CLOSE_TRIES if closed else asked.get(p.ticket, 0) + 1, r
+                self.out(f"close {p.symbol} {p.volume}: {r}")
+            timer.wait(STOP_POLL_S if all(last[p.ticket] == "done" for p in todo) else CLOSE_WAIT_S)
+
+    def flatten(self, reason: str, event: str = "KILL") -> dict:
+        """Every position on the account closed (close), with one row in the log. Returns what is still open."""
+        n = self.state.get("kill_attempt", 0) + 1
+        self.state["kill_attempt"] = n
+        left = self.close(None, f"K{n}")
+        self.f.log(self.row(event, notes=reason + (f"; STILL OPEN: {left}" if left else "")))
+        return left
+
+    def fire(self, kill: tuple[str, str]) -> dict:
+        """A kill switch or the target lock: the halt written, then every position closed. A halt that cannot be
+        written yet never holds the closing back; it is written again after."""
+        reached = kill[0] == "target"
+        h = {"kind": kill[0], "reason": kill[1], "at": self.now.isoformat(),
+             "until_day": trading_day(self.now, self.day_start) if kill[0] == "daily" else None}
+        written = self.f.write_halt(h)
+        self.f.journal({"kind": "target" if reached else "kill", **h})
+        left = self.flatten(kill[1], "TARGET" if reached else "KILL")
+        written = written or self.f.write_halt(h)
+        self.keep(strict=False)
+        self.stop_note, self.bare, self.unseen = "", {}, []  # the book is closed: only what is still open matters
+        return {"status": (f"TARGET REACHED: {kill[1]}" if reached else f"KILL ({kill[0]}): {kill[1]}") +
+                (f"; STILL OPEN: {len(left)} positions, the next run goes on" if left else "") +
+                ("" if written else f"; {FILES['halt']} could not be written: the next run decides again")}
+
+    # ---- the closed balance ----
+
+    def closed_risk(self, legs=(), coming=(), slack: float = CLOSED_SLACK, placed: bool = False) -> str:
+        """Why the closed balance is in danger, "" when it is not. Equity can be well while the closed balance is not:
+        losses are closed, profits stay open. The lowest the firm could ever read is the closed balance once `legs`
+        are done (`coming`: the symbol and value of each one that adds) and every losing position has then been closed
+        at its stop while every winner stays open. Below its own floor (closed_floor) by more than `slack` of the
+        initial balance, that is a danger. placed: the stops on the server now are used, and a position without one is
+        taken at its price now; otherwise the levels the book after `legs` will get. With no position in profit the
+        closed balance cannot fall below equity, which the kill switch watches."""
+        acc = self.demo()
+        held, _ = self.book(self.positions())
+        if not any(h.pl > 0 for h in held):
+            return ""
+        cut: dict[int, float] = {}
+        for leg in legs:
+            if leg.position is not None:
+                cut[leg.position] = cut.get(leg.position, 0.0) + leg.volume
+        low, rest = float(acc.balance), []
+        for h in held:
+            gone = min(cut.get(h.p.ticket, 0.0) / h.p.volume, 1.0)
+            low += h.pl * gone
+            if gone < 1.0 - 1e-9:
+                rest.append((h, 1.0 - gone))
+        lv = self.stop_levels(acc, [(h.p.symbol, h.value * part) for h, part in rest] + list(coming))
+        for h, part in rest:
+            sl = stop_of(h.p)
+            d = lv.dist(h.p.symbol) if not placed else abs(h.px - sl) / h.px if sl else 0.0
+            low += min(h.pl - h.value * d, 0.0) * part
+        low -= sum(value * lv.dist(s) for s, value in coming)
+        init, floor = self.state["initial_balance"], closed_floor(self.state, self.daily_pct, self.total_pct)
+        if low >= floor - slack * init - EPS:
+            return ""
+        return (f"the losing positions, closed at their stops while the winners stay open, would take the closed "
+                f"balance to {low:,.2f}, past its floor {floor:,.2f}")
+
+    def bank(self, why: str) -> dict:
+        """Open profit turned into closed balance: every position is closed, the winners first and the losers only once
+        no winner is left, so the closed balance never dips on the way and ends as the equity. A winner that cannot be
+        closed now (its market is closed) leaves the losers open too, each with its stop, and it is tried again
+        REFRESH_RETRY_S later. No limit was reached: no halt is written, and the next rebalance opens the book again
+        (in this run when it is the rebalance that asked). Returns what is still open."""
+        self.f.journal({"kind": "bank", "why": why})
+        n = self.state.get("banks", 0) + 1
+        self.state["banks"] = n
+        left = self.close({p.ticket for p in self.positions() if profit_of(p) > 0}, f"B{n}") or self.close(None, f"B{n}")
+        waits = f"; {len(left)} could not be closed yet, tried again in an hour" if left else ""
+        self.f.log(self.row("BANK", notes=why + waits))
+        self.orders, self.sent, self.done = [], 0, 0  # they are in the BANK row; the rebalance after it logs its own
+        self.state["executed_session"] = None
+        self.state.pop("bank_retry", None)
+        if left:
+            self.state["bank_retry"] = (self.now + timedelta(seconds=REFRESH_RETRY_S)).isoformat()
+        self.keep(strict=False)
+        self.bank_note = f"BANKED: {why}{waits}"
+        return left
+
+    # ---- the run ----
 
     def reconcile(self) -> bool:
         """Unresolved intents: wait until they have settled, then let the broker's deals and positions decide."""
@@ -929,16 +1371,6 @@ class Run:
         self.state["unresolved"] = []
         self.f.save_state(self.state)
         return True
-
-    def flatten(self, reason: str, event: str = "KILL") -> None:
-        """The kill switch: close every open position on the account by its ticket. Closing only ever reduces."""
-        n = self.state.get("kill_attempt", 0) + 1
-        self.state["kill_attempt"] = n
-        for p in read_positions(self.mt5):
-            leg = Leg(p.symbol, p.symbol, "sell" if sign_of(p, self.mt5) > 0 else "buy", p.volume, p.ticket, False)
-            r = self.send(leg, f"K{n}:{p.ticket}")
-            self.out(f"{event} close {p.symbol} {p.volume}: {r}")
-        self.f.log(self.row(event, notes=reason))
 
     def costs(self) -> tuple[float | None, float | None]:
         """Swap and commission paid by this bot so far: closed deals plus open positions. Unknown stays unknown."""
@@ -975,15 +1407,23 @@ class Run:
                 "orders": json.dumps(self.orders, sort_keys=True)}
 
     def go(self, fetch=None, sleep=_time.sleep) -> dict:
-        mt5, f, now = self.mt5, self.f, self.now
+        f, now = self.f, self.now
         self.sleep = sleep
-        acc = check_demo(mt5)  # after connecting
+        acc = self.demo()  # after connecting
         self.state = f.load_state()
+        if f.restored:
+            f.journal({"kind": "state_restored", "why": f.restored})
+            self.out(f"the state was restored from a copy: {f.restored}")
+        start = f.start_record()
+        if start is not None and self.state.get("initial_balance") not in (None, start["initial_balance"]):
+            f.journal({"kind": "initial_restored", "from": self.state["initial_balance"],
+                       "to": start["initial_balance"]})
+            self.state["initial_balance"] = start["initial_balance"]
         halt = f.load_halt()
         if halt and halt["kind"] in ("guard", "unreadable"):
             raise SafetyStop(f"halted: {halt.get('reason')}. Nothing is sent until a person deletes "
                              f"{FILES['halt']} on purpose.")
-        positions = read_positions(mt5)
+        positions = self.positions()
         if "initial_balance" not in self.state:
             if positions:
                 raise SafetyStop("first run, but the account already has open positions: the initial balance cannot "
@@ -992,7 +1432,6 @@ class Run:
                               started=now.isoformat())
             f.journal({"kind": "start", "initial_balance": float(acc.balance), "strategy": self.strategy,
                        "server": acc.server})
-        settled = self.reconcile()
         stored = self.state.get("profile")
         own = self.state.get("strategy") == self.strategy
         if stored is not None and (self.profile is None or not own):
@@ -1021,26 +1460,22 @@ class Run:
         kill = kill_status(self.state, acc, now, self.daily_pct, self.total_pct, self.day_start) or \
             target_status(self.state, acc, self.target)
         self.note_plock(acc)
-        f.save_state(self.state)
+        saved = self.keep(strict=False)  # a kill switch and the stops do not wait for a file; what adds does, below
         if halt and halt["kind"] == "daily" and halt.get("until_day") != trading_day(now, self.day_start):
             f.clear_halt()
             f.journal({"kind": "halt_expired", "halt": halt})
             halt = None
         if kill and (halt is None or (kill[0] == "total" and halt["kind"] != "total")):
-            h = {"kind": kill[0], "reason": kill[1], "at": now.isoformat(),
-                 "until_day": trading_day(now, self.day_start) if kill[0] == "daily" else None}
-            reached = kill[0] == "target"
             if f.dry:
-                return {"status": f"DRY RUN: the {'target lock' if reached else kill[0] + ' kill switch'} would fire: "
-                                  f"{kill[1]}"}
-            f.write_halt(h)
-            f.journal({"kind": "target" if reached else "kill", **h})
-            self.flatten(kill[1], "TARGET" if reached else "KILL")
-            return {"status": f"TARGET REACHED: {kill[1]}" if reached else f"KILL ({kill[0]}): {kill[1]}"}
+                return {"status": f"DRY RUN: the {'target lock' if kill[0] == 'target' else kill[0] + ' kill switch'} "
+                                  f"would fire: {kill[1]}"}
+            return self.fire(kill)
         if halt:
-            if not f.dry and read_positions(mt5):
-                self.flatten(f"still halted ({halt['kind']}): closing what is left")
-            return {"status": f"halted ({halt['kind']}): {halt.get('reason')}"}
+            left = self.flatten(f"still halted ({halt['kind']}): closing what is left") \
+                if not f.dry and self.positions() else {}
+            self.keep(strict=False)
+            return {"status": f"halted ({halt['kind']}): {halt.get('reason')}" +
+                    (f"; STILL OPEN: {len(left)} positions, the next run goes on" if left else "")}
         if self.broker_sl:  # every run, inside the window or not, before anything that may wait or refuse
             retry = self.state.get("stops_retry")
             due = self.state.get("stops_day") != self.state["day"]["id"] and \
@@ -1048,7 +1483,15 @@ class Run:
             note = self.protect(force=due)
             if note and not f.dry:
                 f.log(self.row("STOPS", notes=note))
-        if not settled:
+        banked = self.state.get("bank_retry")
+        why = self.closed_risk(slack=CLOSED_LATE, placed=True)  # on every run: stops close positions between rebalances
+        if why and f.dry:
+            self.out(f"DRY RUN: would bank the open profit: {why}")
+        elif why and (banked is None or now >= datetime.fromisoformat(banked)):
+            self.bank(why)
+        if not saved:
+            self.keep()
+        if not self.reconcile():
             return {"status": "waiting for earlier orders to settle"}
         if self.state.get("strategy") != self.strategy:  # checked after the kill switches, which always run
             raise SafetyStop(f"this account was started with {self.state.get('strategy')}, not {self.strategy}: one "
@@ -1078,9 +1521,9 @@ class Run:
                 return {"status": f"session {rec['session']} is already executed"}
         return self.rebalance(rec, window)
 
-    def rebalance(self, rec: dict, window: bool) -> dict:
+    def rebalance(self, rec: dict, window: bool, banked: bool = False) -> dict:
         mt5, f = self.mt5, self.f
-        acc = check_demo(mt5)  # the third check point: before orders are built
+        acc = self.demo()  # the third check point: before orders are built
         ti = mt5.terminal_info()
         algo_off = ti is None or not getattr(ti, "trade_allowed", False) or not getattr(acc, "trade_expert", False)
         if algo_off and not f.dry:
@@ -1095,7 +1538,7 @@ class Run:
             mult = self.multiplier(weights, found, notes)
             weights = {a: w * mult for a, w in weights.items()}
         sym_asset = {s: a for a, s in found.items()}
-        mine = [p for p in read_positions(mt5) if p.magic == MAGIC_NUMBER]
+        mine = [p for p in self.positions() if p.magic == MAGIC_NUMBER]
         ticks = {s: mt5.symbol_info_tick(s) for s in set(found.values()) | {p.symbol for p in mine}}
         fresh_t = max((t.time for t in ticks.values() if t is not None), default=None)
         attempt = self.state.get("attempt", {}).get(rec["session"], 0) + 1
@@ -1107,6 +1550,7 @@ class Run:
         for a in missing + unknown:
             if abs(weights.get(a, 0.0)) > 0:
                 notes.append(f"{a} {weights[a]:+.4f} not traded: no such symbol on this account")
+        per_lot_of: dict[str, float] = {}
         for sym in sorted(set(found.values()) | {p.symbol for p in mine}):
             asset = sym_asset.get(sym, sym)
             info, tick = mt5.symbol_info(sym), ticks.get(sym)
@@ -1114,7 +1558,9 @@ class Run:
             per_lot = notional_per_lot(info, tick) if info is not None else None
             if info is None or per_lot is None:
                 notes.append(f"{sym}: contract value unknown (trade_tick_value / trade_tick_size): left alone")
+                temporary = temporary or bool(held or weights.get(asset))  # tried again later in the window
                 continue
+            per_lot_of[sym] = per_lot
             target_usd = float(acc.equity) * weights.get(asset, 0.0) * scale
             target = lots_for(target_usd, per_lot, info)
             legs = plan_symbol(asset, sym, held, target, info, mt5)
@@ -1138,6 +1584,19 @@ class Run:
                     notes.append(f"{sym}: the broker does not allow opening now (trade_mode {info.trade_mode})")
                     legs = [leg for leg in legs if not leg.adds]
             legs_all += legs
+        # The closes first, the profits before the losses, then what adds: the closed balance never dips on the way, and
+        # nothing is added before what must go has gone.
+        legs_all = sorted((leg for leg in legs_all if not leg.adds), key=lambda leg: leg.pl, reverse=True) + \
+            [leg for leg in legs_all if leg.adds]
+        coming = [(leg.symbol, leg.volume * per_lot_of[leg.symbol] * closing_price(leg, ticks[leg.symbol]) /
+                   (0.5 * (ticks[leg.symbol].bid + ticks[leg.symbol].ask))) for leg in legs_all if leg.adds]
+        why = "" if banked else self.closed_risk(legs_all, coming)
+        if why and (f.dry or not window):
+            notes.append(f"would bank the open profit first: {why}")
+        elif why:
+            if self.bank(why) or self.state.get("unresolved"):  # nothing is moved while a winner is still open
+                return {"status": "waiting for the open profit to be banked"}
+            return self.rebalance(rec, window, banked=True)
         if f.dry or not window:
             lines = [f"DRY RUN {self.strategy}: record {rec['version']} session {rec['session']} "
                      f"(fresh: {rec['fresh']}), equity {acc.equity:,.2f}, scale {scale}"]
@@ -1149,27 +1608,54 @@ class Run:
                     "scale": scale}
         self.state.setdefault("attempt", {})[rec["session"]] = attempt
         self.state["attempt"] = dict(list(self.state["attempt"].items())[-30:])
-        f.save_state(self.state)
-        skip_symbol = set()
+        if self.broker_sl:  # until the last step below: a run cut off before it is finished by the next one
+            self.state["stops_day"] = None
+            self.state.pop("stops_retry", None)
+        self.keep()
+        skip_symbol, room_made = set(), False
         try:
             for k, leg in enumerate(legs_all):
                 if leg.symbol in skip_symbol:
                     continue
-                r = self.send(leg, f"F1:{stamp}:{leg.asset[:6]}:{attempt}.{k}")
+                before = timer = None
+                if leg.adds and self.broker_sl:
+                    if not room_made:  # the stops already there make room for the new ones before anything is opened
+                        self.protect(force=True, coming=coming)
+                        room_made = True
+                    before, timer = {p.ticket: p.volume for p in self.positions()}, self.timer()
+                try:
+                    r = self.send(leg, f"F1:{stamp}:{leg.asset[:6]}:{attempt}.{k}")
+                except AmbiguousExecution:
+                    if before is not None:  # it may have been filled: its stop is looked for all the same
+                        self.confirm(leg, before, timer)
+                    raise
                 self.out(f"{leg.side} {leg.volume} {leg.symbol}: {r}")
                 if r != "done":
                     skip_symbol.add(leg.symbol)  # a failed close is never followed by an opening on that symbol
-                elif leg.adds and self.broker_sl:  # its stop within seconds of the fill, before the next order
-                    if not self.protect(force=False):  # not listed yet: a terminal can list a fill a moment late
-                        self.sleep(FILL_WAIT_S)
-                        self.protect(force=False)
+                    if not leg.adds:  # what the record no longer holds is not kept for a day over a passing refusal
+                        temporary = True
+                        notes.append(f"{leg.symbol}: its close was not done ({r}), so it is tried again in this window")
+                    elif self.broker_sl and r == f"rejected ({INVALID_STOPS})":  # never opened without it
+                        temporary = True
+                        notes.append(f"{leg.symbol}: the broker refused the order with its stop inside it ({r}), so "
+                                     "nothing was opened; it is tried again in this window")
+                elif before is not None and not self.confirm(leg, before, timer):
+                    # Nothing more is opened, and not tried again in this session: a broker that takes no stop would
+                    # be paid a spread for every try, and a position the list does not show would be opened twice.
+                    temporary = False
+                    notes.append(f"{leg.symbol}: its position was not seen with its stop, so nothing more is opened "
+                                 "in this session")
+                    break
             if self.broker_sl:
                 notes.append(self.protect(force=True) or "broker stops: no position")
         except AmbiguousExecution as exc:
-            f.log(self.row("AMBIGUOUS", rec, scale, notes="; ".join(notes + [str(exc)])))
+            f.log(self.row("AMBIGUOUS", rec, scale, notes="; ".join(notes + self.trouble() + [str(exc)])))
             raise
+        except KillReached as exc:
+            f.log(self.row("STOPPED", rec, scale, notes="; ".join(notes + self.trouble() + [str(exc)])))
+            return self.fire(exc.kill)
         except SafetyStop as exc:
-            f.log(self.row("STOPPED", rec, scale, notes="; ".join(notes + [str(exc)])))
+            f.log(self.row("STOPPED", rec, scale, notes="; ".join(notes + self.trouble() + [str(exc)])))
             raise
         if not temporary:
             self.state["executed_session"] = rec["session"]
@@ -1183,7 +1669,7 @@ class Run:
 
 def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fetch=None, sleep=_time.sleep,
         out=print, terminal: str | None = None, portable: bool = False, profile: str | None = None,
-        broker_sl: bool | None = None, day_start: str | None = None) -> dict:
+        broker_sl: bool | None = None, day_start: str | None = None, clock=_time.monotonic) -> dict:
     """One scheduled run. Raises SafetyStop or AmbiguousExecution when it stops; nothing is sent after either.
     Connecting starts the MT5 terminal if it is closed, so the 15-minute schedule also keeps it open.
     broker_sl and day_start set the account's own settings; None keeps the ones it has."""
@@ -1199,7 +1685,7 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         raise SafetyStop("the clock has no time zone: refused")
     if day_start is not None:
         day_offset(now, day_start)  # an unknown day start is refused before anything is read
-    files = Files(root, dry_run)
+    files = Files(root, dry_run, sleep)
     # A terminal installed with /portable keeps its saved login in its own folder: reopened without that flag it
     # would start logged out, so it is reopened the way it was installed.
     opened = (mt5.initialize(terminal, portable=True) if portable else mt5.initialize(terminal)) if terminal \
@@ -1208,17 +1694,19 @@ def run(mt5, strategy: str, now: datetime, root: Path, dry_run: bool = False, fe
         raise SafetyStop(f"MT5 initialize() failed ({mt5.last_error()}): is the terminal installed and logged in, "
                          "with its password saved?")
     try:
-        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile, broker_sl, day_start)
+        r = Run(mt5, strategy, now.astimezone(timezone.utc), files, out, profile, broker_sl, day_start, clock)
         try:
             res = r.go(fetch, sleep)
             res.setdefault("profile", r.profile)  # the profile in force, stored or named
-            if r.stop_note:
-                res["status"] = f"{res['status']}; {r.stop_note}"
+            notes = [x for x in (r.bank_note, r.stop_note or "; ".join(r.trouble())) if x]
+            res["status"] = "; ".join([res["status"]] + notes)
             return res
+        except AmbiguousExecution as exc:
+            raise AmbiguousExecution("; ".join([str(exc)] + r.trouble())) from None
         except SafetyStop as exc:
             if exc.latch and not dry_run:
                 files.write_halt({"kind": "guard", "reason": str(exc), "at": now.isoformat(), "until_day": None})
-            raise
+            raise SafetyStop("; ".join([str(exc)] + r.trouble()), exc.latch) from None
     finally:
         mt5.shutdown()
 
@@ -1277,11 +1765,11 @@ def main(argv=None) -> int:
     ap.add_argument("--profile", default=None, choices=sorted(ALL_PROFILES),  # else profile.txt in the account folder
                     help="AEGIS_SAFE: phase1 (1.60x), phase2 (1.35x) or funded (0.80x), stops -3.4%% / -7.5%%. "
                          "AEGIS_HYDRA_BLEND: fp_phase1 (3.00x), fp_phase2 (2.50x), fp_phase1_balanced (1.80x), "
-                         "fp_phase2_balanced (1.30x), fp_funded_fast (1.20x) or fp_funded_safe (1.00x), stops -4.3%% / "
-                         "-9.4%%; see live/README.md")
+                         "fp_phase2_balanced (1.30x), cti_phase1 (1.80x, target +10%%), cti_phase2 (1.30x), "
+                         "fp_funded_fast (1.20x) or fp_funded_safe (1.00x), stops -4.3%% / -9.4%%; see live/README.md")
     ap.add_argument("--broker-sl", default=None, choices=("on", "off"),
-                    help="a stop loss on the broker's server on every open position, set within seconds of each "
-                         "fill; kept by the account once set (default: the account's own, off for a new one)")
+                    help="a stop loss on the broker's server on every open position, sent inside each opening order; "
+                         "kept by the account once set (default: the account's own, off for a new one)")
     ap.add_argument("--day-start", default=None,
                     help="when the firm's trading day starts, for the daily stop: prague (the default), ny-close, or "
                          "a fixed offset such as utc+2; kept by the account once set")

@@ -38,6 +38,14 @@ resent order can become a second real position.
 - Reads may retry with bounded exponential backoff and jitter. Writes may
   not.
 
+Reconciling can call for a new write. The broker's record comes first, never
+a guess, and only for the two writes that cannot make a second position: a
+stop loss on a position the broker shows without one (a stop set twice is one
+stop), and a close by ticket of a position the broker still shows open. An
+order that opens is never sent again. (`live/mt5_ftmo_executor.py`, 1.11.0:
+a position without its stop is closed after 45 seconds, and a kill switch does
+not leave positions open because one answer was lost.)
+
 ## 3. Intent before action
 
 The intent to place an order is persisted **before** the order is sent. On

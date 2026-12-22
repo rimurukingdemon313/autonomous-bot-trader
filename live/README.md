@@ -3,7 +3,8 @@
 **بالعربي:** بوت يربط سجل ورقي واحد بحساب تجريبي (Demo) على MT5، سواء FTMO أو Exness. يقرا أوزان السجل الورقي من GitHub،
 وينفّذها على الحساب التجريبي مرة وحدة لكل جلسة، ويسجّل السبريد والتبييت الحقيقيين حتى نقارن ويّا السجل الورقي.
 يرفض أي حساب مو Demo. وإذا وصلت الخسارة 3.8% باليوم أو 8% كلياً، يسكّر كل الصفقات ويوقف.
-وإذا انشغّل `--broker-sl on`، يحط لكل صفقة وقف خسارة (Stop Loss) على سيرفر الوسيط نفسه خلال ثواني من فتحها، و`--day-start`
+وإذا انشغّل `--broker-sl on`، كل صفقة تنفتح ووقف خسارتها (Stop Loss) بداخل أمر الفتح نفسه، وإذا ما ظهر عند الوسيط خلال 45 ثانية
+تنغلق. ويراقب الرصيد المغلق ويّا الإكوتي، لأن بعض الشركات تحسب الصفقات المغلقة بس. و`--day-start`
 يحدد وكت بداية اليوم اللي يتصفّر بيه حد الخسارة اليومي (لحساب FundingPips: `ny-close`، لأن يومهم يبدي 00:00 بتوقيت
 منصتهم، 22:00 UTC بالشتاء و21:00 UTC بالصيف، يعني قبل منتصف ليل براغ بساعة).
 
@@ -30,10 +31,20 @@ below.
      says). The reference is the highest of the day's first balance and equity and the previous day's last reading;
    - **total**: equity at or below 92% of the initial balance closes everything and stops until a person deletes
      `ftmo_halt.json`.
+
+   A kill switch finishes (1.11.0): a close that is refused, gets no answer or cannot be checked does not keep the
+   others open. It is asked again once the broker's list has been read again, up to five times and for two minutes in
+   one run, and the next run goes on (`STILL OPEN` in the status). It does not wait for a file that cannot be
+   written, and a limit reached between two orders of a rebalance closes everything in that same run. An account or
+   a position list that cannot be read is asked for five times before a run gives up. A symbol with no price (a
+   quote of 0) stays open alone until it has one, and an unexpected error at one close is noted, not passed on.
 3. **Rebalance**, once per paper session, between **15:00 and 19:30 UTC, Monday to Friday** (inside the US session
    in winter and summer), once the record has booked the newest session. Target = equity x the record's weight x
    the shield (x0.5 from 5% below the initial balance, x0.25 from 7.5%). Lots are rounded toward less exposure;
-   changes under $250 are left alone.
+   changes under $250 are left alone. Everything that closes goes first, the profits before the losses. A close that
+   is refused, or a market held or wanted that has no quote, is tried again by the next runs of the window (1.11.0);
+   an opening that is refused is not. A close filled in part is not done yet: the next run closes the rest before
+   the other side is opened.
 
 | Strategy (`--strategy`) | Record read |
 |---|---|
@@ -96,12 +107,18 @@ with any other strategy.
 | fp_phase2 | 2.50x | 1.30x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
 | fp_phase1_balanced | 1.80x | 1.50x from +6.0% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +8% (at +8.2%) |
 | fp_phase2_balanced | 1.30x | 1.00x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
+| cti_phase1 | 1.80x | 1.50x from +6.0% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +10% (at +10.2%) |
+| cti_phase2 | 1.30x | 1.00x from +3.5% | 0.75x at -3.2%, 0.55x at -5.2%, 0.35x at -7.2% | -4.3% | -9.4% | +5% (at +5.2%) |
 | fp_funded_fast | 1.20x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
 | fp_funded_safe | 1.00x | none | 0.65x at -5.0%, 0.45x at -7.0% | -4.3% | -9.4% | none |
 
 The balanced pair (1.9.0, the owner, 2026-12-18) is meant for a paid challenge, after a demo run: each is its
 phase's profile with a lower multiplier and a PLock size below that multiplier (1.30x would have locked
 fp_phase2_balanced at its own size, doing nothing); everything else is that profile's, by construction.
+
+The CTI pair (1.11.0, the owner, 2026-12-22) is the balanced pair with City Traders Imperium's 2-Step targets, 10% then
+5%: under an 8% target the bot would stop, and call the phase passed, two points short. The other firms' profiles are
+unchanged.
 
 The multiplier only ever comes down from the profile's own:
 
@@ -135,23 +152,48 @@ stored one, `--broker-sl off` turns it off, a run for another strategy never cha
   the nearer of today's floor and the total floor, never below them (a price gap can still jump a stop). Without 20
   returns for every symbol, every position gets the same distance. No stop is further than 50% of the price or
   nearer than the broker's stop level; each is rounded to the tick toward the price.
-- **When.** Right after each fill, before the next order is sent (a fill the terminal lists late is looked for again
-  half a second later); on every run, inside the rebalance window or not, for any position without a stop, one
-  opened by hand included; and every stop moves to the new level after each rebalance and on the first run of each
-  trading day. A refresh that leaves a stop where it was (a market in its daily break, or closed) is done again an
-  hour later.
-- **A stop the broker will not take** is tried three times, a second apart, and the position is then closed
-  (`NO STOP, CLOSED` in the status and the log). A position left without a stop, because its market is closed, its
-  price cannot be read or its close failed, is named `UNPROTECTED`.
-- **A stop request whose answer is lost** (no reply, or a timeout, a processing error or no connection: 10008,
-  10011, 10012, 10031) is never sent again (1.10.1, EXECUTION_CONTRACT.md section 2). The broker's own positions are
-  read instead: the stop is there, done; the position is gone, nothing is left to do; another stop is there, it
-  stays; no stop at all, the position is `UNPROTECTED`. A position is never closed on a lost answer, no other
-  request is sent for it in that run, and the next run reads it again (and sends a new request if it still has no
-  stop). The journal records each such request as `stop_unknown` with what the broker showed.
+- **When.** Inside the opening order itself (1.11.0), so a position is never without its stop, not even after a lost
+  answer or a power cut. The stops already there first make room for the new ones. Before anything else is sent, the
+  new position is looked for on the broker's list with its stop, every second for up to 45 seconds from its order;
+  the journal (`opened`) and the log's `orders` keep both times (`answered`, `stop_seen`, `stop_after_s`). A position
+  found without a stop on any run, inside the rebalance window or not, one opened by hand included, gets one the same
+  way. Every stop moves to its level around each rebalance and on the first run of each trading day; one within 1% of
+  its distance stays. A refresh that leaves a stop where it was (a market in its daily break, or closed) is done
+  again an hour later.
+- **A position the broker shows without a stop** (it took the order but not the stop inside it) gets a request of its
+  own. An unanswered request is not repeated blindly: the list is read again, and only while it still shows no stop is
+  a new one sent. A stop refused three times, or still missing after 45 seconds, closes the position (`NO STOP, CLOSED`
+  in the status and the log), and nothing more is opened in that session. A position left without a stop, because its
+  market is closed, its price cannot be read or its close failed, is named `UNPROTECTED`.
+- **An order the broker refuses because of its stop** (10016) opens nothing and is never sent again without one; the
+  next runs of the window try it again.
+- **A request to move a stop whose answer is lost** (no reply, or a timeout, a processing error or no connection:
+  10008, 10011, 10012, 10031) is not sent again: the broker's list is read, and whatever stop it shows stays until the
+  next run. The journal records it as `stop_unknown`.
 - **The cost.** One position's stop can be reached on its own while the account is still above its floor: that
   position is closed, and the next rebalance opens it again if the record still holds it. The kill switches are
   unchanged and still close everything at the floor.
+
+**The closed balance (1.11.0, the audit of 2026-12-22).** Some firms count their limits on closed trades: City Traders
+Imperium's own pages say its 5% and 10% are measured on the balance, not on open profit or loss. Equity can then be
+well while the closed balance is not, because losses get closed while profits stay open. Three rules keep it inside:
+
+- a reduction closes the most profitable ticket first, and every closing sends the profits before the losses;
+- the closed balance has its own floors, as far below the day's first closed balance and the initial balance as the
+  kill switches are;
+- before each rebalance, and on every run, the lowest it could go is worked out: every losing position closed at its
+  stop (at its price now, between rebalances, when it has none), every winner still open. If that is more than 0.3%
+  of the initial balance past the floor (0.4% between rebalances), the whole book is closed, the winners first and
+  the losers only once no winner is left, and the next rebalance opens it again at the record's sizes (`BANK` in the
+  log, `BANKED` in the status; no halt is written). From then on the closed balance is the equity.
+
+Replayed on 2008-2026 daily bars with the balanced pair and the broker stops (in-sample, overlapping starts), about 8%
+and 13% of phase 1 attempts (2008-2019 and 2020-2026) would have broken a firm's limits on the closed balance without
+these rules, and under 1% with them, for about two banked books a year. A second replay ran this file's own code on
+72 monthly starts of phase 1, without swap, with looks inside each day and in the nightly break: 6 of the 72 broke
+the closed balance without the rules and 1 with them (the opening gap of 24 August 2015), for about three banked
+books a year. One case stays open: on a weekend the winners' markets are closed, so nothing is banked, and bitcoin's
+stops alone can take the closed balance past its floor (seen once, with random weights and injected faults).
 
 **The trading day's start (1.10.0).** `--day-start` says when the account's day begins, which is when the daily
 stop's reference resets and a daily halt expires: `prague` (midnight in Prague, CET or CEST: the default, as FTMO
@@ -198,9 +240,10 @@ Stop it: `schtasks /Delete /TN "FTMO_Demo_Bot" /F`. Try it by hand: `python live
 
 | File | What |
 |---|---|
-| `ftmo_demo_log.csv` | one row per rebalance, kill or change of broker stops (`STOPS`): balance, equity, scale, each order's bid, ask, spread, fill, slippage and latency, swap and commission paid so far, the paper record's equity and both returns since the demo started |
-| `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, every broker stop sent and its answer, and every change of profile or setting, append-only |
-| `ftmo_state.json` | the initial balance, the day's reference, the session last executed, the account's profile and settings (broker stops, day start). Unreadable: nothing is sent. Deleting it starts the account over and resets the initial balance |
+| `ftmo_demo_log.csv` | one row per rebalance, kill, banked book (`BANK`) or change of broker stops (`STOPS`): balance, equity, scale, each order's bid, ask, spread, fill, slippage and latency, swap and commission paid so far, the paper record's equity and both returns since the demo started |
+| `ftmo_journal.jsonl` | every intent (written before its order), result, unknown outcome and reconciliation, every broker stop sent and its answer, and every change of profile or setting, each with the time it was written (`utc`), append-only |
+| `ftmo_state.json`, `ftmo_state.bak.json` | the initial balance, the day's reference and first closed balance, the session last executed, the account's profile and settings (broker stops, day start). The second is a copy: each is flushed to the disk before it takes the old one's place, so a power cut leaves one of them whole, and a damaged or missing state is taken from the copy (`state_restored` in the journal) |
+| `ftmo_start.json` | the account's first run, written once: its initial balance and strategy. With both files above gone, the initial balance still comes from here, never from the account a second time: after a loss that would move the total floor below the firm's. Only deleting all three starts an account over |
 | `ftmo_halt.json` | present = halted. A daily halt expires when the account's next trading day starts (Prague midnight unless `--day-start` says otherwise); a total or demo-check halt stays until a person deletes it |
 | `ftmo_last_run.txt` | the last run's time and status, to see that it is alive |
 
