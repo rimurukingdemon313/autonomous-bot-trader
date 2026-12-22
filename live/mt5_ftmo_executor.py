@@ -1409,12 +1409,12 @@ class Run:
         """Where the stops sit: d = k x vol of the price away from the price each position would close at, vol being
         its symbol's daily volatility (VOL_DAYS returns), with k such that sum(value x d) over `pairs` (symbol, value)
         is the room above the nearer kill floor: every stop reached at once lands the account on that floor. Around a
-        closure the day's floor is GAP_SHARE as far away, because a gap takes more than the stop, and measured from
-        next_reference. Without every symbol's volatility all of them get the same d."""
-        init, ref, daily = self.state["initial_balance"], self.state["day"]["reference"], self.daily_pct
+        closure the floor of its own days counts too, GAP_SHARE of the daily limit below closure_reference, because a gap
+        takes more than the stop. Without every symbol's volatility all of them get the same d."""
+        init, ref = self.state["initial_balance"], self.state["day"]["reference"]
+        floor = max(ref + self.daily_pct * init, init * (1.0 + self.total_pct))
         if closure(self.now):
-            ref, daily = self.next_reference(acc), daily * GAP_SHARE
-        floor = max(ref + daily * init, init * (1.0 + self.total_pct))
+            floor = max(floor, self.closure_reference(acc) + GAP_SHARE * self.daily_pct * init)
         room = max(float(acc.equity) - floor, 0.0)
         vols = {s: symbol_vol(self.mt5, s, self.now) for s in sorted({s for s, _ in pairs})}
         same = not all(vols.values())
@@ -1423,10 +1423,10 @@ class Run:
         budget = sum(value * vols[s] for s, value in pairs)
         return Levels(floor, room, room / budget if budget > 0 else 0.0, vols, same)
 
-    def next_reference(self, acc) -> float:
+    def closure_reference(self, acc) -> float:
         """What a loss over a closure is measured from: its days begin while the markets are shut and no stop can be
-        moved, each with the balance or the equity of now as its reference if that is above today's."""
-        return max(self.state["day"]["reference"], float(acc.balance), float(acc.equity))
+        moved, with the higher of the balance and the equity it is entered with."""
+        return max(float(acc.balance), float(acc.equity))
 
     def stops_key(self) -> str:
         """What the stops on the server are set for: the trading day, and how near a closure is. Another key means they
@@ -1970,10 +1970,10 @@ class Run:
 
     def fit_gap(self, acc, weights: dict, scale: float, found: dict, notes: list) -> dict:
         """The last rebalance before a closure: the weights, made small enough for a gap like the worst since 2008
-        (GAP_STRESS x each market's daily volatility, all of them against the book) to end above today's stop. It only
-        ever makes them smaller; the next rebalance after the closure sizes the book as usual."""
+        (GAP_STRESS x each market's daily volatility, all of them against the book) to end above the kill floor of the
+        closure's own days. It only ever makes them smaller; the next rebalance after it sizes the book as usual."""
         init, eq = self.state["initial_balance"], float(acc.equity)
-        room = eq - max(self.next_reference(acc) + self.daily_pct * init, init * (1.0 + self.total_pct))
+        room = eq - max(self.closure_reference(acc) + self.daily_pct * init, init * (1.0 + self.total_pct))
         gap = GAP_STRESS * eq * scale * sum(abs(w) * (symbol_vol(self.mt5, found[a], self.now) or GAP_VOL)
                                             for a, w in weights.items() if w and a in found)
         if gap <= max(room, 0.0):

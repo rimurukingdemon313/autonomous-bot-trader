@@ -2743,25 +2743,36 @@ def test_a_shut_market_is_asked_once_a_day_over_a_weekend(tmp_path):
     assert len(mt5.sent) == 3
 
 
-@pytest.mark.parametrize("now,books,reference,sl,lots", [
-    (FRI, two(*OIL), 102_000.0, True, -1.69),   # a bad gap takes $3,190 and today's stop is $2,300 away: 0.72 of the size
+def test_todays_floor_holds_until_a_closure_begins(tmp_path):
+    on(tmp_path)  # a bad Friday: $96,000 of the $100,000 it began with. The weekend's days would allow $3,500 more.
+    mt5 = FakeMT5(balance=96_000.0)
+    mt5.hold("USOIL.cash", -3.33, sl=72.91)
+    r = sl_blend(mt5, tmp_path, now=at(2026, 12, 11, 19, 45))
+    assert "floor 95,700.00" in r["status"] and mt5.positions[0].sl == 60.90  # $300 away: 1.50% of $19,982.00
+
+
+@pytest.mark.parametrize("now,books,balance,sl,lots", [
+    (FRI, two(*OIL), 102_000.0, True, -1.69),   # a bad gap takes $3,190 and the stop is $2,300 away: 0.72 of the size
     (FRI, two(*OIL), 100_000.0, True, -2.35),   # $4,300 away: it fits
     (THU, THU_OIL, 102_000.0, True, -2.35),     # no closure tomorrow
     (FRI, two(*OIL), 102_000.0, False, -2.35),  # an account without broker stops is left as it was
 ])
-def test_before_a_closure_the_book_is_small_enough_for_a_bad_gap(tmp_path, now, books, reference, sl, lots):
-    on(tmp_path, broker_sl=sl, day={"id": now.date().isoformat(), "reference": reference, "balance": 100_000.0})
-    mt5 = FakeMT5()
-    bars(mt5, "USOIL.cash", alt(0.10), last=now.date())  # 10% a day: the ceiling holds the blend at 1.45%, $14,134 of oil
+def test_before_a_closure_the_book_is_small_enough_for_a_bad_gap(tmp_path, now, books, balance, sl, lots):
+    # The equity is $100,000. The weekend's days start from the balance when that is higher: its floor is $4,300 below.
+    on(tmp_path, broker_sl=sl, day={"id": now.date().isoformat(), "reference": 100_000.0, "balance": 100_000.0})
+    mt5 = FakeMT5(balance=balance)
+    mt5.acc.equity = 100_000.0
+    bars(mt5, "USOIL.cash", alt(0.10), last=now.date())  # 10% a day: the ceiling holds the blend at 1.45%, $14,134
     r = sl_blend(mt5, tmp_path, now=now, books=books, broker_sl=None)
     assert mt5.net("USOIL.cash") == lots
     assert any("before the closure" in n for n in r["notes"]) is (lots == -1.69)
 
 
 def test_a_market_of_unknown_volatility_counts_as_a_wild_one(tmp_path):
-    # No daily bars: 1.00x, $20,000 of oil at 3% a day: a bad gap takes $1,320; today's stop is $1,000 away.
-    on(tmp_path, day={"id": "2026-12-11", "reference": 103_300.0, "balance": 100_000.0})
-    mt5 = FakeMT5()
+    # No daily bars: 1.00x, $20,000 of oil at 3% a day: a bad gap takes $1,320; the weekend's stop is $1,000 away.
+    on(tmp_path)
+    mt5 = FakeMT5(balance=103_300.0)
+    mt5.acc.equity = 100_000.0
     sl_blend(mt5, tmp_path)
     assert mt5.net("USOIL.cash") == -2.52  # 0.758 of 3.33
 

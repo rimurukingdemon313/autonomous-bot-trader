@@ -220,10 +220,11 @@ stored one, `--broker-sl off` turns it off, a run for another strategy never cha
 around a closure (a weekend, Good Friday, Christmas and New Year's Day):
 
 - the stops share 3.5% of the initial balance instead of 4.3% (the same part of any other profile's daily stop),
-  measured from the equity the closure begins with: from 16:30 UTC on the last day, and once more in its last hour, when
-  the markets can still take them. Until the closure is over a stop only moves toward the price, so bitcoin's, which
-  trades on, never costs more than was counted on the last evening;
-- the last rebalance keeps the book small enough for a bad gap to end above the day's stop: 2.2 times each position's
+  measured from the higher of the balance and the equity the closure is entered with; the last day's own floor holds as
+  well. They move from 16:30 UTC on that day, and once more in its last hour, when the markets can still take them.
+  Until the closure is over a stop only moves toward the price, so bitcoin's, which trades on, never costs more than was
+  counted on the last evening;
+- the last rebalance keeps the book small enough for a bad gap to end above the kill floor: 2.2 times each position's
   value x its market's daily volatility, all of them against the book. The worst weekend since 2008 took 2.1 times that
   sum (6 May 2019, of 988). At 1.80x that cuts about one weekend in five, to 0.87 of its size at the median. The next
   rebalance sizes the book as usual;
