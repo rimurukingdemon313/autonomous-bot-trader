@@ -2029,9 +2029,8 @@ class Run:
         if algo_off:
             notes.append("Algo Trading is OFF in MT5: switch it on, or no order can be sent")
         unknown = [a for a in weights if a not in FTMO_SYMBOL_MAP]
-        for a in missing + unknown:
-            if abs(weights.get(a, 0.0)) > 0:
-                notes.append(f"{a} {weights[a]:+.4f} not traded: no such symbol on this account")
+        absent = [a for a in missing + unknown if abs(weights.get(a, 0.0)) > 0]
+        notes += [f"{a} {weights[a]:+.4f} not traded: no such symbol on this account" for a in absent]
         per_lot_of: dict[str, float] = {}
         for sym in sorted(set(found.values()) | {p.symbol for p in mine}):
             asset = sym_asset.get(sym, sym)
@@ -2155,7 +2154,8 @@ class Run:
             self.state["paper_at_start"] = {"session": rec["session"], "equity": rec["paper_equity"]}
         f.save_state(self.state)
         f.log(self.row("REBALANCE", rec, scale, notes="; ".join(notes)))
-        return {"status": f"rebalanced session {rec['session']}: {self.done} of {self.sent} orders done",
+        return {"status": f"rebalanced session {rec['session']}: {self.done} of {self.sent} orders done" +
+                (f"; NOT TRADED, no such symbol on this account: {', '.join(absent)}" if absent else ""),
                 "notes": notes, "complete": not temporary}
 
 

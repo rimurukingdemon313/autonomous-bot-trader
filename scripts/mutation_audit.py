@@ -1919,6 +1919,7 @@ MUTANTS = [
     ('ftmo-bf-mult', "BrightFunded's phase 1 trades at 1.35x", 'live/mt5_ftmo_executor.py', '"bf_phase1": {"mult": 1.35,', '"bf_phase1": {"mult": 1.80,', ['tests/test_mt5_ftmo_executor.py::test_the_brightfunded_preset_trades_inside_4_and_8_percent']),
     ('ftmo-oil-name', "City Traders Imperium's oil is known by its name", 'live/mt5_ftmo_executor.py', '"USOILm", "XTIUSD"),', '"USOILm"),', ['tests/test_mt5_ftmo_executor.py::test_city_traders_imperiums_names_are_known']),
     ('ftmo-symbols-own', 'a market the account names itself has that symbol only', 'live/mt5_ftmo_executor.py', '        for sym in (own[a],) if a in (own or {}) else FTMO_SYMBOL_MAP.get(a, ()):', '        for sym in FTMO_SYMBOL_MAP.get(a, ()):', ['tests/test_mt5_ftmo_executor.py::test_an_account_can_name_its_symbols_itself']),
+    ('ftmo-symbols-said', 'a wanted market without a symbol is named in the status', 'live/mt5_ftmo_executor.py', ' if absent else ""),', ' if False else ""),', ['tests/test_mt5_ftmo_executor.py::test_an_account_can_name_its_symbols_itself']),
     ('ftmo-symbols-clear', 'a symbols file that is not clear trades nothing', 'live/mt5_ftmo_executor.py', '            if a not in FTMO_SYMBOL_MAP or not sym or a in own or sym in own.values():', '            if False:', ['tests/test_mt5_ftmo_executor.py::test_a_symbols_file_that_is_not_clear_trades_nothing']),
     # end of 1.12.0
 ]

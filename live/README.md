@@ -286,7 +286,8 @@ firm's dashboard is the authority.
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
 `US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`), then other firms' (`US100`, `NDX100`, `SP500`, and `XTIUSD` for oil,
 as City Traders Imperium lists it; 1.12.0). A market with no such symbol (TLT everywhere; US2000 where absent) is skipped
-and named in the log; its weight is never moved onto another market.
+and named in the log and, when the record wants it, in the status (`NOT TRADED`); its weight is never moved onto another
+market.
 
 A broker with names of its own needs no change of code (1.12.0): put `symbols.txt` in the account's folder, one market a
 line, such as `USO=XTIUSD.r` or `QQQ=USTEC.r`. A market named there has that symbol only. **Before a new account's first

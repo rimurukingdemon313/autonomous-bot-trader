@@ -3007,6 +3007,7 @@ def test_an_account_can_name_its_symbols_itself(tmp_path):
     (tmp_path / "symbols.txt").write_text("USO=OIL.gone\n")  # named, but not on the account: reported, not replaced
     r = sl_blend(mt5, tmp_path, now=MON, books=MON_OIL)
     assert mt5.net("XTIUSD") == 0 and any("USO" in n and "no such symbol" in n for n in r["notes"])
+    assert r["status"].startswith("rebalanced") and "NOT TRADED, no such symbol on this account: USO" in r["status"]
 
 
 @pytest.mark.parametrize("text", ["OIL=XTIUSD", "USO", "USO=", "USO=A\nUSO=B", "USO=XTIUSD\nGLD=XTIUSD"])
