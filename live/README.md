@@ -233,11 +233,11 @@ around a closure (a weekend, Good Friday, Christmas and New Year's Day):
 - a market that is shut is asked once a day, not every hour.
 
 Two replays of phase 1 (in-sample, overlapping starts) say what this is worth. On daily bars of 2008-2026, with every
-market at its worst of the day at the same time, it passed a 5% day or 10% in all on equity in 0.2% and 3.5% of its starts
-(2008-2019 and 2020-2026) without these rules and in none with them, and reached a 10% target as often (83.8% and 77.8% without, 83.6%
-and 81.4% with). In a replay of this file's own code on 108 monthly starts of 2008-2025 they changed no result: no start
-came near a firm's line with them or without. There they cut the size before 6 to 11% of the closures and cost about $360
-a year on a funded $100,000. They are insurance against a gap worse than any in those years.
+market at its worst of the day at the same time, 0.2% and 3.5% of the starts (2008-2019 and 2020-2026) crossed a firm's 5%
+in a day or 10% in all on equity without these rules, and none did with them; the 10% target was reached as often (83.8%
+and 77.8% without, 83.6% and 81.4% with). In a replay of this file's own code on 108 monthly starts of 2008-2025 they
+changed no result: no start crossed a firm's line with them or without. There they cut the size before 6 to 11% of the
+closures and cost about $360 a year on a funded $100,000. They are insurance against a gap worse than any in those years.
 
 **The closed balance (1.11.0, the audit of 2026-12-22).** Some firms count their limits on closed trades: City Traders
 Imperium's own pages say its 5% and 10% are measured on the balance, not on open profit or loss. Equity can then be
