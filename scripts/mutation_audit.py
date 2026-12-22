@@ -1916,6 +1916,9 @@ MUTANTS = [
     ('ftmo-defaults-said', 'an account that begins on a default nobody named says so', 'live/mt5_ftmo_executor.py', '            self.default_note = f"ON DEFAULTS NOBODY NAMED: {\', \'.join(unnamed)}"\n', '', ['tests/test_mt5_ftmo_executor.py::test_an_account_that_begins_on_a_default_nobody_named_says_so']),
     ('ftmo-bf-daily', "BrightFunded's preset stops at 3.4% a day", 'live/mt5_ftmo_executor.py', '"shield": TIGHT_GUARD, "daily": -0.034, "total": -0.075,\n             "settings"', '"shield": TIGHT_GUARD, "daily": -0.043, "total": -0.075,\n             "settings"', ['tests/test_mt5_ftmo_executor.py::test_the_brightfunded_preset_trades_inside_4_and_8_percent']),
     ('ftmo-bf-mult', "BrightFunded's phase 1 trades at 1.35x", 'live/mt5_ftmo_executor.py', '"bf_phase1": {"mult": 1.35,', '"bf_phase1": {"mult": 1.80,', ['tests/test_mt5_ftmo_executor.py::test_the_brightfunded_preset_trades_inside_4_and_8_percent']),
+    ('ftmo-oil-name', "City Traders Imperium's oil is known by its name", 'live/mt5_ftmo_executor.py', '"USOILm", "XTIUSD"),', '"USOILm"),', ['tests/test_mt5_ftmo_executor.py::test_city_traders_imperiums_names_are_known']),
+    ('ftmo-symbols-own', 'a market the account names itself has that symbol only', 'live/mt5_ftmo_executor.py', '        for sym in (own[a],) if a in (own or {}) else FTMO_SYMBOL_MAP.get(a, ()):', '        for sym in FTMO_SYMBOL_MAP.get(a, ()):', ['tests/test_mt5_ftmo_executor.py::test_an_account_can_name_its_symbols_itself']),
+    ('ftmo-symbols-clear', 'a symbols file that is not clear trades nothing', 'live/mt5_ftmo_executor.py', '            if a not in FTMO_SYMBOL_MAP or not sym or a in own or sym in own.values():', '            if False:', ['tests/test_mt5_ftmo_executor.py::test_a_symbols_file_that_is_not_clear_trades_nothing']),
     # end of 1.12.0
 ]
 

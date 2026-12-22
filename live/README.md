@@ -225,7 +225,8 @@ around a closure (a weekend, Good Friday, Christmas and New Year's Day):
   trades on, never costs more than was counted on the last evening;
 - the last rebalance keeps the book small enough for a bad gap to end above the day's stop: 2.2 times each position's
   value x its market's daily volatility, all of them against the book. The worst weekend since 2008 took 2.1 times that
-  sum (6 May 2019, of 988). The next rebalance sizes the book as usual;
+  sum (6 May 2019, of 988). At 1.80x that cuts about one weekend in five, to 0.87 of its size at the median. The next
+  rebalance sizes the book as usual;
 - the closed balance is held against the floor of the day after the closure as well, while profits can still be banked;
 - a market that is shut is asked once a day, not every hour.
 
@@ -282,8 +283,14 @@ firm's dashboard is the authority.
 
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
-`US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`). A market with no such symbol (TLT everywhere; US2000 where
-absent) is skipped and named in the log; its weight is never moved onto another market.
+`US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`), then other firms' (`US100`, `NDX100`, `SP500`, and `XTIUSD` for oil,
+as City Traders Imperium lists it; 1.12.0). A market with no such symbol (TLT everywhere; US2000 where absent) is skipped
+and named in the log; its weight is never moved onto another market.
+
+A broker with names of its own needs no change of code (1.12.0): put `symbols.txt` in the account's folder, one market a
+line, such as `USO=XTIUSD.r` or `QQQ=USTEC.r`. A market named there has that symbol only. **Before a new account's first
+trade, run `--dry-run` inside the window and read its notes:** a market it names as `not traded: no such symbol` is not
+in the book.
 
 ## Install on the Windows VPS
 

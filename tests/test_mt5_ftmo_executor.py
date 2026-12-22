@@ -2971,3 +2971,40 @@ def test_an_account_that_begins_on_a_default_nobody_named_says_so(tmp_path):
     r = sl_blend(numbered(2), b, now=NOON, broker_sl=None)
     assert "ON DEFAULTS NOBODY NAMED: broker sl False, day start prague" in r["status"]
     assert "ON DEFAULTS" not in sl_blend(numbered(3), c, broker_sl=None, profile="cti_phase1")["status"]
+
+
+# ---------- a firm's own names for its markets (1.12.0) ----------
+
+CTI = {"USTEC": (20000.0, 0.01, 0.01), "US500": (6000.0, 0.01, 0.01), "XAUUSD": (2600.0, 0.01, 1.0),
+       "XAGUSD": (30.0, 0.001, 5.0), "XTIUSD": (60.0, 0.01, 1.0), "BTCUSD": (90000.0, 0.01, 0.01)}
+
+
+def test_city_traders_imperiums_names_are_known(tmp_path):
+    mt5 = FakeMT5(symbols=CTI)
+    six = dict(QQQ=0.10, SPY=-0.10, GLD=0.10, SLV=-0.10, USO=-0.20, IBIT=0.10)
+    r = sl_blend(mt5, tmp_path, now=THU, profile="cti_phase1",
+                 books=two(six, six, last=("2026-12-09",) * 2, today=("2026-12-10",) * 2))
+    assert {p.symbol for p in mt5.positions} == set(CTI) and not any("not traded" in n for n in r["notes"])
+    assert mt5.net("XTIUSD") == -3.33  # oil is the largest position: it is never skipped for its name
+
+
+def test_an_account_can_name_its_symbols_itself(tmp_path):
+    mt5 = FakeMT5(symbols={**CTI, "OIL.x": (60.0, 0.01, 1.0)})
+    (tmp_path / "symbols.txt").write_text("USO=OIL.x\n\n IBIT = BTCUSD \n")
+    sl_blend(mt5, tmp_path, books=TWO)
+    assert (mt5.net("OIL.x"), mt5.net("XTIUSD"), mt5.net("BTCUSD")) == (-3.33, 0, 0.11)
+    (tmp_path / "symbols.txt").write_text("USO=OIL.gone\n")  # named, but not on the account: reported, not replaced
+    r = sl_blend(mt5, tmp_path, now=MON, books=MON_OIL)
+    assert mt5.net("XTIUSD") == 0 and any("USO" in n and "no such symbol" in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("text", ["OIL=XTIUSD", "USO", "USO=", "USO=A\nUSO=B", "USO=XTIUSD\nGLD=XTIUSD"])
+def test_a_symbols_file_that_is_not_clear_trades_nothing(tmp_path, text):
+    (tmp_path / "symbols.txt").write_text(text)
+    mt5 = FakeMT5(symbols=CTI)
+    with pytest.raises(ex.SafetyStop, match="symbols.txt"):
+        sl_blend(mt5, tmp_path)
+    assert mt5.sent == []
+    mt5.hold("XTIUSD", -5.0)
+    mt5.acc.equity = 90_000.0
+    assert sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL")  # and holds back nothing

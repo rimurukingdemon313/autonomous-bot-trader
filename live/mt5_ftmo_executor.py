@@ -238,14 +238,16 @@ DEFAULT_STRATEGY = "AEGIS_SAFE"
 
 # The record's market -> MT5 symbols to look for, in order: FTMO's names, then Exness Standard's ("m" suffix). The
 # first one the account has and may trade is used. The record keeps bitcoin in its IBIT column. TLT has no stand-in:
-# a 10-year note future is not a 20-year bond fund, so a missing TLT (or US2000) is skipped and reported.
+# a 10-year note future is not a 20-year bond fund, so a missing TLT (or US2000) is skipped and reported. The last names
+# of QQQ, SPY and USO are other firms' (1.12.0: City Traders Imperium lists its oil as XTIUSD). A name that is not here
+# goes into the account's own symbols.txt (symbols_for).
 FTMO_SYMBOL_MAP = {
-    "QQQ": ("US100.cash", "NAS100", "USTEC", "USTECm", "NAS100m"),
-    "SPY": ("US500.cash", "US500", "SPX500", "US500m"),
+    "QQQ": ("US100.cash", "NAS100", "USTEC", "USTECm", "NAS100m", "US100", "NDX100"),
+    "SPY": ("US500.cash", "US500", "SPX500", "US500m", "SP500"),
     "IWM": ("US2000.cash", "US2000", "US2000m"),
     "GLD": ("XAUUSD", "GOLD", "XAUUSDm"),
     "SLV": ("XAGUSD", "SILVER", "XAGUSDm"),
-    "USO": ("USOIL.cash", "USOIL", "WTI", "USOILm"),
+    "USO": ("USOIL.cash", "USOIL", "WTI", "USOILm", "XTIUSD"),
     "TLT": ("TLT",),
     "IBIT": ("BTCUSD", "BTCUSD.cash", "BTCUSDm"),
 }
@@ -800,12 +802,28 @@ def stop_price(side: int, px: float, d: float, info) -> float:
     return max(_floor_step(px * (1.0 + d), step), _ceil_step(px + near, step))
 
 
-def resolve_symbols(mt5, assets) -> tuple[dict, list]:
-    """Each market's first symbol that the account has and does not disable for trading."""
+def symbols_for(root: Path) -> dict:
+    """The account's own names for its markets: symbols.txt in its folder, one "MARKET=SYMBOL" a line (USO=XTIUSD.r), for
+    a broker whose names are not in FTMO_SYMBOL_MAP. A line that is not that, a market twice or one symbol for two
+    markets is refused: nothing is traded on a guess."""
+    f, own = root / "symbols.txt", {}
+    for line in f.read_text(encoding="utf-8").splitlines() if f.exists() else ():
+        if line.strip():
+            a, _, sym = (x.strip() for x in line.partition("="))
+            if a not in FTMO_SYMBOL_MAP or not sym or a in own or sym in own.values():
+                raise SafetyStop(f"symbols.txt: {line.strip()!r} is refused: one MARKET=SYMBOL a line, each market once, "
+                                 f"the market one of {sorted(FTMO_SYMBOL_MAP)}")
+            own[a] = sym
+    return own
+
+
+def resolve_symbols(mt5, assets, own=None) -> tuple[dict, list]:
+    """Each market's first symbol that the account has and does not disable for trading. A market with a name of its own
+    (symbols_for) has that one only: missing, it is reported like any other, never replaced."""
     found, missing = {}, []
     off = getattr(mt5, "SYMBOL_TRADE_MODE_DISABLED", 0)
     for a in assets:
-        for sym in FTMO_SYMBOL_MAP.get(a, ()):
+        for sym in (own[a],) if a in (own or {}) else FTMO_SYMBOL_MAP.get(a, ()):
             info = mt5.symbol_info(sym)
             if info is not None and getattr(info, "trade_mode", off) != off:
                 mt5.symbol_select(sym, True)
@@ -1196,7 +1214,7 @@ class Run:
         note, then = {"kind": "day_start", "start": start, "began": began.isoformat()}, None
         try:
             acc, positions = self.demo(), self.positions()
-            found, _ = resolve_symbols(self.mt5, FTMO_SYMBOL_MAP)
+            found, _ = resolve_symbols(self.mt5, FTMO_SYMBOL_MAP, symbols_for(self.f.root))
             self.note_clock([self.mt5.symbol_info_tick(x) for x in {*found.values(), *(p.symbol for p in positions)}])
             ahead = self.state.get("server_hours")
             if ahead is None:
@@ -1992,7 +2010,7 @@ class Run:
                                   "read: nothing is traded until it is gone"}
         scale = shield_scale(float(acc.equity), self.state["initial_balance"], self.levels)
         weights = rec["weights"]
-        found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)))
+        found, missing = resolve_symbols(mt5, sorted(set(weights) | set(FTMO_SYMBOL_MAP)), symbols_for(f.root))
         notes: list[str] = [blind] if blind else []
         if self.profile:  # the profile's markets only, each scaled by the profile's multiplier
             weights = {a: (0.0 if a in PROFILE_ZEROED else w) for a, w in weights.items()}
