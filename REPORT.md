@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-22 21:00 UTC**, run 1819, version `radar-1.0.0`. State from: cache. Quotes this hour: 2336.
+Updated **2026-12-22 22:00 UTC**, run 1820, version `radar-1.0.0`. State from: cache. Quotes this hour: 2336.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-22 21:00 UTC**, run 1819, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 76.04
+- days: 76.08
 - run_coverage: 0.9962
 - closed_positions: 509
 - open_positions: 1
-- utilisation: 0.2639
+- utilisation: 0.2638
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.2322
-- book_excess_pct: -4.453
-- ann_excess_deployed_pct: -81.199
-- ann_excess_deployed_costs_x1.5_pct: -161.232
-- ann_excess_deployed_costs_x2_pct: -241.265
+- book_pnl_pct: -4.1848
+- book_excess_pct: -4.4056
+- ann_excess_deployed_pct: -80.318
+- ann_excess_deployed_costs_x1.5_pct: -160.334
+- ann_excess_deployed_costs_x2_pct: -240.35
 - best_coin: INIT
 - book_excess_without_best_coin_pct: -5.0315
 - max_dd_pct: 4.7451
-- t_excess_daily: -4.006
+- t_excess_daily: -3.976
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| INIT | mexc | hyperliquid | 2026-12-22 15:00 | 294.3% | 229.6 | 176.8 | 16.5 | **389.9** |
+| INIT | mexc | hyperliquid | 2026-12-22 15:00 | 294.3% | 261.6 | 239.8 | 16.5 | **484.9** |
 
 ## Closed positions (509)
 
@@ -78,6 +78,6 @@ Updated **2026-12-22 21:00 UTC**, run 1819, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| INIT | gate | hyperliquid | 1534.3% | 3100.8% |
+| INIT | gate | hyperliquid | 1593.4% | 2730.3% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
