@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-21 23:04 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-22 12:10 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-21, UTC)
+## Today (2026-12-22, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-21 23:04 UTC, OK
+- Last cycle: 2026-12-22 12:10 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-21 23:04 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 121 ideas: DROPPED_POWER 39, QUEUED_FOR_BUILD 23, REJECTED_BY_CRITIC 59
 
 **Today:**
 
-- **DROPPED_POWER**: Post-gap continuation across a three-instrument EM FX book (new:em-fx-3, intraday). even at its claimed strength it expects t 1.2 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 4 it has; or the same mechanism on about 7 independent instruments over those 4 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: IPO lockup-expiry forced selling across a two-instrument IPO book (new:ipo-2, position). even at its claimed strength it expects t 1.5 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 4 independent instruments over those 9 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Volatility-regime tilt across a two-instrument country ETF book (new:country-etf-2, position). even at its claimed strength it expects t 2.1 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 3 independent instruments over those 9 years, tested as one book Class: INSUFFICIENT_POWER.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 

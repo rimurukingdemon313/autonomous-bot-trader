@@ -470,7 +470,7 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "engine": {
   "built": [],
   "by_decision": {
@@ -479,16 +479,16 @@
    "REJECTED_BY_CRITIC": 59
   },
   "integrity": {
-   "at": "2026-12-21T23:04:24.427688+00:00",
-   "cycle": "2026-12-21",
+   "at": "2026-12-22T12:10:23.722512+00:00",
+   "cycle": "2026-12-22",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-21T23:04:24.427688+00:00",
-   "cycle": "2026-12-21",
+   "at": "2026-12-22T12:10:23.722512+00:00",
+   "cycle": "2026-12-22",
    "detail": {
     "attempts": [
      {
@@ -497,18 +497,35 @@
       "status": "OK"
      },
      {
+      "model": "prime-intellect/intellect-4:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
       "model": "z-ai/glm-5.3:free",
       "role": "critic",
-      "status": "OK"
+      "status": "BUDGET"
+     },
+     {
+      "model": "~recursive/flint-latest:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "~z-ai/glm-latest:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "role": "critic",
+      "status": "BUDGET"
      }
     ],
-    "ideas": [
-     "6d7b8edd506b72691679",
-     "4cbdf9a42d99cdd8c27e",
-     "149027c00dfc96079033"
-    ]
+    "ideas": [],
+    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -1343,143 +1360,10 @@
     "years_of_fresh_data": 20
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-21T23:04:24.427688+00:00",
-    "claimed_sharpe_annual": 0.6,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": null,
-    "critic_reason": "The post-gap continuation family was dropped for lack of power ONLY, with the stated remedy of the same mechanism on about 3 independent instruments over its 4 years, tested as one book. This proposal is exactly that version, so it is new and admissible.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-21",
-    "data_source": "none: a new idea",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "6d7b8edd506b72691679",
-    "horizon": "intraday",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "After a day with an absolute return beyond two rolling MADs, the next day's return continues in the same direction; late arrivals who missed the gap underreact, and dealers hedge the prior move, so the continuation persists.",
-    "mechanism_class": "market microstructure",
-    "needs_short_or_leverage": "yes (short)",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.6,
-     "expected_t": 1.2,
-     "p_pass": 0.036,
-     "plan": {
-      "independent_instruments_needed": 7,
-      "ways": [
-       "about 25 years of fresh data at the claimed strength, against the 4 it has",
-       "or the same mechanism on about 7 independent instruments over those 4 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 25.0
-     },
-     "years": 4
-    },
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "Each day t, compute the daily return r_t. If |r_t| > 2 * MAD(20-day rolling median absolute deviation of daily returns), then at the open of day t+1 enter a position in the direction of sign(r_t) (long if r_t>0, short if r_t<0) with size 1 unit per instrument; exit at the close of day t+1. The rule spans 3 independent EM FX instruments tested as one book.",
-    "source": "engine",
-    "title": "Post-gap continuation across a three-instrument EM FX book",
-    "universe": "new:em-fx-3",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.2 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 4 it has; or the same mechanism on about 7 independent instruments over those 4 years, tested as one book",
-    "why_new": "Re-proposed as a one-book rule spanning 3 independent instruments (the original had insufficient power on a single instrument).",
-    "years_of_fresh_data": 4
-   },
-   {
-    "at": "2026-12-21T23:04:24.427688+00:00",
-    "claimed_sharpe_annual": 0.5,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": null,
-    "critic_reason": "The IPO lockup-expiry family was dropped for lack of power ONLY, with the stated remedy of about 2 independent instruments over its 9 years, tested as one book. This proposal matches that remedy, so it is new and admissible.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-21",
-    "data_source": "none: a new idea",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "4cbdf9a42d99cdd8c27e",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "When a lockup expiry date is publicly announced, insiders holding IPO shares are forced to sell on the expiry date, creating downward pressure; the market reacts immediately, and the effect persists because the selling is concentrated and known.",
-    "mechanism_class": "forced flows",
-    "needs_short_or_leverage": "yes (short)",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.5,
-     "expected_t": 1.5,
-     "p_pass": 0.067,
-     "plan": {
-      "independent_instruments_needed": 4,
-      "ways": [
-       "about 36 years of fresh data at the claimed strength, against the 9 it has",
-       "or the same mechanism on about 4 independent instruments over those 9 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 36.0
-     },
-     "years": 9
-    },
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "Each day t, if a lockup expiry date is announced (from public sources), enter a short position at the open on day t+1; exit at the close of the expiry date. The rule spans 2 independent IPO instruments tested as one book.",
-    "source": "engine",
-    "title": "IPO lockup-expiry forced selling across a two-instrument IPO book",
-    "universe": "new:ipo-2",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.5 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 4 independent instruments over those 9 years, tested as one book",
-    "why_new": "Re-proposed as a one-book rule spanning 2 independent instruments (the original had insufficient power on a single instrument).",
-    "years_of_fresh_data": 9
-   },
-   {
-    "at": "2026-12-21T23:04:24.427688+00:00",
-    "claimed_sharpe_annual": 0.7,
-    "conditions_flag": null,
-    "critic": "z-ai/glm-5.3:free",
-    "critic_category": null,
-    "critic_reason": "The volatility-managed country ETF family was dropped for lack of power ONLY, with the stated remedy of about 2 independent instruments over its 9 years, tested as one book. This proposal matches that remedy; an earlier critic's rejection does not close a family, and the power-drop entry explicitly leaves this version open.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-21",
-    "data_source": "none: a new idea",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "149027c00dfc96079033",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Investors manage risk by reducing equity exposure when realized volatility rises; country ETFs with low realized vol attract excess risk-seeking demand, so returns are higher in low-vol regimes; the effect persists because vol is a persistent regime.",
-    "mechanism_class": "volatility",
-    "needs_short_or_leverage": "yes (short)",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.7,
-     "expected_t": 2.1,
-     "p_pass": 0.184,
-     "plan": {
-      "independent_instruments_needed": 3,
-      "ways": [
-       "about 18 years of fresh data at the claimed strength, against the 9 it has",
-       "or the same mechanism on about 3 independent instruments over those 9 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 18.4
-     },
-     "years": 9
-    },
-    "proposer": "recursive/flint-v1.1:free",
-    "rule": "At the open of day t, compute the 20-day realized vol of each country ETF from data through day t-1; compare it to its 20-day median (also through day t-1). If the vol is below its median, enter a long position; if above, enter a short position; exit when the vol crosses its median. The rule spans 2 independent country ETFs tested as one book.",
-    "source": "engine",
-    "title": "Volatility-regime tilt across a two-instrument country ETF book",
-    "universe": "new:country-etf-2",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 2.1 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 9 it has; or the same mechanism on about 3 independent instruments over those 9 years, tested as one book",
-    "why_new": "Re-proposed as a one-book rule spanning 2 independent instruments (the original had insufficient power on a single instrument).",
-    "years_of_fresh_data": 9
-   }
-  ],
+  "today": [],
   "total": 121
  },
- "generated": "2026-12-21T23:04:24.427688+00:00",
+ "generated": "2026-12-22T12:10:23.722512+00:00",
  "recent_verdicts": [
   {
    "evidence": {
