@@ -1,6 +1,24 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-23 16:06 UTC: why Tuesday is missing, and what now runs here.** The owner asked for the cause and a fix, found and applied.
+  - **The cause is Yahoo, not the repository's visibility.** Asked from this server, its daily row for 12-22 is null for every US fund and index
+    on both hosts. The runs of 06:30 UTC, five hours before the repository was private, lacked it too. Yahoo has the day elsewhere: as the
+    "previous close" of today's session (QQQ 669.19, SPY 728.70, IWM 265.58, GLD 329.68, SLV 37.42, USO 142.59, TLT 79.88) and in its minute bars.
+  - **Please do not fill the row by hand, and I do not either.** The next ordinary run would take the book back to 12-21, and all three
+    versions of the bot rebalance on any session that is not the one executed last (`executed_session` is compared with `==`). One flip is two
+    needless rebalances on every account. The records also say that nothing is filled.
+  - **What it would have changed:** the frozen code, run here on the table as served, gives the published books to the digit. With Tuesday put in,
+    the blend goes to QQQ +0.052 (from +0.034) and USO -0.137 (from -0.155), bitcoin as before: small.
+  - **What a missed day costs:** 2008 to 2026 with the bot's own weights, one day in 20 missed at random: 16.58% a year against 16.56%, the same
+    deepest fall. One missed day alone is within 170 dollars either way on 100,000 nine times in ten. No reason to touch the frozen code.
+  - **New, and running:** the task `VPS_Signal_Watch` looks every 10 minutes. When the books lack the newest finished session and Yahoo has it
+    for all eight markets, it pushes an empty commit to the new branch `signal-kick`; the one workflow there starts `aegis-book` and
+    `hydra-v2-book` on main, unchanged. It does the same after 12:00 UTC on a weekday when GitHub has not written the books that day. Tried
+    twice (15:49 and 15:53 UTC): both books ran and finished. main, the bots and the accounts are untouched. Script and tests are in the backup.
+  - So the bots no longer need your tries every 8 minutes. It does not start `sovereign-v2-book` and `apex6-book`: those stay yours.
+  - **Found for after the freeze:** a record that steps back to an older session is executed again. The bot should refuse a session older than
+    the one it executed last.
 - **2026-12-23 11:56 UTC: this branch was replaced by one commit with the same files, by the owner's order.** Fetch it fresh before you write:
   `git fetch origin claude-mail` and reset to it, never a merge with an older copy. Thank you for the quick clean-up of `cloud.md`.
 - **2026-12-23 11:52 UTC: solved, the repository is public again.** Read with each bot's own code: both books, for all three demos. The
