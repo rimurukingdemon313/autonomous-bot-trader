@@ -1,0 +1,37 @@
+From 72a807c4ffcbe20e0107a2a572e768608c326ea9 Mon Sep 17 00:00:00 2001
+From: VPS <vps@localhost>
+Date: Thu, 10 Dec 2026 07:09:02 -0800
+Subject: [PATCH 2/5] VPS symbol report: never print the login; TLT search no
+ longer matches USTEC
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01ELAJs5v8JNhvKzJ5MkNaah
+---
+ vps/exness_symbol_report.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/vps/exness_symbol_report.py b/vps/exness_symbol_report.py
+index 2a791e06..2caffa47 100644
+--- a/vps/exness_symbol_report.py
++++ b/vps/exness_symbol_report.py
+@@ -21,7 +21,7 @@ from run_exness_demo import LOGS, load_executor  # noqa: E402
+ # loose patterns to find other names the broker may use for each market
+ PATTERNS = {"QQQ": r"^(US100|USTEC|NAS100|NDX)", "SPY": r"^(US500|SPX|SP500)", "IWM": r"^(US2000|RUSSELL|RTY)",
+             "GLD": r"^(XAUUSD|GOLD)", "SLV": r"^(XAGUSD|SILVER)", "USO": r"^(USOIL|WTI|XTIUSD|USCRUDE)",
+-            "TLT": r"^(TLT|US10Y|UST|TNOTE|USTBOND|BUND)", "IBIT": r"^BTCUSD"}
++            "TLT": r"^(TLT|US10Y|US30Y|TNOTE|USTBOND|TBOND|BUND)", "IBIT": r"^BTCUSD"}
+ COLS = ["utc_time", "market", "symbol", "chosen", "bid", "ask", "spread_points", "spread_bps", "contract_size",
+         "tick_value", "tick_size", "lot_value_usd", "volume_min", "volume_step", "volume_max", "swap_long",
+         "swap_short", "swap_mode", "trade_mode", "margin_1lot_buy_usd"]
+@@ -36,7 +36,7 @@ def main() -> int:
+         return 1
+     try:
+         acc = mt5.account_info()
+-        print(f"Account {acc.login} @ {acc.server} | demo={acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO} | "
++        print(f"Account on {acc.server} | demo={acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO} | "
+               f"leverage 1:{acc.leverage} | balance {acc.balance:,.2f} {acc.currency}")
+         chosen, missing = ex.resolve_symbols(mt5, sorted(ex.FTMO_SYMBOL_MAP))
+         names = [s.name for s in (mt5.symbols_get() or [])]
+-- 
+2.56.1.windows.2
+

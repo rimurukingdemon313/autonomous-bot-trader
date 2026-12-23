@@ -1,0 +1,84 @@
+From 92b1dba1eb879a7945f11ba28ae7326f122b2f5b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 09:31:19 -0800
+Subject: [PATCH 5/5] VPS: account #2 runs executor 1.4.0 from its own worktree
+ with the phase1 profile
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01ELAJs5v8JNhvKzJ5MkNaah
+---
+ vps/health_check_acc2.py    |  4 ++--
+ vps/run_exness_demo_acc2.py | 16 +++++++++-------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/vps/health_check_acc2.py b/vps/health_check_acc2.py
+index c9eda84f..a04b08ee 100644
+--- a/vps/health_check_acc2.py
++++ b/vps/health_check_acc2.py
+@@ -52,9 +52,9 @@ def main() -> int:
+                         ref = (s.get("day") or {}).get("reference", init)
+                         tot, day = a.equity / init - 1, (a.equity - ref) / init
+                         if day <= -0.025:
+-                            probs.append(f"acc2 daily loss {day:+.2%} (kill switch at -3.8%)")
++                            probs.append(f"acc2 daily loss {day:+.2%} (kill switch at -3.4%)")
+                         if tot <= -0.05:
+-                            probs.append(f"acc2 total drawdown {tot:+.2%} (kill switch at -8%)")
++                            probs.append(f"acc2 total drawdown {tot:+.2%} (kill switch at -7.5%)")
+                         info.append(f"equity {a.equity:,.2f} ({tot:+.2%} total, {day:+.2%} today)")
+                     else:
+                         info.append(f"equity {a.equity:,.2f} (no state yet)")
+diff --git a/vps/run_exness_demo_acc2.py b/vps/run_exness_demo_acc2.py
+index 9b927574..b0eadf91 100644
+--- a/vps/run_exness_demo_acc2.py
++++ b/vps/run_exness_demo_acc2.py
+@@ -5,8 +5,9 @@ account #1. Its settings and credentials live in C:\\MT5_ACCOUNT2\\account2.env,
+ its state, journal and logs in C:\\MT5_ACCOUNT2\\bot_logs (a separate state file, so its strategy and starting balance
+ are locked independently of account #1).
+ 
+-The executor (live/mt5_ftmo_executor.py) is used unchanged: its demo lock (server name AND ACCOUNT_TRADE_MODE_DEMO,
+-ALLOW_LIVE_ACCOUNT = False), its kill switches (-3.8% daily, -8.0% total), its order journal, its skipping of
++The executor is used unchanged, from ACC2_REPO (its own worktree, so account #1's copy stays as it is) with the risk
++profile ACC2_PROFILE: its demo lock (server name AND ACCOUNT_TRADE_MODE_DEMO, ALLOW_LIVE_ACCOUNT = False), its kill
++switches (the profile's: -3.4% daily, -7.5% total), its order journal, its skipping of
+ markets the broker does not list (IWM, TLT on Exness) and its spread / slippage / swap log all apply as they are.
+ This wrapper only:
+   1. logs the portable terminal in with the local credentials, then refuses anything but a DEMO account whose login
+@@ -40,8 +41,8 @@ def load_env(path: Path) -> dict:
+     return out
+ 
+ 
+-def load_executor():
+-    spec = importlib.util.spec_from_file_location("mt5_ftmo_executor", REPO / "live" / "mt5_ftmo_executor.py")
++def load_executor(repo: Path = REPO):
++    spec = importlib.util.spec_from_file_location("mt5_ftmo_executor", repo / "live" / "mt5_ftmo_executor.py")
+     mod = importlib.util.module_from_spec(spec)
+     sys.modules[spec.name] = mod  # dataclasses look the module up while it loads
+     spec.loader.exec_module(mod)
+@@ -86,20 +87,21 @@ def main(argv=None) -> int:
+     try:
+         e = load_env(ENV)
+         strategy, terminal = e["ACC2_STRATEGY"], e["ACC2_TERMINAL"]
+-        for k in ("ACC2_LOGIN", "ACC2_PASSWORD", "ACC2_SERVER"):
++        for k in ("ACC2_LOGIN", "ACC2_PASSWORD", "ACC2_SERVER", "ACC2_REPO", "ACC2_PROFILE"):
+             if not e.get(k):
+                 raise KeyError(k)
+     except (OSError, KeyError) as exc:
+         say(f"NO TRADE: {ENV} is missing or incomplete ({type(exc).__name__}: {exc})")
+         return 2
+-    ex = load_executor()
++    ex = load_executor(Path(e["ACC2_REPO"]))
+     if ex._mt5 is None:
+         say("NO TRADE: the MetaTrader5 package is not installed")
+         return 2
+     now = datetime.now(timezone.utc)
+     try:
+         login_and_check(ex._mt5, e)
+-        r = ex.run(ex._mt5, strategy, now, LOGS, a.dry_run, out=say, terminal=terminal)
++        r = ex.run(ex._mt5, strategy, now, LOGS, a.dry_run, out=say, terminal=terminal, portable=True,
++                   profile=e["ACC2_PROFILE"])
+         msg, code = r["status"], 0
+     except (ex.SafetyStop, ex.AmbiguousExecution, RuntimeError) as exc:
+         msg, code = f"NO TRADE: {exc}", 1
+-- 
+2.56.1.windows.2
+

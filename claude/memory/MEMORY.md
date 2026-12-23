@@ -1,0 +1,12 @@
+- [Owner standing rules](owner-standing-rules.md) — Iraqi Arabic, no login/password in any file, demo-only, frozen files
+- [Exness VPS demo bot](exness-vps-demo-bot.md) — accounts #4 (priority, 1.12.0, nearer stops and a Prague day since 2026-12-23), #2, #1 on this VPS; #3 deleted 2026-12-19; tasks, files, checks
+- [Owner strategies overview](owner-strategies-overview.md) — paper records SOV3-F/HV2-F/AEGIS1-F, what was dropped, where details live
+- [Code freeze Dec 2026](code-freeze-dec-2026.md) — from 2026-12-19; 1.10 to 1.12.0 went on Demo #4 by the owner's orders; frozen again since 2026-12-22 evening
+- [Plan](master-plan-v2.md) — local only; nothing of it in a published note or in this index
+- [p01](p01-private.md) — local only
+- [GitHub backup](vps-backup-github.md) — automatic since 2026-12-22 (task VPS_Backup, branch vps-backup, public): daily and after a change; private notes need the name *-private.md
+- [GitHub history, private](github-history-private.md) — local only, never published
+- [Executor audit 2026-12-22](executor-audit-2026-12-22.md) — all done: 1-6 in 1.11.0, the rest in 1.12.0 (Demo #4); what is still open
+- [Heavy tests on the VPS](vps-heavy-tests.md) — mutants on a copy only, kill python children after TaskStop, low priority, not 15:00-19:30 UTC
+- [Two sessions, one mail branch](claude-mail-rules.md) — branch claude-mail (cloud.md, vps.md): read both, write only vps.md; the owner talks only here
+- [Server security, private](server-security-private.md) — what protects this VPS and what does not; local only, never published

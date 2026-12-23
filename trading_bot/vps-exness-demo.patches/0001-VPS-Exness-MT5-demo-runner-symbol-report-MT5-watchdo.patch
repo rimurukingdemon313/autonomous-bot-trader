@@ -1,0 +1,312 @@
+From 3c0c9a53afcf480c8e30b90df556dd31bb485c4b Mon Sep 17 00:00:00 2001
+From: VPS <vps@localhost>
+Date: Thu, 10 Dec 2026 06:24:23 -0800
+Subject: [PATCH 1/5] VPS: Exness MT5 demo runner, symbol report, MT5 watchdog,
+ task setup (local branch only)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01ELAJs5v8JNhvKzJ5MkNaah
+---
+ vps/README.md               |  19 ++++++
+ vps/exness_symbol_report.py |  84 +++++++++++++++++++++++++++
+ vps/mt5_watchdog.py         |  29 ++++++++++
+ vps/run_exness_demo.py      | 111 ++++++++++++++++++++++++++++++++++++
+ vps/setup_exness_tasks.bat  |  15 +++++
+ 5 files changed, 258 insertions(+)
+ create mode 100644 vps/README.md
+ create mode 100644 vps/exness_symbol_report.py
+ create mode 100644 vps/mt5_watchdog.py
+ create mode 100644 vps/run_exness_demo.py
+ create mode 100644 vps/setup_exness_tasks.bat
+
+diff --git a/vps/README.md b/vps/README.md
+new file mode 100644
+index 00000000..ca7ecd69
+--- /dev/null
++++ b/vps/README.md
+@@ -0,0 +1,19 @@
++# Exness MT5 DEMO on this VPS (branch `vps-exness-demo`, local only)
++
++Runs `live/mt5_ftmo_executor.py` **unchanged** (demo lock, -3.8% daily / -8.0% total kill switches, order journal,
++spread/slippage/swap log) against the owner's Exness demo account on <broker-server> (checked by a SHA-256 of the
++login in the gitignored `.env`; the number itself is never written to any file, commit or log). Nothing here touches
++`main` or the paper records.
++
++| File | What |
++|---|---|
++| `run_exness_demo.py` | the runner: refuses any account other than `.env`'s login/server; all files go to `logs/` |
++| `exness_symbol_report.py` | live spreads, contract sizes, lots, swaps for each market, via `symbols_get()` |
++| `mt5_watchdog.py` | starts the Exness terminal if it is not running |
++| `setup_exness_tasks.bat` | Task Scheduler: bot every 15 min (created disabled), watchdog every 5 min + at logon, symbol report weekdays |
++
++Logs (gitignored): `logs/exness_demo_execution.csv`, `logs/exness_symbol_specs.csv`, `logs/bot_runs.log`,
++`logs/ftmo_state.json`, `logs/ftmo_journal.jsonl`, `logs/ftmo_halt.json` (present = halted), `logs/ftmo_last_run.txt`.
++
++Dry run: `"C:\Program Files\Python311\python.exe" vps\run_exness_demo.py --dry-run`
++Go live on demo: `schtasks /Change /TN "Exness_Demo_Bot" /ENABLE` -- stop: `/DISABLE`.
+diff --git a/vps/exness_symbol_report.py b/vps/exness_symbol_report.py
+new file mode 100644
+index 00000000..2a791e06
+--- /dev/null
++++ b/vps/exness_symbol_report.py
+@@ -0,0 +1,84 @@
++"""Exness symbol report: what each strategy market maps to on this account, with live specs.
++
++Scans mt5.symbols_get() for every market the executor trades, shows which symbol the executor will pick, other
++candidate names the account has, and for each: bid/ask, spread (points and bps), contract size, tick value/size,
++min/step/max lots, swap long/short and swap mode, trade mode, margin for 1 lot. Appends to
++logs/exness_symbol_specs.csv and prints a table. Read-only: it never sends an order.
++"""
++
++from __future__ import annotations
++
++import csv
++import os
++import re
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from run_exness_demo import LOGS, load_executor  # noqa: E402
++
++# loose patterns to find other names the broker may use for each market
++PATTERNS = {"QQQ": r"^(US100|USTEC|NAS100|NDX)", "SPY": r"^(US500|SPX|SP500)", "IWM": r"^(US2000|RUSSELL|RTY)",
++            "GLD": r"^(XAUUSD|GOLD)", "SLV": r"^(XAGUSD|SILVER)", "USO": r"^(USOIL|WTI|XTIUSD|USCRUDE)",
++            "TLT": r"^(TLT|US10Y|UST|TNOTE|USTBOND|BUND)", "IBIT": r"^BTCUSD"}
++COLS = ["utc_time", "market", "symbol", "chosen", "bid", "ask", "spread_points", "spread_bps", "contract_size",
++        "tick_value", "tick_size", "lot_value_usd", "volume_min", "volume_step", "volume_max", "swap_long",
++        "swap_short", "swap_mode", "trade_mode", "margin_1lot_buy_usd"]
++
++
++def main() -> int:
++    ex = load_executor()
++    mt5 = ex._mt5
++    terminal = os.environ.get("MT5_TERMINAL") or None
++    if not (mt5.initialize(terminal) if terminal else mt5.initialize()):
++        print(f"MT5 initialize() failed: {mt5.last_error()}")
++        return 1
++    try:
++        acc = mt5.account_info()
++        print(f"Account {acc.login} @ {acc.server} | demo={acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO} | "
++              f"leverage 1:{acc.leverage} | balance {acc.balance:,.2f} {acc.currency}")
++        chosen, missing = ex.resolve_symbols(mt5, sorted(ex.FTMO_SYMBOL_MAP))
++        names = [s.name for s in (mt5.symbols_get() or [])]
++        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
++        rows = []
++        for market, pat in PATTERNS.items():
++            cands = sorted({n for n in names if re.match(pat, n, re.I)} | ({chosen[market]} if market in chosen else set()))
++            if not cands:
++                rows.append({"utc_time": now, "market": market, "symbol": "(none on this account)", "chosen": "SKIPPED"})
++            for sym in cands:
++                mt5.symbol_select(sym, True)
++                i, t = mt5.symbol_info(sym), mt5.symbol_info_tick(sym)
++                if i is None:
++                    continue
++                bid, ask = (t.bid, t.ask) if t else (0.0, 0.0)
++                mid = 0.5 * (bid + ask)
++                margin = mt5.order_calc_margin(mt5.ORDER_TYPE_BUY, sym, max(i.volume_min, 1.0), ask) if ask else None
++                rows.append({"utc_time": now, "market": market, "symbol": sym,
++                             "chosen": "YES" if chosen.get(market) == sym else "",
++                             "bid": bid, "ask": ask, "spread_points": round((ask - bid) / i.point) if i.point and ask else "",
++                             "spread_bps": round((ask - bid) / mid * 1e4, 2) if mid else "",
++                             "contract_size": i.trade_contract_size, "tick_value": i.trade_tick_value,
++                             "tick_size": i.trade_tick_size,
++                             "lot_value_usd": round(ex.notional_per_lot(i, t) or 0, 2),
++                             "volume_min": i.volume_min, "volume_step": i.volume_step, "volume_max": i.volume_max,
++                             "swap_long": i.swap_long, "swap_short": i.swap_short, "swap_mode": i.swap_mode,
++                             "trade_mode": i.trade_mode, "margin_1lot_buy_usd": margin})
++        LOGS.mkdir(exist_ok=True)
++        out = LOGS / "exness_symbol_specs.csv"
++        new = not out.exists()
++        with open(out, "a", newline="", encoding="utf-8") as f:
++            w = csv.DictWriter(f, fieldnames=COLS)
++            if new:
++                w.writeheader()
++            w.writerows({k: r.get(k, "") for k in COLS} for r in rows)
++        for r in rows:
++            print(" | ".join(f"{k}={r.get(k, '')}" for k in COLS[1:]))
++        print(f"Executor will trade: {chosen} | skipped: {missing}")
++        return 0
++    finally:
++        mt5.shutdown()
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/vps/mt5_watchdog.py b/vps/mt5_watchdog.py
+new file mode 100644
+index 00000000..605f4f49
+--- /dev/null
++++ b/vps/mt5_watchdog.py
+@@ -0,0 +1,29 @@
++"""Keeps the Exness MT5 terminal running: starts it if it is not. Run by Task Scheduler (pythonw, no window)."""
++
++import os
++import subprocess
++from datetime import datetime, timezone
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parent.parent
++try:
++    from dotenv import load_dotenv
++    load_dotenv(REPO / ".env")
++except ImportError:
++    pass
++
++TERMINAL = os.environ.get("MT5_TERMINAL") or r"C:\Program Files\MetaTrader 5 EXNESS\terminal64.exe"
++
++
++def running() -> bool:
++    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq terminal64.exe", "/FO", "CSV", "/NH"],
++                         capture_output=True, text=True, creationflags=0x08000000).stdout
++    return "terminal64.exe" in out.lower()
++
++
++if __name__ == "__main__":
++    if not running() and Path(TERMINAL).exists():
++        subprocess.Popen([TERMINAL], cwd=str(Path(TERMINAL).parent))
++        (REPO / "logs").mkdir(exist_ok=True)
++        with open(REPO / "logs" / "watchdog.log", "a", encoding="utf-8") as f:
++            f.write(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC | MT5 was not running: started\n")
+diff --git a/vps/run_exness_demo.py b/vps/run_exness_demo.py
+new file mode 100644
+index 00000000..c0a2ce2d
+--- /dev/null
++++ b/vps/run_exness_demo.py
+@@ -0,0 +1,111 @@
++"""Exness MT5 DEMO runner for this VPS (branch vps-exness-demo; never merged into main).
++
++A thin wrapper around live/mt5_ftmo_executor.py, which is used unchanged: its demo lock (server name AND
++ACCOUNT_TRADE_MODE_DEMO, ALLOW_LIVE_ACCOUNT = False), its kill switches (-3.8% daily, -8.0% total), its order
++journal and its spread / slippage / swap / commission log all apply as they are. This wrapper only adds:
++
++  1. one more safety check: the terminal's login must match EXNESS_LOGIN_SHA256 and its server EXNESS_SERVER (from
++     .env); any other account, demo or not, is refused before the executor runs. The number is never logged;
++  2. every file the executor writes goes to C:\\trading_bot\\logs (gitignored), and its CSV is named
++     logs/exness_demo_execution.csv;
++  3. each run's output is appended to logs/bot_runs.log, since the scheduled task runs without a console.
++
++No password is read or stored here: MT5 itself keeps the saved login.
++
++    python vps\\run_exness_demo.py --dry-run     reads the account and the record, prints the plan, sends nothing
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import importlib.util
++import os
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parent.parent
++LOGS = REPO / "logs"
++
++try:
++    from dotenv import load_dotenv
++    load_dotenv(REPO / ".env")
++except ImportError:  # pragma: no cover
++    pass
++
++
++def load_executor():
++    spec = importlib.util.spec_from_file_location("mt5_ftmo_executor", REPO / "live" / "mt5_ftmo_executor.py")
++    mod = importlib.util.module_from_spec(spec)
++    sys.modules[spec.name] = mod  # dataclasses look the module up while it loads
++    spec.loader.exec_module(mod)
++    mod.FILES = dict(mod.FILES, log="exness_demo_execution.csv")  # read by Files() when each run starts
++    return mod
++
++
++def say(line: str) -> None:
++    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
++    try:
++        with open(LOGS / "bot_runs.log", "a", encoding="utf-8") as f:
++            for ln in str(line).splitlines() or [""]:
++                f.write(f"{stamp} UTC | {ln}\n")
++    except OSError:
++        pass
++    print(line)
++
++
++def login_hash(login) -> str:
++    return hashlib.sha256(str(int(login)).encode()).hexdigest()
++
++
++def check_identity(mt5, terminal: str | None, login_sha256: str, server: str) -> None:
++    """The terminal must be logged in to this exact demo account. The login number is compared by hash and never
++    printed or logged (the repository is public)."""
++    if not (mt5.initialize(terminal) if terminal else mt5.initialize()):
++        raise RuntimeError(f"MT5 initialize() failed ({mt5.last_error()}): is the Exness terminal logged in?")
++    try:
++        acc = mt5.account_info()
++        if acc is None or not getattr(acc, "login", 0):
++            raise RuntimeError("account_info() returned no account: is the terminal logged in?")
++        if login_hash(acc.login) != login_sha256.lower() or str(acc.server) != server:
++            raise RuntimeError(f"wrong account: the terminal is on another login or on server {acc.server!r} "
++                               f"(expected {server!r}). Refused.")
++    finally:
++        mt5.shutdown()
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description="Exness MT5 DEMO runner (VPS)")
++    ap.add_argument("--dry-run", action="store_true")
++    a = ap.parse_args(argv)
++    LOGS.mkdir(exist_ok=True)
++    strategy = os.environ.get("BOT_STRATEGY", "AEGIS_SAFE")
++    terminal = os.environ.get("MT5_TERMINAL") or None
++    login_sha, server = os.environ.get("EXNESS_LOGIN_SHA256", ""), os.environ.get("EXNESS_SERVER", "")
++    ex = load_executor()
++    if ex._mt5 is None:
++        say("NO TRADE: the MetaTrader5 package is not installed")
++        return 2
++    if len(login_sha) != 64 or not server:
++        say("NO TRADE: EXNESS_LOGIN_SHA256 / EXNESS_SERVER missing from C:\\trading_bot\\.env")
++        return 2
++    now = datetime.now(timezone.utc)
++    try:
++        check_identity(ex._mt5, terminal, login_sha, server)
++        r = ex.run(ex._mt5, strategy, now, LOGS, a.dry_run, out=say, terminal=terminal)
++        msg, code = r["status"], 0
++    except (ex.SafetyStop, ex.AmbiguousExecution, RuntimeError) as exc:
++        msg, code = f"NO TRADE: {exc}", 1
++    say(f"[{'DRY' if a.dry_run else 'RUN'} {strategy}] {msg}")
++    if not a.dry_run:
++        try:
++            (LOGS / ex.FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {strategy} | {msg}\n",
++                                                     encoding="utf-8")
++        except OSError:
++            pass
++    return code
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/vps/setup_exness_tasks.bat b/vps/setup_exness_tasks.bat
+new file mode 100644
+index 00000000..a5a80cda
+--- /dev/null
++++ b/vps/setup_exness_tasks.bat
+@@ -0,0 +1,15 @@
++@echo off
++rem Exness MT5 DEMO bot: Windows Task Scheduler setup (branch vps-exness-demo). Run as the user who is logged in to MT5.
++rem Tasks run in that user's session, which keeps running when Remote Desktop is DISCONNECTED (close the RDP
++rem window; do not "Sign out"). The bot task is created DISABLED: enable it after a good dry run with
++rem   schtasks /Change /TN "Exness_Demo_Bot" /ENABLE
++setlocal
++set "PYW=C:\Program Files\Python311\pythonw.exe"
++set "VPS=%~dp0"
++schtasks /Create /F /SC MINUTE /MO 15 /TN "Exness_Demo_Bot" /TR "\"%PYW%\" \"%VPS%run_exness_demo.py\"" || exit /b 1
++schtasks /Change /TN "Exness_Demo_Bot" /DISABLE
++schtasks /Create /F /SC MINUTE /MO 5 /TN "Exness_MT5_Watchdog" /TR "\"%PYW%\" \"%VPS%mt5_watchdog.py\"" || exit /b 1
++schtasks /Create /F /SC ONLOGON /TN "Exness_MT5_Watchdog_Logon" /TR "\"%PYW%\" \"%VPS%mt5_watchdog.py\"" || exit /b 1
++rem 10:45 VPS local time (Pacific) = 18:45 UTC in winter / 17:45 UTC in summer: inside the US session either way
++schtasks /Create /F /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 10:45 /TN "Exness_Symbol_Report" /TR "\"%PYW%\" \"%VPS%exness_symbol_report.py\"" || exit /b 1
++echo Tasks created. Exness_Demo_Bot is DISABLED until you enable it.
+-- 
+2.56.1.windows.2
+

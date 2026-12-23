@@ -1,0 +1,310 @@
+From 16c29298d246f8fc8e7ced89213c5b39340c7557 Mon Sep 17 00:00:00 2001
+From: VPS <vps@localhost>
+Date: Fri, 11 Dec 2026 04:31:11 -0800
+Subject: [PATCH 4/5] VPS: account #2 (portable MT5, AEGIS_SAFE) runner,
+ watchdog and health check; match terminals by path
+
+Account #2 runs in its own portable terminal (C:\MT5_ACCOUNT2) with credentials and logs outside the repository.
+The executor is used unchanged. The account #1 watchdog and health check now match the terminal by its full path,
+since the portable copy has the same image name.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01ELAJs5v8JNhvKzJ5MkNaah
+---
+ vps/health_check.py         |   6 +-
+ vps/health_check_acc2.py    |  71 ++++++++++++++++++++++
+ vps/mt5_watchdog.py         |  10 ++-
+ vps/mt5_watchdog_acc2.py    |  39 ++++++++++++
+ vps/run_exness_demo_acc2.py | 117 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 238 insertions(+), 5 deletions(-)
+ create mode 100644 vps/health_check_acc2.py
+ create mode 100644 vps/mt5_watchdog_acc2.py
+ create mode 100644 vps/run_exness_demo_acc2.py
+
+diff --git a/vps/health_check.py b/vps/health_check.py
+index bb8adb2c..f0dc3be1 100644
+--- a/vps/health_check.py
++++ b/vps/health_check.py
+@@ -27,8 +27,10 @@ def main() -> int:
+     halt = LOGS / "ftmo_halt.json"
+     if halt.exists():
+         probs.append(f"HALT file present: {halt.read_text(encoding='utf-8')[:150]}")
+-    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq terminal64.exe", "/NH"], capture_output=True, text=True).stdout
+-    if "terminal64.exe" not in out.lower():
++    ps = "Get-Process terminal64 -ErrorAction SilentlyContinue | ForEach-Object { $_.Path }"
++    out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
++                         capture_output=True, text=True).stdout
++    if TERMINAL.lower() not in [p.strip().lower() for p in out.splitlines()]:  # by path: account #2 has the same name
+         probs.append("MT5 terminal is not running")
+     try:
+         import MetaTrader5 as m
+diff --git a/vps/health_check_acc2.py b/vps/health_check_acc2.py
+new file mode 100644
+index 00000000..c9eda84f
+--- /dev/null
++++ b/vps/health_check_acc2.py
+@@ -0,0 +1,71 @@
++"""Health check for account #2 (portable terminal C:\\MT5_ACCOUNT2). Read-only: prints OK or the problems.
++
++It logs in with the local credentials only to read the account; it never trades and never prints the login.
++"""
++
++import json
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from mt5_watchdog import running  # noqa: E402
++from run_exness_demo_acc2 import ENV, LOGS, load_env  # noqa: E402
++
++
++def main() -> int:
++    now = datetime.now(timezone.utc)
++    probs, info = [], []
++    e = load_env(ENV)
++    lr = LOGS / "ftmo_last_run.txt"
++    if not lr.exists():
++        probs.append("acc2 bot has never run")
++    else:
++        age = (now.timestamp() - lr.stat().st_mtime) / 60
++        txt = lr.read_text(encoding="utf-8").strip()
++        if age > 40:
++            probs.append(f"acc2 bot last ran {age:.0f} min ago (should be every 15)")
++        if any(w in txt for w in ("NO TRADE", "KILL", "halted", "UNKNOWN")):
++            probs.append(f"acc2 last run: {txt.split('|')[-1].strip()[:150]}")
++        info.append(f"last run {age:.0f} min ago: {txt.split('|')[-1].strip()[:80]}")
++    if (LOGS / "ftmo_halt.json").exists():
++        probs.append("acc2 HALT file present")
++    if not running(e["ACC2_TERMINAL"]):
++        probs.append("acc2 MT5 terminal is not running")
++    else:
++        try:
++            import MetaTrader5 as m
++            if not m.initialize(path=e["ACC2_TERMINAL"], login=int(e["ACC2_LOGIN"]), password=e["ACC2_PASSWORD"],
++                                server=e["ACC2_SERVER"], portable=True, timeout=60000):
++                probs.append(f"acc2 MT5 initialize failed: {m.last_error()}")
++            else:
++                t, a = m.terminal_info(), m.account_info()
++                if not t or not t.connected:
++                    probs.append("acc2 MT5 not connected")
++                if not t or not t.trade_allowed:
++                    probs.append("acc2 Algo Trading is OFF")
++                if a and a.login:
++                    sp = LOGS / "ftmo_state.json"
++                    if sp.exists():
++                        s = json.loads(sp.read_text(encoding="utf-8"))
++                        init = s["initial_balance"]
++                        ref = (s.get("day") or {}).get("reference", init)
++                        tot, day = a.equity / init - 1, (a.equity - ref) / init
++                        if day <= -0.025:
++                            probs.append(f"acc2 daily loss {day:+.2%} (kill switch at -3.8%)")
++                        if tot <= -0.05:
++                            probs.append(f"acc2 total drawdown {tot:+.2%} (kill switch at -8%)")
++                        info.append(f"equity {a.equity:,.2f} ({tot:+.2%} total, {day:+.2%} today)")
++                    else:
++                        info.append(f"equity {a.equity:,.2f} (no state yet)")
++                    info.append(f"{len(m.positions_get() or [])} positions")
++                m.shutdown()
++        except Exception as exc:  # noqa: BLE001
++            probs.append(f"acc2 check failed: {type(exc).__name__}")
++    print("PROBLEMS: " + " | ".join(probs) if probs else "OK")
++    print("INFO: " + " | ".join(info))
++    return 1 if probs else 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/vps/mt5_watchdog.py b/vps/mt5_watchdog.py
+index 605f4f49..5e2ba68a 100644
+--- a/vps/mt5_watchdog.py
++++ b/vps/mt5_watchdog.py
+@@ -15,10 +15,14 @@ except ImportError:
+ TERMINAL = os.environ.get("MT5_TERMINAL") or r"C:\Program Files\MetaTrader 5 EXNESS\terminal64.exe"
+ 
+ 
+-def running() -> bool:
+-    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq terminal64.exe", "/FO", "CSV", "/NH"],
++def running(terminal: str = TERMINAL) -> bool:
++    """True if THIS terminal (by its full path) runs. Matching the image name alone is wrong since account #2's
++    portable copy (C:\\MT5_ACCOUNT2\\terminal64.exe) has the same name."""
++    ps = "Get-Process terminal64 -ErrorAction SilentlyContinue | ForEach-Object { $_.Path }"
++    out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                          capture_output=True, text=True, creationflags=0x08000000).stdout
+-    return "terminal64.exe" in out.lower()
++    want = os.path.normcase(os.path.abspath(terminal))
++    return any(os.path.normcase(p.strip()) == want for p in out.splitlines() if p.strip())
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/vps/mt5_watchdog_acc2.py b/vps/mt5_watchdog_acc2.py
+new file mode 100644
+index 00000000..d0c3c026
+--- /dev/null
++++ b/vps/mt5_watchdog_acc2.py
+@@ -0,0 +1,39 @@
++"""Keeps account #2's portable Exness terminal (C:\\MT5_ACCOUNT2) running and logged in. Run by Task Scheduler.
++
++It starts the portable copy with /portable if that exact path is not running, then logs it in with the local
++credentials (C:\\MT5_ACCOUNT2\\account2.env, outside every repository). It never trades and never prints the login.
++Account #1's terminal is never touched.
++"""
++
++import subprocess
++import sys
++import time
++from datetime import datetime, timezone
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from mt5_watchdog import running  # noqa: E402  (matches by full path)
++from run_exness_demo_acc2 import ENV, LOGS, load_env  # noqa: E402
++
++
++def note(msg: str) -> None:
++    LOGS.mkdir(exist_ok=True)
++    with open(LOGS / "watchdog.log", "a", encoding="utf-8") as f:
++        f.write(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC | {msg}\n")
++
++
++if __name__ == "__main__":
++    e = load_env(ENV)
++    term = e["ACC2_TERMINAL"]
++    if not running(term) and Path(term).exists():
++        subprocess.Popen([term, "/portable"], cwd=str(Path(term).parent))
++        note("MT5 #2 was not running: started with /portable")
++        time.sleep(30)
++        try:
++            import MetaTrader5 as m
++            ok = m.initialize(path=term, login=int(e["ACC2_LOGIN"]), password=e["ACC2_PASSWORD"],
++                              server=e["ACC2_SERVER"], portable=True, timeout=90000)
++            note("MT5 #2 logged in" if ok else f"MT5 #2 login failed: {m.last_error()}")
++            m.shutdown()
++        except Exception as exc:  # noqa: BLE001
++            note(f"MT5 #2 login error: {type(exc).__name__}")
+diff --git a/vps/run_exness_demo_acc2.py b/vps/run_exness_demo_acc2.py
+new file mode 100644
+index 00000000..9b927574
+--- /dev/null
++++ b/vps/run_exness_demo_acc2.py
+@@ -0,0 +1,117 @@
++﻿"""Exness MT5 DEMO runner for ACCOUNT #2 (branch vps-exness-demo; never merged into main).
++
++Account #2 runs in its own portable terminal (C:\\MT5_ACCOUNT2, started with /portable) so it never touches
++account #1. Its settings and credentials live in C:\\MT5_ACCOUNT2\\account2.env, outside every git repository, and
++its state, journal and logs in C:\\MT5_ACCOUNT2\\bot_logs (a separate state file, so its strategy and starting balance
++are locked independently of account #1).
++
++The executor (live/mt5_ftmo_executor.py) is used unchanged: its demo lock (server name AND ACCOUNT_TRADE_MODE_DEMO,
++ALLOW_LIVE_ACCOUNT = False), its kill switches (-3.8% daily, -8.0% total), its order journal, its skipping of
++markets the broker does not list (IWM, TLT on Exness) and its spread / slippage / swap log all apply as they are.
++This wrapper only:
++  1. logs the portable terminal in with the local credentials, then refuses anything but a DEMO account whose login
++     and server equal ACC2_LOGIN / ACC2_SERVER (the number and the password are never printed or logged);
++  2. points every executor file to C:\\MT5_ACCOUNT2\\bot_logs, with its CSV named exness_demo_execution.csv.
++
++    python vps\\run_exness_demo_acc2.py --dry-run     reads the account and the record, prints the plan, sends nothing
++"""
++
++from __future__ import annotations
++
++import argparse
++import importlib.util
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parent.parent
++HOME = Path(r"C:\MT5_ACCOUNT2")
++ENV = HOME / "account2.env"
++LOGS = HOME / "bot_logs"  # not "logs": the portable terminal writes its own logs there
++
++
++def load_env(path: Path) -> dict:
++    out = {}
++    for line in path.read_text(encoding="utf-8").splitlines():
++        line = line.strip()
++        if line and not line.startswith("#") and "=" in line:
++            k, v = line.split("=", 1)
++            out[k.strip()] = v.strip()
++    return out
++
++
++def load_executor():
++    spec = importlib.util.spec_from_file_location("mt5_ftmo_executor", REPO / "live" / "mt5_ftmo_executor.py")
++    mod = importlib.util.module_from_spec(spec)
++    sys.modules[spec.name] = mod  # dataclasses look the module up while it loads
++    spec.loader.exec_module(mod)
++    mod.FILES = dict(mod.FILES, log="exness_demo_execution.csv")  # read by Files() when each run starts
++    return mod
++
++
++def say(line: str) -> None:
++    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
++    try:
++        with open(LOGS / "bot_runs.log", "a", encoding="utf-8") as f:
++            for ln in str(line).splitlines() or [""]:
++                f.write(f"{stamp} UTC | {ln}\n")
++    except OSError:
++        pass
++    print(line)
++
++
++def login_and_check(mt5, e: dict) -> None:
++    """Log the portable terminal in to account #2 and refuse anything but that exact DEMO account."""
++    ok = mt5.initialize(path=e["ACC2_TERMINAL"], login=int(e["ACC2_LOGIN"]), password=e["ACC2_PASSWORD"],
++                        server=e["ACC2_SERVER"], portable=True, timeout=90000)
++    if not ok:
++        raise RuntimeError(f"MT5 #2 initialize() failed ({mt5.last_error()})")
++    try:
++        acc = mt5.account_info()
++        if acc is None or not getattr(acc, "login", 0):
++            raise RuntimeError("account #2: account_info() returned no account")
++        if int(acc.login) != int(e["ACC2_LOGIN"]) or str(acc.server) != e["ACC2_SERVER"]:
++            raise RuntimeError(f"account #2: wrong account or server {acc.server!r}. Refused.")
++        if acc.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
++            raise RuntimeError("account #2: not a DEMO account. Refused.")
++    finally:
++        mt5.shutdown()
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description="Exness MT5 DEMO runner, account #2 (VPS)")
++    ap.add_argument("--dry-run", action="store_true")
++    a = ap.parse_args(argv)
++    LOGS.mkdir(exist_ok=True)
++    try:
++        e = load_env(ENV)
++        strategy, terminal = e["ACC2_STRATEGY"], e["ACC2_TERMINAL"]
++        for k in ("ACC2_LOGIN", "ACC2_PASSWORD", "ACC2_SERVER"):
++            if not e.get(k):
++                raise KeyError(k)
++    except (OSError, KeyError) as exc:
++        say(f"NO TRADE: {ENV} is missing or incomplete ({type(exc).__name__}: {exc})")
++        return 2
++    ex = load_executor()
++    if ex._mt5 is None:
++        say("NO TRADE: the MetaTrader5 package is not installed")
++        return 2
++    now = datetime.now(timezone.utc)
++    try:
++        login_and_check(ex._mt5, e)
++        r = ex.run(ex._mt5, strategy, now, LOGS, a.dry_run, out=say, terminal=terminal)
++        msg, code = r["status"], 0
++    except (ex.SafetyStop, ex.AmbiguousExecution, RuntimeError) as exc:
++        msg, code = f"NO TRADE: {exc}", 1
++    say(f"[ACC2 {'DRY' if a.dry_run else 'RUN'} {strategy}] {msg}")
++    if not a.dry_run:
++        try:
++            (LOGS / ex.FILES["last_run"]).write_text(f"{now:%Y-%m-%d %H:%M:%S} UTC | {strategy} | {msg}\n",
++                                                     encoding="utf-8")
++        except OSError:
++            pass
++    return code
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+-- 
+2.56.1.windows.2
+
