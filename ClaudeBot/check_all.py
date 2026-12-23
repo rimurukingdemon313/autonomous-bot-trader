@@ -1,9 +1,11 @@
-"""Runs the three read-only (accounts #4, #2, #1; #3 was removed 2026-12-19) account checks and looks at the backup on GitHub. One line: OK, or PROBLEMS with the account (or BACKUP) named. Never trades."""
+"""Runs the three read-only (accounts #4, #2, #1; #3 was removed 2026-12-19) account checks looks at the signals the bots read from GitHub and at the backup there. One line: OK, or PROBLEMS with the account (or BACKUP) named. Never trades."""
 import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+import time
+import urllib.request
+from datetime import datetime, time as clock, timedelta, timezone
 from pathlib import Path
 
 CHECKS = [("ACC4", r"C:\MT5_fp1\health_check_fp1.py"),
@@ -43,6 +45,41 @@ def backup_fault(now: datetime) -> str:
         return f"backup_status.txt cannot be read ({type(exc).__name__})"
 
 
+SIGNALS = "https://raw.githubusercontent.com/rimurukingdemon313/autonomous-bot-trader/{}/book.json"  # as the bots read them: without a sign-in
+BOOKS = ("aegis-book-data", "hydra-v2-book-data")
+
+
+def newest_due(now: datetime):
+    """The day the books must have been renewed on by now: GitHub renews them from Tuesday to Saturday, before 15:00 UTC."""
+    d = now.date() if now.time() >= clock(15, 0) else now.date() - timedelta(days=1)
+    while d.weekday() in (6, 0):  # Sunday, Monday
+        d -= timedelta(days=1)
+    return d
+
+
+def read_book(branch: str) -> dict:
+    with urllib.request.urlopen(urllib.request.Request(SIGNALS.format(branch), headers={"User-Agent": "check"}), timeout=20) as r:
+        return json.loads(r.read())
+
+
+def signals_fault(now: datetime, read=read_book, wait=time.sleep) -> str:
+    """Why the bots cannot trade on their signals, "" when they can: unreadable (the repository has to be public) or not renewed."""
+    bad = []
+    for b in BOOKS:
+        for k in range(3):
+            try:
+                day = datetime.fromisoformat(read(b)["today"]).date()
+                if day < newest_due(now):
+                    bad.append(f"{b} has not been renewed since {day}")
+                break
+            except Exception as exc:  # noqa: BLE001 - whatever stops a bot's read is a fault
+                if k == 2:
+                    bad.append(f"{b} cannot be read ({exc})"[:110])
+                else:
+                    wait(5)
+    return "; ".join(bad)
+
+
 def main() -> int:
     bad = []
     for name, *script in prop_checks() + CHECKS:
@@ -54,6 +91,9 @@ def main() -> int:
                 bad.append(f"{name}: {first if r.stdout.strip() else 'check crashed: ' + r.stderr.strip()[-200:]}")
         except subprocess.TimeoutExpired:
             bad.append(f"{name}: the check did not finish in 170 s")
+    fault = signals_fault(datetime.now(timezone.utc))
+    if fault:
+        bad.append(f"SIGNALS: PROBLEMS, no account can rebalance: {fault}")
     fault = backup_fault(datetime.now(timezone.utc))
     if fault:
         bad.append(f"BACKUP: PROBLEMS: {fault}")
