@@ -1,4 +1,4 @@
-"""Runs the three read-only (accounts #4, #2, #1; #3 was removed 2026-12-19) account checks looks at the signals the bots read from GitHub and at the backup there. One line: OK, or PROBLEMS with the account (or BACKUP) named. Never trades."""
+"""Runs the three read-only (accounts #4, #2, #1; #3 was removed 2026-12-19) account checks looks at the signals the bots read from GitHub, at the task that starts late signals again and at the backup there. One line: OK, or PROBLEMS with the account (or SIGNALS, WATCH, BACKUP) named. Never trades."""
 import json
 import re
 import subprocess
@@ -80,6 +80,21 @@ def signals_fault(now: datetime, read=read_book, wait=time.sleep) -> str:
     return "; ".join(bad)
 
 
+WATCH = Path(r"C:\Users\Administrator\signal_watch_status.txt")  # written by signal_watch.py, every 10 minutes
+
+
+def watch_fault(now: datetime) -> str:
+    """Why signals that come late would not be picked up, "" when they would. Prices that are late at the source are no fault: the bots hold."""
+    try:
+        at, said = re.fullmatch(r"(\S+)Z (.*)", WATCH.read_text(encoding="utf-8").strip(), re.S).groups()
+        age = (now - datetime.fromisoformat(at + "+00:00")).total_seconds() / 60
+    except (OSError, ValueError, AttributeError) as exc:
+        return f"signal_watch_status.txt cannot be read ({type(exc).__name__})"
+    if age > 45:
+        return f"its task VPS_Signal_Watch has not run for {age:.0f} min"
+    return said[:200] if said.startswith(("FAILED", "BACK", "PROBLEM")) else ""
+
+
 def main() -> int:
     bad = []
     for name, *script in prop_checks() + CHECKS:
@@ -94,6 +109,9 @@ def main() -> int:
     fault = signals_fault(datetime.now(timezone.utc))
     if fault:
         bad.append(f"SIGNALS: PROBLEMS, no account can rebalance: {fault}")
+    fault = watch_fault(datetime.now(timezone.utc))
+    if fault:
+        bad.append(f"WATCH: PROBLEMS: {fault}")
     fault = backup_fault(datetime.now(timezone.utc))
     if fault:
         bad.append(f"BACKUP: PROBLEMS: {fault}")

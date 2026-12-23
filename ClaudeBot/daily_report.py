@@ -26,6 +26,21 @@ def bag(t: datetime) -> str:
     return t.astimezone(BAGHDAD).strftime("%m-%d %H:%M")
 
 
+SIGNALS = Path(__file__).with_name("signal_watch.log")  # one line each time what signal_watch.py finds changes
+
+
+def signals() -> None:
+    """When the newest session's prices came, and when the books held it. A day whose prices came after 19:30 UTC had no rebalance."""
+    print("\n== SIGNALS, last 24 hours")
+    try:
+        for line in SIGNALS.read_text(encoding="utf-8").splitlines():
+            at, said = line.split("Z ", 1)
+            if (t := datetime.fromisoformat(at + "+00:00")) >= SINCE:
+                print(f"  {bag(t)} {said}")
+    except (OSError, ValueError) as exc:
+        print(f"  signal_watch.log cannot be read ({type(exc).__name__})")
+
+
 def main() -> int:
     e = load_env(ENV)
     accounts = [  # account #4 leads (the owner's priority since 2026-12-19), then #2, then #1; #3 was removed
@@ -92,6 +107,7 @@ def main() -> int:
         finally:
             m.shutdown()
     print(f"\nSUM equity {sum(equity.values()):,.2f} over {len(equity)} accounts")
+    signals()
     if "--test" not in sys.argv and len(equity) == len(accounts):
         if prop:
             prop_snaps.append({"time": bag(NOW) + " Baghdad", "equity": {k: v for k, v in equity.items() if k in prop}})
