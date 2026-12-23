@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-22 23:00 UTC**, run 1821, version `radar-1.0.0`. State from: cache. Quotes this hour: 2336.
+Updated **2026-12-23 00:00 UTC**, run 1822, version `radar-1.0.0`. State from: cache. Quotes this hour: 2336.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,29 @@ Updated **2026-12-22 23:00 UTC**, run 1821, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 76.12
+- days: 76.17
 - run_coverage: 0.9962
 - closed_positions: 509
-- open_positions: 1
+- open_positions: 3
 - utilisation: 0.2638
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.1342
-- book_excess_pct: -4.3551
-- ann_excess_deployed_pct: -79.381
-- ann_excess_deployed_costs_x1.5_pct: -159.38
-- ann_excess_deployed_costs_x2_pct: -239.379
+- book_pnl_pct: -4.0891
+- book_excess_pct: -4.3285
+- ann_excess_deployed_pct: -78.881
+- ann_excess_deployed_costs_x1.5_pct: -159.2
+- ann_excess_deployed_costs_x2_pct: -239.52
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0315
+- book_excess_without_best_coin_pct: -5.0685
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.934
+- t_excess_daily: -3.878
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| INIT | mexc | hyperliquid | 2026-12-22 15:00 | 294.3% | 296.0 | 306.5 | 16.5 | **586.0** |
+| INIT | mexc | hyperliquid | 2026-12-22 15:00 | 294.3% | 339.0 | 390.6 | 16.5 | **713.1** |
+| BTW | gate | mexc | 2026-12-23 00:00 | 1066.3% | 0.0 | 0.0 | 17.0 | **-17.0** |
+| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 0.0 | 0.0 | 20.0 | **-20.0** |
 
 ## Closed positions (509)
 
@@ -78,6 +80,7 @@ Updated **2026-12-22 23:00 UTC**, run 1821, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| INIT | gate | hyperliquid | 1649.4% | 3363.6% |
+| BTW | gate | mexc | 1066.3% | 89.8% |
+| BTC | dydx | gate | 27.0% | 94.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
