@@ -1,0 +1,31 @@
+# Starts the two paper books the demo bots read, once their prices have arrived late at the source.
+#
+# The server that runs the demo bots pushes an empty commit to this branch when Yahoo's daily table holds the newest finished
+# session for every market the books need and the published books do not. This workflow then starts the books' own workflows on
+# main, unchanged, as a person would with "Run workflow". It reads no price, computes nothing and writes to no branch.
+name: Signal kick (start the two books again)
+on:
+  push:
+    branches: [signal-kick]
+permissions:
+  actions: write
+concurrency:
+  group: signal-kick
+  cancel-in-progress: false
+jobs:
+  kick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the two books
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in aegis-book.yml hydra-v2-book.yml; do
+            ok=0
+            for i in 1 2 3; do
+              if gh workflow run "$w" --repo "$GITHUB_REPOSITORY" --ref main; then ok=1; break; fi
+              sleep $((i * 10))
+            done
+            test "$ok" = 1
+          done
