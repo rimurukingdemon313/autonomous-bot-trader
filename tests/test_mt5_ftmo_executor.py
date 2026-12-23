@@ -2367,6 +2367,7 @@ NOT_DEMOS = [("CTI-Server", 0), ("Firm-Contest", 1), ("FTMO-Server2", 2), ("Brok
 
 
 def live(mt5, root, token=None, now=FRI, **k):
+    mt5.add("TLT", 90.0, 0.01, 1.0)  # every market the record asks for: such an account trades the whole book (1.13.0)
     return ex.run(mt5, "AEGIS_SAFE", now, root, fetch=lambda u: json.dumps(book()).encode(), sleep=lambda s: None,
                   out=lambda s: None, live=token, **k)
 
@@ -3093,3 +3094,99 @@ def test_a_symbols_file_that_is_not_clear_trades_nothing(tmp_path, text):
     mt5.hold("XTIUSD", -5.0)
     mt5.acc.equity = 90_000.0
     assert sl_blend(mt5, tmp_path, now=FRI + timedelta(minutes=15))["status"].startswith("KILL")  # and holds back nothing
+
+
+# ---------- what the demo accounts' own days showed (1.13.0) ----------
+
+def test_a_record_that_goes_back_to_an_older_session_is_not_traded_again(tmp_path):
+    mt5 = FakeMT5()
+    go(mt5, tmp_path)  # Thursday's session
+    n = len(mt5.sent)
+    back = book(last="2026-12-09", weights={"USO": 0.30})  # Thursday's close was withdrawn at its source
+    r = go(mt5, tmp_path, now=FRI + timedelta(minutes=15), B=back)
+    assert "went back to session 2026-12-09, and 2026-12-10 was already traded" in r["status"] and len(mt5.sent) == n
+    assert "already executed" in go(mt5, tmp_path, now=FRI + timedelta(minutes=30))["status"] and len(mt5.sent) == n
+    go(mt5, tmp_path, now=MON, B=book(last="2026-12-11", today="2026-12-12", weights={"USO": 0.30}))
+    assert mt5.net("USOIL.cash") == pytest.approx(0.30 * mt5.acc.equity / 6_000, abs=0.011)  # a newer one is traded
+
+
+def test_a_state_written_before_1_13_refuses_an_older_session_too(tmp_path):
+    started(tmp_path, executed_session="2026-12-10")
+    mt5 = FakeMT5()
+    assert "went back" in go(mt5, tmp_path, B=book(last="2026-12-09"))["status"] and mt5.sent == []
+
+
+def test_after_a_banked_book_an_older_session_does_not_open_it_again(tmp_path):
+    on(tmp_path)
+    mt5 = FakeMT5()
+    sl_blend(mt5, tmp_path, books=TWO, broker_sl=None)  # Thursday's session
+    oil, btc = (next(p for p in mt5.positions if p.symbol == s) for s in ("USOIL.cash", "BTCUSD"))
+    oil.profit, oil.sl, btc.profit = -1_500.0, 75.0, 3_000.0
+    mt5.acc.equity = mt5.acc.balance + 1_500.0
+    r = sl_blend(mt5, tmp_path, books=TWO, now=FRI + timedelta(minutes=15), broker_sl=None)
+    assert "BANKED" in r["status"]
+    for p in list(mt5.positions):  # whatever that run opened again is closed by hand: only what is asked next counts
+        mt5.positions.remove(p)
+    s = state(tmp_path)
+    s.update(executed_session=None, held=[])
+    (tmp_path / ex.FILES["state"]).write_text(json.dumps(s))
+    n, old = len(mt5.sent), two(*OIL, last=("2026-12-09", "2026-12-09"))
+    r = sl_blend(mt5, tmp_path, books=old, now=FRI + timedelta(minutes=30), broker_sl=None)
+    assert "went back" in r["status"] and len(mt5.sent) == n
+    sl_blend(mt5, tmp_path, books=TWO, now=FRI + timedelta(minutes=45), broker_sl=None)
+    assert mt5.net("USOIL.cash") < 0  # its own session opens the book again
+
+
+@pytest.mark.parametrize("last,today", [("2026-12-10", "2026-12-14"), ("2026-12-14", "2026-12-14"),
+                                        ("2026-12-11", "2026-12-10")])
+def test_a_record_whose_dates_cannot_be_is_refused(tmp_path, last, today):
+    # Traded once, a session still to come would make every real one after it an older one.
+    mt5 = FakeMT5()
+    with pytest.raises(ex.SafetyStop, match="dates cannot be"):
+        go(mt5, tmp_path, B=book(last=last, today=today))
+    assert mt5.sent == [] and "rebalanced" in go(mt5, tmp_path)["status"]
+
+
+@pytest.mark.parametrize("waits", [{}, {"stops_retry": (NOON + timedelta(minutes=45)).isoformat()}])
+def test_a_new_profile_moves_the_stops_before_the_book_is_judged_by_them(tmp_path, waits):
+    # Oil's stop is where the earlier profile's 4.3% put it: reached, it would leave a closed balance of $96,003, inside
+    # that profile's floor ($95,700) and past the new one's ($96,600). It moves first, so nothing has to be closed.
+    mt5, (oil, btc) = offset(tmp_path, oil=-500.0, btc=1_000.0, executed_session="2026-12-10", **waits)
+    mt5.acc.equity = 100_500.0
+    r = sl_blend(mt5, tmp_path, books=TWO, now=NOON, profile="bf_phase1", broker_sl=None)
+    assert set(actions(mt5)) == {mt5.TRADE_ACTION_SLTP} and len(mt5.positions) == 2 and "BANKED" not in r["status"]
+    lost = 5 * 100 * (mt5.pos(oil).sl - 60.006) + 0.2 * (89_991.0 - mt5.pos(btc).sl)
+    assert lost == pytest.approx(100_500.0 - 96_600.0, abs=10)  # together they land on the new floor
+
+
+SLASH = {"NAS100": (20000.0, 0.01, 0.01), "US500": (6000.0, 0.01, 0.01), "XAU/USD": (2600.0, 0.01, 1.0),
+         "XAG/USD": (30.0, 0.001, 5.0), "WTI/USD": (60.0, 0.01, 1.0), "BTC/USD": (90000.0, 0.01, 0.01)}
+
+
+def test_names_with_a_slash_are_known(tmp_path):
+    mt5 = FakeMT5(symbols=SLASH)
+    six = dict(QQQ=0.10, SPY=-0.10, GLD=0.10, SLV=-0.10, USO=-0.20, IBIT=0.10)
+    r = sl_blend(mt5, tmp_path, now=THU, profile="bf_phase1",
+                 books=two(six, six, last=("2026-12-09",) * 2, today=("2026-12-10",) * 2))
+    assert {p.symbol for p in mt5.positions} == set(SLASH) and not any("not traded" in n for n in r["notes"])
+
+
+@pytest.mark.parametrize("gone,asset", [("WTI/USD", "USO"), ("XAG/USD", "SLV")])  # one the book sells; one it holds at zero
+def test_an_account_that_is_not_a_demo_trades_its_whole_book_or_nothing(tmp_path, gone, asset):
+    firm, trial = ex.account_dir(tmp_path, "firm"), ex.account_dir(tmp_path, "trial")
+    names = {k: v for k, v in SLASH.items() if k != gone}
+    mt5, said = numbered(server="Firm-Server", mode=0, symbols=names), []
+    token = ex.lock_account(mt5, firm)
+
+    def one(root, m, now=FRI, **k):
+        return ex.run(m, BLEND, now, root, fetch=lambda u: json.dumps(TWO[u]).encode(), sleep=lambda s: None,
+                      out=said.append, profile="bf_phase1", **k)
+    one(firm, mt5, live=token, dry_run=True)
+    assert f"WOULD BE REFUSED: no symbol on this account for {asset}" in "\n".join(said)
+    with pytest.raises(ex.SafetyStop, match=f"no symbol on this account for {asset}, .* whole book or nothing"):
+        one(firm, mt5, live=token)
+    assert mt5.sent == [] and not (firm / ex.FILES["halt"]).exists()
+    mt5.add(gone, *SLASH[gone])  # or its name in symbols.txt
+    assert "rebalanced" in one(firm, mt5, now=FRI + timedelta(minutes=15), live=token)["status"]
+    demo = numbered(5, symbols=names)  # a demo goes on without it, as before
+    assert "rebalanced" in one(trial, demo)["status"] and demo.net("BTC/USD") > 0

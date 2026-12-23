@@ -75,10 +75,10 @@ try:
 except ImportError:  # pragma: no cover - the Linux CI has no terminal
     _mt5 = None
 
-# 1.12.0, the second half of the audit of 2026-12-22: room for a gap before a closure, the equity at the moment the day
-# starts, several day starts at once, orders filled in part finished, one account and one run a folder, and an account
-# that is not a demo traded only when the run names it.
-VERSION = "ftmo-mt5-executor-1.12.0"
+# 1.13.0, from the demo accounts' own days: a record that goes back to an older session is not traded again, a change of
+# profile moves the stops before anything is judged by them, an account that is not a demo trades its whole book or
+# nothing, and names with a slash are known. (1.12.0: the second half of the audit of 2026-12-22.)
+VERSION = "ftmo-mt5-executor-1.13.0"
 
 # The handoff's lock, kept. This build refuses to run at all if it is ever set True: an account that is not a demo is
 # traded only when a run names that one account (--live-account), never by an edited constant.
@@ -244,17 +244,17 @@ DEFAULT_STRATEGY = "AEGIS_SAFE"
 # The record's market -> MT5 symbols to look for, in order: FTMO's names, then Exness Standard's ("m" suffix). The
 # first one the account has and may trade is used. The record keeps bitcoin in its IBIT column. TLT has no stand-in:
 # a 10-year note future is not a 20-year bond fund, so a missing TLT (or US2000) is skipped and reported. The last names
-# of QQQ, SPY and USO are other firms' (1.12.0: City Traders Imperium lists its oil as XTIUSD). A name that is not here
-# goes into the account's own symbols.txt (symbols_for).
+# of QQQ, SPY and USO are other firms' (1.12.0: City Traders Imperium lists its oil as XTIUSD), and so are those with a
+# slash (1.13.0). A name that is not here goes into the account's own symbols.txt (symbols_for).
 FTMO_SYMBOL_MAP = {
     "QQQ": ("US100.cash", "NAS100", "USTEC", "USTECm", "NAS100m", "US100", "NDX100"),
     "SPY": ("US500.cash", "US500", "SPX500", "US500m", "SP500"),
     "IWM": ("US2000.cash", "US2000", "US2000m"),
-    "GLD": ("XAUUSD", "GOLD", "XAUUSDm"),
-    "SLV": ("XAGUSD", "SILVER", "XAGUSDm"),
-    "USO": ("USOIL.cash", "USOIL", "WTI", "USOILm", "XTIUSD"),
+    "GLD": ("XAUUSD", "GOLD", "XAUUSDm", "XAU/USD"),
+    "SLV": ("XAGUSD", "SILVER", "XAGUSDm", "XAG/USD"),
+    "USO": ("USOIL.cash", "USOIL", "WTI", "USOILm", "XTIUSD", "WTI/USD"),
     "TLT": ("TLT",),
-    "IBIT": ("BTCUSD", "BTCUSD.cash", "BTCUSDm"),
+    "IBIT": ("BTCUSD", "BTCUSD.cash", "BTCUSDm", "BTC/USD"),
 }
 # The widest spread accepted for an order that adds exposure, in basis points of the mid price. A limit, not a
 # model: closing orders are never held back by it.
@@ -511,6 +511,8 @@ def read_record(book: dict, strategy: str, now: datetime) -> dict:
         last, today = date.fromisoformat(book["last"]), date.fromisoformat(book["today"])
     except (KeyError, TypeError, ValueError):
         raise SafetyStop(f"the record's last or today is not a date ({looked})") from None
+    if not last <= today <= now.date():  # a date still to come, once traded, would make every real session an older one
+        raise SafetyStop(f"the record's dates cannot be: last {last}, ran on {today}, and now it is {now.date()}")
     waiting = book["waiting"] if "waiting" in book else book.get("bitcoin_waiting")  # the SOVEREIGN record's name
     if not isinstance(waiting, list):
         raise SafetyStop(f"the record's waiting list is missing ({looked})")
@@ -1900,6 +1902,10 @@ class Run:
         if stored != self.profile:
             f.journal({"kind": "profile", "from": stored, "to": self.profile})
             self.state["profile"] = self.profile
+            # Its limits put the stops on another floor, so this run moves them before anything is judged by where they
+            # are: closed_risk took the earlier profile's stops for a danger and closed the whole book (1.13.0).
+            self.state["stops_day"] = None
+            self.state.pop("stops_retry", None)
         # The account's settings work like its profile: a run that does not name one keeps the stored one, so a
         # forgotten flag never drops the broker stops or moves the day back to Prague's; a run for another strategy
         # never changes them; a change is journaled. With nothing stored, the profile's own ("settings") hold; and an
@@ -1986,6 +1992,10 @@ class Run:
                                   f"waiting {rec['waiting']}): positions are held"}
             if self.state.get("executed_session") == rec["session"]:
                 return {"status": f"session {rec['session']} is already executed"}
+            newest = self.state.get("newest_session") or self.state.get("executed_session") or ""
+            if rec["session"] < newest:  # its prices were withdrawn or changed at their source: two needless rebalances
+                return {"status": f"the record went back to session {rec['session']}, and {newest} was already "
+                                  "traded: positions are held"}
         return self.rebalance(rec, window)
 
     def fit_gap(self, acc, weights: dict, scale: float, found: dict, notes: list) -> dict:
@@ -2052,6 +2062,13 @@ class Run:
             notes.append("Algo Trading is OFF in MT5: switch it on, or no order can be sent")
         unknown = [a for a in weights if a not in FTMO_SYMBOL_MAP]
         absent = [a for a in missing + unknown if abs(weights.get(a, 0.0)) > 0]
+        lost = sorted({*absent, *(a for a in missing if self.strategy in BLENDS and a in BLEND_MARKETS)})
+        if self.is_live and lost:  # part of a book is another book than the one that was tested
+            text = (f"no symbol on this account for {', '.join(lost)}, and an account that is not a demo trades its "
+                    "whole book or nothing: name it in symbols.txt")
+            if not f.dry:
+                raise SafetyStop(text)
+            notes.append(f"WOULD BE REFUSED: {text}")
         notes += [f"{a} {weights[a]:+.4f} not traded: no such symbol on this account" for a in absent]
         per_lot_of: dict[str, float] = {}
         for sym in sorted(set(found.values()) | {p.symbol for p in mine}):
@@ -2111,6 +2128,7 @@ class Run:
                     "scale": scale}
         self.state.setdefault("attempt", {})[rec["session"]] = attempt
         self.state["attempt"] = dict(list(self.state["attempt"].items())[-30:])
+        self.state["newest_session"] = rec["session"]  # go() lets no older one through; bank() leaves it
         if self.broker_sl:  # until the last step below: a run cut off before it is finished by the next one
             self.state["stops_day"] = None
             self.state.pop("stops_retry", None)

@@ -54,6 +54,8 @@ below.
    earlier order of the bot is still on that book, while the terminal is not connected, or while a position seen
    before is missing from the broker's list without a deal that closed it: a terminal that has just started can show
    an empty list, and the book would be opened twice. (If it is really gone, take `held` out of `ftmo_state.json`.)
+   A record that goes back to an older session than the last one traded, because a close was withdrawn at its source,
+   is not traded: positions are held until it has caught up (1.13.0).
 
 | Strategy (`--strategy`) | Record read |
 |---|---|
@@ -91,6 +93,8 @@ server name may hold neither `demo` nor `trial`, so a run can name one account:
 2. `--live-account TOKEN` on the bot's command trades that account and no other. The token is compared whole, at every
    point where the demo signals are; another number, server or kind of account is refused. Nothing keeps the flag: a
    run without it trades a demo only. An account that is a demo by both signals refuses it, so no demo's task carries it.
+   Such an account trades its whole book or nothing (1.13.0): with no symbol for one of the book's markets, even one the
+   blend holds at zero today, nothing is sent and the run says which one. `--dry-run` says it beforehand.
 
 `ALLOW_LIVE_ACCOUNT` stays `False`, and the build still refuses to run if it is edited. The status of such a run begins
 with `LIVE ACCOUNT, not a demo`.
@@ -108,7 +112,8 @@ account's fixed size and its own protections. Other strategies refuse a profile,
 TightGuard (1.6.0, the owner's, first written on the VPS session's `aegis-profiles` branch) replaced phase1's and
 phase2's first throttle (0.65x at -5.0%, 0.35x at -6.8%); it only scales down earlier and further. An account
 keeps its profile: a run that names none (a lost `profile.txt`, a forgotten `--profile`) uses the one stored in
-its state, never the looser default stops, and naming another profile switches it, journaled. An unknown stored
+its state, never the looser default stops, and naming another profile switches it, journaled; the stops on the broker's
+server then move to its floor in that same run, before the closed balance is judged by them (1.13.0). An unknown stored
 profile stops the run. The funded profile trades at 0.80x since 1.7.0 (the owner, 2026-12-16): in the twelve-month
 bootstrap of `research/results/AEGIS-CHALLENGE` it lost the account in 3% of years against 8-11% at 1.00x, for a
 median return about 1-2 points lower. A profile always trades TLT and IWM at zero and never moves their weight
@@ -288,14 +293,14 @@ firm's dashboard is the authority.
 **Symbols.** Each market takes the first name the account has and may trade: FTMO's (`US100.cash`, `US500.cash`,
 `US2000.cash`, `XAUUSD`, `XAGUSD`, `USOIL.cash`, `BTCUSD`), then Exness Standard's (`USTECm`/`NAS100m`, `US500m`,
 `US2000m`, `XAUUSDm`, `XAGUSDm`, `USOILm`, `BTCUSDm`), then other firms' (`US100`, `NDX100`, `SP500`, and `XTIUSD` for oil,
-as City Traders Imperium lists it; 1.12.0). A market with no such symbol (TLT everywhere; US2000 where absent) is skipped
+as City Traders Imperium lists it; 1.12.0; and `XAU/USD`, `XAG/USD`, `WTI/USD`, `BTC/USD`, 1.13.0). A market with no such symbol (TLT everywhere; US2000 where absent) is skipped
 and named in the log and, when the record wants it, in the status (`NOT TRADED`); its weight is never moved onto another
 market.
 
 A broker with names of its own needs no change of code (1.12.0): put `symbols.txt` in the account's folder, one market a
 line, such as `USO=XTIUSD.r` or `QQQ=USTEC.r`. A market named there has that symbol only. **Before a new account's first
 trade, run `--dry-run` inside the window and read its notes:** a market it names as `not traded: no such symbol` is not
-in the book.
+in the book (a demo goes on without it, any other account does not trade at all).
 
 ## Install on the Windows VPS
 
