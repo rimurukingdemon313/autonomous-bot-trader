@@ -31,7 +31,7 @@ SIGNALS = Path(__file__).with_name("signal_watch.log")  # one line each time wha
 
 def signals() -> None:
     """When the newest session's prices came, and when the books held it. A day whose prices came after 19:30 UTC had no rebalance."""
-    print("\n== SIGNALS, last 24 hours")
+    print("\n== SIGNALS, last 24 hours (no rebalance on a day when the books got the session of the day before after 22:30 Baghdad, or not at all)")
     try:
         for line in SIGNALS.read_text(encoding="utf-8").splitlines():
             at, said = line.split("Z ", 1)

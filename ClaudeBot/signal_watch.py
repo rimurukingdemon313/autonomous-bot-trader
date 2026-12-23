@@ -9,7 +9,8 @@ start up to seven hours late, and the table itself often gets the newest session
 15:40 UTC). A session that arrives after those runs was traded that day only if somebody started the books by hand.
 
 How: when the books lack the newest finished session and Yahoo now has it for every market they need, one empty commit goes to the
-branch signal-kick. Its only workflow starts the books' own workflows on main, unchanged.
+branch signal-kick. Its only workflow starts the books' own workflows on main, unchanged. The same happens at noon UTC on a weekday
+when GitHub has not written a book since the last weekday ended (after a holiday, say): the bots take such a book for stale.
 
 It looks at prices only to see that they are there. It computes no signal, fills no gap, writes to no book and touches no account:
 a gap filled by hand would be worse than waiting, because the next ordinary run would take the book a session back and every bot
@@ -38,6 +39,7 @@ CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{}?period1={}&period2
 MARKETS = ("QQQ", "SPY", "IWM", "GLD", "SLV", "USO", "TLT", "BTC-USD")  # a book holds a session once all of these have it
 AGAIN = timedelta(minutes=15)  # between two starts for one session: a run takes 2 minutes, GitHub's copy up to 5 more
 STARTS = 6  # for one session; then it is a fault
+NOON = 12  # UTC: from then on, books that GitHub has not renewed for this day are started; the bots trade from 15:00
 TRIES = 3  # looks in a row that may fail, or show an older book, before it is called a fault
 
 
@@ -53,7 +55,8 @@ def get(url: str):
 
 
 def read_books() -> dict:
-    return {b: date.fromisoformat(get(BOOK.format(b))["last"]) for b in BOOKS}
+    """{branch: (the last session it holds, the day it was written)}"""
+    return {b: tuple(date.fromisoformat(book[k]) for k in ("last", "today")) for b in BOOKS for book in [get(BOOK.format(b))]}
 
 
 def table(symbol: str, now: datetime) -> dict:
@@ -77,13 +80,15 @@ def weekday_before(d: date) -> date:
 
 
 def decide(now: datetime, books: dict, prices, memory: dict) -> tuple:
-    """(state, what to say, the session to start the books for or None). `prices(symbol)` is table(); memory is only read."""
-    held, due = min(books.values()), weekday_before(now.date())
+    """(state, what to say, the day to start the books for or None). `prices(symbol)` is table(); memory is only read."""
+    held, written, due = min(b[0] for b in books.values()), min(b[1] for b in books.values()), weekday_before(now.date())
     if held >= due:
         return "OK", f"both books hold {due}", None
     first = prices(MARKETS[0])
     new = sorted(d for d, there in first.items() if there and held < d <= due)
     if not new:
+        if now.weekday() < 5 and now.hour >= NOON and written <= due:
+            return begin(now, now.date(), f"GitHub has not written the books since {written}", f"were not written on {now.date()}", memory)
         why = "is still empty" if due in first else "is not there (a holiday, or not yet)"
         return "WAITING", f"the books hold {held}; Yahoo's daily row for {due} {why}", None
     tables = {m: first if m == MARKETS[0] else prices(m) for m in MARKETS}
@@ -91,13 +96,17 @@ def decide(now: datetime, books: dict, prices, memory: dict) -> tuple:
     if not full:
         lack = ", ".join(m for m, t in tables.items() if not t.get(new[-1]))
         return "WAITING", f"the books hold {held}; Yahoo has no close yet for {new[-1]} of {lack}", None
-    day = full[-1]
+    return begin(now, full[-1], f"the prices of {full[-1]} have arrived", f"still hold {held}", memory)
+
+
+def begin(now: datetime, day: date, why: str, still: str, memory: dict) -> tuple:
+    """Start the books for `day`, unless they were started just now or too often already."""
     starts = [datetime.fromisoformat(x) for x in memory.get("starts", {}).get(day.isoformat(), [])]
     if starts and now - starts[-1] < AGAIN:
         return "STARTED", f"the books are being written for {day}", None
     if len(starts) >= STARTS:
-        return "FAILED", f"the books were started {len(starts)} times for {day} and still hold {held}", None
-    return "START", f"the prices of {day} have arrived; the books are started", day
+        return "FAILED", f"the books were started {len(starts)} times for {day} and {still}", None
+    return "START", f"{why}; the books are started", day
 
 
 def git(*a) -> str:
@@ -121,18 +130,17 @@ def look(now: datetime, memory: dict, books=read_books, prices=None, start=start
     try:
         held = books()
         seen = memory.setdefault("seen", {})
-        back = [f"{b} went from {seen[b]} back to {d}" for b, d in held.items() if d.isoformat() < seen.get(b, "")]
+        back = [f"{b} went from {seen[b]} back to {d}" for b, (d, _) in held.items() if d.isoformat() < seen.get(b, "")]
         memory["back"] = memory.get("back", 0) + 1 if back else 0  # GitHub's copies can differ for some minutes
-        seen.update({b: max(d.isoformat(), seen.get(b, "")) for b, d in held.items()})
-        if memory["back"] >= TRIES:
-            state, text = "BACK", f"{'; '.join(back)}: the bots would trade the older signal again"
-        else:
-            state, text, day = decide(now, held, prices or (lambda m: table(m, now)), memory)
-            if day:
-                start(f"the prices of {day} have arrived")
-                old = memory.get("starts", {})
-                memory["starts"] = {k: old[k] for k in sorted(old)[-5:]}
-                memory["starts"].setdefault(day.isoformat(), []).append(now.isoformat(timespec="seconds"))
+        seen.update({b: max(d.isoformat(), seen.get(b, "")) for b, (d, _) in held.items()})
+        state, text, day = decide(now, held, prices or (lambda m: table(m, now)), memory)
+        if day:
+            start(text.split(";")[0])
+            old = memory.get("starts", {})
+            memory["starts"] = {k: old[k] for k in sorted(old)[-5:]}
+            memory["starts"].setdefault(day.isoformat(), []).append(now.isoformat(timespec="seconds"))
+        elif memory["back"] >= TRIES and state == "WAITING":  # its prices are gone too: nothing to start it for
+            state, text = "BACK", f"{'; '.join(back)}: the bots trade the older signal again"
         memory["failed"] = 0
     except Exception as exc:  # noqa: BLE001 - the next look tries again; a fault only when it lasts
         memory["failed"] = memory.get("failed", 0) + 1

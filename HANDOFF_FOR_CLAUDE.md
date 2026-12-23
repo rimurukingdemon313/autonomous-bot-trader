@@ -34,6 +34,8 @@ One account follows one strategy for good. Never pull `main` into `C:\trading_bo
   `ClaudeBot\daily_report.py`. Crons last 30 days: recreate them before they expire.
 - No-logon fallback tasks keep accounts 1, 2 and 4 running after a reboot while nobody is logged on.
 - The task `VPS_Backup` keeps this branch up to date (README, "How this backup is made"). `check_all.py` watches it.
+- The task `VPS_Signal_Watch` (`ClaudeBot\signal_watch.py`, every 10 minutes) starts the two paper books on GitHub again when their prices
+  arrive late. `check_all.py` watches it too. A price that never comes is not filled in by hand: the note `signal-watch.md` says why.
 
 ## Plans and pending work
 - The plans are on the server only.

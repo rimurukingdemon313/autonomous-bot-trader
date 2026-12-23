@@ -83,6 +83,7 @@ each MT5 password into its terminal with "Save password" ticked, and a new Claud
 7. Copy `ClaudeBot/`, the `MT5_fp1/*.py` files and `MT5_ACCOUNT2/acc2_symbol_check.py` into place. Clone this branch to
    `C:\Users\Administrator\vps_backup_repo` (`git clone --single-branch -b vps-backup ...`, then `core.autocrlf false`) and write
    `backup_private.json` again (`{"mask": {"<owner>": ["..."], "<city>": ["..."]}}`): without it nothing is backed up.
+   Clone the branch `signal-kick` to `C:\Users\Administrator\signal_kick_repo` in the same way: `VPS_Signal_Watch` pushes from there.
 8. **Tasks:** `Register-ScheduledTask -TaskName <name> -Xml (Get-Content -Raw scheduled_tasks\<name>.xml)` from an
    elevated PowerShell, for each file. Start the bot tasks only after steps 4-6.
 9. **Claude Code:** install; restore `claude/memory` and `claude/settings.json`; start it in `C:\trading_bot`, answer

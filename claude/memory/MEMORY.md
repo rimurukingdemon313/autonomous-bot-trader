@@ -6,6 +6,7 @@
 - [p01](p01-private.md) — local only
 - [GitHub backup](vps-backup-github.md) — automatic since 2026-12-22 (task VPS_Backup, branch vps-backup, public): daily and after a change; private notes need the name *-private.md
 - [Repository visibility](repo-visibility.md) — has to stay public: the bots read their signals without a sign-in, and the jobs need free minutes
+- [Signal watch](signal-watch.md) — a day without a new signal: Yahoo's row is late; task VPS_Signal_Watch starts the books; never fill the gap by hand
 - [GitHub history, private](github-history-private.md) — local only, never published
 - [Executor audit 2026-12-22](executor-audit-2026-12-22.md) — all done: 1-6 in 1.11.0, the rest in 1.12.0 (Demo #4); what is still open
 - [Heavy tests on the VPS](vps-heavy-tests.md) — mutants on a copy only, kill python children after TaskStop, low priority, not 15:00-19:30 UTC
