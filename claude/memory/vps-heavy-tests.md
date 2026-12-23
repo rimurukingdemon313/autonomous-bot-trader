@@ -16,3 +16,5 @@ metadata:
 - A new loop in the executor must end by itself even if a helper misbehaves: a mutant showed two that did not.
 
 **Why:** the live demo bots share this one CPU, and a wrong file could have been committed. See [[exness-vps-demo-bot]].
+
+2026-12-23: a scan that read whole MT5 folders stalled the server twice (19:38 and 21:00 UTC); Demo #4's bot missed an hour. Name small folders, skip `bases` and `.git`, set a timeout.

@@ -1,4 +1,4 @@
-"""Runs the three read-only (accounts #4, #2, #1; #3 was removed 2026-12-19) account checks looks at the signals the bots read from GitHub, at the task that starts late signals again and at the backup there. One line: OK, or PROBLEMS with the account (or SIGNALS, WATCH, BACKUP) named. Never trades."""
+"""Runs the read-only check of account #4 (#1 and #2 were stopped on 2026-12-23 by the owner's order, #3 was removed on 2026-12-19), looks at the signals the bots read from GitHub, at the task that starts late signals again and at the backup there. One line: OK, or PROBLEMS with the account (or SIGNALS, WATCH, BACKUP) named. Never trades."""
 import json
 import re
 import subprocess
@@ -8,9 +8,7 @@ import urllib.request
 from datetime import datetime, time as clock, timedelta, timezone
 from pathlib import Path
 
-CHECKS = [("ACC4", r"C:\MT5_fp1\health_check_fp1.py"),
-          ("ACC2", r"C:\trading_bot\vps\health_check_acc2.py"),
-          ("ACC1", r"C:\trading_bot\vps\health_check.py")]
+CHECKS = [("ACC4", r"C:\MT5_fp1\health_check_fp1.py")]
 
 
 PROP = Path(r"C:\prop\accounts.json")  # accounts that prop.py runs; one is checked here once it has been started

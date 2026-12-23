@@ -8,6 +8,10 @@ metadata:
   modified: 2026-12-15T20:34:28.350Z
 ---
 
+**2026-12-23, by the owner's order: Demo #1 and #2 are stopped** (nine tasks disabled, both MT5 closed, folders kept; 5 demo positions left open at the broker without a stop). Archive:
+C:\Users\Administrator\archive\demo1_demo2_2026-12-23. Only #4 runs; what follows on #1 and #2 is history.
+
+
 Repo `rimurukingdemon313/autonomous-bot-trader` cloned at C:\trading_bot (core.autocrlf=false locally; needed for hash tests). Local-only branch `vps-exness-demo` adds `vps/` (runner wrapping live/mt5_ftmo_executor.py v1.1.0 unchanged, symbol report, MT5 watchdog, task setup). `.env` holds EXNESS_LOGIN_SHA256 (hash only), EXNESS_SERVER=<broker-server>, BOT_STRATEGY. Logs in C:\trading_bot\logs (gitignored).
 
 Demo started 2026-12-10 15:15 UTC on HYDRA_V2_SAFE (owner delegated the choice to me; state file locks it; initial balance $100,000). First order: sell 0.19 USOILm. Owner's goal ~$2,000/month on $100k is above what HYDRA-V2-SAFE earned in-sample since 2022 (~$480/month); told them honestly.

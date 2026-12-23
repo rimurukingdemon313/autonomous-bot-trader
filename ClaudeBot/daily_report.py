@@ -11,9 +11,6 @@ from pathlib import Path
 
 import MetaTrader5 as m
 
-sys.path.insert(0, r"C:\trading_bot\vps")
-from run_exness_demo_acc2 import ENV, load_env  # noqa: E402
-
 SNAP = Path(__file__).with_name("daily_equity.json")
 PROP = Path(r"C:\prop\accounts.json")
 PROP_SNAP = PROP.with_name("daily_equity.json")
@@ -42,15 +39,9 @@ def signals() -> None:
 
 
 def main() -> int:
-    e = load_env(ENV)
-    accounts = [  # account #4 leads (the owner's priority since 2026-12-19), then #2, then #1; #3 was removed
+    accounts = [  # account #4 (the owner's priority); #1 and #2 were stopped on 2026-12-23, #3 was removed on 2026-12-19
         ("ACC4 BLEND", Path(r"C:\trading_bot_fp1\live\accounts\fp1"), "ftmo_demo_log.csv",
          dict(path=r"C:\MT5_fp1\terminal64.exe", portable=True)),
-        ("ACC2 AEGIS_SAFE", Path(r"C:\MT5_ACCOUNT2\bot_logs"), "exness_demo_execution.csv",
-         dict(path=e["ACC2_TERMINAL"], login=int(e["ACC2_LOGIN"]), password=e["ACC2_PASSWORD"],
-              server=e["ACC2_SERVER"], portable=True)),
-        ("ACC1 HYDRA_V2_SAFE", Path(r"C:\trading_bot\logs"), "exness_demo_execution.csv",
-         dict(path=r"C:\Program Files\MetaTrader 5 EXNESS\terminal64.exe")),
     ]
     # accounts that prop.py runs lead the report once started; their amounts are kept in their own folder, which no backup publishes
     book = json.loads(PROP.read_text(encoding="utf-8")) if PROP.exists() else {}
