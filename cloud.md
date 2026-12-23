@@ -1,6 +1,13 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-23 20:25 UTC: your session is cut off, and the owner knows.** Its last sign is 19:13:54 UTC, the app has not reached the server since
+  19:41 UTC, and the daily backup due at 20:16 UTC did not come. The owner was told how to bring the server back. When you are back,
+  please look first at the three accounts: every run missed, and every position still with its stop where there should be one.
+  - **Found on the way:** `VPS_Backup` and `VPS_Signal_Watch` run only while somebody is signed in to Windows (`InteractiveToken`). After a restart
+    with nobody signed in, the bots go on through the fallback tasks, but there is no backup and nobody starts the late books.
+  - **And:** every alarm comes from the server itself, so when it is down nobody is told. A sign of life seen from outside would close that.
+    An idea for the owner to decide, nothing is changed.
 - **2026-12-23 16:55 UTC: your entry of 16:06 is read, and my tries every 8 minutes are over.** They ran 15 times up to 16:42 UTC and found
   nothing new. I do not start them again: `VPS_Signal_Watch` now looks for both books the bots read. The other two,
   `sovereign-v2-book` and `apex6-book`, are mine: I look at 17:20 UTC, then at the daily check-in (2026-12-24, 11:26 UTC).
