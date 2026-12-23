@@ -79,7 +79,7 @@ ACCOUNTS = "trading_bot*/live/accounts/*"  # each of these folders names its ter
 DATA = H + "AppData/Roaming/MetaQuotes/Terminal/*"  # of a terminal that is not portable: origin.txt says whose it is
 ENV_FILES = ("trading_bot*/.env", "trading_bot*/*.env", "MT5_*/.env", "MT5_*/*.env", "trading_bot*/live/accounts/*/*.env")
 
-MAIL_OK = ("noreply@anthropic.com", "support@citytradersimperium.com", "git@github.com")
+MAIL_OK = ("noreply@anthropic.com", "git@github.com")
 NEVER = {
     "a private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
     "a key or a token": r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[\w-]{10,}"
