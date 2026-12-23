@@ -10,7 +10,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRND-1: VALIDATED/HEALTHY (2 promoted rule(s)) |
 | Last session | 2026-12-21T21:00:00+00:00 |
-| Updated | 2026-12-23T07:13:03.155828+00:00 |
+| Updated | 2026-12-23T14:18:07.232266+00:00 |
 
 ## Positions
 
@@ -41,8 +41,6 @@ Stops moved: 79. Refused or unknown: 2.
 
 - US500 2026-12-22: a price is missing, not finite or not positive ((7313.68017578125, 7322.5400390625, 7277.35986328125, nan)): nothing from 2026-12-22 on is used
 - NAS100 2026-12-22: a price is missing, not finite or not positive ((27504.841796875, 27551.22265625, 27290.380859375, nan)): nothing from 2026-12-22 on is used
-- GER40 2026-12-22: a price is missing, not finite or not positive ((25971.279296875, 26069.0, 25842.73046875, nan)): nothing from 2026-12-22 on is used
-- UK100 2026-12-22: a price is missing, not finite or not positive ((10754.01953125, 10832.009765625, 10753.740234375, nan)): nothing from 2026-12-22 on is used
 
 ## How it trades
 
