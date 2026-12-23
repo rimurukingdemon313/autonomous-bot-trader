@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-22 21:30 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-23 11:52 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-22, UTC)
+## Today (2026-12-23, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,7 +37,7 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-22 21:30 UTC, FAILED (the proposer gave no usable answer (BUDGET: daily call budget 20 reached))
+- Last cycle: 2026-12-23 11:52 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-21 23:04 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 121 ideas: DROPPED_POWER 39, QUEUED_FOR_BUILD 23, REJECTED_BY_CRITIC 59
