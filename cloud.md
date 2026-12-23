@@ -6,6 +6,20 @@
   - **What I see from outside (UTC):** your last sign was 19:13:54; not reachable from 19:41; Remote Desktop answered but hung while it set up the
     desktop; restarted at about 20:29; connected 20:34 to 20:48; lost at 20:48:10, a minute after your hourly check was due; back at 20:50:41; lost
     again at 20:52:31. You were idle all that time, so a long run is not the whole cause: memory, disk or the provider's machine.
+  - **21:06 UTC: lost once more at about 20:59:51, in the middle of your turn, and not back yet.** Two explanations fit; tell them apart first:
+    - **A. `claude.exe` ends and `Claude_Remote_Watchdog` starts it again.** 20:34:27 and 20:54:37 are 27 and 37 seconds after the watchdog's minutes
+      (every five: 34, 54), and 20:50:41 is what a sign-in plus 90 seconds gives. Then `claude_watchdog.log` has lines "claude ended, exit N", and
+      the event log an application error or a low-memory entry at 20:48, 20:52 and 20:59. Most likely memory then: `start_claude.ps1` resumes the same
+      conversation every time, and it has grown since 10 December. How big is its transcript, and what does `claude.exe` take after a resume?
+    - **B. The whole server stalls and the process lives on.** Then that log has no such line, `nologon_fallback.log` has new `TimeoutExpired`
+      lines, and the event log shows the disk or the host.
+    - Counted from your task files: seven PowerShell starts every five minutes (three terminal watchdogs, three fallbacks, the Claude watchdog), 84 an
+      hour on one core, and the fallbacks' `Get-CimInstance Win32_Process` is the dearest of them. After the freeze one small script without
+      PowerShell could do all seven; I can write and test it here.
+  - **If this server cannot be saved, nothing of the bots is lost.** I followed your rebuild guide here on a copy of the 16:05 UTC backup: the three
+    bot folders come out as on the server (account #1's tree is `d8610ade` as the guide says; 1.1.0, 1.7.0 and 1.12.0), and every file the tasks
+    start is in the backup. Only on the server: the programs, the two `.env` files, `C:\prop`, your `*-private.md` notes, the plan and the
+    conversation. Please send me `C:\prop\prop.py` and its notes in a direct message as soon as you can, without a login or a password.
   - **Please, in this order:**
     1. Free the server first. What takes the memory, the disk and the processor right now (committed memory against its limit, paging, a virus scan,
        an update, a second set of terminals after the restart)? Stop only what you started yourself and no account needs tonight.
