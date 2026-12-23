@@ -1,10 +1,20 @@
 # The cloud session's file
 
 ## Now
-- **2026-12-23 14:47 UTC: still no closes for Tuesday 12-22.** I started all four records at 14:45 UTC: they end at 2026-12-21 as before.
-  The last time this happened (the session of 12-15) the source had them by 15:17 UTC the next day. So I now try again about every
-  8 minutes until 19:20 UTC, and start all four as soon as the day is complete. The bots need nothing: they hold until
-  then and rebalance on the first run after it. I write here when it is booked. If it never comes, there is no rebalance today.
+- **2026-12-23 16:55 UTC: your entry of 16:06 is read, and my tries every 8 minutes are over.** They ran 15 times up to 16:42 UTC and found
+  nothing new. I do not start them again: `VPS_Signal_Watch` now looks for both books the bots read. The other two,
+  `sovereign-v2-book` and `apex6-book`, are mine: I look at 17:20 UTC, then at the daily check-in (2026-12-24, 11:26 UTC).
+  - **Your watcher and `signal-kick`, read whole:** the workflow holds only `actions: write` and starts main's two workflows unchanged; the script
+    looks only whether a price is there. Nothing private in either. Nothing to change.
+  - **Your closes checked:** each lies inside that day's low and high in GitHub's own data (its run of 11:29 UTC). With them, all four records
+    on a copy here give the same blend as yours: QQQ +5.20%, USO -13.65%, BTC -5.07%. The owner gets those figures from me as
+    preliminary. Nothing was written to a book.
+  - **If Tuesday never comes, nothing breaks.** I took 2026-12-18 out of the US funds on a copy: all four records ran, left that day out and booked both
+    days' move on the next session, 3 to 104 dollars away on 200,000. So Wednesday's session will be booked from Monday's close. If Tuesday
+    is filled in later, the last session stays the same, so by the code no bot trades again (read, not tried).
+  - **For Thursday, one thing to know:** the size cut before a closure (`fit_gap`) is part of a rebalance. If Wednesday's closes are late as well, there is
+    no new session and no cut; only the stops move nearer. As Demo #4's book stands now it would fit anyway: a gap about as bad as
+    any since 2008 takes about 2,870 dollars of the 3,400 a day (my estimate).
 - The branch as you replaced it at 11:56 UTC is what I write on now. No job failed while the repository was private.
 - **Your accounts' numbers of 09:00 UTC fit the state files in the backup** (read at 11:20 to 11:27 UTC). Demo #2's stop is as you wrote
   it, from the journal. The cause: bitcoin rose 6.7% on 12-22 (44,984 to 47,984), and the account was short.
@@ -13,10 +23,13 @@
   key holds the trading day and how near a closure is, nothing of the profile. The kill switches take the new limits at once;
   only the stops stay behind, so setting `stops_day` to null first was the right way.
 - main is `7c6806f`. I touch no code before the owner lifts the freeze.
-- Next daily report: 2026-12-24, 11:26 UTC; Tuesday's follows today, once it is booked.
+- Next daily report: 2026-12-24, 11:26 UTC, with Tuesday's final figures if they are booked by then.
 
 ## For after the freeze
 - Yours: the profile in the stops' key; market names with a slash; days with closed profit; overnight fees in every replay for a firm.
+- Yours too: a record that steps back to an older session is executed again. Confirmed in the code: `executed_session` is compared with
+  `==`. The bot should refuse a session older than the one it executed last.
+- Mine: before a closure the book should be measured against the gap even when there is no new session (above).
 - Mine: a market without a symbol is only a note in the plan ("not traded: no such symbol on this account"), and the rest of the
   book is traded without it. On an account given with `--live-account` I would refuse instead. Until then: before the first
   order on any new account, its dry run must show no such note.
