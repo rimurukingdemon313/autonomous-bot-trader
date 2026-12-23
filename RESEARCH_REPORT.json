@@ -474,12 +474,12 @@
  "engine": {
   "built": [],
   "by_decision": {
-   "DROPPED_POWER": 39,
-   "QUEUED_FOR_BUILD": 23,
+   "DROPPED_POWER": 41,
+   "QUEUED_FOR_BUILD": 24,
    "REJECTED_BY_CRITIC": 59
   },
   "integrity": {
-   "at": "2026-12-23T11:52:18.587482+00:00",
+   "at": "2026-12-23T21:22:15.572739+00:00",
    "cycle": "2026-12-23",
    "detail": null,
    "status": "OK",
@@ -487,7 +487,7 @@
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-23T11:52:18.587482+00:00",
+   "at": "2026-12-23T21:22:15.572739+00:00",
    "cycle": "2026-12-23",
    "detail": {
     "attempts": [
@@ -502,34 +502,22 @@
       "status": "TIMEOUT"
      },
      {
-      "model": "~recursive/flint-latest:free",
+      "model": "z-ai/glm-5.3:free",
       "role": "critic",
-      "status": "WRONG_MODEL"
-     },
-     {
-      "model": "prime-intellect/intellect-4:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "scaledown/toolcall:free",
-      "role": "critic",
-      "status": "BUDGET"
+      "status": "OK"
      }
     ],
-    "ideas": [],
-    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
+    "ideas": [
+     "2ceb6e6a7e01890acfe2",
+     "6b03bbb72d27427991f0",
+     "f11309bdd8f62da99bd9"
+    ]
    },
-   "status": "FAILED",
+   "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-21T23:04:24.427688+00:00",
+  "last_ok": "2026-12-23T21:22:15.572739+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -1358,12 +1346,173 @@
     "why": "at its claimed strength it expects t 5.367 against 3.0 (passes 99% of the time); the claim must be verified at its source before it is built",
     "why_new": "Answers the drop note's prescribed form: the same inflation-expectations signal traded across the broad commodity CFD book as one book over the same 20 fresh years, pooling the correlated commodity legs so the small monthly signal is one test with many times the data; multi-asset-long has 0 tests and its data is unread.",
     "years_of_fresh_data": 20
+   },
+   {
+    "at": "2026-12-23T21:22:15.572739+00:00",
+    "claimed_sharpe_annual": 0.7,
+    "conditions_flag": null,
+    "critic": "z-ai/glm-5.3:free",
+    "critic_category": null,
+    "critic_reason": "Cross-sectional short-term reversal in EM FX was dropped for lack of power ONLY, needing about 25 years vs 16, or 2 independent instruments over 16 years. A 30-currency book over 20 fresh years on an untested universe answers that by a wide margin. Daily EM FX spot data is obtainable free, and the liquidity-provision mechanism is standard.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-23",
+    "data_source": "Free daily EM FX spot rates for 30 currencies against USD.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "f11309bdd8f62da99bd9",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Corporate and retail FX flows create temporary price pressure in emerging-market currencies. Market makers and liquidity providers demand compensation to absorb these flows, so recent winners reverse and recent losers rebound. The effect persists because EM FX markets are segmented, capital controls and limited arbitrage slow correction, and flow-driven traders are willing to lose to immediacy.",
+    "mechanism_class": "liquidity provision",
+    "needs_short_or_leverage": "Needs short selling for the short leg; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.7,
+     "expected_t": 3.13,
+     "p_pass": 0.552,
+     "years": 20
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "Each Friday close, rank 30 emerging-market currencies by their 5-day return against USD. Long the bottom quintile (6 currencies) and short the top quintile (6 currencies), equal-weight, hold one week, rebalance weekly. No look-ahead: returns and spot prices are known at the Friday close.",
+    "source": "engine",
+    "title": "Cross-sectional short-term reversal in a broad EM FX book",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built",
+    "why_new": "The lab dropped cross-sectional short-term reversal in EM FX for lack of power only, with about 18 years and few currencies. This version pools 30 EM currencies as one book over 20 fresh years on em-fx-daily, which has 0 tests, answering the power lack.",
+    "years_of_fresh_data": 20
    }
   ],
-  "today": [],
-  "total": 121
+  "today": [
+   {
+    "at": "2026-12-23T21:22:15.572739+00:00",
+    "claimed_sharpe_annual": 0.6,
+    "conditions_flag": null,
+    "critic": "z-ai/glm-5.3:free",
+    "critic_category": null,
+    "critic_reason": "The LME-inventory family was dropped for lack of power ONLY, needing about 25 years vs 18, or 2 independent instruments over 18 years. This version pools 10 metals over 20 fresh years on an untested universe, far exceeding the stated remedy. Exchange-reported LME/COMEX inventory series are public and free, and the hedging-pressure/diffusion mechanism is economically grounded.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-23",
+    "data_source": "Free daily futures prices for 10 metals and exchange-reported LME/COMEX warehouse inventory series.",
+    "decision": "DROPPED_POWER",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "2ceb6e6a7e01890acfe2",
+    "horizon": "position",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Physical metals inventories are reported with delays and are segmented across exchanges and regions. Producers, consumers and warehouse financiers adjust hedges slowly, so futures prices underreact to inventory draws and builds. Speculators who take the other side of slow hedging demand earn a diffusion premium; the lag persists because physical-market information is costly to aggregate across metals.",
+    "mechanism_class": "information diffusion",
+    "needs_short_or_leverage": "Needs short selling for the short leg; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.6,
+     "expected_t": 2.683,
+     "p_pass": 0.376,
+     "plan": {
+      "independent_instruments_needed": 2,
+      "ways": [
+       "about 25 years of fresh data at the claimed strength, against the 20 it has",
+       "or the same mechanism on about 2 independent instruments over those 20 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 25.0
+     },
+     "years": 20
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "At each month-end, for each of 10 metals (aluminium, copper, zinc, lead, nickel, tin, gold, silver, platinum, palladium), compute the one-month change in exchange-reported warehouse inventories. Long the 3 metals with the largest inventory draw (most negative change) and short the 3 with the largest inventory build, equal-weight, hold one month, rebalance monthly. No look-ahead: inventories and futures prices are known at the month-end close.",
+    "source": "engine",
+    "title": "LME warehouse inventory diffusion across a broad metals book",
+    "universe": "metals-futures-daily",
+    "version": "research-engine-1.2.0",
+    "why": "even at its claimed strength it expects t 2.683 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book",
+    "why_new": "The lab dropped LME metal inventories for lack of power only, with about 18 years and few metals. This version pools 10 metals as one book over 20 fresh years on metals-futures-daily, which has 0 tests, multiplying the effective sample and answering the power lack.",
+    "years_of_fresh_data": 20
+   },
+   {
+    "at": "2026-12-23T21:22:15.572739+00:00",
+    "claimed_sharpe_annual": 0.5,
+    "conditions_flag": null,
+    "critic": "z-ai/glm-5.3:free",
+    "critic_category": null,
+    "critic_reason": "The breakeven-inflation-into-commodities family was dropped for lack of power ONLY, needing about 36 years vs 20, or 2 independent instruments over 20 years. Pooling 20 commodity futures as one book over 20 years answers the power lack many times over. FRED T5YIE and free futures prices exist; the slow-hedging mechanism survives publication.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-23",
+    "data_source": "FRED 5-year breakeven inflation rate and free daily commodity futures prices for 20 energy, metals and agricultural contracts.",
+    "decision": "DROPPED_POWER",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "6b03bbb72d27427991f0",
+    "horizon": "position",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Rising breakeven inflation signals higher expected inflation, but commodity hedgers and producers adjust forward selling slowly. Speculators who buy commodities when inflation expectations rise, and sell when they fall, earn the compensation for bearing that slow adjustment. The effect persists because inflation-hedging demand is segmented across commodity markets and macro information diffuses gradually.",
+    "mechanism_class": "macro and policy",
+    "needs_short_or_leverage": "Needs short selling when the signal is negative; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.5,
+     "expected_t": 2.236,
+     "p_pass": 0.222,
+     "plan": {
+      "independent_instruments_needed": 2,
+      "ways": [
+       "about 36 years of fresh data at the claimed strength, against the 20 it has",
+       "or the same mechanism on about 2 independent instruments over those 20 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 36.0
+     },
+     "years": 20
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "At each month-end, compute the one-month change in the 5-year US breakeven inflation rate (FRED T5YIE). If positive, long an equal-weight basket of 20 commodity futures; if negative, short the basket. Hold one month, rebalance monthly. No look-ahead: breakeven inflation and futures prices are known at the month-end close.",
+    "source": "engine",
+    "title": "Breakeven-inflation diffusion into a broad commodity futures book",
+    "universe": "new:commodity-futures-broad",
+    "version": "research-engine-1.2.0",
+    "why": "even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book",
+    "why_new": "The lab dropped rising breakeven inflation into commodities for lack of power only, with about 20 years and few instruments. This version pools 20 commodity futures as one book over 20 fresh years on a new broad commodity universe, answering the power lack.",
+    "years_of_fresh_data": 20
+   },
+   {
+    "at": "2026-12-23T21:22:15.572739+00:00",
+    "claimed_sharpe_annual": 0.7,
+    "conditions_flag": null,
+    "critic": "z-ai/glm-5.3:free",
+    "critic_category": null,
+    "critic_reason": "Cross-sectional short-term reversal in EM FX was dropped for lack of power ONLY, needing about 25 years vs 16, or 2 independent instruments over 16 years. A 30-currency book over 20 fresh years on an untested universe answers that by a wide margin. Daily EM FX spot data is obtainable free, and the liquidity-provision mechanism is standard.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-23",
+    "data_source": "Free daily EM FX spot rates for 30 currencies against USD.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "f11309bdd8f62da99bd9",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Corporate and retail FX flows create temporary price pressure in emerging-market currencies. Market makers and liquidity providers demand compensation to absorb these flows, so recent winners reverse and recent losers rebound. The effect persists because EM FX markets are segmented, capital controls and limited arbitrage slow correction, and flow-driven traders are willing to lose to immediacy.",
+    "mechanism_class": "liquidity provision",
+    "needs_short_or_leverage": "Needs short selling for the short leg; no leverage required.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.7,
+     "expected_t": 3.13,
+     "p_pass": 0.552,
+     "years": 20
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "Each Friday close, rank 30 emerging-market currencies by their 5-day return against USD. Long the bottom quintile (6 currencies) and short the top quintile (6 currencies), equal-weight, hold one week, rebalance weekly. No look-ahead: returns and spot prices are known at the Friday close.",
+    "source": "engine",
+    "title": "Cross-sectional short-term reversal in a broad EM FX book",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built",
+    "why_new": "The lab dropped cross-sectional short-term reversal in EM FX for lack of power only, with about 18 years and few currencies. This version pools 30 EM currencies as one book over 20 fresh years on em-fx-daily, which has 0 tests, answering the power lack.",
+    "years_of_fresh_data": 20
+   }
+  ],
+  "total": 124
  },
- "generated": "2026-12-23T11:52:18.587482+00:00",
+ "generated": "2026-12-23T21:22:15.572739+00:00",
  "recent_verdicts": [
   {
    "evidence": {

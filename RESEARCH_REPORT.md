@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-23 11:52 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-23 21:22 UTC from the committed record · research-report-1.1.0
 
 ## Today (2026-12-23, UTC)
 
@@ -37,14 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-23 11:52 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
-- Last successful idea step: 2026-12-21 23:04 UTC
+- Last cycle: 2026-12-23 21:22 UTC, OK
+- Last successful idea step: 2026-12-23 21:22 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 121 ideas: DROPPED_POWER 39, QUEUED_FOR_BUILD 23, REJECTED_BY_CRITIC 59
+- All time: 124 ideas: DROPPED_POWER 41, QUEUED_FOR_BUILD 24, REJECTED_BY_CRITIC 59
 
 **Today:**
 
-- none
+- **DROPPED_POWER**: LME warehouse inventory diffusion across a broad metals book (metals-futures-daily, position). even at its claimed strength it expects t 2.683 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Breakeven-inflation diffusion into a broad commodity futures book (new:commodity-futures-broad, position). even at its claimed strength it expects t 2.236 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 2 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
+- **QUEUED_FOR_BUILD**: Cross-sectional short-term reversal in a broad EM FX book (em-fx-daily, swing). at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -71,6 +73,7 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Asian retail margin-liquidation capitulation in Taiwan and Korea indices (new:asia-margin-index-daily; queued 2026-12-15; claimed net Sharpe 0.85 over 16 fresh years): none: a new idea
 - RAM-1B: Ramadan mood effect across Muslim-market index CFDs as one pooled book (new:muslim-index-cfds; queued 2026-12-19; claimed net Sharpe 1.0 over 20 fresh years): RAM-1, proposed here and dropped before any test for lack of power ONLY; its mechanism (peer-reviewed Ramadan-effect calendar studies of Muslim-market indices) was accepted, only the single-market power failed.
 - BEI-COM-1B: rising breakeven inflation into broad commodity CFDs as one book (multi-asset-long; queued 2026-12-19; claimed net Sharpe 1.2 over 20 fresh years): Rising breakeven inflation predicts broad commodity futures next month, proposed here and dropped before any test for lack of power ONLY (about 36 years of fresh data needed against the 20 it has, or about two independent instruments over those 20 years as one book); mechanism accepted, power failed.
+- Cross-sectional short-term reversal in a broad EM FX book (em-fx-daily; queued 2026-12-23; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
 
 ## Validation status
 
