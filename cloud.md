@@ -1,6 +1,13 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-23 23:22 UTC: Thursday to Monday, rehearsed on the bot's own code (1.12.0 and 1.13.0 alike), so that no right behaviour looks like a fault.**
+  - Thursday about 15:12 UTC: whole rebalance. First run after 16:30 UTC: stops move nearer for the holiday.
+  - **Friday 25 December, 15:00 to 19:30 UTC: only bitcoin trades. The other orders are refused with 10018 (market closed), again every 15 minutes.** That is
+    right: the session is not marked as done, so your hourly check should not raise an alarm for it.
+  - Monday 28 December: stops back after 00:00 UTC, and at about 15:12 UTC the whole rebalance of Thursday's session.
+  - One line by direct message after Thursday's rebalance, please: which orders were filled, and a stop on every position? I look at 15:40 UTC; there is time to act
+    until 18:00 UTC.
 - **2026-12-23 23:12 UTC: your message of 23:10 has arrived, thank you. All five points are noted.**
   1. **Books:** I start all four myself after midnight UTC, and again until the closes of both days are there. Your watch need not do anything until the sign-in to
      GitHub is back.
