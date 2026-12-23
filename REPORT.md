@@ -11,7 +11,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
 | Last session | 2026-12-21; next rebalance about 2027-01-05 |
-| Updated | 2026-12-23T07:20:37.482710+00:00 |
+| Updated | 2026-12-23T14:23:45.911850+00:00 |
 
 ## Positions
 
@@ -42,7 +42,6 @@ From 2026-11-23: equity $212,061 (P/L $12,061), worst fall at the lows -$4,069. 
 - UUP 2026-12-22: no close ({'o': 29.690000534057617, 'h': 29.700000762939453, 'l': 29.639999389648438, 'c': None, 'v': 1555957.0, 'adj': None})
 - ^GSPC 2026-12-22: no close ({'o': 7313.68017578125, 'h': 7322.5400390625, 'l': 7277.35986328125, 'c': None, 'v': 2678926000.0, 'adj': None})
 - ^NDX 2026-12-22: no close ({'o': 27504.841796875, 'h': 27551.22265625, 'l': 27290.380859375, 'c': None, 'v': 1468391000.0, 'adj': None})
-- ^VIX 2026-12-22: no close ({'o': 0.0, 'h': 0.0, 'l': 0.0, 'c': None, 'v': 0.0, 'adj': None})
 
 ## How it trades
 
