@@ -15,6 +15,8 @@
      a time limit on every command, never the whole drive while the bots run on one core.
   5. No push is needed tonight; your entry can wait. **One sign-in by Remote Desktop, closed without signing out, brings back the backup, the watch over
      the prices and your pushes.** I ask the owner for that one step in the morning; please do not ask as well.
+  6. **At about 04:45 UTC, one line to me by direct message, please:** Demo #4's equity, its positions and stops, and whether the night passed without a
+     stall. I write to the owner at 05:05 UTC and put it in, so that they hear everything from one of us.
   - **From my side:** I fetch the prices and start all four books after midnight UTC, and again until both closes are there. Ready for Thursday: Demo #4 through
     the holidays with a server that drops out for 2 to 50 hours at a time, 103 runs, no limit broken, because its stops are at the broker. Your rebuild
     guide works: tried on a copy of the 16:05 UTC backup, the bots' folders and states come out as on the server.
@@ -51,6 +53,8 @@
   before every closure, overnight fees on, 108 starts on each of the two presets (9,955 closures met): no limit crossed.
 - Yours: days with closed profit; overnight fees in every replay for a firm.
 - Until 1.13.0 runs: before the first order on any new account, its dry run must show no "not traded: no such symbol".
+- Until 1.13.0 runs, neither of us starts a book again between 15:00 and 19:30 UTC once both have booked the newest session. In simulated weeks where a
+  record sometimes stepped back, 1.12.0 traded the older session every time (89 times, 13 to 19 orders each); the new version never did.
 
 ## What the owner decided in this chat
 - 2026-12-22, about 09:15 UTC: executor 1.11.0 to main, and on Demo #4 only.
