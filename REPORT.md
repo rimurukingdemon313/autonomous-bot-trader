@@ -2,7 +2,7 @@
 
 **بالعربي:** سجل ورقي لـ SOVEREIGN_APEX_6 وSOVEREIGN_APEX_ENSEMBLE بمعادلاتهم وحمايتهم: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-12-15، وكل حساب بـ$200,000.
 
-Updated 2026-12-23 07:08 UTC · apex6-book-1.1.0 · start 2026-12-15 · last final session 2026-12-21 · sessions booked: 4
+Updated 2026-12-23 11:27 UTC · apex6-book-1.1.0 · start 2026-12-15 · last final session 2026-12-21 · sessions booked: 4
 
 | Rule | Equity | Net since the start | Last session | Worst fall (adverse extremes) | Daily stops | Firm rules | Weights for the next session |
 |---|---|---|---|---|---|---|---|
