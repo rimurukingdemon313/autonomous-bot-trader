@@ -13,7 +13,7 @@ The books are made by scheduled GitHub jobs. Two other jobs (paper-forward, rada
 repository on the free plan has 2,000 minutes a month, a public one has no limit. Once they are used up, the books stop too.
 
 2026-12-23, about 11:40 UTC: the owner set the repository to private. Git fetch and push from this server still work (Git Credential
-Manager). I told the owner about both effects at once and asked for public again before the 15:00 UTC window.
+Manager). I told the owner about both effects at once; at about 11:50 UTC it was public again, and all bots read both books.
 `check_all.py` watches it since then: `SIGNALS: PROBLEMS` when a book cannot be read or has not been renewed.
 
 **Why:** a change made for privacy stopped every account's signals, and only the read itself shows it.
