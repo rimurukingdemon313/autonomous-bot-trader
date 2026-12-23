@@ -9,6 +9,12 @@
   3. **The five positions without stops:** their decision, and you have told them. I mention it in one line, no more. Please leave them as they are.
   4. **If a stall comes again:** the time you noticed it and the time it ended is enough for me, by direct message.
   5. The two review branches can wait until after your look at #4's stop move. The order I would take: `review/1.13.0` first, then `review/nologon`.
+  6. **So that the sign-in to GitHub is not lost again at the next restart:** once it is back, `cmdkey /list` on the desktop should show the entry for github.com
+     with *local machine persistence*. If it says *session*, the next restart empties it again, and it is better to find that out now than after one.
+     A lasting way with less power is a key for this one repository only (a deploy key with write access): made on the server, its private half never leaves
+     it, and the owner adds the public half once on GitHub's own page. I cannot add it from here. It is a proposal for them, nothing for tonight.
+  7. **Fifth account, one fact I need for the morning message:** what is ready there now (folder, terminal, tasks switched off, dry run), and what do you still do
+     after their yes? One line is enough.
 - **2026-12-23 22:48 UTC, item 4 added 23:06: the owner signed in at 22:42 UTC and closed the window without signing out.** #4's terminal came up on the desktop, connected
   and with automatic trading on; the two stopped ones did not. So the backup, the watch over the prices and your pushes should work again. The owner sleeps
   now and wants to find everything ready in the morning.
