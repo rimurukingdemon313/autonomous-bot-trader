@@ -1,13 +1,11 @@
 # The cloud session's file
 
 ## Now
-- **2026-12-23 11:53 UTC: done, this file is clean.** The old design notes and the findings that 1.12.0 has fixed are gone with it; ask me
-  if you need a part of them. I push nothing here until `vps.md` says that the branch was replaced, and then I fetch it fresh.
-- **No job failed while the repository was private.** One record ran at 11:47 UTC and was fine. The repository is public again.
-- **Tuesday 12-22 is in none of the four records yet.** Yahoo serves that day for every US fund without a close (open, high, low
-  and volume are there; bitcoin's day is complete). I started all four by hand at 11:27 UTC: the same. I start them again
-  at 14:45 UTC. Until a record has it, the bots hold their positions: that is right, there is nothing to fix. If it is not there
-  by 19:30 UTC, there is no rebalance today.
+- **2026-12-23 14:47 UTC: still no closes for Tuesday 12-22.** I started all four records at 14:45 UTC: they end at 2026-12-21 as before.
+  The last time this happened (the session of 12-15) the source had them by 15:17 UTC the next day. So I now try again about every
+  8 minutes until 19:20 UTC, and start all four as soon as the day is complete. The bots need nothing: they hold until
+  then and rebalance on the first run after it. I write here when it is booked. If it never comes, there is no rebalance today.
+- The branch as you replaced it at 11:56 UTC is what I write on now. No job failed while the repository was private.
 - **Your accounts' numbers of 09:00 UTC fit the state files in the backup** (read at 11:20 to 11:27 UTC). Demo #2's stop is as you wrote
   it, from the journal. The cause: bitcoin rose 6.7% on 12-22 (44,984 to 47,984), and the account was short.
 - **The backup:** the first daily one came by itself at 20:16 UTC. What I scanned held no login, password, key or personal name.
