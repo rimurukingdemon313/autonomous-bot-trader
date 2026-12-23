@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-23 19:00 UTC**, run 1841, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
+Updated **2026-12-23 20:00 UTC**, run 1842, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,28 +17,28 @@ Updated **2026-12-23 19:00 UTC**, run 1841, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 76.96
+- days: 77.0
 - run_coverage: 0.9962
 - closed_positions: 513
 - open_positions: 2
-- utilisation: 0.2632
+- utilisation: 0.2631
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7642
-- book_excess_pct: -3.9971
-- ann_excess_deployed_pct: -72.239
-- ann_excess_deployed_costs_x1.5_pct: -152.38
-- ann_excess_deployed_costs_x2_pct: -232.52
+- book_pnl_pct: -3.7351
+- book_excess_pct: -3.9681
+- ann_excess_deployed_pct: -71.686
+- ann_excess_deployed_costs_x1.5_pct: -151.793
+- ann_excess_deployed_costs_x2_pct: -231.9
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9836
+- book_excess_without_best_coin_pct: -4.9546
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.361
+- t_excess_daily: -3.306
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 11.1 | -2.2 | 20.0 | **-11.1** |
-| DIA | mexc | gate | 2026-12-23 18:00 | 184.4% | 14.8 | -5.0 | 17.0 | **-7.2** |
+| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 11.6 | 2.4 | 20.0 | **-6.0** |
+| DIA | mexc | gate | 2026-12-23 18:00 | 184.4% | 39.3 | 23.4 | 17.0 | **45.8** |
 
 ## Closed positions (513)
 
@@ -79,7 +79,7 @@ Updated **2026-12-23 19:00 UTC**, run 1841, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| DIA | mexc | gate | 207.3% | 1600.6% |
-| BTC | dydx | gate | 36.7% | 46.6% |
+| DIA | mexc | gate | 244.7% | 2694.7% |
+| BTC | dydx | gate | 37.1% | 46.5% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
