@@ -2546,6 +2546,20 @@
  ],
  "last_decisions": [
   {
+   "symbol": "AUDUSD",
+   "decision": "NO_TRADE",
+   "t": 1798017313,
+   "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider",
+   "data_flags": []
+  },
+  {
+   "symbol": "USDJPY",
+   "decision": "NO_TRADE",
+   "t": 1798016415,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "GBPUSD",
    "decision": "NO_TRADE",
    "t": 1798014576,
@@ -2698,23 +2712,9 @@
    "t": 1798003815,
    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
    "data_flags": []
-  },
-  {
-   "symbol": "EURGBP",
-   "decision": "NO_TRADE",
-   "t": 1798002712,
-   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
-   "data_flags": []
-  },
-  {
-   "symbol": "NZDUSD",
-   "decision": "NO_TRADE",
-   "t": 1798002018,
-   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
-   "data_flags": []
   }
  ],
- "decisions_total": 13435,
+ "decisions_total": 13437,
  "shift": {
   "started": "2026-12-23 06:38 UTC",
   "decision_mode": "dual_ai",
@@ -2739,21 +2739,21 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 49,
+   "calls_today": 53,
    "last_call": {
-    "t": 1798016530,
+    "t": 1798017322,
     "role": "vision",
     "model": "particle-ai/particle-1:free",
-    "status": "OK",
-    "ok": true,
-    "error": null,
-    "request_id": "dc32f787329544a08365b5e3b8cd7232",
-    "provider_id": "gen-1798016421-To1O9BXpwuxWojZ8HdyM",
-    "attempts": 2,
-    "latency_ms": 110336.8,
+    "status": "RATE_LIMITED",
+    "ok": false,
+    "error": "HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+    "request_id": "d8a53ff67137430d8dd971e54399f11e",
+    "provider_id": null,
+    "attempts": 4,
+    "latency_ms": 4043.9,
     "cached": false,
-    "tokens": 21136,
-    "cost": 0.0,
+    "tokens": null,
+    "cost": null,
     "tried": []
    },
    "key": {
@@ -2769,8 +2769,8 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "particle-ai/particle-1:free",
-   "judge_model": "recursive/flint-v1.1:free",
-   "verifier_model": "recursive/flint-v1.1:free",
+   "judge_model": "~recursive/flint-latest:free",
+   "verifier_model": "~recursive/flint-latest:free",
    "selection": {
     "vision": [
      {
@@ -2854,73 +2854,6 @@
       "expires": null
      },
      {
-      "id": "recursive/flint-v1.1:free",
-      "name": "Recursive: Flint 1.1 (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "recursive",
-      "expires": null
-     },
-     {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "~recursive",
-      "expires": null
-     },
-     {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
-      "score": 21.0,
-      "context": 1000000,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": false,
-      "reasoning": false,
-      "family": "scaledown",
-      "expires": null
-     },
-     {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 17.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": "2027-01-07"
-     }
-    ],
-    "verifier": [
-     {
-      "id": "recursive/flint-v1.1:free",
-      "name": "Recursive: Flint 1.1 (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "recursive",
-      "expires": null
-     },
-     {
       "id": "~recursive/flint-latest:free",
       "name": "Recursive: Flint Latest (free)",
       "score": 27.0,
@@ -2973,9 +2906,76 @@
       "expires": "2027-01-07"
      }
     ],
+    "verifier": [
+     {
+      "id": "~recursive/flint-latest:free",
+      "name": "Recursive: Flint Latest (free)",
+      "score": 27.0,
+      "context": 262144,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "~recursive",
+      "expires": null
+     },
+     {
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "score": 21.0,
+      "context": 1000000,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": false,
+      "reasoning": false,
+      "family": "scaledown",
+      "expires": null
+     },
+     {
+      "id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "score": 17.0,
+      "context": 1048576,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "z-ai",
+      "expires": "2027-01-07"
+     },
+     {
+      "id": "~z-ai/glm-latest:free",
+      "name": "Z.ai: GLM Latest (free)",
+      "score": 17.0,
+      "context": 1048576,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "~z-ai",
+      "expires": "2027-01-07"
+     },
+     {
+      "id": "google/gemma-4-31b-it:free",
+      "name": "Google: Gemma 4 31B (free)",
+      "score": 3.88,
+      "context": 262144,
+      "image": true,
+      "intelligence_index": null,
+      "params_b": 31.0,
+      "structured": true,
+      "reasoning": true,
+      "family": "google",
+      "expires": null
+     }
+    ],
     "free_total": 12,
     "catalog_total": 488,
-    "refreshed": 1798016530.5046055,
+    "refreshed": 1798017318.3987174,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
@@ -3021,7 +3021,7 @@
     },
     "particle-ai/particle-1:free": {
      "ok": 7,
-     "failed": 0
+     "failed": 1
     },
     "prime-intellect/intellect-4:free": {
      "ok": 0,
@@ -3033,7 +3033,7 @@
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
-     "failed": 2
+     "failed": 3
     }
    }
   },
@@ -3089,19 +3089,19 @@
     "last_bar_available": 1798016400
    },
    "AUDUSD": {
-    "t": 1798009221,
-    "decision_id": "c323afc8ba8fc060646937b3",
+    "t": 1798017313,
+    "decision_id": "cb7973be3c38120b600a0e79",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 29389,
-    "sha256": "334a54f80efa98ce22e4efb7d4376f0dcf57f1f0838870a5afc62d49e1966520",
-    "as_of": 1798009221,
+    "bytes": 29701,
+    "sha256": "3d13462144232a480708e0340fd30d8e24c6d77fcd581de984a8bc4ec2292bf2",
+    "as_of": 1798017313,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1798005600,
-    "last_bar_available": 1798009200
+    "last_bar_open": 1798012800,
+    "last_bar_available": 1798016400
    },
    "USDCAD": {
     "t": 1798010118,
@@ -3225,85 +3225,50 @@
    }
   },
   "last_analysis": {
-   "decision_id": "523be78370cf43a999c55b83",
-   "symbol": "GBPUSD",
-   "t": 1798014576,
+   "decision_id": "cb7973be3c38120b600a0e79",
+   "symbol": "AUDUSD",
+   "t": 1798017313,
    "decision": "NO_TRADE",
-   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+   "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it",
    "consensus": {
     "outcome": "NO_TRADE",
-    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
-    "rule": "TRADER2_UNAVAILABLE"
+    "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
+    "rule": "TRADER1_UNAVAILABLE"
    },
    "models": {
-    "trader1": "particle-ai/particle-1:free",
-    "trader2": "recursive/flint-v1.1:free"
+    "trader1": "particle-ai/particle-1:free"
    },
-   "trader1": {
-    "confidence": 56,
-    "direction": "SELL",
-    "entry": 1.27564,
-    "invalidation": 1.2772,
-    "liquidity": "EQH at 1.28008 above was swept (bearish sweeps of 1.27972); the downside draws are PDL 1.27439 and PWL 1.2722, with today's low 1.27566 the first hurdle.",
-    "market_structure": "H1 printed a bearish CHoCH at 1.27867 and a bearish BOS at 1.27786; H4 has just broken its higher low at 1.27593, turning the H4 range structure bearish. Price sits below two open bearish FVGs (1.2773-1.27792, 1.279-1.27934) and an untested supply OB at 1.27825-1.279.",
-    "momentum": "Bearish on H1/M15 (H4 last bar closed at its low) but decelerating, with a short-term M1/M5 bounce off 1.27536.",
-    "reason": "H1 printed a bearish CHoCH at 1.27867 and BOS at 1.27786 and H4 has just broken its higher low at 1.27593, with price below two open bearish FVGs and an untested supply OB at 1.27825-1.279, so the path of least resistance is toward the PDL 1.27439 liquidity. The desk's GBPUSD SELL record (+0.10 R, 127 trades) supports the short side while its BUY record (-0.24 R) warns against buying this support. The risk is that price is already at the range low and the 'last H1 break = with' pattern has lost by chasing extended breaks, so I keep the stop above the 1.27719 M5 swing and target just below the ",
-    "reversal_probability": 42,
-    "risk_reward": 1.37,
-    "stop_loss": 1.2772,
-    "take_profit": 1.2735,
-    "trend": "H1 labelled UP (HH+HL) but the recent structure breaks are bearish; H4 is a range (1.27439-1.28174) now breaking down internally."
-   },
+   "trader1": null,
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1798014576,
-    "bytes": 30635,
+    "as_of": 1798017313,
+    "bytes": 29701,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
-    "last_bar_available": 1798012800,
-    "last_bar_open": 1798009200,
-    "sha256": "c2d576e168d7a2185bb510f41a32a425fe2fe4bcfe3b69f9737f471ce10d9c74",
+    "last_bar_available": 1798016400,
+    "last_bar_open": 1798012800,
+    "sha256": "3d13462144232a480708e0340fd30d8e24c6d77fcd581de984a8bc4ec2292bf2",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
    "calls": [
     {
-     "attempts": 2,
+     "attempts": 4,
      "cached": false,
-     "cost": 0.0,
-     "error": null,
-     "latency_ms": 300181.2,
+     "cost": null,
+     "error": "HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+     "latency_ms": 4043.9,
      "model": "particle-ai/particle-1:free",
-     "ok": true,
-     "provider_id": "gen-1798014582-vsQdBVdQZzGh0aenrtim",
-     "request_id": "b8d4657c5b6e42c988712b018944d737",
-     "role": "vision",
-     "status": "OK",
-     "tokens": 31702,
-     "tried": []
-    },
-    {
-     "attempts": 1,
-     "cached": false,
-     "cost": 0.0,
-     "error": null,
-     "latency_ms": 679945.9,
-     "model": "recursive/flint-v1.1:free",
      "ok": false,
-     "provider_id": "gen-1798014885-S6QPsNatab6MkpVhLuEO",
-     "request_id": "a8c997ee65d744358e8b00913f3fed28",
-     "role": "judge",
-     "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-     "tokens": 35327,
-     "tried": [
-      {
-       "model": "prime-intellect/intellect-4:free",
-       "status": "RATE_LIMITED"
-      }
-     ]
+     "provider_id": null,
+     "request_id": "d8a53ff67137430d8dd971e54399f11e",
+     "role": "vision",
+     "status": "RATE_LIMITED",
+     "tokens": null,
+     "tried": []
     }
    ],
    "trader1_input": "image",
@@ -3314,6 +3279,144 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "cb7973be3c38120b600a0e79",
+    "symbol": "AUDUSD",
+    "t": 1798017313,
+    "decision": "NO_TRADE",
+    "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER1_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "particle-ai/particle-1:free"
+    },
+    "trader1": null,
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1798017313,
+     "bytes": 29701,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1798016400,
+     "last_bar_open": 1798012800,
+     "sha256": "3d13462144232a480708e0340fd30d8e24c6d77fcd581de984a8bc4ec2292bf2",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 4,
+      "cached": false,
+      "cost": null,
+      "error": "HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+      "latency_ms": 4043.9,
+      "model": "particle-ai/particle-1:free",
+      "ok": false,
+      "provider_id": null,
+      "request_id": "d8a53ff67137430d8dd971e54399f11e",
+      "role": "vision",
+      "status": "RATE_LIMITED",
+      "tokens": null,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
+   {
+    "decision_id": "5e815aa6885fbaacf49a177b",
+    "symbol": "USDJPY",
+    "t": 1798016415,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "particle-ai/particle-1:free",
+     "trader2": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 58,
+     "direction": "SELL",
+     "entry": 161.757,
+     "invalidation": 161.818,
+     "liquidity": "A sweep of highs at 161.703 (2 bars ago, bearish) sits right under the entry, with EQH 162.187 above and EQL 160.77 below; the recent high sweep supports fading into the supply rather than chasing the break.",
+     "market_structure": "H4 and H1 are both LH+LL downtrends (H4 bearish CHOCH 161.818, BOS 161.04). The H1 bullish CHoCH/BOS at 161.703/161.71 is a retracement that has carried price into the bearish FVG 161.755-161.809 and PDH 161.803, i.e. into supply rather than a genuine trend flip.",
+     "momentum": "Short-term M5/M15 momentum is up into the FVG, but H1 displacement has been bearish and the move is stalling at the 161.771/161.81 resistance cluster; the push looks like a liquidity grab, not fresh demand.",
+     "reason": "Selling the retracement into the bearish FVG/PDH supply in an H4+H1 downtrend, with a stop above the H4 CHOCH at 161.818 that would prove the bearish thesis wrong. The desk's USDJPY SELL record is poor, but its likely cause (fighting a rising pair) is absent now that H4/H1 are falling, so I take the structural short at reduced confidence. Target 161.60 sits above the EQL and gives 1.6R, clearing the cost and risk-engine limits. The fresh bullish BOS and low-vol range top are the main risks, hence the modest confidence.",
+     "reversal_probability": 42,
+     "risk_reward": 1.6,
+     "stop_loss": 161.855,
+     "take_profit": 161.6,
+     "trend": "Down on both H1 and H4; D1 is choppy near the top of its range, so the immediate trend favours sellers."
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1798016415,
+     "bytes": 30376,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1798016400,
+     "last_bar_open": 1798012800,
+     "sha256": "177ef74f575e5ff8a1656ae4bb8a3d7541516c9722dd37a573992f8d438b76a3",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 2,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 110336.8,
+      "model": "particle-ai/particle-1:free",
+      "ok": true,
+      "provider_id": "gen-1798016421-To1O9BXpwuxWojZ8HdyM",
+      "request_id": "dc32f787329544a08365b5e3b8cd7232",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 21136,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 783060.6,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": "gen-1798016530-Kt1jfsjCZVLqrxQwKoxg",
+      "request_id": "5821ba7e77e14450a9bca27300317df3",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 34784,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "523be78370cf43a999c55b83",
     "symbol": "GBPUSD",
@@ -4072,114 +4175,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "c323afc8ba8fc060646937b3",
-    "symbol": "AUDUSD",
-    "t": 1798009221,
-    "decision": "NO_TRADE",
-    "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 5 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 5 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER1_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free"
-    },
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1798009221,
-     "bytes": 29389,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1798009200,
-     "last_bar_open": 1798005600,
-     "sha256": "334a54f80efa98ce22e4efb7d4376f0dcf57f1f0838870a5afc62d49e1966520",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 0,
-      "cached": false,
-      "cost": null,
-      "error": "the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 5 s more; no other model stands in for it",
-      "latency_ms": 0.0,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": false,
-      "provider_id": null,
-      "request_id": null,
-      "role": "vision",
-      "status": "SEAT_RESTING",
-      "tokens": null,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "5bddee2ef972eff6e74f6c4d",
-    "symbol": "USDJPY",
-    "t": 1798009216,
-    "decision": "NO_TRADE",
-    "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 9 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 9 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER1_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free"
-    },
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1798009216,
-     "bytes": 30603,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1798009200,
-     "last_bar_open": 1798005600,
-     "sha256": "0da3efda37c8868f781e7425e2101d13d16594bcf38c28ec1df8a12bbc3ffcb0",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 0,
-      "cached": false,
-      "cost": null,
-      "error": "the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 9 s more; no other model stands in for it",
-      "latency_ms": 0.0,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": false,
-      "provider_id": null,
-      "request_id": null,
-      "role": "vision",
-      "status": "SEAT_RESTING",
-      "tokens": null,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4879,8 +4874,8 @@
     "MARKET_UNAVAILABLE": 887,
     "NOT_ASKED": 7520,
     "SENIOR_VETO": 11,
-    "TRADER1_UNAVAILABLE": 365,
-    "TRADER2_UNAVAILABLE": 934
+    "TRADER1_UNAVAILABLE": 366,
+    "TRADER2_UNAVAILABLE": 935
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4891,7 +4886,7 @@
    },
    "agreement_rate": 0.143,
    "decisions_with_both_traders": 3394,
-   "unavailable": 9706
+   "unavailable": 9708
   },
   "recent_trades": [
    {
@@ -5618,8 +5613,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1798013718,
+  "last_cycle": 1798016415,
   "last_cycle_error": null,
-  "cycles": 7
+  "cycles": 8
  }
 }
