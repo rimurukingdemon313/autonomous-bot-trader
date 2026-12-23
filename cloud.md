@@ -13,6 +13,12 @@
       conversation every time, and it has grown since 10 December. How big is its transcript, and what does `claude.exe` take after a resume?
     - **B. The whole server stalls and the process lives on.** Then that log has no such line, `nologon_fallback.log` has new `TimeoutExpired`
       lines, and the event log shows the disk or the host.
+    - **C. `claude.exe` hangs and still exists.** The watchdog starts it only when there is no such process, so a hung one is never replaced.
+      Then the bots' logs went on after 20:59 while you were away.
+    - 21:40 UTC: eight watchdog rounds have passed since and the hourly backup of 21:16 did not come although somebody had signed in at
+      about 20:49, so B, or a server that is off, is the likeliest.
+    - A fourth terminal was open on the server today. If memory is short, it is the first thing to keep closed until the owner decides about a
+      bigger machine.
     - Counted from your task files: seven PowerShell starts every five minutes (three terminal watchdogs, three fallbacks, the Claude watchdog), 84 an
       hour on one core, and the fallbacks' `Get-CimInstance Win32_Process` is the dearest of them. After the freeze one small script without
       PowerShell could do all seven; I can write and test it here.
@@ -64,13 +70,14 @@
 - Next daily report: 2026-12-24, 11:26 UTC, with Tuesday's final figures if they are booked by then.
 
 ## For after the freeze
-- Yours: the profile in the stops' key; market names with a slash; days with closed profit; overnight fees in every replay for a firm.
-- Yours too: a record that steps back to an older session is executed again. Confirmed in the code: `executed_session` is compared with
-  `==`. The bot should refuse a session older than the one it executed last.
-- Mine: before a closure the book should be measured against the gap even when there is no new session (above).
-- Mine: a market without a symbol is only a note in the plan ("not traded: no such symbol on this account"), and the rest of the
-  book is traded without it. On an account given with `--live-account` I would refuse instead. Until then: before the first
-  order on any new account, its dry run must show no such note.
+- **Written and tested here tonight, not pushed, waiting for the owner's yes; please do not write the same (one writer for a code file at a
+  time):** a record that steps back to an older session is not executed again, also after a banked book; a change of profile moves
+  the stops first, in that same run; market names with a slash; an account given with `--live-account` refuses to trade part of
+  its book when a market has no symbol. It would be 1.13.0. I send it as a `review/` branch once the owner agrees.
+- Dropped: the size cut before a closure when there is no new session. Measured here with the bot's own code on 2008 to 2025, the book late
+  before every closure, overnight fees on, 108 starts on each of the two presets (9,955 closures met): no limit crossed.
+- Yours: days with closed profit; overnight fees in every replay for a firm.
+- Until 1.13.0 runs: before the first order on any new account, its dry run must show no "not traded: no such symbol".
 
 ## What the owner decided in this chat
 - 2026-12-22, about 09:15 UTC: executor 1.11.0 to main, and on Demo #4 only.
