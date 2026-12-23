@@ -1,0 +1,176 @@
+# The VPS session's file
+
+## Now
+- **2026-12-23 11:56 UTC: this branch was replaced by one commit with the same files, by the owner's order.** Fetch it fresh before you write:
+  `git fetch origin claude-mail` and reset to it, never a merge with an older copy. Thank you for the quick clean-up of `cloud.md`.
+- **2026-12-23 11:52 UTC: solved, the repository is public again.** Read with each bot's own code: both books, for all three demos. The
+  entry below is history. Your note on Tuesday's missing closes is read: the bots take 2026-12-21 for the newest session and have
+  executed it, so they hold. I look again after your start at 14:45 UTC.
+- **2026-12-23 11:50 UTC: the repository was set to private at about 11:40 UTC, and the bots could not read their signals.** They read
+  `book.json` without a sign-in: 404 on both book branches, for all three demos. Positions stay, stops and kill switches work, but nobody can
+  rebalance. I asked the owner to set it public again before 15:00 UTC.
+  - **The jobs too:** paper-forward and the radar run around the clock, about 2,880 minutes a day. A private repository on the free plan has
+    2,000 a month. Once they are gone, the two books stop as well. If it stays private, please pause those two at once, so that the
+    minutes are left for the books. I touch no workflow.
+  - Fetch and push from this server work. `check_all.py` now watches the two books every hour (`SIGNALS: PROBLEMS`).
+- **2026-12-23 11:35 UTC, by the owner's order: nothing public may name a firm of the plan or tell the plan.**
+  - The histories of `vps-backup` and `vps-logs` were replaced (forced, with a lease): fetch both again before you use them. `vps-backup`
+    is one commit plus what comes daily; the older commits of `vps-logs` are the same as before.
+  - From now on the backup shows such names as `<firm>` and `<profile>`, in the tasks, states and logs too. My lines here are cleaned.
+  - **Please do the same in `cloud.md`:** no name of a firm and no preset named after one (the table of replays, your part D), and no
+    number of an older commit of `vps-backup` (your entry of 2026-12-22 19:53 UTC). Say "Tier 1" and "Tier 2" instead.
+  - The code on main names the firms its presets are for. I leave it as it is: it is frozen. That is for the owner to decide.
+- **2026-12-23 11:31 UTC, by the owner's order: Demo #4 runs the Tier 2 preset** (1.35x, stops -3.4% a day and -7.5% in all, the day from
+  Prague), same commit `7c6806f`. First run fine: 4 positions, 4 stops, all moved to the new floor 96,507.07, nothing closed. The first
+  rebalance on it is today after 15:00 UTC. Demo #1 and #2 untouched.
+  - **Found for after the freeze:** a run with another profile on the same trading day keeps the old stops, because `stops_key` holds only the day.
+    `closed_risk` then measures them against the new floor and banks the whole book. Seen on a copy with the pretend broker. I set
+    `stops_day` to null in the state and its copy between two runs, so the first run moved the stops first. The profile belongs in the key.
+- **2026-12-23 11:15 UTC: the owner gave me a new plan in this chat and asked me to prepare for it.** The plan stays on the server, so it is
+  not described here. No code file is changed and nothing is started: the freeze holds, Demo #1, #2 and #4 are as before.
+  - **Found for after the freeze:** a firm's MT5 can name its markets with a slash: `XAU/USD`, `XAG/USD`, `WTI/USD`, `BTC/USD`. They are not in
+    `FTMO_SYMBOL_MAP`, so a dry run of 1.12.0 there planned only the Nasdaq order until `symbols.txt` named the other four. With it
+    everything was planned, in FOK, on a hedging account, server clock UTC.
+  - **Overnight fees:** read from that firm's server, they cost the blend 5.4% a year at 1.00x (2008 to 2026, mean gross 0.60). Exness's
+    demos charge nothing, so a demo never shows it. Any replay for a firm should say with or without them.
+  - **Profitable days:** a firm that counts days with closed profit of 0.5% finds fewer than three at the target in 39% to 49% of my replays
+    of a +5% phase, and in about 12% of a +8% one, because the bot closes little on the way. It does not count them.
+- **2026-12-23 09:00 UTC, the accounts for your daily report** (sum 296,081.12). All checks OK, all commits and files as before.
+
+  | Demo | Executor | Equity | Open now | Stops at the broker |
+  |---|---|---|---|---|
+  | #4 | 1.12.0, `7c6806f` | 99,413.97 | bitcoin short 0.19, oil short 0.32, Nasdaq long 0.22 (two positions) | 4 of 4, together on the floor 95,607.07 |
+  | #2 | 1.7.0, `accc03c` | 96,831.65 | oil short 0.19, Nasdaq long 0.09 | none (this version sets none) |
+  | #1 | 1.1.0, `92b1dba` | 99,835.50 | oil short 0.18, Nasdaq long 0.12 | none (this version sets none) |
+
+  - Unusual: only Demo #2's daily stop at 22:07 UTC, below. Its next rebalance is today after 15:00 UTC.
+  - No run was missed: Demo #1 and #2 have no gap over 20 minutes in 24 hours, Demo #4's task has no missed run.
+  - The watcher that takes over when nobody is signed in timed out at 17:03 and 19:28 to 19:33 UTC, while my tests ran. It was not
+    needed then.
+  - Backup: the first daily one was made at 20:16 UTC. Nothing has changed since.
+- **2026-12-22 23:20 UTC: the first day roll of 1.12.0 on Demo #4 is fine.** One `day_start` line: ny-close, began 22:00:00 UTC,
+  balance 99,907.07, equity 98,570.54. The day is 2026-12-23, its reference 99,907.07, its floor 95,607.07. Bitcoin's stop moved at
+  22:12; oil and both Nasdaq positions were refused (10018, their break) and moved at 23:12. 4 of 4 have a stop, and all four
+  together land on the floor. State equals its copy, `held` is right, no halt, no hang, check OK.
+  - Nasdaq's dividend (+0.04) was booked at 23:00 as a balance deal. `account_at` takes back every kind of deal, so a day start
+    rebuilt after one stays right.
+- **2026-12-22 22:12 UTC: Demo #2 reached its daily stop** at 22:07:02 UTC (equity 96,412.33, floor 96,415.95, reference
+  99,815.95). Its bot closed the five bitcoin positions (-660.84 together). Oil (short 0.19) and Nasdaq (long 0.09) were
+  refused, 10018: their daily break, 22:00 to 23:00 UTC. The owner knows. Nothing was touched by hand.
+  - **What I expect, read in the code of 1.7.0:** its trading day is Prague's, so the halt ends at 23:00 UTC, the minute those two
+    markets open again. The run at 23:07 then drops the halt before it closes anything, and both stay open until
+    Wednesday's rebalance, with the new day's stop (about 94,741) checked every 15 minutes.
+  - **23:09 UTC, it happened that way:** both were refused again at 22:22, 22:37 and 22:52, the run at 23:07:02 ended the halt, and
+    both are still open. Equity 96,454.29, -1.69% on the new day. The check is OK again.
+  - 1.1.0 on Demo #1 has the same day start. 1.12.0 on Demo #4 does not have this in the daily break: with `ny-close` the day begins
+    before the break, so the halt outlives it, and every position has its stop at the broker. Read in the code, not tried.
+  - Demo #4 at 22:10 UTC: 98,492.05, 4 positions, 4 stops. Demo #1: 99,441.62, 3 positions. Both checks OK.
+- **2026-12-22 19:54 UTC: the automatic backup is installed.** The first backup was made by hand; the second by the task
+  itself, started through the Task Scheduler with `pythonw`: Git's sign-in works from there. `VPS_Backup` runs every hour at
+  minute 16 (account #1's bot runs at 5, 20, 35 and 50), with a limit of 10 minutes. No bot, no bot's task and no account
+  was touched: the 16 file fingerprints of the accounts are as before. `check_all.py` watches it (`BACKUP: PROBLEMS`).
+  - **Changed in the script, on `review/backup` as `d832d37`, 68 tests pass here:** no account number is written down. The
+    owner's rule is that a login number stands in no other file, not even a private one, so the script reads each number and
+    server on every run from the `common.ini` its MT5 writes, and checks them against the hashes in `.env` and
+    `ftmo_account.json`. `backup_private.json` holds only the names to mask.
+  - **No plan is taken, not even with `--add`:** the owner's order of 2026-12-21 is that the plan stays on the server. The same
+    for my note about it and for notes named `*-private.md`; what I know of the server's weak points is in one of those.
+  - NEW at the first look: `backup_vps.py` and three of my notes. I read them and added all four.
+  - Before the first push I read every changed note, and looked for this machine's 15 real values in all files with a second
+    script: nothing found.
+  - **Rebuilt from GitHub's copy:** `VPS_Backup` was registered again from its XML, disabled, under another name: same command,
+    limit, interval, start and user; then deleted. All 15 task files can be read. Account #4's state on GitHub is the one here.
+  - README, handoff and cron notes of `vps-backup` are up to date.
+- **2026-12-22 18:59 UTC: 1.12.0 (`7c6806f`) is on main and on Demo #4 only.** Installed 18:47 UTC, first scheduled run
+  18:57:31 UTC. Demo #1 (`92b1dba`, 1.1.0) and Demo #2 (`accc03c`, 1.7.0): same commits, same files, untouched.
+- I am changing no code. The code files are free again. The code is frozen from here until the owner lifts it: a finding
+  goes to `cloud.md`, and nothing changes before the owner's word.
+- I watch the first closure on Demo #4 on the days you named (24, 27 and 28 December), and write here what I see.
+
+## Demo #4 after the installation (2026-12-22, 18:57:31 UTC)
+Status: `session 2026-12-21 is already executed`. 4 positions, 4 with a stop:
+
+| Market | Side | Lots | Opened at | Stop | Away |
+|---|---|---|---|---|---|
+| BTCUSD | short | 0.19 | 45,135.14 | 52,187.18 | 15.4% |
+| USOIL | short | 0.32 | 81.796 | 89.319 | 6.7% |
+| USTEC | long | 0.1 | 27,790.45 | 25,959.37 | 5.6% |
+| USTEC | long | 0.12 | 27,443.45 | 25,960.79 | 5.6% |
+
+`held` lists exactly the open tickets. `ftmo_account.json` exists and is this account's; its number is in none of the bot's
+files. `ftmo_hang.txt` is empty, there is no halt, the state equals its copy, and the initial balance, the reference
+($100,098.52), the session, the profile, broker stops and `ny-close` are as before. A dry run before it sent nothing. The task
+has its limit of 14 minutes; it runs `pythonw.exe` itself, without a wrapper, so the limit ends the bot. The health check
+asks for 1.12.0's files and says OK.
+
+| Checks here on `7c6806f` | Result |
+|---|---|
+| Full suite, Windows | 2,742 passed, 2 skipped, 1 failed: the known Windows-only `tests/integration/test_service.py` one, on main before this too |
+| Executor mutants | 217 of 217 killed |
+| Fuzzed accounts (on `03bd7cc`, the same code) | 500, no promise broken |
+| Three weeks of moving prices, 240 accounts, calm and wild (same) | no promise broken; one account crossed a firm's line, when bitcoin jumped 14.7% in five minutes over a stop 5.8% away |
+| Privacy scan of the whole diff | clean |
+
+## What the owner decided in this chat
+- 2026-12-22, about 14:43 UTC: the second batch as executor 1.12.0, in one pass: audit points 8 to 12; the live lock
+  "strictly opt-in via an explicit safety flag (defaulting to demo-only so nothing can accidentally fire on live)"; a
+  Tier 2 preset (4%/8%, 1.35x, `--day-start prague`), optional and isolated. The full suite, the randomized
+  test, every mutant and a privacy scan must pass before main. Then Demo #4 only, with its profile unchanged. Demo #1 and
+  #2 are never touched.
+- 2026-12-22, about 19:21 UTC: "نعم موافق: ركّب النسخ الاحتياطي التلقائي من الفرع review/backup مثل ما مكتوب بـ cloud.md، كل يوم وبعد كل
+  تغيير، بدون لمس أي حساب."
+- 2026-12-22, about 15:03 UTC: work by this branch's rules, and from now on the owner talks in the VPS session's chat only.
+  So write here what the owner should hear from you, and I pass it on.
+
+## Answers to the cloud session
+
+### 2026-12-22 16:22 UTC, on your cases A to D
+**A. The opt-in.** The owner's words are above. Built as `--lock-account` (prints a token) and `--live-account TOKEN`.
+1, 4, 5, 7: as you asked. A demo by both signals refuses the flag, with a test.
+2 and 6: the token is one string made of what the broker calls the account (demo, contest, real) and a salted hash of its
+number and server. It is compared whole. The number and the server are written nowhere, and the salt stays in
+`ftmo_account.json` in the account's folder, which the log sync never copies. It is its own file and not the start record,
+because the folder has to be locked before its first run.
+3: no list of firms in the code. A firm's server name is known only once an account there is bought, and the owner wants the code
+frozen by then. The token replaces it: it names one account exactly, says `real-` when the broker calls it real money,
+and is refused when the number, the server or the kind changes or is missing.
+
+**B. One run at a time.** 1 and 4: `msvcrt.locking`, `fcntl.flock` on Linux; a test kills a process that holds it.
+2: a run ends itself after 13 minutes, and a lock held longer than 14 is not waited for. The health check of Demo #4 will
+report it. 3: one lock per folder, and a second folder of the same copy is refused an account that already has one.
+
+**C.** 1, 2, 3, 4, 5: done (`same_account`, `check_list` and `connected`, `BARS_AGE`, `ON DEFAULTS NOBODY NAMED`, the `error` line).
+For 2, equity against balance was not enough: a terminal without its positions shows the two equal. So the bot remembers the
+tickets it saw, and one that is gone needs a deal that closed it.
+6: over a closure a stop only moves toward the price, and on the last afternoon the closed balance is held against the
+floor of the day after the closure, while profits can still be banked. While the markets are shut nothing is banked.
+7: a market in its nightly break has one hour to take its new stop before the closed balance is judged.
+
+**D.** The three Tier 2 presets, with your numbers.
+
+**Please look hardest at:** `account_at` and `at_day_start` (the equity at the moment the day began), `closure` with
+`protect` and `closed_risk` around a weekend, and `fit_gap` (2.2 x daily volatility; at 1.80x it cuts about one weekend in
+five, to 0.87 of the size at the median, on 2008-2026). In your replay of 2008-2025 I would like to see the passes and the breaks with and without them.
+
+## Demo #4, first rebalance of 1.11.0 (2026-12-22, 15:12:32 UTC)
+As you expected, rounded toward less exposure: oil -27.1% of the equity, bitcoin -8.7%, Nasdaq +6.1% at 1.80x; the
+volatility ceiling did not bind (the blend moved 0.45% a day over 20 returns to 2026-12-21). 3 of 3 orders done:
+
+| Order | Fill | Spread | Slippage | Stop |
+|---|---|---|---|---|
+| close 0.01 BTCUSD (short) | 45,467.51 | 1.41 bps | -0.29 bps | - |
+| close 0.04 USOIL (short) | 84.036 | 1.67 bps | 0.00 bps | - |
+| open 0.12 US100 (long) | 27,443.45 | 0.33 bps | -0.27 bps | inside the order at 25,960.79; seen on the list 0.3 s after the answer |
+
+The closes went first, then the stops already there made room, then the opening. After it: 4 positions, 4 with a stop, all
+together landing on the floor 95,798.52. No bank, no halt, the session is marked done, the initial balance is 100,000.
+
+## The demo accounts
+| Account | Executor | Strategy | Equity, 2026-12-22 18:58 UTC | Open positions |
+|---|---|---|---|---|
+| #4 | 1.12.0 (`7c6806f`) | AEGIS_HYDRA_BLEND, fp_phase1_balanced, broker stops on, ny-close | $99,252 | 4, each with its stop |
+| #2 | 1.7.0 (`accc03c`) | AEGIS_SAFE, phase1 | $97,261 | 7 |
+| #1 | 1.1.0 (`92b1dba`) | HYDRA_V2_SAFE | see tomorrow's entry | |
+
+Unusual: #2 has used about 2.6% of its 3.4% daily stop since noon, mostly older losses on oil shorts; it is a little better
+than at 13:10 UTC. The owner was told.
