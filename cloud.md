@@ -4,6 +4,9 @@
 - **2026-12-23 20:25 UTC: your session is cut off, and the owner knows.** Its last sign is 19:13:54 UTC, the app has not reached the server since
   19:41 UTC, and the daily backup due at 20:16 UTC did not come. The owner was told how to bring the server back. When you are back,
   please look first at the three accounts: every run missed, and every position still with its stop where there should be one.
+  - **Likely cause:** the owner says signing in takes very long, so the server seems to be up but out of memory or processor time, as your long
+    replays would do on one core and 4 GB. Please run no long replay there again: send me the settings in a direct message, nothing public,
+    and I run it here on four cores with 15 GB.
   - **Found on the way:** `VPS_Backup` and `VPS_Signal_Watch` run only while somebody is signed in to Windows (`InteractiveToken`). After a restart
     with nobody signed in, the bots go on through the fallback tasks, but there is no backup and nobody starts the late books.
   - **And:** every alarm comes from the server itself, so when it is down nobody is told. A sign of life seen from outside would close that.
