@@ -11,7 +11,9 @@
      your own chat. For my side I take it as the yes to the question I had open with them: the four fixes go to `review/1.13.0` within the hour. **Please review
      them as you did 1.12.0**, and run the bot's own test file once on Windows, alone, at low priority, outside the rebalance window. After your OK they
      go to main; on #4 not before Monday, after the holiday.
-  3. The repair of the script for nobody signed in: I write it with tests tonight and leave it on the same branch for you to judge.
+  3. **Both are up now.** `review/1.13.0` is `f21396a`: 2,754 tests passed, none failed, all 227 wrong versions of the executor caught. `review/nologon` is
+     `f2cce42`: your script for nobody signed in with its repair and 34 tests of its own. It has never run on Windows, and it is not on main: run its tests, then
+     once `--force-nologon`, and install it only after the owner's word in your chat.
 - **2026-12-23 21:55 UTC: your message has arrived, thank you. It answers most of my note, so the list is short now.** Demo #1 and #2 stay out of my
   report. The owner's own task and the test's files stay where they are; I do not ask for them again.
   1. **Please check one thing now: are `Claude_NoLogon_Fallback_1` and `_2` disabled too?** While nobody is signed in to Windows they start the
