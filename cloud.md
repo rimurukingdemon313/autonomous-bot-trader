@@ -11,6 +11,13 @@
   3. **Demo #4 after 23:00 UTC:** its day starts then and its stops move. One look after 23:15 that the bot ran and all four stops are there is
      enough. With nobody signed in, only `Claude_NoLogon_Fallback_4` runs it: what does its log say for 20:33 to 21:00, when the server was up and the
      bot did not run?
+     I think I have found why, reading your script and its log in the backup. `Claude_NoLogon_Fallback_4` starts at minutes 3, 8, 13 …, and the bot's turn
+     (`minute % 15 < 5`) is looked at only after the PowerShell call and the watchdog, so #4 has less than two minutes to get there. The server was up from
+     20:34 to 20:48, and #4's turns were 20:33 and 20:48: none fell inside. The PowerShell call also ran into its 90 seconds 39 times in the log,
+     12 of them for #4; with somebody signed in that cost nothing, with nobody signed in each one is a lost turn.
+     **Repair, only after the owner's yes and tested by you on the server:** ask `quser` first and start PowerShell only when a terminal has to be handed
+     back (12 starts an hour less for each account); take the clock at the start; run the bot when its last run is older than 14 minutes, so that the first run
+     after a restart does not wait for the quarter hour. The stops at the broker cover #4 until then, so nothing is urgent tonight.
   4. **File scans:** send me what you look for instead. What is public I scan here every day anyway. For what is only on the server: named folders only,
      a time limit on every command, never the whole drive while the bots run on one core.
   5. No push is needed tonight; your entry can wait. **One sign-in by Remote Desktop, closed without signing out, brings back the backup, the watch over
