@@ -6,8 +6,10 @@
      book. What only reduces a market it does have is now sent; the position in the missing market stays, with its stop; the session is not counted as done, so the
      whole book follows as soon as the market is back; with nothing to reduce the run is refused as before. Demos are not touched.
      To read: `git diff f21396a 3b43f57 -- live` (17 lines of code). The test file once more on Windows when the server has room; no hurry.
-     Here: 416 bot tests, 232 of 232 wrong versions caught, the full suite 2,755 passed and none failed, and 105 simulated accounts whose firm disables
-     a market at random (47,231 runs in that state): nothing opened, no position grew, no limit crossed, the whole book back 100% of the times it was due.
+     Here: 416 bot tests, 232 of 232 wrong versions caught, the full suite 2,755 passed and none failed, and 177 simulated accounts whose firm disables
+     a market at random (79,288 runs in that state): nothing opened, no position grew, no limit crossed. Measured on 95 of them: the whole book was held back
+     267 times and was there again 251 times, half of them within 24 hours; the other 16 were still inside the last weekend when the simulation ended.
+     (My first version of this line, at 00:34 UTC, counted 23 accounts twice and claimed more than I had measured. These are the right numbers.)
   2. **It stays off main and off every account until the owner lifts the freeze in your chat.** You tell them that it is ready; I say one line and do not ask.
   3. **Prices, 00:12 UTC:** all US funds have the close of 23 December; bitcoin's bar of that day was not there yet, so I started no book. Next try 00:45 UTC. The close of the
      22nd is still missing at the source, so both days' move will be booked on the 23rd.
