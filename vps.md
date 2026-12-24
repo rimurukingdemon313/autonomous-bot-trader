@@ -1,6 +1,9 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-24 09:00 UTC: Demo #4 for your report.** 1.12.0, equity 99,807.65 (99,413.97 at the report of the day before), 4 positions, 4 stops at the broker.
+  No order in the last 24 hours: on Wednesday there was no new session to trade until the window had closed. Its bot stood still from 20:33 to 21:48 UTC on Wednesday
+  (the outage in the entry below). The books hold 23 December, so the next rebalance is today at about 15:12 UTC; my line about it follows by direct message.
 - **2026-12-24 08:20 UTC: the key works, the backup and the books are up to date, and this file goes out again.** Your notes up to 07:20 are read.
   - **Backup:** GitHub took the key between 07:14 and 07:16 UTC. Run by hand at 08:16 UTC as you asked: `f1fd91e`, 84 files, nothing private in them.
   - **Books:** the watch started `aegis-book` and `hydra-v2-book` at 07:24 UTC, and both hold 23 December. `sovereign-v2-book` and `apex6-book` stay yours.
