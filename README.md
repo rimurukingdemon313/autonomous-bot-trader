@@ -69,11 +69,12 @@ each MT5 password into its terminal with "Save password" ticked, and a new Claud
    git -C C:\trading_bot worktree add -b aegis-live C:\trading_bot_acc2 accc03c9      (account #2: executor 1.7.0)
    git -C C:\trading_bot worktree add --detach C:\trading_bot_fp1 <commit>            (account #4: its commit in system/bots.txt)
    ```
-   Sign in to GitHub once through Git Credential Manager.
+   To push, make a new SSH key for this one repository (`ssh-keygen -t ed25519`), let the owner add its public half under Settings > Deploy keys with write access, and set
+   `core.sshCommand` and an `git@github.com:` push address in the clones that push. Reading needs no sign-in.
 4. **MT5:** install Exness MT5 to `C:\Program Files\MetaTrader 5 EXNESS` (account #1). For accounts #2 and #4 copy that
    folder to `C:\MT5_ACCOUNT2` and `C:\MT5_fp1`, copy `Config\servers.dat` and `terminal.lic` into each copy's config
-   folder, and start each with `/portable`. The owner logs in to each (password typed in MT5, "Save password"
-   ticked). Algo Trading on: add `MT5_fp1/common_ini_Experts_section.txt` to `config\common.ini` (UTF-16) of each copy.
+   folder, and start each with `/portable`. Sign in to each in MT5's own window ("Save password"
+   ticked), and move `MQL5\Profiles\Charts\Default\*.chr` away: with charts it does not start in the background. Accounts #1 and #2 are stopped: leave their tasks disabled. Algo Trading on: add `MT5_fp1/common_ini_Experts_section.txt` to `config\common.ini` (UTF-16) of each copy.
 5. **Secrets back in place, by the owner:** `C:\trading_bot\.env` from `trading_bot/.env.example`
    (`EXNESS_LOGIN_SHA256` = SHA-256 of the login, computed on the VPS) and `C:\MT5_ACCOUNT2\account2.env` from
    `MT5_ACCOUNT2/account2.env.example` (ACL: Administrator and SYSTEM only).

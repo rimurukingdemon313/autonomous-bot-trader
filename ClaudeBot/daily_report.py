@@ -46,9 +46,11 @@ def main() -> int:
     # accounts that prop.py runs lead the report once started; their amounts are kept in their own folder, which no backup publishes
     book = json.loads(PROP.read_text(encoding="utf-8")) if PROP.exists() else {}
     prop = {n.upper(): a for n, a in book.items() if a.get("live")}
-    accounts = [(k, Path(a["bot"]) / "live" / "accounts" / k.lower(), "ftmo_demo_log.csv", dict(path=a["terminal"], portable=True))
-                for k, a in prop.items()] + accounts
-    limits = {"ACC4 BLEND": "-3.4%"}
+    prop["ACC05"] = {"bot": r"C:\acc05", "terminal": r"C:\MT5_05\terminal64.exe"}  # account #5, kept out of the published file in the same way
+    prop_accounts = {k: (k, Path(a["bot"]) / "live" / "accounts" / k.lower(), "ftmo_demo_log.csv", dict(path=a["terminal"], portable=True)) for k, a in prop.items()}
+    side = prop_accounts.pop("ACC05")
+    accounts = [*prop_accounts.values(), *accounts, side]
+    limits = {"ACC4 BLEND": "-3.4%", "ACC05": "-2.2%"}
     snaps = json.loads(SNAP.read_text(encoding="utf-8")) if SNAP.exists() else []
     prev = snaps[-1] if snaps else None
     prop_snaps = json.loads(PROP_SNAP.read_text(encoding="utf-8")) if PROP_SNAP.exists() else []

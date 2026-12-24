@@ -21,3 +21,6 @@ metadata:
 
 **Why:** handoff PDF from the owner's cloud session (uploaded 2026-12-10).
 **How to apply:** check before writing any file, log or message. Related: [[exness-vps-demo-bot]].
+
+**The owner never signs in to Windows (2026-12-23, "أنا ما اريد ادخل على اي ويندوز انت سوي كل شي ولك كامل الصلاحيات"):** do everything on the server yourself and never ask for a Remote
+Desktop sign-in ([[mt5-background]]). Only what nobody else can do is asked for, as one step on the phone: a purchase, a page of GitHub or of the firm, a yes to a live account.

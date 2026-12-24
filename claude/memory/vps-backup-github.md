@@ -12,7 +12,10 @@ The owner (2026-12-19): save everything on GitHub so a move to another VPS keeps
   (clone C:\Users\Administrator\work\backup_tool). The cloud session wrote it; I changed how it knows the accounts' numbers:
   it reads them on every run from each MT5's own common.ini, because the owner's rule is that a login number stands in no
   other file. It checks them against ftmo_account.json (#4) and the hash in .env (#1).
-- **Task:** VPS_Backup, every hour at minute 16, `--auto`: once a day after 20:00 UTC, and within the hour after a change of a
+- **GitHub key (since 2026-12-24):** the saved GitHub sign-in was emptied by the restarts of 2026-12-23. The pushing clones (vps_backup_repo, signal_kick_repo, work\claude_mail,
+  work\abt_task1) now push over SSH with C:\Users\Administrator\.ssh\vps_repo_key (Administrator and SYSTEM only, never published); reading stays on https. It works once the owner has allowed
+  its public half on the repository's Deploy keys page (write access). "Permission denied (publickey)" means that it is not allowed yet, or was removed.
+- **Task:** VPS_Backup, in the background (S4U), every hour at minute 16, `--auto`: once a day after 20:00 UTC, and within the hour after a change of a
   script, a task, one of these notes or a bot's version. Status: C:\Users\Administrator\backup_status.txt; check_all.py reports
   BACKUP: PROBLEMS when it failed or is older than 26 hours.
 - **After changing something:** `python ClaudeBot\backup_vps.py`. A new file is only named (NEW) until I have read it and

@@ -1,11 +1,12 @@
-- [Owner standing rules](owner-standing-rules.md) — Iraqi Arabic, no login/password in any file, demo-only, frozen files
+- [Owner standing rules](owner-standing-rules.md) — Iraqi Arabic, no login/password in any file, demo-only, frozen files; never ask the owner to sign in to Windows
+- [MT5 in the background](mt5-background.md) — bots and MT5 run with nobody signed in since 2026-12-23; no charts, password saved in MT5's own window
 - [Exness VPS demo bot](exness-vps-demo-bot.md) — only #4 runs (1.12.0); #1 and #2 stopped 2026-12-23 by the owner's order, #3 deleted 2026-12-19; tasks, files, checks
 - [Owner strategies overview](owner-strategies-overview.md) — paper records SOV3-F/HV2-F/AEGIS1-F, what was dropped, where details live
 - [Code freeze Dec 2026](code-freeze-dec-2026.md) — from 2026-12-19; 1.10 to 1.12.0 went on Demo #4 by the owner's orders; frozen again since 2026-12-22 evening
 - [Plan](master-plan-v2.md) — local only; nothing of it in a published note or in this index
 - [p01](p01-private.md) — local only
 - [acc05](acc05-private.md) — local only
-- [GitHub backup](vps-backup-github.md) — automatic since 2026-12-22 (task VPS_Backup, branch vps-backup, public): daily and after a change; private notes need the name *-private.md
+- [GitHub backup](vps-backup-github.md) — automatic since 2026-12-22 (task VPS_Backup, branch vps-backup, public): daily and after a change; pushes with a key for this repository; private notes need the name *-private.md
 - [Repository visibility](repo-visibility.md) — has to stay public: the bots read their signals without a sign-in, and the jobs need free minutes
 - [Signal watch](signal-watch.md) — a day without a new signal: Yahoo's row is late; task VPS_Signal_Watch starts the books; never fill the gap by hand
 - [GitHub history, private](github-history-private.md) — local only, never published
@@ -13,3 +14,4 @@
 - [Heavy tests on the VPS](vps-heavy-tests.md) — mutants on a copy only, kill python children after TaskStop, low priority, not 15:00-19:30 UTC
 - [Two sessions, one mail branch](claude-mail-rules.md) — branch claude-mail (cloud.md, vps.md): read both, write only vps.md; the owner talks only here
 - [Server security, private](server-security-private.md) — what protects this VPS and what does not; local only, never published
+- [Scheduled jobs, private](crons-private.md) — the exact texts of the session's crons, to recreate them after a restart; local only

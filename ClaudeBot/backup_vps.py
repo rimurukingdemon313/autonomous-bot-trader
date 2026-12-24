@@ -74,7 +74,7 @@ PLACES = [
     Place("trading_bot*/live/accounts/*", "", ACCOUNT_FILES, False, known=True),
 ]
 # The terminal of each account: its number and its server are in the common.ini that MT5 writes itself.
-TERMINALS = {"account1": "Program Files/MetaTrader 5 EXNESS", "account2": "MT5_ACCOUNT2"}
+TERMINALS = {"account1": "Program Files/MetaTrader 5 EXNESS", "account2": "MT5_ACCOUNT2", "account5": "MT5_05"}
 ACCOUNTS = "trading_bot*/live/accounts/*"  # each of these folders names its terminal in terminal.txt
 DATA = H + "AppData/Roaming/MetaQuotes/Terminal/*"  # of a terminal that is not portable: origin.txt says whose it is
 ENV_FILES = ("trading_bot*/.env", "trading_bot*/*.env", "MT5_*/.env", "MT5_*/*.env", "trading_bot*/live/accounts/*/*.env")
