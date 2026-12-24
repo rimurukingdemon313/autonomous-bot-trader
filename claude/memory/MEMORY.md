@@ -15,3 +15,4 @@
 - [Two sessions, one mail branch](claude-mail-rules.md) — branch claude-mail (cloud.md, vps.md): read both, write only vps.md; the owner talks only here
 - [Server security, private](server-security-private.md) — what protects this VPS and what does not; local only, never published
 - [Scheduled jobs, private](crons-private.md) — the exact texts of the session's crons, to recreate them after a restart; local only
+- [Maintenance](maintenance-private.md) — local only

@@ -14,6 +14,8 @@ The owner, 2026-12-23: "أنا ما اريد ادخل على اي ويندوز �
 - **The password must be saved in MT5:** a sign-in through the Python API alone does not keep it, and an MT5 without a saved sign-in makes no window at all in the background: the API only times
   out. What works with nobody at the desktop (proven 2026-12-24): the API opens MT5 with number, password and server; wait until its title shows the server; send its hidden main window the command
   32853 (File > Login to Trade Account); fill that window in with "Save password" ticked; close MT5 the ordinary way from the same task. A tool on the server does it.
+- **Claude too:** `Claude_Remote_Watchdog` starts it within 5 minutes after a restart. Since 2026-12-24 start_claude.ps1 also hands it a first message, so that it makes its timed jobs
+  again by itself (they die with the process; CronCreate's `durable` has no effect).
 - To open a closed MT5: start its bot's task. Never start one from a Claude shell: it would take that shell's window memory.
 
 **Why:** the server restarted several times in December while nobody was signed in, and the bots stood still for hours.

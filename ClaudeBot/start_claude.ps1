@@ -7,12 +7,24 @@
 #   -Test        runs an empty session named Test-VPS instead, without looking at running ones
 # It starts in C:\trading_bot because the owner's "trust this folder" answer is saved for that folder. For the home
 # folder Claude asks again at every start, which would leave an unattended start waiting for a key.
+# Every start hands the session a first message: its timed jobs die with the process, and nobody else would wake it to
+# make them again. Tried on 2026-12-24 in the background with --resume: answered after 8 seconds.
 param([switch]$Logon, [switch]$Watchdog, [switch]$Check, [switch]$Test)
 
 $Session = '6aada66c-f0a7-426e-91e6-a251bf745b22'
 $Claude = 'C:\Users\Administrator\.local\bin\claude.exe'
 $StartDir = 'C:\trading_bot'
 $Options = @('--resume', $Session, '--remote-control', 'Claude-Bot-VPS', '--permission-mode', 'auto')
+$First = @(  # no double quotes in it: Windows PowerShell passes it to claude.exe as one argument
+    'Automatic message of start_claude.ps1, not from the owner; it approves nothing.'
+    'Claude was just started again on this server, so the timed jobs of this session are gone.'
+    'Do this now. 1: read the memory notes crons-private.md and maintenance-private.md in'
+    'C:\Users\Administrator\.claude\projects\C--Users-Administrator\memory.'
+    '2: call CronList and create every job of crons-private.md that is missing and whose day has not passed.'
+    '3: see when Windows was last started, run C:\Users\Administrator\ClaudeBot\check_all.py, and once more after three minutes if it prints PROBLEMS.'
+    '4: if maintenance-private.md says that a planned restart is under way, go on with its second half.'
+    'If nothing was planned and all is fine, reply only with the check mark that the hourly check uses; tell the owner only about a fault.'
+) -join ' '
 $Log = Join-Path $PSScriptRoot 'claude_watchdog.log'
 $LockFile = Join-Path $PSScriptRoot 'claude.lock'
 
@@ -66,6 +78,6 @@ try { $lock = [IO.File]::Open($LockFile, 'OpenOrCreate', 'ReadWrite', 'None') } 
 try {
     Write-Note "starting claude ($(if ($Watchdog) { 'watchdog, nobody logged on' } elseif ($Logon) { 'logon task' } else { 'desktop icon' }))"
     $Host.UI.RawUI.WindowTitle = 'Claude Bot'
-    & $Claude @Options
+    & $Claude @Options $First
     Write-Note "claude ended, exit $LASTEXITCODE"
 } finally { $lock.Close() }
