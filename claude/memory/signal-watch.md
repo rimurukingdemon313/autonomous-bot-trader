@@ -13,7 +13,8 @@ until after 16:00 UTC. It was not the repository's private/public switch: the ru
 owner asked for the reason and a fix, "find it and apply it before you come back to me".
 
 - **How late is normal:** GitHub's three slots (00:47 to 08:55 UTC) really start about 06:30, 11:30 and 16:00. In December the session of the day
-  before was mostly booked between 09:00 and 11:30 UTC; for 12-15 only by 15:17.
+  before was mostly booked between 09:00 and 11:30 UTC; for 12-15 only by 15:17. Bitcoin's bar of the day before comes only between about 07:00 and 09:00 UTC,
+  so "no close yet of BTC-USD" before that is no fault. Yahoo's empty row of 12-22 was filled in the night of 12-24, by 00:34 UTC.
 - **Built:** ClaudeBot\signal_watch.py (tests beside it), task `VPS_Signal_Watch`, every 10 minutes, in the background since 2026-12-23 (S4U). When the books lack the newest finished
   session and Yahoo has it for all eight markets, it pushes an empty commit to the branch `signal-kick` (clone C:\Users\Administrator\signal_kick_repo);
   the workflow there starts aegis-book and hydra-v2-book on main, unchanged. Also after 12:00 UTC on a weekday when GitHub wrote no book that day.
