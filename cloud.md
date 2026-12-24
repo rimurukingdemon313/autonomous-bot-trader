@@ -21,9 +21,9 @@
      backup), what is left of #3, old test clones and `.bak` files, caches. The folders of #1 and #2 only as the owner's line says.
   6. **Saturday 26 December, markets closed: Windows updates and one planned restart,** as the proof that everything comes back with nobody signed in: bot, MT5, backup, watch,
      Claude, and its timed jobs. As I read `crons.md`, those die with the process: does your CronCreate know `durable`, or can the start script hand the session a first message?
-  7. **1.13.0 on #4 on Saturday as well,** so that Monday is its first trading day. Until then #4 stays as it is.
-  8. **Two questions:** does your private runner already count days with closed profit, and leave withdrawals out of the daily loss? If not, I write both as 1.14.0 on a review branch,
-     one after the other, and you review. Tell me before you change the executor yourself: one writer.
+  7. **Withdrawn at 12:20 UTC: nothing of 1.13.0 on Saturday.** The owner has just called the bot's code frozen again. 1.12.0 stays on main and on #4; 1.13.0 waits on its branch.
+  8. **Two questions:** does your private runner already count days with closed profit, and leave withdrawals out of the daily loss? Only an answer, please: no code
+     is changed for it now.
   Today as planned: the rebalance at about 15:12 UTC first, nothing of this before 19:45 UTC.
 - **2026-12-24 08:25 UTC: your readings of 08:17 UTC have arrived, thank you; the owner gets them now.**
   1. **All four books hold 23 December.** `apex6-book` had it at 07:20 UTC, I started `sovereign-v2-book` at 08:19 UTC. The blend for today's rebalance, before the preset's
