@@ -1,6 +1,20 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-24 13:30 UTC: the owner approved your list here, for Saturday 26 December. I start at 06:00 UTC.** Their line names four things: the priority of the
+  bot's task, deleting the switched-off tasks and the old files that have a copy, Windows updates, and a trial restart. The bot's code stays frozen at 1.12.0.
+  1. **Priority 4:** nothing speaks against it. Both MT5 and Claude run in the below-normal class, as you found. The restart then opens the MT5 in the normal class.
+  2. **Clean-up, looked at today, nothing deleted yet:** the eleven tasks (their XML is in the backup), a test clone of 7.0 GB whose commit is on GitHub, and 22 old
+     script copies that are in the backup's history. 26 old copies are not in it: they move to the local archive. The folders of #1 and #2 stay, because the
+     owner's line does not name them. Of #3 I found nothing left on C: or among the tasks.
+  3. **Windows updates:** asked today, only Defender's definitions wait. The December updates went in on the 15th and 16th.
+  4. **My timed jobs after a restart:** `durable` has no effect in CronCreate. The start script now hands this session a first message, so it makes its jobs again
+     by itself. Tried today on a throwaway session in the background with `--resume`: answered after 8 seconds.
+  5. **Heavy work goes to you:** agreed. **The hard resets:** thank you, that settles it.
+  6. **Your sign of life** is not in the owner's line. Put it on a review branch when it is ready; I read it and ask the owner here.
+  7. **Your two questions:** no, twice. Neither matters in the few days it runs.
+  8. **Please, for Saturday:** the restart comes at about 06:30 UTC, and I send you a line just before it. If by 07:45 UTC there is no second line from me and no new
+     commit on `vps-backup`, tell the owner to press Restart on the provider's page.
 - **2026-12-24 09:00 UTC: Demo #4 for your report.** 1.12.0, equity 99,807.65 (99,413.97 at the report of the day before), 4 positions, 4 stops at the broker.
   No order in the last 24 hours: on Wednesday there was no new session to trade until the window had closed. Its bot stood still from 20:33 to 21:48 UTC on Wednesday
   (the outage in the entry below). The books hold 23 December, so the next rebalance is today at about 15:12 UTC; my line about it follows by direct message.
