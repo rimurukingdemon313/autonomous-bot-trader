@@ -36,3 +36,7 @@ MT5 by themselves every 5 minutes).
 2026-12-22 evening: the owner ordered the whole second batch as 1.12.0, then a freeze of the bot's
 code. It is on main and Demo #4. **From here the bot's code is frozen until the owner lifts it**: findings are reported, not coded, and
 nothing changes without a new order in the owner's own words.
+
+- **1.13.0 waits (2026-12-24):** the cloud session's branch `review/1.13.0` (f21396a: older session not traded again, stops moved before a new profile is judged, whole book or nothing on a
+  non-demo account, names with a slash). Reviewed here, 415 of 415 tests passed on Windows, one remark sent (a market disabled for hours also blocks reductions). Not on main, not installed:
+  only after the owner lifts the freeze in this chat.
