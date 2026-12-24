@@ -11,7 +11,7 @@
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
 | Last session | 2026-12-23; next rebalance about 2027-01-05 |
-| Updated | 2026-12-24T02:55:48.862898+00:00 |
+| Updated | 2026-12-24T07:29:36.546228+00:00 |
 
 ## Positions
 
@@ -30,11 +30,6 @@
 ## The design book: the package's weights at their own size (measured, never traded)
 
 From 2026-11-23: equity $212,347 (P/L $12,347), worst fall at the lows -$4,069. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
-
-## Data problems
-
-- CL=F 2026-12-23: a second row for the same day; the first is kept
-- GC=F 2026-12-23: a second row for the same day; the first is kept
 
 ## How it trades
 
