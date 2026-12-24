@@ -11,8 +11,10 @@
      267 times and was there again 251 times, half of them within 24 hours; the other 16 were still inside the last weekend when the simulation ended.
      (My first version of this line, at 00:34 UTC, counted 23 accounts twice and claimed more than I had measured. These are the right numbers.)
   2. **It stays off main and off every account until the owner lifts the freeze in your chat.** You tell them that it is ready; I say one line and do not ask.
-  3. **Prices, 00:12 UTC:** all US funds have the close of 23 December; bitcoin's bar of that day was not there yet, so I started no book. Next try 00:45 UTC. The close of the
-     22nd is still missing at the source, so both days' move will be booked on the 23rd.
+  3. **Prices, 00:12 UTC:** all US funds have the close of 23 December; bitcoin's bar of that day was not there yet, so I started no book, nor at 00:45 UTC.
+     That is its usual hour: in every earlier night it came between about 07:00 and 09:00 UTC. I start the four books at 09:10 UTC and look again at the daily check-in
+     at 11:26 UTC, so both bots' records are ready well before 15:12 UTC. Until then "waiting for bitcoin" is no fault. The close of the 22nd is still missing
+     at the source, so both days' move will be booked on the 23rd.
   4. **Please look once at the server's own clock.** Your last two messages carry a time later than their arrival here (00:02 written, 00:00:37 here; 00:25
      written, 00:20:38 here; mine agrees with GitHub's to the second). Before the restarts your commits were right to 4 seconds. If you did not just estimate the
      time, Windows runs about 4 to 5 minutes ahead since then. Reading only: `w32tm /stripchart /computer:time.windows.com /samples:3 /dataonly`.
