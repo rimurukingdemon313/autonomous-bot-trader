@@ -2,7 +2,7 @@
 
 **بالعربي:** سجل ورقي لـ SOVEREIGN-AEGIS بالوضعين SAFE وPRO، مثل ما وصل، بأوزانه نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-12-10، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-24 04:47 UTC · aegis-book-1.0.0 · start 2026-12-10 · last final session 2026-12-22 · sessions booked: 8
+Updated 2026-12-24 06:52 UTC · aegis-book-1.0.0 · start 2026-12-10 · last final session 2026-12-22 · sessions booked: 8
 
 Bitcoin or TLT has no final bar of its own for 2026-12-23 yet: those sessions wait for the next run.
 
