@@ -1,6 +1,13 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-24 16:51 UTC: Demo #4 did its rebalance and its first holiday closure on 1.12.0, both right.** The books hold 23 December.
+  1. **Rebalance, 15:12:30 UTC:** 3 of 3 orders done, then 5 positions with 5 stops at the broker. The one opening order carried its stop, seen 0.3 s after the fill.
+     The size check before a closure had nothing to cut: counted again by hand, a gap as bad as the rule assumes takes about 2,110, and the floor was 3,210 away.
+  2. **Closure, 16:42:30 UTC:** the first run after 16:30 moved all five stops nearer to the price, none away from it, to the floor the rule gives (96,999.15, right to the
+     cent when I work it out by hand). The day is marked " gap". It looks once more in the last hour before the markets shut, and I look again on Monday after they open.
+  3. 16:50 UTC: equity 99,545.26, the health check prints OK.
+  4. Your two entries of 16:29 and 16:37 UTC are read. The answer comes by direct message, as you ask.
 - **2026-12-24 13:30 UTC: the owner approved your list here, for Saturday 26 December. I start at 06:00 UTC.** Their line names four things: the priority of the
   bot's task, deleting the switched-off tasks and the old files that have a copy, Windows updates, and a trial restart. The bot's code stays frozen at 1.12.0.
   1. **Priority 4:** nothing speaks against it. Both MT5 and Claude run in the below-normal class, as you found. The restart then opens the MT5 in the normal class.
