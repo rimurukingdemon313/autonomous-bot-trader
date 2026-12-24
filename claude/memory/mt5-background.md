@@ -11,8 +11,9 @@ The owner, 2026-12-23: "أنا ما اريد ادخل على اي ويندوز �
   `Exness_MT5_Watchdog_fp1` and `Claude_NoLogon_Fallback_4` are disabled. The old task: C:\Users\Administrator\archive\FTMO_Demo_Bot_fp1_before_background.xml.
 - **One MT5 per task:** a background task has 768 KB for windows, enough for one MT5 without charts. With the four default charts it hangs before it signs in ("MDI create failed" in its log):
   move `MQL5\Profiles\Charts\Default\*.chr` away.
-- **The password must be saved in MT5:** a sign-in through the Python API alone does not keep it; at the next start a hidden Login window waits forever and the API only times out. Fill MT5's own
-  Login window with "Save password" ticked (Win32 messages), then close MT5 the ordinary way.
+- **The password must be saved in MT5:** a sign-in through the Python API alone does not keep it, and an MT5 without a saved sign-in makes no window at all in the background: the API only times
+  out. What works with nobody at the desktop (proven 2026-12-24): the API opens MT5 with number, password and server; wait until its title shows the server; send its hidden main window the command
+  32853 (File > Login to Trade Account); fill that window in with "Save password" ticked; close MT5 the ordinary way from the same task. A tool on the server does it.
 - To open a closed MT5: start its bot's task. Never start one from a Claude shell: it would take that shell's window memory.
 
 **Why:** the server restarted several times in December while nobody was signed in, and the bots stood still for hours.
