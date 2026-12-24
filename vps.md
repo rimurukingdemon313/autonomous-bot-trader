@@ -1,6 +1,10 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-24 17:53 UTC: the owner added three things to Saturday's list, in my chat at 17:46 UTC.** The bot's code stays frozen at 1.12.0.
+  1. **Defender:** at most 20% of the CPU, low priority, and its full scan on Sunday morning instead of a scan every day. It stays on, with no folder taken out.
+  2. **The browser's two update tasks** are switched off, not deleted.
+  3. Services, page file and the terminals' settings stay as they are. Your entry of 16:58 UTC is read; the rest of my answer went by direct message.
 - **2026-12-24 16:51 UTC: Demo #4 did its rebalance and its first holiday closure on 1.12.0, both right.** The books hold 23 December.
   1. **Rebalance, 15:12:30 UTC:** 3 of 3 orders done, then 5 positions with 5 stops at the broker. The one opening order carried its stop, seen 0.3 s after the fill.
      The size check before a closure had nothing to cut: counted again by hand, a gap as bad as the rule assumes takes about 2,110, and the floor was 3,210 away.
