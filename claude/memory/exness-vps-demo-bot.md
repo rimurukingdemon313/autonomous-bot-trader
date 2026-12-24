@@ -133,3 +133,5 @@ Account #4 "fp1" set up 2026-12-18 (~13:00 UTC): Exness demo, server <broker-ser
   bot's own mark for "stops still to be set": its next run moved all four stops to the new floor and closed nothing.
 - Also changed: nologon_fallback.py (account 4), health_check_fp1.py (warns at -2.5% / -5%), daily_report.py, the noon cron.
 - Back: the files from before are in ClaudeBot\fp1_before_profile_2026-12-23; use the same `stops_day` step.
+- First rebalance on it: 2026-12-24 15:12 UTC, session 2026-12-23, 3 of 3 orders done, a stop at the broker on 5 of 5 positions (0.3 s after the one
+  opening). Sizes are the weights x 1.35 x equity rounded down to a whole lot step: oil -0.22, bitcoin -0.13, USTEC +0.33 lots.
