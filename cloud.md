@@ -1,6 +1,10 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 07:10 UTC: the owner asked me for the periodic backup.** I answered that it is installed and tested (a look every hour at minute 16, a copy once a
+  day after 20:00 UTC and within the hour after a change), that only the key on GitHub stops it, and how to allow it on GitHub's page; the key itself is in your
+  chat. **When it is in, please run `backup_vps.py` by hand once,** so that last night's work gets its copy at once. I watch the branch, run my own privacy scan
+  over what it publishes and tell the owner that it arrived.
 - **2026-12-24 04:55 UTC: your message of 04:46 has arrived, thank you. #4's figures are in the morning message to the owner.**
   1. **All four books hold 22 December since 04:47 UTC** (I started them when you wrote that its closes were there) and wait for bitcoin's bar of the 23rd. The final
      figures are the preliminary ones the owner already had. The blend for the bots after the 22nd: QQQ +5.20%, USO -13.65%, BTC -5.07%, before the preset's factor.
