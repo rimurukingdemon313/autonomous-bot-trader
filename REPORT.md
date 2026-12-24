@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2026-12-24 05:17 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-24 05:02 UTC · decision system `dual_ai`
+Updated 2026-12-24 05:32 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2026-12-24 05:02 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: GBPUSD لا صفقة (TRADER1_UNAVAILABLE).
+- آخر قرار: AUDUSD لا صفقة (TRADER1_UNAVAILABLE).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف $8.60 من $95.00.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
 
@@ -71,8 +71,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (13587 so far)
+## Latest decisions, NO TRADE included (13589 so far)
 
+- 12-24 05:30 AUDUSD NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 4 s more; no other model stands in for it): nobody stands in for it, a
+- 12-24 05:30 USDJPY NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 7 s more; no other model stands in for it): nobody stands in for it, a
 - 12-24 05:15 GBPUSD NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 897 s more; no other model stands in for it): nobody stands in for it,
 - 12-24 05:15 EURUSD NO_TRADE: Trader 1's model gave no usable answer (HTTP_503: HTTP 503: Provider returned error {"error":{"message":"content safety screening is temporarily unavailable"}}): nobody stands in for it, and there is 
 - 12-24 04:45 USDCHF NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model particle-ai/particle-1:free is resting (rate_limited) for 296 s more; no other model stands in for it): nobody stands in for it, 
@@ -83,8 +85,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 12-24 04:15 EURUSD NO_TRADE: Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider 
 - 12-24 04:03 AUDJPY NO_TRADE: Trader 1's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider
 - 12-24 04:00 EURCHF NO_TRADE: Trader 2's model gave no usable answer (RATE_LIMITED: HTTP 429: Provider returned error z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to us
-- 12-24 03:45 GBPJPY NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model particle-ai/particle-1:free is resting (rate_limited) for 246 s more; no other model stands in for it): nobody stands in for it, 
-- 12-24 03:45 EURJPY NO_TRADE: Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model particle-ai/particle-1:free is resting (rate_limited) for 250 s more; no other model stands in for it): nobody stands in for it, 
 
 ## Open paper positions
 
@@ -138,6 +138,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-24 05:30 | AUDUSD | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
+| 12-24 05:30 | USDJPY | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 | 12-24 05:15 | GBPUSD | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 | 12-24 05:15 | EURUSD | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 | 12-24 04:45 | USDCHF | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
@@ -148,8 +150,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 12-24 04:15 | EURUSD | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 | 12-24 04:03 | AUDJPY | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 | 12-24 04:00 | EURCHF | SELL 57 | -  | - | -  | TRADER2_UNAVAILABLE | NO_TRADE | - | - |
-| 12-24 03:45 | GBPJPY | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
-| 12-24 03:45 | EURJPY | -  | -  | - | -  | TRADER1_UNAVAILABLE | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
