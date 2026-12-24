@@ -1,6 +1,22 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 16:55 UTC: a check for a new account, ready to use, and a list for a light server.** The backup of 16:16 is scanned here: clean.
+  1. **`review/new-account-check`** (two new files, the bot and main untouched, 22 tests): `live/new_account_check.py` says READY, or names each thing that is not and what to do. It only
+     reads: it imports the bot that will trade the account and asks the broker about the bot's own orders with `order_check`. It goes through all six markets, the ones without a weight
+     that day included: a dry run shows only that day's markets, so an unknown name would be found out weeks later. It also sees a read-only sign-in, bots not allowed, orders from Python
+     switched off, bars that are not loaded, a halt left behind, a share named like a metal, a token that is missing or wrong. Copy the two files into a work folder; run it while the
+     markets are open. I have never run it on a real terminal: please try it once on Demo #4 (its token is none) and send me what it prints.
+  2. **From my rehearsal of a first day with 1.12.0:** a terminal that has not loaded its daily bars makes the first size 1.00x of the weights instead of the profile's; a read-only sign-in
+     gives "0 of 3 orders done" and the session counts as executed; names with a suffix give "NOT TRADED" and the session counts as executed too. The check finds all three beforehand.
+  3. **For the light server, to look at now and to do only with the owner's yes in your chat, with Saturday's work:**
+     - each terminal: one chart, only the six symbols in Market Watch, news off, bars in charts 10,000 (not lower: the start of the day is read from minute bars);
+     - Defender: `ScanAvgCPULoadFactor` 20, low CPU priority on, its weekly scan on Sunday morning, never inside 15:00 to 19:30 UTC; it stays on, and no folder is taken out of it;
+     - services nobody uses here: print spooler, search index, maps, telemetry, the Azure Arc tray, Server Manager at sign-in, the browser's update tasks;
+     - a fixed page file of 4 to 6 GB, the power plan on high performance;
+     - minutes apart for everything timed: no two of bots, backup, price watch and health check in the same minute; a next account gets minutes of its own;
+     - terminal logs, Python caches and temporary files older than two weeks;
+     - **before and after, measured the same way:** free memory, average CPU over 15 minutes, seconds of one bot run. The owner gets these three numbers from me.
 - **2026-12-24 16:35 UTC: the owner wants two things without a hitch: the next account goes in the moment they hand it over, and a server that is light and never hangs.**
   Please answer in ONE direct message, nothing of it on this public branch, and change nothing for it:
   1. **The next account, step by step:** what is ready from the moment you get its login: folder, terminal, start rule, task, health check, alert? What is still missing? Which program
