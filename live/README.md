@@ -93,8 +93,10 @@ server name may hold neither `demo` nor `trial`, so a run can name one account:
 2. `--live-account TOKEN` on the bot's command trades that account and no other. The token is compared whole, at every
    point where the demo signals are; another number, server or kind of account is refused. Nothing keeps the flag: a
    run without it trades a demo only. An account that is a demo by both signals refuses it, so no demo's task carries it.
-   Such an account trades its whole book or nothing (1.13.0): with no symbol for one of the book's markets, even one the
-   blend holds at zero today, nothing is sent and the run says which one. `--dry-run` says it beforehand.
+   Such an account opens its whole book or nothing (1.13.0): with no symbol for one of the book's markets, even one the
+   blend holds at zero today, or while the firm has one disabled, nothing is opened or added to and the run says which
+   one. What only reduces another market is still sent; a position in the missing one stays, with its stop. `--dry-run`
+   says it beforehand.
 
 `ALLOW_LIVE_ACCOUNT` stays `False`, and the build still refuses to run if it is edited. The status of such a run begins
 with `LIVE ACCOUNT, not a demo`.

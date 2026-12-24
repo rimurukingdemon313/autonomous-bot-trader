@@ -3172,7 +3172,7 @@ def test_names_with_a_slash_are_known(tmp_path):
 
 
 @pytest.mark.parametrize("gone,asset", [("WTI/USD", "USO"), ("XAG/USD", "SLV")])  # one the book sells; one it holds at zero
-def test_an_account_that_is_not_a_demo_trades_its_whole_book_or_nothing(tmp_path, gone, asset):
+def test_an_account_that_is_not_a_demo_opens_its_whole_book_or_nothing(tmp_path, gone, asset):
     firm, trial = ex.account_dir(tmp_path, "firm"), ex.account_dir(tmp_path, "trial")
     names = {k: v for k, v in SLASH.items() if k != gone}
     mt5, said = numbered(server="Firm-Server", mode=0, symbols=names), []
@@ -3182,7 +3182,7 @@ def test_an_account_that_is_not_a_demo_trades_its_whole_book_or_nothing(tmp_path
         return ex.run(m, BLEND, now, root, fetch=lambda u: json.dumps(TWO[u]).encode(), sleep=lambda s: None,
                       out=said.append, profile="bf_phase1", **k)
     one(firm, mt5, live=token, dry_run=True)
-    assert f"WOULD BE REFUSED: no symbol on this account for {asset}" in "\n".join(said)
+    assert f"NOTHING IS OPENED: no symbol on this account for {asset}" in "\n".join(said)
     with pytest.raises(ex.SafetyStop, match=f"no symbol on this account for {asset}, .* whole book or nothing"):
         one(firm, mt5, live=token)
     assert mt5.sent == [] and not (firm / ex.FILES["halt"]).exists()
@@ -3190,3 +3190,30 @@ def test_an_account_that_is_not_a_demo_trades_its_whole_book_or_nothing(tmp_path
     assert "rebalanced" in one(firm, mt5, now=FRI + timedelta(minutes=15), live=token)["status"]
     demo = numbered(5, symbols=names)  # a demo goes on without it, as before
     assert "rebalanced" in one(trial, demo)["status"] and demo.net("BTC/USD") > 0
+
+
+def test_while_a_firm_has_one_market_disabled_its_book_is_only_made_smaller(tmp_path):
+    mt5 = numbered(server="Firm-Server", mode=0, symbols=SLASH)
+    token = ex.lock_account(mt5, tmp_path)
+
+    def one(now, books, **k):
+        return ex.run(mt5, BLEND, now, tmp_path, fetch=lambda u: json.dumps(books[u]).encode(), sleep=lambda s: None,
+                      out=lambda s: None, profile="bf_phase1", live=token, **k)
+    held = dict(USO=-0.20, IBIT=0.10)
+    one(THU, two(held, held, last=("2026-12-09",) * 2, today=("2026-12-10",) * 2))
+    (oil,) = [p for p in mt5.positions if p.symbol == "WTI/USD"]
+    btc, before, n = mt5.net("BTC/USD"), (oil.volume, oil.sl), len(mt5.sent)
+    assert btc > 0 and oil.sl > 60
+    want = dict(USO=-0.10, IBIT=0.05, GLD=0.10)  # less oil, less bitcoin, new gold
+    mt5.syms["WTI/USD"].trade_mode = mt5.SYMBOL_TRADE_MODE_DISABLED
+    dry = one(FRI, two(want, want), dry_run=True)
+    assert [(leg["side"], leg["symbol"]) for leg in dry["legs"]] == [("sell", "BTC/USD")] and len(mt5.sent) == n
+    r = one(FRI, two(want, want))  # bitcoin is halved; gold is not opened, and oil keeps its position and its stop
+    assert "1 of 1 orders done; NOTHING IS OPENED: no symbol on this account for USO" in r["status"]
+    assert mt5.net("BTC/USD") == pytest.approx(btc / 2, abs=0.011) and mt5.net("XAU/USD") == 0
+    assert oil in mt5.positions and oil.volume == before[0] and oil.sl > 60
+    with pytest.raises(ex.SafetyStop, match="no symbol on this account for USO"):  # nothing is left to make smaller
+        one(FRI + timedelta(minutes=15), two(want, want))
+    mt5.syms["WTI/USD"].trade_mode = mt5.SYMBOL_TRADE_MODE_FULL
+    r = one(FRI + timedelta(minutes=30), two(want, want))  # the market is back: the whole book of the same session
+    assert "NOTHING IS OPENED" not in r["status"] and oil.volume < before[0] and mt5.net("XAU/USD") > 0

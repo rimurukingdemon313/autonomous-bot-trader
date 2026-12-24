@@ -2063,12 +2063,10 @@ class Run:
         unknown = [a for a in weights if a not in FTMO_SYMBOL_MAP]
         absent = [a for a in missing + unknown if abs(weights.get(a, 0.0)) > 0]
         lost = sorted({*absent, *(a for a in missing if self.strategy in BLENDS and a in BLEND_MARKETS)})
+        withheld = ""
         if self.is_live and lost:  # part of a book is another book than the one that was tested
-            text = (f"no symbol on this account for {', '.join(lost)}, and an account that is not a demo trades its "
-                    "whole book or nothing: name it in symbols.txt")
-            if not f.dry:
-                raise SafetyStop(text)
-            notes.append(f"WOULD BE REFUSED: {text}")
+            withheld = (f"no symbol on this account for {', '.join(lost)}, and an account that is not a demo opens its "
+                        "whole book or nothing: name it in symbols.txt")
         notes += [f"{a} {weights[a]:+.4f} not traded: no such symbol on this account" for a in absent]
         per_lot_of: dict[str, float] = {}
         for sym in sorted(set(found.values()) | {p.symbol for p in mine}):
@@ -2108,6 +2106,12 @@ class Run:
         # nothing is added before what must go has gone.
         legs_all = sorted((leg for leg in legs_all if not leg.adds), key=lambda leg: leg.pl, reverse=True) + \
             [leg for leg in legs_all if leg.adds]
+        if withheld:  # a firm can shut one market for some hours: what only reduces another one still goes on
+            legs_all = [leg for leg in legs_all if not leg.adds and leg.symbol in sym_asset]
+            if not legs_all and not f.dry:
+                raise SafetyStop(withheld)
+            notes.append(f"NOTHING IS OPENED: {withheld}")
+            temporary = True
         coming = [(leg.symbol, leg.volume * per_lot_of[leg.symbol] * closing_price(leg, ticks[leg.symbol]) /
                    (0.5 * (ticks[leg.symbol].bid + ticks[leg.symbol].ask))) for leg in legs_all if leg.adds]
         why = "" if banked else self.closed_risk(legs_all, coming)
@@ -2195,7 +2199,8 @@ class Run:
         f.save_state(self.state)
         f.log(self.row("REBALANCE", rec, scale, notes="; ".join(notes)))
         return {"status": f"rebalanced session {rec['session']}: {self.done} of {self.sent} orders done" +
-                (f"; NOT TRADED, no such symbol on this account: {', '.join(absent)}" if absent else ""),
+                (f"; NOTHING IS OPENED: {withheld}" if withheld else
+                 f"; NOT TRADED, no such symbol on this account: {', '.join(absent)}" if absent else ""),
                 "notes": notes, "complete": not temporary}
 
 
