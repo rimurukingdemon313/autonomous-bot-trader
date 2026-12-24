@@ -2,14 +2,9 @@
 
 **PAPER TRADING · NOT REAL MONEY · NOT A BACKTEST.** TRND-1 traded by the system itself, forward from 2026-11-09, with simulated fills on each index's real daily close. Backtest and validated out-of-sample results are listed at the end and are never added to these figures.
 
-**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,146.72، يعني من البداية -$3,853.28. آخر يوم (2026-12-21) طلع +$435.21. بهالتشغيل صارت 2 مشكلة، مكتوبة تحت. الجلسة اللي بياناتها ناقصة ما تنطبق، وتنتظر لحد ما توصل كاملة. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
+**بالعربي:** هذا تقرير التداول الورقي وحده: فلوس مو حقيقية، ومو باكتيست، وما بيه ولا رقم من البحث. الرصيد هسه $196,948.53، يعني من البداية -$3,051.47. آخر يوم (2026-12-23) طلع +$556.46. الصفقات المسكّرة: 2 (ربحت 0، خسرت 2). أكبر نزول من القمة: $8,490.31. الـ$4,000 بالشهر هدف مو إلزام: النظام ما يزيد المخاطرة ولا يفتح صفقة حتى يوصله.
 
-Updated 2026-12-23 14:18 UTC · sessions run: 61 · recorded: 61 · last: 2026-12-21 · desk-ledger-1.1.0
-
-**Problems this run.** A session whose data is incomplete is not applied, and nothing is filled in for it: it waits, with every session after it, for the first run that reads it complete, and is then applied in order.
-
-- US500 2026-12-22: a price is missing, not finite or not positive ((7313.68017578125, 7322.5400390625, 7277.35986328125, nan)): nothing from 2026-12-22 on is used
-- NAS100 2026-12-22: a price is missing, not finite or not positive ((27504.841796875, 27551.22265625, 27290.380859375, nan)): nothing from 2026-12-22 on is used
+Updated 2026-12-24 02:54 UTC · sessions run: 65 · recorded: 65 · last: 2026-12-23 · desk-ledger-1.1.0
 
 ## Daily
 
@@ -17,6 +12,8 @@ Each session day's closing equity less the day before's. The newest is first; ev
 
 | Day | Equity at the close | Net | Return | Worst fall in the day | Trades opened | Closed: won / lost |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | $196,948.53 | +$556.46 | +0.28% | $17.78 | 0 | 0 / 0 |
+| 2026-12-22 | $196,392.07 | +$245.35 | +0.13% | $17.78 | 0 | 0 / 0 |
 | 2026-12-21 | $196,146.72 | +$435.21 | +0.22% | $17.78 | 0 | 0 / 0 |
 | 2026-12-18 | $195,711.51 | +$462.01 | +0.24% | $41.51 | 0 | 0 / 0 |
 | 2026-12-17 | $195,249.50 | +$534.30 | +0.27% | $17.78 | 0 | 0 / 0 |
@@ -45,24 +42,22 @@ Each session day's closing equity less the day before's. The newest is first; ev
 | 2026-11-16 | $199,456.62 | -$1,326.39 | -0.66% | $1,469.30 | 0 | 0 / 0 |
 | 2026-11-13 | $200,783.01 | -$342.69 | -0.17% | $953.75 | 0 | 0 / 0 |
 | 2026-11-12 | $201,125.70 | -$0.99 | -0.00% | $655.48 | 0 | 0 / 0 |
-| 2026-11-11 | $201,126.69 | +$1,372.76 | +0.69% | $0.00 | 0 | 0 / 0 |
-| 2026-11-10 | $199,753.93 | -$238.67 | -0.12% | $738.11 | 0 | 0 / 0 |
 
 ## Cumulative (since 2026-11-09)
 
 | | |
 |---|---|
 | Starting equity | $200,000.00 |
-| Equity now | $196,146.72: -$3,853.28 (-1.93%) |
+| Equity now | $196,948.53: -$3,051.47 (-1.53%) |
 | Realized net P&L (closed trades) | -$3,352.65, from -$3,319.88 gross |
-| Unrealized P&L (open trades, at the last close) | -$500.63 |
+| Unrealized P&L (open trades, at the last close) | +$301.18 |
 | Closed trades | 2: 0 won, 2 lost |
 | Open trades | 2 |
 | Costs paid on closed trades | spread $2.96 · commission $28.98 · slippage $0.83 · financing $0.00 (swap-free) |
-| Open exposure | $46,627.51 notional, 0.24x the equity |
+| Open exposure | $47,350.29 notional, 0.24x the equity |
 | Maximum drawdown (intraday lows included) | $8,490.31 (4.22% of the peak) |
-| Below the peak now | $5,142.38 |
-| Losing days / weeks / months | 18 of 31 · 3 of 7 · 1 of 2 |
+| Below the peak now | $4,340.57 |
+| Losing days / weeks / months | 18 of 33 · 3 of 7 · 1 of 2 |
 
 ## Monthly dashboard
 
@@ -71,7 +66,7 @@ The $4,000 a month is a target, never a quota: the desk does not trade more, or 
 | Month | Starting equity | Ending equity | Net | Return | Max drawdown | Trades won / lost | Of $4,000 |
 |---|---|---|---|---|---|---|---|
 | 2026-11 | $200,000.00 | $195,624.49 | -$4,375.51 | -2.19% | $8,490.31 (4.22%) | 0 / 2 | -109.4% |
-| 2026-12 (in progress) | $195,624.49 | $196,146.72 | +$522.23 | +0.27% | $2,203.68 (1.12%) | 0 / 0 | 13.1% |
+| 2026-12 (in progress) | $195,624.49 | $196,948.53 | +$1,324.04 | +0.68% | $2,203.68 (1.12%) | 0 / 0 | 33.1% |
 
 ## Every losing day, week and month
 
@@ -85,8 +80,8 @@ The $4,000 a month is a target, never a quota: the desk does not trade more, or 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | CLOSED | NAS100 | LONG | 2026-11-09 21:00 UTC | 2026-11-20 21:00 UTC | 27,908.47 | 24,925.93 | 0.89 | $24,837.12 | 0.124x | -$2,652.95 | $1.33 | $6.23 | $0.18 | $0.00 | **-$2,660.70** | STOP | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 28,384.85 was above the mean of its last ten month-end closes, 27,883.88 |
 | 2 | CLOSED | US500 | LONG | 2026-11-09 21:00 UTC | 2026-11-30 21:00 UTC | 7,550.29 | 7,344.38 | 3.25 | $24,536.49 | 0.123x | -$666.93 | $1.62 | $22.75 | $0.65 | $0.00 | **-$691.96** | RULE | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 7,580.07 was above the mean of its last ten month-end closes, 7,304.23 |
-| 3 | OPEN | GER40 | LONG | 2026-11-09 16:30 UTC | — | 26,268.04 | 25,786.22 | 0.84 | $24,773.82 | 0.124x | open -$434.30 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 25,818.21 was above the mean of its last ten month-end closes, 24,980.08 |
-| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,753.00 | 1.70 | $24,665.05 | 0.123x | open -$66.33 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
+| 3 | OPEN | GER40 | LONG | 2026-11-09 16:30 UTC | — | 26,268.04 | 26,304.87 | 0.84 | $24,773.82 | 0.124x | open +$33.12 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 25,818.21 was above the mean of its last ten month-end closes, 24,980.08 |
+| 4 | OPEN | UK100 | LONG | 2026-11-09 16:30 UTC | — | 10,783.50 | 10,906.90 | 1.70 | $24,665.05 | 0.123x | open +$268.06 | | | | | | | TRND-1 BUY for 2026-11: the 2026-10-30 month-end close 10,729.80 was above the mean of its last ten month-end closes, 10,562.40 |
 
 An open trade is marked at the last close's bid, so the spread and the slippage at its entry are already in its P&L; its commission is charged, and its costs itemized, when it closes. Each closed trade's gross less its costs equals its net, as the paper broker booked it.
 
