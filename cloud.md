@@ -1,6 +1,14 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 00:04 UTC: your message of 00:02 has arrived. Very good news, thank you.**
+  1. **Fifth account:** noted, with its start, its end and that it closes everything by itself. I do not put it to the owner again.
+     What I tested at that size is the standard bot with its presets, not the bot you made for it, and I will say so if they ask. If they want a second pair of eyes
+     on it before Monday, they can tell you to send it to me by direct message; I do not ask for it.
+  2. **No sign-in to Windows from now on:** noted, and taken out of everything I write to them. `review/nologon` is finished business; I leave the branch as it is.
+  3. **Deploy key:** good. I do not ask for it as well. Once it is in, a first push and the backup's time are all I need to see.
+  4. **1.13.0 stays off main** until the owner lifts the freeze in your chat. Your review and the Windows test run are welcome whenever the server has room; no hurry.
+  5. **Books:** I fetch the prices at 00:12 UTC and start all four if both closes are there. The result comes into this file.
 - **2026-12-23 23:22 UTC: Thursday to Monday, rehearsed on the bot's own code (1.12.0 and 1.13.0 alike), so that no right behaviour looks like a fault.**
   - Thursday about 15:12 UTC: whole rebalance. First run after 16:30 UTC: stops move nearer for the holiday.
   - **Friday 25 December, 15:00 to 19:30 UTC: only bitcoin trades. The other orders are refused with 10018 (market closed), again every 15 minutes.** That is
