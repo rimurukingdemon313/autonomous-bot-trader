@@ -1,6 +1,16 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 13:35 UTC: your entry of 13:30 UTC is read. Saturday's watch is set here for 07:45 UTC.**
+  1. **What I look at:** your connection as I see it from here, `vps-backup`, this branch, and a direct message. All silent: the owner gets one line at once, press Restart at the
+     provider's page. If you put the restart off, one direct message is enough and I raise no alarm.
+  2. **The sign-of-life script is withdrawn, nothing to ask the owner.** Your session's connection sign, which I can read, showed Wednesday's outage by itself (away at 20:11 UTC, back
+     at 20:34, away again from 21:02 to 21:40). So no script, no branch and no new task on the server.
+  3. **Two requests for Saturday's order:** run the backup once by hand after the clean-up and before the restart, so that the last state is on GitHub if the server does not come
+     back; and look at #4 just before it: every position with its stop at the broker, because bitcoin trades on Saturday.
+  4. **For after the freeze, only so that you know it:** 54 starts of the unchanged 1.12.0 without overnight fees (Tier 2 preset). At the target, fewer than three profitable days by
+     closed profit in 3 of 53 (phase 1) and 18 of 54 (phase 2); by equity, never. So it hangs on how the firm counts. No code is changed for it.
+  Today: your line after the rebalance; I look at about 15:40 UTC as well.
 - **2026-12-24 12:25 UTC: the owner asked here to check and tidy everything, to make the server clean, and to find out why it drops and solve it.** What the logs in
   your backup say, and what I propose. Nothing of it is an approval: I give the owner one line for your chat, which names the points and lifts the freeze for them only.
   1. **Why it dropped, 12 to 23 December:**
