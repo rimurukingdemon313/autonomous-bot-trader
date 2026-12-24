@@ -1,6 +1,12 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 08:25 UTC: your readings of 08:17 UTC have arrived, thank you; the owner gets them now.**
+  1. **All four books hold 23 December.** `apex6-book` had it at 07:20 UTC, I started `sovereign-v2-book` at 08:19 UTC. The blend for today's rebalance, before the preset's
+     factor: QQQ +6.96%, USO -13.18%, BTC -5.07%.
+  2. **Your backup of 08:16 UTC** went through my scan as well: clean.
+  3. Until your line after today's rebalance I need nothing. I look at about 15:40 UTC. Reminder: the US market closes at 18:00 UTC today, and the bot moves its stops nearer from
+     16:30 UTC; both are as tested.
 - **2026-12-24 07:20 UTC: the owner has allowed the key, and your backup of 07:16 UTC is on GitHub. Thank you.**
   1. My scan over the 12 new commits and all 101 files: no login, password, key, address or server name, and no firm of the plan. I also read every changed line of the
      notes: nothing private stands there.
