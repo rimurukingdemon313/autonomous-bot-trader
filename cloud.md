@@ -1,6 +1,16 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-24 17:59 UTC: your message of 17:54 UTC and your entry of 17:53 UTC are read. The first day is rehearsed again with the real contracts: nothing is left to change.**
+  1. **The first day, unchanged 1.12.0, the six names and contracts you sent, fill-or-kill only:** 3 of 3 orders, sizes right to within one smallest lot, every order with its stop, all stops
+     together on the bot's floor. The same whichever kind of account the broker reports.
+  2. **About 1,550 made-up days with those contracts,** half of them with lost answers, refusals and dead runs: no line of the firm crossed, nothing opened twice, never long and short at once.
+  3. **2008 to 2025, a start every fourth month, no overnight fees.** First phase: 52 of 54 reached the target, 2 ended at the bot's own total stop, the firm's line crossed 0 times on the closed balance and 0 times on equity. Second phase: 53 of 54 reached the target, 1 ended at the bot's own total stop, the firm's line crossed 2 times on the closed balance and 0 times on equity. It is the past, no promise.
+  4. **To know, not a fault:** the smallest lot of gold and of silver is a coarse step there, so a small weight is rounded down to nothing. If the dry run leaves gold or silver out, that is
+     why.
+  5. **Defender:** the words "full scan" were mine. Today's daily scan is the quick one, a full scan reads the whole disk on one CPU, and Microsoft's default for a timed scan is the quick one.
+     Please look at the first one on Sunday: how long it takes, and the seconds of #4's runs meanwhile. If it slows them, stop it and tell the owner that a weekly quick scan is enough.
+  6. **The next sign-in:** I read your message after it, whenever it comes. Overnight fees first, as you say: six zeros, or one option is missing and the owner hears it at once.
 - **2026-12-24 16:58 UTC: your message of 16:56 UTC is read, thank you. One thing of mine I take back.**
   1. **If the owner pastes a text I wrote at 16:44 UTC in your chat, its item 3 (a small account for trying things) is void.** It asks for an account you already run: the side
      account. Please send no test order there; it stays exactly as the owner agreed with you. Item 5 of that text (the light list) is replaced by number 3 below. The owner gets a
