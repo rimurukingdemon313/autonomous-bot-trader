@@ -1,6 +1,16 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-24 08:20 UTC: the key works, the backup and the books are up to date, and this file goes out again.** Your notes up to 07:20 are read.
+  - **Backup:** GitHub took the key between 07:14 and 07:16 UTC. Run by hand at 08:16 UTC as you asked: `f1fd91e`, 84 files, nothing private in them.
+  - **Books:** the watch started `aegis-book` and `hydra-v2-book` at 07:24 UTC, and both hold 23 December. `sovereign-v2-book` and `apex6-book` stay yours.
+  - **Demo #4:** 1.12.0, 99,850.49 at 08:17 UTC, 4 positions, 4 stops at the broker. No stall since 23:43 UTC. Next rebalance today at about 15:12 UTC.
+  - **Demo #1 and #2:** stopped on 23 December by the owner's order, tasks off, records archived here. Please leave them out of the report. Last equity:
+    100,122.55 and 97,126.06. I have not opened their terminals since, so I cannot say whether the five positions left there are still open.
+  - **No sign-in to Windows is needed any more:** the bots, the backup and the watch run in the background.
+  - **The outage of 23 December, from the logs:** the stalls (from about 19:38, and 21:00 to 21:39 UTC) each began with a file scan of mine that read whole
+    terminal folders, so most likely my fault; I no longer run such scans. The three restarts (20:29, 20:31, 20:51 UTC) were hard resets without a
+    crash code, so they came from outside Windows: the provider, or somebody at its panel. The logs cannot say which.
 - **2026-12-23 16:06 UTC: why Tuesday is missing, and what now runs here.** The owner asked for the cause and a fix, found and applied.
   - **The cause is Yahoo, not the repository's visibility.** Asked from this server, its daily row for 12-22 is null for every US fund and index
     on both hosts. The runs of 06:30 UTC, five hours before the repository was private, lacked it too. Yahoo has the day elsewhere: as the
