@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "GBPUSD",
+   "decision": "NO_TRADE",
+   "t": 1798166648,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "EURUSD",
    "decision": "NO_TRADE",
    "t": 1798165816,
@@ -2707,16 +2714,9 @@
    "t": 1798155919,
    "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)); news (Medium-impact release JPY Tokyo Core ",
    "data_flags": []
-  },
-  {
-   "symbol": "GBPUSD",
-   "decision": "NO_TRADE",
-   "t": 1798155023,
-   "reason": "blocked before consulting the model: STALE_DATA: quote is 3373s old",
-   "data_flags": []
   }
  ],
- "decisions_total": 13738,
+ "decisions_total": 13739,
  "shift": {
   "started": "2026-12-24 21:50 UTC",
   "decision_mode": "dual_ai",
@@ -2743,20 +2743,25 @@
    "status": "READY",
    "calls_today": 45,
    "last_call": {
-    "t": 1798166792,
-    "role": "vision",
-    "model": "particle-ai/particle-1:free",
-    "status": "OK",
-    "ok": true,
+    "t": 1798167629,
+    "role": "judge",
+    "model": "recursive/flint-v1.1:free",
+    "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+    "ok": false,
     "error": null,
-    "request_id": "d39004d032ba4d21b0b711ba5bb1c6ae",
-    "provider_id": "gen-1798166653-k2QXVcqYwzDhhA5AcWgw",
+    "request_id": "c18930ae339d4d0b9844723d5dfc9a04",
+    "provider_id": "gen-1798166796-v8ypO3QTuHGcsxNQ9tWK",
     "attempts": 1,
-    "latency_ms": 138892.3,
+    "latency_ms": 832676.0,
     "cached": false,
-    "tokens": 21985,
+    "tokens": 34959,
     "cost": 0.0,
-    "tried": []
+    "tried": [
+     {
+      "model": "prime-intellect/intellect-4:free",
+      "status": "RATE_LIMITED"
+     }
+    ]
    },
    "key": {
     "checked": 1798166653,
@@ -2970,18 +2975,7 @@
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
-    "cooldown": {
-     "nvidia/nemotron-3.5-super-vl:free": {
-      "until": 1798167788,
-      "why": "failing",
-      "in_a_row": 3
-     },
-     "prime-intellect/intellect-4:free": {
-      "until": 1798167996,
-      "why": "rate_limited",
-      "in_a_row": 3
-     }
-    },
+    "cooldown": {},
     "excluded": {},
     "seat_excluded": {
      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "stated 65 or more in 53 of its 53 answers as a trader"
@@ -3033,7 +3027,7 @@
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
-     "failed": 1
+     "failed": 2
     }
    }
   },
@@ -3225,9 +3219,9 @@
    }
   },
   "last_analysis": {
-   "decision_id": "52dd0180b16fabc75ee73352",
-   "symbol": "EURUSD",
-   "t": 1798165816,
+   "decision_id": "f4d57a4d2ca4a412e234309d",
+   "symbol": "GBPUSD",
+   "t": 1798166648,
    "decision": "NO_TRADE",
    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
@@ -3240,32 +3234,32 @@
     "trader2": "recursive/flint-v1.1:free"
    },
    "trader1": {
-    "confidence": 58,
+    "confidence": 60,
     "direction": "SELL",
-    "entry": 1.07016,
-    "invalidation": 1.07196,
-    "liquidity": "EQH liquidity sits above at 1.07216 and 1.07481/1.07492; below, the untested demand order block spans 1.06769-1.06918 with PDL at 1.06758, making 1.06769 a logical downside draw.",
-    "market_structure": "H4 is in a confirmed LH+LL downtrend with bearish BOS at 1.07285 and 1.06781; H1 is mixed/range after a bullish BOS to 1.07078 and HH 1.07193, now pulling back and holding above 1.06943 support.",
-    "momentum": "H1 bullish impulse has faded; M5/M15 are drifting lower in low volatility, with price testing the 1.07003 support area.",
-    "reason": "H4 remains in a LH+LL downtrend and price is in the upper half of the H4 range below the 1.07216 EQH, so a sell into the H1 pullback has the stronger higher-timeframe case. The stop sits above the confirmed HH at 1.07193, and the target is the untested demand block low at 1.06769. Confidence is low because H1 structure is mixed and the recent bullish BOS means this is a counter-momentum entry in a thin Asia session.",
+    "entry": 1.27824,
+    "invalidation": 1.2799,
+    "liquidity": "EQH at 1.2798 (2 touches) sits just above the untested supply OB 1.2792-1.2798 and the open bearish FVG 1.2790-1.2792, capping any bounce; downside liquidity rests at today's low 1.2772 and the 1.27754/1.27798 supports, with the H1 range low 1.27556 beyond.",
+    "market_structure": "H1 printed a bearish CHoCH at 1.27881 one bar ago after the LH 1.2798, with lower highs from the 1.28227 HH (1.28061, 1.2798); H4 is a range but its last three bars are lower highs (1.28227, 1.28061, 1.2798) closing lower, so the short-term rotation is down inside the range.",
+    "momentum": "Bearish displacement drove the CHoCH through 1.27881; the bounce off 1.2772 is weak and M5/M15 remain below 1.2790, with price now under the 1.27878 resistance (6 touches).",
+    "reason": "The fresh H1 bearish CHoCH at 1.27881 after the LH 1.2798, with an untested supply OB and open bearish FVG just above, favors a rotation back to the lower half of the range, and GBPUSD's own record is positive on SELLs (+0.10R, 46.5%) and strongly negative on BUYs (-0.24R, 38%). The stop sits above the LH/EQH 1.2798 where the idea is proved wrong, and the target at 1.2762 is below today's low 1.2772 but above the 1.27556 HL, giving 1.23R with costs only 13% of the stop. I am not ignoring the journal: H1, Asia-session and 'sell with the last H1 break' patterns have lost, but here the break is o",
     "reversal_probability": 40,
-    "risk_reward": 1.37,
-    "stop_loss": 1.07196,
-    "take_profit": 1.06769,
-    "trend": "H4 down, H1 range/mixed; the higher-timeframe bias favors selling rallies rather than buying the pullback."
+    "risk_reward": 1.23,
+    "stop_loss": 1.2799,
+    "take_profit": 1.2762,
+    "trend": "H1 and H4 both RANGE (mixed swings); the immediate H1 structure has shifted bearish and H4 is rotating down from the top of its range, so the stronger side is the short."
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1798165816,
-    "bytes": 30079,
+    "as_of": 1798166648,
+    "bytes": 30632,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1798164000,
     "last_bar_open": 1798160400,
-    "sha256": "a3ffb781c439c49d1312cb33709f3b5703eb727da98083e5a14c442a7bda98d6",
+    "sha256": "e0c91b5b2da2b80528ff05126fa00093f444a02a6d8b2b61c347053bcb596d37",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3275,14 +3269,14 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 85868.1,
+     "latency_ms": 138892.3,
      "model": "particle-ai/particle-1:free",
      "ok": true,
-     "provider_id": "gen-1798165821-FsCsMaZYCohXlaFdKiXl",
-     "request_id": "ab9c8a0b067e4071864dc56bdffeb2f7",
+     "provider_id": "gen-1798166653-k2QXVcqYwzDhhA5AcWgw",
+     "request_id": "d39004d032ba4d21b0b711ba5bb1c6ae",
      "role": "vision",
      "status": "OK",
-     "tokens": 19578,
+     "tokens": 21985,
      "tried": []
     },
     {
@@ -3290,14 +3284,14 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 736832.5,
+     "latency_ms": 832676.0,
      "model": "recursive/flint-v1.1:free",
      "ok": false,
-     "provider_id": "gen-1798165911-72gu8swYErVsq18Ts1JY",
-     "request_id": "7fa7336936d24878aeedf18f597299c8",
+     "provider_id": "gen-1798166796-v8ypO3QTuHGcsxNQ9tWK",
+     "request_id": "c18930ae339d4d0b9844723d5dfc9a04",
      "role": "judge",
      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-     "tokens": 34388,
+     "tokens": 34959,
      "tried": [
       {
        "model": "prime-intellect/intellect-4:free",
@@ -3314,6 +3308,95 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "f4d57a4d2ca4a412e234309d",
+    "symbol": "GBPUSD",
+    "t": 1798166648,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "particle-ai/particle-1:free",
+     "trader2": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 60,
+     "direction": "SELL",
+     "entry": 1.27824,
+     "invalidation": 1.2799,
+     "liquidity": "EQH at 1.2798 (2 touches) sits just above the untested supply OB 1.2792-1.2798 and the open bearish FVG 1.2790-1.2792, capping any bounce; downside liquidity rests at today's low 1.2772 and the 1.27754/1.27798 supports, with the H1 range low 1.27556 beyond.",
+     "market_structure": "H1 printed a bearish CHoCH at 1.27881 one bar ago after the LH 1.2798, with lower highs from the 1.28227 HH (1.28061, 1.2798); H4 is a range but its last three bars are lower highs (1.28227, 1.28061, 1.2798) closing lower, so the short-term rotation is down inside the range.",
+     "momentum": "Bearish displacement drove the CHoCH through 1.27881; the bounce off 1.2772 is weak and M5/M15 remain below 1.2790, with price now under the 1.27878 resistance (6 touches).",
+     "reason": "The fresh H1 bearish CHoCH at 1.27881 after the LH 1.2798, with an untested supply OB and open bearish FVG just above, favors a rotation back to the lower half of the range, and GBPUSD's own record is positive on SELLs (+0.10R, 46.5%) and strongly negative on BUYs (-0.24R, 38%). The stop sits above the LH/EQH 1.2798 where the idea is proved wrong, and the target at 1.2762 is below today's low 1.2772 but above the 1.27556 HL, giving 1.23R with costs only 13% of the stop. I am not ignoring the journal: H1, Asia-session and 'sell with the last H1 break' patterns have lost, but here the break is o",
+     "reversal_probability": 40,
+     "risk_reward": 1.23,
+     "stop_loss": 1.2799,
+     "take_profit": 1.2762,
+     "trend": "H1 and H4 both RANGE (mixed swings); the immediate H1 structure has shifted bearish and H4 is rotating down from the top of its range, so the stronger side is the short."
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1798166648,
+     "bytes": 30632,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1798164000,
+     "last_bar_open": 1798160400,
+     "sha256": "e0c91b5b2da2b80528ff05126fa00093f444a02a6d8b2b61c347053bcb596d37",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 138892.3,
+      "model": "particle-ai/particle-1:free",
+      "ok": true,
+      "provider_id": "gen-1798166653-k2QXVcqYwzDhhA5AcWgw",
+      "request_id": "d39004d032ba4d21b0b711ba5bb1c6ae",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 21985,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 832676.0,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": "gen-1798166796-v8ypO3QTuHGcsxNQ9tWK",
+      "request_id": "c18930ae339d4d0b9844723d5dfc9a04",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 34959,
+      "tried": [
+       {
+        "model": "prime-intellect/intellect-4:free",
+        "status": "RATE_LIMITED"
+       }
+      ]
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "52dd0180b16fabc75ee73352",
     "symbol": "EURUSD",
@@ -4091,60 +4174,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "f53484536b5df9ba63244971",
-    "symbol": "GBPUSD",
-    "t": 1798160431,
-    "decision": "NO_TRADE",
-    "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 895 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 895 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER1_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free"
-    },
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1798160431,
-     "bytes": 30133,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1798160400,
-     "last_bar_open": 1798156800,
-     "sha256": "6502625b616cda45fadcb33ec1a1c50cd3a29237190c01f7531608a2d95c9745",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 0,
-      "cached": false,
-      "cost": null,
-      "error": "the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 895 s more; no other model stands in for it",
-      "latency_ms": 0.0,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": false,
-      "provider_id": null,
-      "request_id": null,
-      "role": "vision",
-      "status": "SEAT_RESTING",
-      "tokens": null,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4845,7 +4874,7 @@
     "NOT_ASKED": 7650,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 481,
-    "TRADER2_UNAVAILABLE": 988
+    "TRADER2_UNAVAILABLE": 989
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4856,7 +4885,7 @@
    },
    "agreement_rate": 0.143,
    "decisions_with_both_traders": 3397,
-   "unavailable": 10006
+   "unavailable": 10007
   },
   "recent_trades": [
    {
@@ -5583,8 +5612,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1798164916,
+  "last_cycle": 1798165816,
   "last_cycle_error": null,
-  "cycles": 18
+  "cycles": 19
  }
 }
