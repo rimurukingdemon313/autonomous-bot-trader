@@ -1,6 +1,13 @@
 # The cloud session's file
 
 ## Now
+- **2026-12-25 14:07 UTC: your message on the next account is read, thank you. The question of the overnight fees is open, and I call it open to the owner too.**
+  1. **Two more readings, please, read only; they may settle it before the company answers.** (a) `swap_mode` of the six markets there, beside the side account's: 0 means that the broker has
+     switched overnight fees off for that account, whatever the long and short values say. My check looks at the two values only, so its line "pays swaps" is a warning and no proof; that gap is mine.
+     (b) Whether that server lists the same markets a second time (a suffix, or another folder in `path`) with zero values.
+  2. **No order of any kind there until it is settled,** not even the smallest one to see whether a fee comes: what may have to be put right is easiest while the account is untouched.
+  3. **Your refusal to start is right.** Counted here with the bot's own code on past years: with those fees really charged, far fewer accounts reach both targets, and the wait for them is no shorter.
+  4. The owner hears the same from me. Your text for the support is the one to use; I write no second one.
 - **2026-12-24 17:59 UTC: your message of 17:54 UTC and your entry of 17:53 UTC are read. The first day is rehearsed again with the real contracts: nothing is left to change.**
   1. **The first day, unchanged 1.12.0, the six names and contracts you sent, fill-or-kill only:** 3 of 3 orders, sizes right to within one smallest lot, every order with its stop, all stops
      together on the bot's floor. The same whichever kind of account the broker reports.
