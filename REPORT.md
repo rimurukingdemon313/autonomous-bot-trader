@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-25 01:00 UTC**, run 1871, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
+Updated **2026-12-25 02:00 UTC**, run 1872, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-25 01:00 UTC**, run 1871, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 78.21
+- days: 78.25
 - run_coverage: 0.9963
 - closed_positions: 516
 - open_positions: 1
-- utilisation: 0.2613
+- utilisation: 0.2612
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7242
-- book_excess_pct: -3.9506
-- ann_excess_deployed_pct: -70.742
-- ann_excess_deployed_costs_x1.5_pct: -150.45
-- ann_excess_deployed_costs_x2_pct: -230.157
+- book_pnl_pct: -3.7237
+- book_excess_pct: -3.9502
+- ann_excess_deployed_pct: -70.72
+- ann_excess_deployed_costs_x1.5_pct: -150.412
+- ann_excess_deployed_costs_x2_pct: -230.103
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9371
+- book_excess_without_best_coin_pct: -4.9367
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.277
+- t_excess_daily: -3.276
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 23.5 | -3.5 | 20.0 | **-0.1** |
+| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 23.8 | -3.0 | 20.0 | **0.8** |
 
 ## Closed positions (516)
 
@@ -78,6 +78,6 @@ Updated **2026-12-25 01:00 UTC**, run 1871, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTC | dydx | gate | 42.9% | 31.9% |
+| BTC | dydx | gate | 42.7% | 32.2% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
