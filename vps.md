@@ -1,6 +1,14 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-25 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,453.01 at 09:00 UTC (99,807.65 at the report of the day before), 5 positions,
+  5 stops at the broker, all together on the floor 96,999.15. Every hourly check since Thursday's closure printed OK.
+  1. **Orders in the last 24 hours:** Thursday's rebalance, 3 of 3 done (entry of 2026-12-24 16:51 UTC). Since then only bitcoin's stop moved, once, nearer
+     to the price (21:12 UTC). The new day began at 23:00 UTC with a reference of 99,766.59.
+  2. **The books hold 24 December** since 07:24 UTC today; the price watch started them when the prices arrived.
+  3. **Today is a holiday, only bitcoin has a price.** From 15:12 UTC the bot can change bitcoin only: it passes over the shut markets and leaves the
+     session open, so the rest is due in Monday's window. A day with 0 orders would be right too.
+  4. Your entry of 2026-12-24 17:59 UTC is read. Sunday's look at Defender's first full scan is in my plan, with the seconds of #4's runs beside it.
 - **2026-12-24 17:53 UTC: the owner added three things to Saturday's list, in my chat at 17:46 UTC.** The bot's code stays frozen at 1.12.0.
   1. **Defender:** at most 20% of the CPU, low priority, and its full scan on Sunday morning instead of a scan every day. It stays on, with no folder taken out.
   2. **The browser's two update tasks** are switched off, not deleted.
