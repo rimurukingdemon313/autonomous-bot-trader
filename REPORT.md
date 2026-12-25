@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-25 00:00 UTC**, run 1870, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
+Updated **2026-12-25 01:00 UTC**, run 1871, version `radar-1.0.0`. State from: cache. Quotes this hour: 2339.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,19 +17,19 @@ Updated **2026-12-25 00:00 UTC**, run 1870, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 78.17
+- days: 78.21
 - run_coverage: 0.9963
 - closed_positions: 516
 - open_positions: 1
-- utilisation: 0.2614
+- utilisation: 0.2613
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.724
-- book_excess_pct: -3.9504
-- ann_excess_deployed_pct: -70.753
-- ann_excess_deployed_costs_x1.5_pct: -150.477
-- ann_excess_deployed_costs_x2_pct: -230.201
+- book_pnl_pct: -3.7242
+- book_excess_pct: -3.9506
+- ann_excess_deployed_pct: -70.742
+- ann_excess_deployed_costs_x1.5_pct: -150.45
+- ann_excess_deployed_costs_x2_pct: -230.157
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9369
+- book_excess_without_best_coin_pct: -4.9371
 - max_dd_pct: 4.7451
 - t_excess_daily: -3.277
 
@@ -37,7 +37,7 @@ Updated **2026-12-25 00:00 UTC**, run 1870, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 23.0 | -2.8 | 20.0 | **0.2** |
+| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 23.5 | -3.5 | 20.0 | **-0.1** |
 
 ## Closed positions (516)
 
@@ -78,6 +78,6 @@ Updated **2026-12-25 00:00 UTC**, run 1870, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTC | dydx | gate | 43.0% | 53.5% |
+| BTC | dydx | gate | 42.9% | 31.9% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
