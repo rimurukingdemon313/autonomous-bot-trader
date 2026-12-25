@@ -4,7 +4,7 @@
 
 **بالعربي:** مكتب TRND-1: الرصيد $196,948.53، المحقّق -$3,352.65، غير المحقّق +$301.18، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.76% من رأس ماله الورقي، 517 صفقة مسكّرة، الرابح منها 99. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-25 14:17 UTC · perf-1.0.1 · cycles so far: 179
+Updated 2026-12-25 18:50 UTC · perf-1.0.1 · cycles so far: 180
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -62,15 +62,15 @@ Concentration: 2 positions, the largest 50.0% of the gross; by size that is 2.0 
 
 **Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-25 14:00 UTC (78.75 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+Marks from 2026-10-07 20:00 UTC to 2026-12-25 18:00 UTC (78.92 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
 | | In bp of N | In % of the book | On a $100,000 book (illustration) |
 |---|---|---|---|
 | **Realized** (closed positions, after every fill) | -7,521.9 | -3.7609% | -$3,760.94 |
-| **Unrealized** (open positions at their marks, entry fills paid) | -6.2 | -0.0031% | -$3.08 |
-| The book if every open position were closed now | -7,565.1 | -3.7825% | -$3,782.52 |
+| **Unrealized** (open positions at their marks, entry fills paid) | -5.2 | -0.0026% | -$2.59 |
+| The book if every open position were closed now | -7,564.1 | -3.7820% | -$3,782.04 |
 
 | | |
 |---|---|
@@ -80,13 +80,13 @@ Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar 
 | Profit factor | 0.58 |
 | Mean net a position | -14.5 bp (t -3.26) |
 | Open positions | 2 of 10 slots; on average 26.1% of the capital was deployed |
-| Book P&L | -3.7640% |
-| Book excess over cash (3.875%/yr on the capital in use) | -4.0000% |
-| Annualised excess on the capital deployed | -71.3%/yr |
-| The same with costs x1.5 / x2 | -150.9% / -230.5% |
+| Book P&L | -3.7635% |
+| Book excess over cash (3.875%/yr on the capital in use) | -3.9999% |
+| Annualised excess on the capital deployed | -71.1%/yr |
+| The same with costs x1.5 / x2 | -150.6% / -230.1% |
 | Maximum drawdown of the book (hourly marks) | 4.7451% |
 | t of the daily excess | -3.31 |
-| Best coin, and the book's excess without it | INIT: -4.9865% |
+| Best coin, and the book's excess without it | INIT: -4.9864% |
 
 ### Where it came from
 
@@ -147,8 +147,8 @@ Concentration: the most traded coin (EVAA) is 13.5% of the positions; by count t
 
 | Open now | Short / long | Opened | Entry spread | Funding | Price | Fills paid | Net at the marks | Net if closed now |
 |---|---|---|---|---|---|---|---|---|
-| BTC | dydx / gate | 2026-12-23 00:00 UTC | 27.0%/yr | 26.9 | -2.7 | 20.0 | 4.1 bp | -15.9 bp |
-| WLD | mexc / gate | 2026-12-25 03:00 UTC | 25.7%/yr | 2.9 | 3.8 | 17.0 | -10.3 bp | -27.3 bp |
+| BTC | dydx / gate | 2026-12-23 00:00 UTC | 27.0%/yr | 27.2 | 0.8 | 20.0 | 8.0 bp | -12.0 bp |
+| WLD | mexc / gate | 2026-12-25 03:00 UTC | 25.7%/yr | 3.8 | 0.0 | 17.0 | -13.2 bp | -30.2 bp |
 
 ## 3. The weakness, the hypothesis and the experiment
 
@@ -162,21 +162,21 @@ Concentration: the most traded coin (EVAA) is 13.5% of the positions; by count t
 
 Stored hours in hand: 1212 (2026-11-04 23:00 UTC to 2026-12-25 14:00 UTC); days archived: 51; added this cycle: none.
 
-Fidelity: the replay of the original rules reproduces 338 of the radar's 338 real positions opened in these hours to the hundredth of a basis point (338 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 336 of the radar's 338 real positions opened in these hours to the hundredth of a basis point (338 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
 Earlier part 2026-11-07 22:00 UTC to 2026-12-01 00:00 UTC; later part to 2026-12-25 15:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
+| `all-three` | entry_now_apr=0.3, entry_trailing_apr=0.5, exit_now_apr=-1.0, trailing_entry_h=24 | -0.0358% | 71 | 1.0056% | 128 | 126 | 1.55 | 1.4712% | 2.44 |
 | `original` | nothing: the registered rules | -1.2736% | 130 | -0.4656% | 210 | 208 | -0.48 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -1.3279% | 148 | 0.6859% | 222 | 218 | 0.41 | 1.1515% | 0.78 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | 0.0089% | 48 | 1.0327% | 120 | 120 | 1.34 | 1.4983% | 3.73 |
 | `patient-exit` | exit_now_apr=-1.0 | -0.9637% | 115 | 0.1407% | 182 | 180 | 0.15 | 0.6063% | 1.62 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.0358% | 71 | 1.0056% | 128 | 126 | 1.55 | 1.4712% | 2.44 |
+| `same-window` | trailing_entry_h=24 | -1.3279% | 148 | 0.6859% | 222 | 218 | 0.41 | 1.1515% | 0.78 |
+| `thick-entry` | entry_now_apr=0.3, entry_trailing_apr=0.5 | 0.0089% | 48 | 1.0327% | 120 | 120 | 1.34 | 1.4983% | 3.73 |
 
 Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 25 days and 120 closed positions: 30 and 30 are needed before anything is judged.
 
-Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 no, without best coin yes.
+Gates on the later part: beats the original yes, costs x1.5 no, enough days no, enough positions yes, excess over cash no, without best coin yes.
 
 A variant is proposed as a registered challenger only when every gate holds. A proposal is a request for a preregistered forward test, never a replacement of the original.
 
