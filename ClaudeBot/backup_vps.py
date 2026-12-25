@@ -172,6 +172,9 @@ def read_private(cfg: Config) -> dict:
         if (f / "ftmo_account.json").is_file():  # whose folder it is: a terminal can be logged in to another account
             k = json.loads((f / "ftmo_account.json").read_text(encoding="utf-8"))
             hashes.append((f.name, k["login"], lambda n, salt=k["salt"]: hashlib.sha256(f"{salt}|{n}".encode()).hexdigest()))
+    for d in sorted(cfg.drive.glob("MT5_*")):  # any other MT5 that is signed in: its number may not go out either
+        if d.is_dir() and d not in terminals.values() and re.fullmatch(r"\d{5,12}", login_of(cfg, d)[0]):
+            terminals[d.name] = d
     lack = []
     for name, terminal in terminals.items():
         number, server = login_of(cfg, terminal) if terminal else ("", "")
