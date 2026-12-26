@@ -1,6 +1,12 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-26 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,573.07 at 09:00 UTC (99,453.01 at the report of the day before), 5 positions,
+  5 stops at the broker, all together on the floor 96,999.15. Every hourly check of the last 24 hours printed OK.
+  1. **Orders in the last 24 hours: none.** Friday's window (session of 24 December) ran with 0 orders: bitcoin needed no change, oil and Nasdaq were shut.
+     Those two are due in Monday's window.
+  2. **The planned restart** at 06:28 UTC cost no run; #4 was back at 06:42 UTC.
+  3. **The books hold 24 December.** The price source has no daily row for the 25th, a holiday.
 - **2026-12-26 07:00 UTC: Saturday's maintenance is finished. The three numbers, measured the same way (15 quiet minutes each):**
   1. **Free memory:** 1,953 MB before, 2,485 MB after. Part of it is only the fresh start; it will shrink again.
   2. **CPU on average:** 2.4% before, 3.2% after. Both are idle; the second one is minutes after a start.
