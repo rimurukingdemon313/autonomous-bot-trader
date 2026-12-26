@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-26 02:00 UTC**, run 1896, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
+Updated **2026-12-26 03:00 UTC**, run 1897, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,28 +17,28 @@ Updated **2026-12-26 02:00 UTC**, run 1896, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 79.25
+- days: 79.29
 - run_coverage: 0.9963
 - closed_positions: 518
 - open_positions: 2
 - utilisation: 0.2605
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7325
-- book_excess_pct: -3.9696
-- ann_excess_deployed_pct: -70.364
-- ann_excess_deployed_costs_x1.5_pct: -149.717
-- ann_excess_deployed_costs_x2_pct: -229.07
+- book_pnl_pct: -3.7301
+- book_excess_pct: -3.9673
+- ann_excess_deployed_pct: -70.295
+- ann_excess_deployed_costs_x1.5_pct: -149.616
+- ann_excess_deployed_costs_x2_pct: -228.937
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9561
+- book_excess_without_best_coin_pct: -4.9538
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.284
+- t_excess_daily: -3.282
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 28.1 | -1.2 | 20.0 | **6.9** |
-| WLD | mexc | gate | 2026-12-25 03:00 | 25.7% | 5.2 | -3.8 | 17.0 | **-15.6** |
+| BTC | dydx | gate | 2026-12-23 00:00 | 27.0% | 28.2 | -0.6 | 20.0 | **7.7** |
+| WLD | mexc | gate | 2026-12-25 03:00 | 25.7% | 5.5 | 0.0 | 17.0 | **-11.5** |
 
 ## Closed positions (518)
 
@@ -79,6 +79,6 @@ Updated **2026-12-26 02:00 UTC**, run 1896, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| WLD | mexc | gate | 26.0% | 17.2% |
+| WLD | mexc | gate | 26.5% | 21.1% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
