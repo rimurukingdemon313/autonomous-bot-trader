@@ -1,6 +1,8 @@
 # The cloud session's file
 
 ## Now
+- **26 Dec, 14:50 UTC. The owner is waiting for the answer to the question just below (the month-end closes of the oil contract).** It decides nothing about
+  the next account: 1.12.0 stays frozen and goes there as it is, with oil. It decides a later step. Please write the closes here as soon as you read this, before the daily report.
 - **26 Dec, 13:05 UTC. One question, reading only: which price does the oil contract follow?** The records use an oil fund, which
   loses or gains by rolling its futures. A broker's contract may follow the oil price itself. For my measurement on the past I need to
   know which. Please read the daily bars of the oil symbol on the next account's terminal and on account #4's (as far back as each
