@@ -470,7 +470,7 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "engine": {
   "built": [],
   "by_decision": {
@@ -479,16 +479,16 @@
    "REJECTED_BY_CRITIC": 60
   },
   "integrity": {
-   "at": "2026-12-25T21:21:03.585170+00:00",
-   "cycle": "2026-12-25",
+   "at": "2026-12-26T11:18:35.788671+00:00",
+   "cycle": "2026-12-26",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-25T21:21:03.585170+00:00",
-   "cycle": "2026-12-25",
+   "at": "2026-12-26T11:18:35.788671+00:00",
+   "cycle": "2026-12-26",
    "detail": {
     "attempts": [
      {
@@ -497,18 +497,35 @@
       "status": "OK"
      },
      {
-      "model": "prime-intellect/intellect-4:free",
+      "model": "recursive/flint-v1.1:free",
       "role": "critic",
-      "status": "OK"
+      "status": "TIMEOUT"
+     },
+     {
+      "model": "~recursive/flint-latest:free",
+      "role": "critic",
+      "status": "WRONG_MODEL"
+     },
+     {
+      "model": "z-ai/glm-5.3:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "~z-ai/glm-latest:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "role": "critic",
+      "status": "BUDGET"
      }
     ],
-    "ideas": [
-     "263e609edf3b7554522d",
-     "7f6c9f22dc4e3d1340d3",
-     "23f9d945152445f9b103"
-    ]
+    "ideas": [],
+    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -1379,129 +1396,10 @@
     "years_of_fresh_data": 20
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-25T21:21:03.585170+00:00",
-    "claimed_sharpe_annual": 0.5,
-    "conditions_flag": null,
-    "critic": "prime-intellect/intellect-4:free",
-    "critic_category": null,
-    "critic_reason": "Basis momentum on a six-metal book is a distinct rule (12-month change in the front-to-second basis, long top two / short bottom two) backed by a published paper (Boons & Prado 2019) that this lab has not tested on metals; the hedging-pressure family's power-only drops leave it open to a book version, and six metals over 15 fresh years as one book answers that lack. Point-in-time month-end settlements, no look-ahead, shorts allowed, swap-free account needs no financing. Costs and power are for the statistics.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-25",
-    "data_source": "Exchange daily settlement prices for COMEX and LME metals, front and second contract, 2005-2025.",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "Boons & Prado (2019, Journal of Financial Economics), 'Basis-momentum', found that changes in commodity futures basis predict returns; this lab has not tested basis momentum on metals.",
-    "fingerprint": "263e609edf3b7554522d",
-    "horizon": "position",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Commercial hedgers in metals futures are forced to roll and adjust hedges as inventories and convenience yields change. The 12-month change in the front-to-second basis reveals persistent hedging pressure that risk-bearing speculators are paid to absorb. Because metals futures are segmented and less liquid than equity or energy futures, the compensation persists.",
-    "mechanism_class": "risk premium",
-    "needs_short_or_leverage": "Needs short selling for the bottom two metals; leverage is not required.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.5,
-     "expected_t": 1.936,
-     "p_pass": 0.144,
-     "plan": {
-      "independent_instruments_needed": 3,
-      "ways": [
-       "about 36 years of fresh data at the claimed strength, against the 15 it has",
-       "or the same mechanism on about 3 independent instruments over those 15 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 36.0
-     },
-     "years": 15
-    },
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At each month-end, for each metal in the six-metal book (gold, silver, copper, aluminium, zinc, nickel), compute basis = log(front-month settlement) - log(second-month settlement) using only settlements available at that month-end. Compute the 12-month change in that basis. Long the top two metals by basis change and short the bottom two, equal weight, hold one month, and rebalance at the next month-end. No look-ahead; sizing-free.",
-    "source": "engine",
-    "title": "Metals futures basis momentum as a hedging-pressure risk premium",
-    "universe": "metals-futures-daily",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.936 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 3 independent instruments over those 15 years, tested as one book",
-    "why_new": "The lab has tested commodity term-structure level and hedging-pressure cross-sections, but not the 12-month change in basis (basis momentum) on a metals book. metals-futures-daily has zero tests.",
-    "years_of_fresh_data": 15
-   },
-   {
-    "at": "2026-12-25T21:21:03.585170+00:00",
-    "claimed_sharpe_annual": 0.35,
-    "conditions_flag": null,
-    "critic": "prime-intellect/intellect-4:free",
-    "critic_category": null,
-    "critic_reason": "Round-number anchoring is a behavioural-bias mechanism with published analogues (psychological barriers in indices), the sign story (order clustering around round levels, liquidity providers paid to absorb the imbalance, next-day reversal) is coherent, the rule is point-in-time (signal at close, trade next open/close) with no look-ahead or survivorship issue, and the data (daily OHLC on four index CFDs) is obtainable. Whether the claimed net Sharpe 0.35 survives retail CFD costs and the 3.0 bar is the statistics' call, not a structural flaw.",
-    "critic_verdict": "PASS",
-    "cycle": "2026-12-25",
-    "data_source": "Daily open, high, low and close for four equity index CFDs, 2010-2025.",
-    "decision": "DROPPED_POWER",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "7f6c9f22dc4e3d1340d3",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_POWER",
-    "mechanism": "Retail CFD traders cluster stop-losses, limit orders and attention around round index levels. When an index closes just beyond a round 100-point level, the clustering creates temporary order-flow imbalance and anchoring; liquidity providers are paid to absorb the imbalance, producing a next-day reversal. The bias persists because retail order placement is sticky and round numbers remain salient.",
-    "mechanism_class": "behavioural bias",
-    "needs_short_or_leverage": "Needs short selling for the above-round-level leg; leverage is not required.",
-    "power": {
-     "bar": 3.0,
-     "claimed_sharpe": 0.35,
-     "expected_t": 1.107,
-     "p_pass": 0.029,
-     "plan": {
-      "independent_instruments_needed": 8,
-      "ways": [
-       "about 73 years of fresh data at the claimed strength, against the 10 it has",
-       "or the same mechanism on about 8 independent instruments over those 10 years, tested as one book"
-      ],
-      "years_of_fresh_data_needed": 73.5
-     },
-     "years": 10
-    },
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At each daily close, for each of four equity index CFDs, if the close is within 0.05% above a round 100-point level, short at the next open and cover at the next close; if the close is within 0.05% below a round 100-point level, buy at the next open and sell at the next close. Equal weight across indices; no look-ahead; sizing-free.",
-    "source": "engine",
-    "title": "Round-number anchoring reversal in equity index CFDs",
-    "universe": "equity-index-daily",
-    "version": "research-engine-1.2.0",
-    "why": "even at its claimed strength it expects t 1.107 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 73 years of fresh data at the claimed strength, against the 10 it has; or the same mechanism on about 8 independent instruments over those 10 years, tested as one book",
-    "why_new": "The lab has tested calendar, gap and reversal families, but not round-number anchoring as a behavioural order-clustering mechanism in equity index CFDs. equity-index-daily has zero tests.",
-    "years_of_fresh_data": 10
-   },
-   {
-    "at": "2026-12-25T21:21:03.585170+00:00",
-    "claimed_sharpe_annual": 0.45,
-    "conditions_flag": null,
-    "critic": "prime-intellect/intellect-4:free",
-    "critic_category": "implausible_claim",
-    "critic_reason": "The mechanism claims EM FX 'adjusts more slowly' to global growth information and that the lag 'persists because EM FX markets are segmented and local participants react slowly' \u2014 but daily EM FX is liquid and commodity/growth news prices in within hours, not weeks; a persistent weekly lag from a copper/gold ratio to a broad eight-currency EM basket would not survive. The same family (commodity price lead-lag into EM FX) was already rejected as implausible, and this version adds no evidence ('none: a new idea') yet claims a net Sharpe of 0.45 over only 10 fresh years against a bar of 3.0 \u2014 more than its evidence could support.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-25",
-    "data_source": "LME copper and COMEX gold daily settlement prices, and daily EM FX spot rates for eight currencies, 2010-2025.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "23f9d945152445f9b103",
-    "horizon": "swing",
-    "idea_class": "IMPLAUSIBLE_CLAIM",
-    "mechanism": "Copper and gold futures are continuously priced and reflect global growth expectations, while emerging-market currencies are less liquid and adjust more slowly to the same growth information. When the copper/gold ratio rises, growth expectations improve and EM currencies should appreciate; when it falls, they should depreciate. The lag persists because EM FX markets are segmented and local participants react slowly to global commodity signals.",
-    "mechanism_class": "cross-asset linkage",
-    "needs_short_or_leverage": "Needs short selling for the short basket leg; leverage is not required.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "At each weekly close, compute the 20-day change in log(copper price / gold price) using only prices available at that close. If positive, go long an equal-weight basket of eight EM currencies against USD; if negative, go short the basket against USD. Hold one week and rebalance at the next weekly close. No look-ahead; sizing-free.",
-    "source": "engine",
-    "title": "Copper/gold ratio as a slow growth signal for EM FX",
-    "universe": "em-fx-daily",
-    "version": "research-engine-1.2.0",
-    "why": "The mechanism claims EM FX 'adjusts more slowly' to global growth information and that the lag 'persists because EM FX markets are segmented and local participants react slowly' \u2014 but daily EM FX is liquid and commodity/growth news prices in within hours, not weeks; a persistent weekly lag from a copper/gold ratio to a broad eight-currency EM basket would not survive. The same family (commodity price lead-lag into EM FX) was already rejected as implausible, and this version adds no evidence ('none: a new idea') yet claims a net Sharpe of 0.45 over only 10 fresh years against a bar of 3.0 \u2014 more than its evidence could support.",
-    "why_new": "The lab has tested commodity price lead-lag in EM FX and credit-spread diffusion, but not the copper/gold ratio as a growth-expectation signal for a pooled EM FX book. em-fx-daily has zero tests.",
-    "years_of_fresh_data": 10
-   }
-  ],
+  "today": [],
   "total": 127
  },
- "generated": "2026-12-25T21:21:03.585170+00:00",
+ "generated": "2026-12-26T11:18:35.788671+00:00",
  "recent_verdicts": [
   {
    "evidence": {

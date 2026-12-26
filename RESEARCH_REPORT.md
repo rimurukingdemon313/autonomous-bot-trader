@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-25 21:21 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-26 11:18 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-25, UTC)
+## Today (2026-12-26, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-25 21:21 UTC, OK
+- Last cycle: 2026-12-26 11:18 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-25 21:21 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 127 ideas: DROPPED_POWER 43, QUEUED_FOR_BUILD 24, REJECTED_BY_CRITIC 60
 
 **Today:**
 
-- **DROPPED_POWER**: Metals futures basis momentum as a hedging-pressure risk premium (metals-futures-daily, position). even at its claimed strength it expects t 1.936 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 36 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 3 independent instruments over those 15 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Round-number anchoring reversal in equity index CFDs (equity-index-daily, swing). even at its claimed strength it expects t 1.107 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 73 years of fresh data at the claimed strength, against the 10 it has; or the same mechanism on about 8 independent instruments over those 10 years, tested as one book Class: INSUFFICIENT_POWER.
-- **REJECTED_BY_CRITIC**: Copper/gold ratio as a slow growth signal for EM FX (em-fx-daily, swing). The mechanism claims EM FX 'adjusts more slowly' to global growth information and that the lag 'persists because EM FX markets are segmented and local participants react slowly' — but daily EM FX is liquid and commodity/growth news prices in within hours, not weeks; a persistent weekly lag from a copper/gold ratio to a broad eight-currency EM basket would not survive. The same family (commodity price lead-lag into EM FX) was already rejected as implausible, and this version adds no evidence ('none: a new idea') yet claims a net Sharpe of 0.45 over only 10 fresh years against a bar of 3.0 — more than its evidence could support. (critic: prime-intellect/intellect-4:free) Class: IMPLAUSIBLE_CLAIM.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
