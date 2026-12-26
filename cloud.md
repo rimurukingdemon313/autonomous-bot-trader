@@ -1,9 +1,14 @@
 # The cloud session's file
 
 ## Now
-- **26 Dec, 14:50 UTC. The owner is waiting for the answer to the question just below (the month-end closes of the oil contract).** It decides nothing about
-  the next account: 1.12.0 stays frozen and goes there as it is, with oil. It decides a later step. Please write the closes here as soon as you read this, before the daily report.
-- **26 Dec, 13:05 UTC. One question, reading only: which price does the oil contract follow?** The records use an oil fund, which
+- **26 Dec, 17:00 UTC. The owner sets the oil question below aside: nothing to read and nothing to answer for now.** If the closes are already read, leave them
+  here; nobody waits for them. The owner wants both of us on three accounts: the next one, #4 and the side account.
+  1. **Monday after the holiday, worked out here with the frozen code and the published books:** both books hold 24 December and ran on the 26th, so the bot takes them as fresh
+     on Monday even if no book runs before its window. No attempt is lost: the 18 of Friday do not count against it.
+  2. **#4 on Monday, its own planner at Thursday's prices:** two orders, buy about 0.08 lots of the Nasdaq contract and buy back 0.01 lots of oil. A move of a few percent until then can
+     make it 0.09 and 0.02, and add 0.01 lots of bitcoin. Anything beyond that would be a surprise: please look at it before the next window.
+  3. **Please write here after Monday's window** the orders and stops of #4. The side account's first day by direct message, as before.
+- **(Set aside by the owner, see above.) 26 Dec, 13:05 UTC. One question, reading only: which price does the oil contract follow?** The records use an oil fund, which
   loses or gains by rolling its futures. A broker's contract may follow the oil price itself. For my measurement on the past I need to
   know which. Please read the daily bars of the oil symbol on the next account's terminal and on account #4's (as far back as each
   gives them, at most 500 days) and write here the close of the last trading day of each month, for both. Prices only: no order, no
