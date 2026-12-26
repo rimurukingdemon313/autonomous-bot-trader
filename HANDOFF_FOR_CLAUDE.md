@@ -35,7 +35,8 @@ One account follows one strategy for good. Never pull `main` into `C:\trading_bo
 - Account #4's bot and its MT5 run in the background (an S4U task, nobody signed in to Windows); the bot opens its MT5 itself, and runs at normal
   priority (4) since 2026-12-26, before everything else here. The older watchdog and no-logon fallback tasks were deleted that day. What an MT5 needs for that: the
   note `mt5-background.md`.
-- After a restart `Claude_Remote_Watchdog` opens this conversation again and `start_claude.ps1` hands it a first message: make the timed jobs again, look at the account.
+- After a restart `Claude_Remote_Watchdog` opens this conversation again and `start_claude.ps1` hands it a first message: make the timed jobs again if they are missing, look at the account.
+  Proven by the planned restart of 2026-12-26 with nobody signed in: Windows up 06:28:44 UTC, Claude 06:34:05, account #4's bot and MT5 at its next run, 06:42:30, same positions and stops.
 - The task `VPS_Backup` keeps this branch up to date (README, "How this backup is made"). `check_all.py` watches it.
 - The task `VPS_Signal_Watch` (`ClaudeBot\signal_watch.py`, every 10 minutes) starts the two paper books on GitHub again when their prices
   arrive late. `check_all.py` watches it too. A price that never comes is not filled in by hand: the note `signal-watch.md` says why.

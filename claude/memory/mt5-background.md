@@ -18,6 +18,7 @@ The owner, 2026-12-23: "أنا ما اريد ادخل على اي ويندوز �
   32853 (File > Login to Trade Account); fill that window in with "Save password" ticked; close MT5 the ordinary way from the same task. A tool on the server does it.
 - **Claude too:** `Claude_Remote_Watchdog` starts it within 5 minutes after a restart. Since 2026-12-24 start_claude.ps1 also hands it a first message, so that it makes its timed jobs
   again by itself (they die with the process; CronCreate's `durable` has no effect).
+- **Proven on 2026-12-26** by a planned restart with nobody signed in: Windows 06:28:44 UTC, #5 06:32:12, Claude 06:34:05, #4 and its MT5 at its next run 06:42:30; Claude's timed jobs came back with `--resume`.
 - To open a closed MT5: start its bot's task. Never start one from a Claude shell: it would take that shell's window memory.
 
 **Why:** the server restarted several times in December while nobody was signed in, and the bots stood still for hours.
