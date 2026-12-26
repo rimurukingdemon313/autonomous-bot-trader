@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-26 11:18 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-26 20:10 UTC from the committed record · research-report-1.1.0
 
 ## Today (2026-12-26, UTC)
 
@@ -37,14 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-26 11:18 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
-- Last successful idea step: 2026-12-25 21:21 UTC
+- Last cycle: 2026-12-26 20:10 UTC, OK
+- Last successful idea step: 2026-12-26 20:10 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 127 ideas: DROPPED_POWER 43, QUEUED_FOR_BUILD 24, REJECTED_BY_CRITIC 60
+- All time: 130 ideas: DROPPED_POWER 44, QUEUED_FOR_BUILD 25, REJECTED_BY_CRITIC 61
 
 **Today:**
 
-- none
+- **QUEUED_FOR_BUILD**: Quarter-end Basel leverage-ratio window dressing in EM FX spot (em-fx-daily, swing). at its claimed strength it expects t 3.098 against 3.0 (passes 54% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **REJECTED_BY_CRITIC**: Local-holiday liquidity premium in EM FX (em-fx-daily, swing). The stated premium is a discount that appears while the onshore market is shut (wider offshore CFD quotes, hedgers trading at worse prices) and reverses when onshore participants return. But the rule enters at the pre-holiday close and exits at the second post-holiday close; it never trades across the widened holiday quotes, so it never pays or collects the gap-risk spread the mechanism prices, and buying before the holiday at the pre-holiday price does not capture a discount that materialises during the closure. The -1.5% three-day dip filter is not implied by the gap-risk mechanism (which predicts the premium regardless of a prior dip) and reads as dip-buying selection; with evidence 'none: a new idea' there is no mechanism left that produces the claimed edge. (critic: prime-intellect/intellect-4:free) Class: NO_MECHANISM.
+- **DROPPED_POWER**: Salience theory in country equity ETFs (us-equity-etf, position). even at its claimed strength it expects t 2.711 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 2 independent instruments over those 15 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -72,6 +74,7 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - RAM-1B: Ramadan mood effect across Muslim-market index CFDs as one pooled book (new:muslim-index-cfds; queued 2026-12-19; claimed net Sharpe 1.0 over 20 fresh years): RAM-1, proposed here and dropped before any test for lack of power ONLY; its mechanism (peer-reviewed Ramadan-effect calendar studies of Muslim-market indices) was accepted, only the single-market power failed.
 - BEI-COM-1B: rising breakeven inflation into broad commodity CFDs as one book (multi-asset-long; queued 2026-12-19; claimed net Sharpe 1.2 over 20 fresh years): Rising breakeven inflation predicts broad commodity futures next month, proposed here and dropped before any test for lack of power ONLY (about 36 years of fresh data needed against the 20 it has, or about two independent instruments over those 20 years as one book); mechanism accepted, power failed.
 - Cross-sectional short-term reversal in a broad EM FX book (em-fx-daily; queued 2026-12-23; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
+- Quarter-end Basel leverage-ratio window dressing in EM FX spot (em-fx-daily; queued 2026-12-26; claimed net Sharpe 0.8 over 15 fresh years): Du, Tepper & Verdelhan (2018, Journal of Finance) document quarter-end CIP deviations linked to bank leverage-ratio window dressing; they measured the funding-pressure mechanism, not this EM FX spot rule.
 
 ## Validation status
 

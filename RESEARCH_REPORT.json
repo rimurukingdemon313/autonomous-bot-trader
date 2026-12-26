@@ -474,12 +474,12 @@
  "engine": {
   "built": [],
   "by_decision": {
-   "DROPPED_POWER": 43,
-   "QUEUED_FOR_BUILD": 24,
-   "REJECTED_BY_CRITIC": 60
+   "DROPPED_POWER": 44,
+   "QUEUED_FOR_BUILD": 25,
+   "REJECTED_BY_CRITIC": 61
   },
   "integrity": {
-   "at": "2026-12-26T11:18:35.788671+00:00",
+   "at": "2026-12-26T20:10:18.470974+00:00",
    "cycle": "2026-12-26",
    "detail": null,
    "status": "OK",
@@ -487,7 +487,7 @@
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-26T11:18:35.788671+00:00",
+   "at": "2026-12-26T20:10:18.470974+00:00",
    "cycle": "2026-12-26",
    "detail": {
     "attempts": [
@@ -497,39 +497,22 @@
       "status": "OK"
      },
      {
-      "model": "recursive/flint-v1.1:free",
+      "model": "prime-intellect/intellect-4:free",
       "role": "critic",
-      "status": "TIMEOUT"
-     },
-     {
-      "model": "~recursive/flint-latest:free",
-      "role": "critic",
-      "status": "WRONG_MODEL"
-     },
-     {
-      "model": "z-ai/glm-5.3:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "~z-ai/glm-latest:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "role": "critic",
-      "status": "BUDGET"
+      "status": "OK"
      }
     ],
-    "ideas": [],
-    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
+    "ideas": [
+     "62313f72ceb17be1cb19",
+     "921a72bf38662573a349",
+     "70124ebd1118cec15a27"
+    ]
    },
-   "status": "FAILED",
+   "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-25T21:21:03.585170+00:00",
+  "last_ok": "2026-12-26T20:10:18.470974+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -1394,12 +1377,159 @@
     "why": "at its claimed strength it expects t 3.13 against 3.0 (passes 55% of the time); the claim must be verified at its source before it is built",
     "why_new": "The lab dropped cross-sectional short-term reversal in EM FX for lack of power only, with about 18 years and few currencies. This version pools 30 EM currencies as one book over 20 fresh years on em-fx-daily, which has 0 tests, answering the power lack.",
     "years_of_fresh_data": 20
+   },
+   {
+    "at": "2026-12-26T20:10:18.470974+00:00",
+    "claimed_sharpe_annual": 0.8,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": null,
+    "critic_reason": "The mechanism is a documented regulatory flow (Du, Tepper & Verdelhan's quarter-end leverage-ratio window dressing in FX funding), the calendar is known without look-ahead, the data (em-fx-daily, zero tests, fresh) exists in the lab, and shorting EM currencies against USD is allowed in this account. The rule-mechanism timing (short into quarter-end, cover after) matches the stated pre-reporting pressure and post-quarter-end reversal. No five-reason violation; the statistics must decide power (claimed net Sharpe 0.8 over 15 fresh years against a bar of 3.0).",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-26",
+    "data_source": "Daily EM FX spot rates from the lab's em-fx-daily dataset.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "Du, Tepper & Verdelhan (2018, Journal of Finance) document quarter-end CIP deviations linked to bank leverage-ratio window dressing; they measured the funding-pressure mechanism, not this EM FX spot rule.",
+    "fingerprint": "62313f72ceb17be1cb19",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Global banks subject to leverage-ratio rules shrink repo and FX-swap exposures at quarter-end to flatter regulatory ratios. This reduces dollar liquidity and raises the cost of dollar funding for EM borrowers, pressuring EM currencies before the reporting date; after quarter-end, balance sheets expand and the pressure reverses. Banks accept higher funding costs to meet the ratio, while EM hedgers are forced to pay up. The pattern persists because the regulatory reporting cycle recurs.",
+    "mechanism_class": "structural or regulatory",
+    "needs_short_or_leverage": "Yes: it shorts EM currencies against USD.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.8,
+     "expected_t": 3.098,
+     "p_pass": 0.539,
+     "years": 15
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "At the close of the third trading day before each quarter-end (last trading day of March, June, September and December), short an equal-weight basket of the ten most liquid EM currencies against USD. Cover at the close of the first trading day after quarter-end. If a currency has no quote on a date, use its last available quote. No look-ahead. The rule spans ten currencies as one book.",
+    "source": "engine",
+    "title": "Quarter-end Basel leverage-ratio window dressing in EM FX spot",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.098 against 3.0 (passes 54% of the time); the claim must be verified at its source before it is built",
+    "why_new": "em-fx-daily has zero tests here, and quarter-end regulatory window dressing in EM FX spot has not been proposed. It uses many currencies as one book rather than a single-pair calendar rule.",
+    "years_of_fresh_data": 15
    }
   ],
-  "today": [],
-  "total": 127
+  "today": [
+   {
+    "at": "2026-12-26T20:10:18.470974+00:00",
+    "claimed_sharpe_annual": 0.8,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": null,
+    "critic_reason": "The mechanism is a documented regulatory flow (Du, Tepper & Verdelhan's quarter-end leverage-ratio window dressing in FX funding), the calendar is known without look-ahead, the data (em-fx-daily, zero tests, fresh) exists in the lab, and shorting EM currencies against USD is allowed in this account. The rule-mechanism timing (short into quarter-end, cover after) matches the stated pre-reporting pressure and post-quarter-end reversal. No five-reason violation; the statistics must decide power (claimed net Sharpe 0.8 over 15 fresh years against a bar of 3.0).",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-26",
+    "data_source": "Daily EM FX spot rates from the lab's em-fx-daily dataset.",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "Du, Tepper & Verdelhan (2018, Journal of Finance) document quarter-end CIP deviations linked to bank leverage-ratio window dressing; they measured the funding-pressure mechanism, not this EM FX spot rule.",
+    "fingerprint": "62313f72ceb17be1cb19",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Global banks subject to leverage-ratio rules shrink repo and FX-swap exposures at quarter-end to flatter regulatory ratios. This reduces dollar liquidity and raises the cost of dollar funding for EM borrowers, pressuring EM currencies before the reporting date; after quarter-end, balance sheets expand and the pressure reverses. Banks accept higher funding costs to meet the ratio, while EM hedgers are forced to pay up. The pattern persists because the regulatory reporting cycle recurs.",
+    "mechanism_class": "structural or regulatory",
+    "needs_short_or_leverage": "Yes: it shorts EM currencies against USD.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.8,
+     "expected_t": 3.098,
+     "p_pass": 0.539,
+     "years": 15
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "At the close of the third trading day before each quarter-end (last trading day of March, June, September and December), short an equal-weight basket of the ten most liquid EM currencies against USD. Cover at the close of the first trading day after quarter-end. If a currency has no quote on a date, use its last available quote. No look-ahead. The rule spans ten currencies as one book.",
+    "source": "engine",
+    "title": "Quarter-end Basel leverage-ratio window dressing in EM FX spot",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.098 against 3.0 (passes 54% of the time); the claim must be verified at its source before it is built",
+    "why_new": "em-fx-daily has zero tests here, and quarter-end regulatory window dressing in EM FX spot has not been proposed. It uses many currencies as one book rather than a single-pair calendar rule.",
+    "years_of_fresh_data": 15
+   },
+   {
+    "at": "2026-12-26T20:10:18.470974+00:00",
+    "claimed_sharpe_annual": 0.6,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": "no_mechanism",
+    "critic_reason": "The stated premium is a discount that appears while the onshore market is shut (wider offshore CFD quotes, hedgers trading at worse prices) and reverses when onshore participants return. But the rule enters at the pre-holiday close and exits at the second post-holiday close; it never trades across the widened holiday quotes, so it never pays or collects the gap-risk spread the mechanism prices, and buying before the holiday at the pre-holiday price does not capture a discount that materialises during the closure. The -1.5% three-day dip filter is not implied by the gap-risk mechanism (which predicts the premium regardless of a prior dip) and reads as dip-buying selection; with evidence 'none: a new idea' there is no mechanism left that produces the claimed edge.",
+    "critic_verdict": "REJECT",
+    "cycle": "2026-12-26",
+    "data_source": "Daily EM FX spot rates from the lab's em-fx-daily dataset and public local holiday calendars.",
+    "decision": "REJECTED_BY_CRITIC",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "921a72bf38662573a349",
+    "horizon": "swing",
+    "idea_class": "NO_MECHANISM",
+    "mechanism": "When a country's onshore FX market is closed for a public holiday, the offshore CFD market is the only venue for price discovery. Liquidity providers face unhedgeable gap risk and widen quotes; forced corporate hedgers trade at worse prices. After the holiday, onshore participants return and the temporary discount reverses. The premium persists because holidays recur and onshore/offshore segmentation remains.",
+    "mechanism_class": "market microstructure",
+    "needs_short_or_leverage": "No: it is long-only spot EM FX.",
+    "power": null,
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "For each EM currency, identify its local public holidays. On the last trading day before a holiday, if the currency's three-day return against USD is below -1.5%, buy it at the close and sell at the close of the second trading day after the holiday. Equal-weight all simultaneous signals. No look-ahead. The rule spans all EM currencies in the dataset as one book.",
+    "source": "engine",
+    "title": "Local-holiday liquidity premium in EM FX",
+    "universe": "em-fx-daily",
+    "version": "research-engine-1.2.0",
+    "why": "The stated premium is a discount that appears while the onshore market is shut (wider offshore CFD quotes, hedgers trading at worse prices) and reverses when onshore participants return. But the rule enters at the pre-holiday close and exits at the second post-holiday close; it never trades across the widened holiday quotes, so it never pays or collects the gap-risk spread the mechanism prices, and buying before the holiday at the pre-holiday price does not capture a discount that materialises during the closure. The -1.5% three-day dip filter is not implied by the gap-risk mechanism (which predicts the premium regardless of a prior dip) and reads as dip-buying selection; with evidence 'none: a new idea' there is no mechanism left that produces the claimed edge.",
+    "why_new": "Holiday-driven offshore liquidity provision in EM FX has not been tested here. It pools many currencies and many holiday events into one book, unlike single-currency calendar tests.",
+    "years_of_fresh_data": 15
+   },
+   {
+    "at": "2026-12-26T20:10:18.470974+00:00",
+    "claimed_sharpe_annual": 0.7,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": null,
+    "critic_reason": "Salience theory (Bordalo-Gennaioli-Shleifer; Cosemans-Frehen on individual stocks) is a behavioural mechanism that survives scrutiny, the rule is a clean monthly long-short quintile book across 30 ETFs with no look-ahead, the data (Yahoo adjusted closes for US-listed country ETFs, us-equity-etf universe) can be had, and shorting is allowed. It does not repeat a closed family: the volatility-sort drop classed past-volatility rankings (null in DLAB-ETF-D1), CTRY-REV was a weekly liquidity-provision reversal dropped for power only and this is a different mechanism class, and an earlier critic's implausible_claim on residual momentum does not close a family. Power (claimed net Sharpe 0.7, monthly, 15 years, bar 3.0) is for the statistics.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-26",
+    "data_source": "Daily adjusted closes for 30 US-listed country equity ETFs from Yahoo Finance.",
+    "decision": "DROPPED_POWER",
+    "duplicate_of": null,
+    "evidence": "Bordalo, Gennaioli & Shleifer (2012, Journal of Finance) develop salience theory; Cosemans & Frehen (2021, Journal of Financial Economics) find salience predicts stock returns. They measured individual stocks, not country ETFs.",
+    "fingerprint": "70124ebd1118cec15a27",
+    "horizon": "position",
+    "idea_class": "INSUFFICIENT_POWER",
+    "mechanism": "Investors overweight assets with salient extreme recent returns, overpricing high-salience assets and underpricing low-salience ones. Attention-driven demand persists because retail investors chase recent extremes. The losers are attention-driven buyers of salient country ETFs.",
+    "mechanism_class": "behavioural bias",
+    "needs_short_or_leverage": "Yes: it shorts the top-salience quintile.",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 0.7,
+     "expected_t": 2.711,
+     "p_pass": 0.386,
+     "plan": {
+      "independent_instruments_needed": 2,
+      "ways": [
+       "about 18 years of fresh data at the claimed strength, against the 15 it has",
+       "or the same mechanism on about 2 independent instruments over those 15 years, tested as one book"
+      ],
+      "years_of_fresh_data_needed": 18.4
+     },
+     "years": 15
+    },
+    "proposer": "particle-ai/particle-1:free",
+    "rule": "At each month-end, take a fixed universe of 30 US-listed country equity ETFs. Rank each ETF by its past one-month return divided by its past one-month volatility. Short the top quintile (six ETFs) and long the bottom quintile (six ETFs), equal-weight. Hold one month and rebalance at the next month-end. No look-ahead. The rule spans 30 ETFs as one book.",
+    "source": "engine",
+    "title": "Salience theory in country equity ETFs",
+    "universe": "us-equity-etf",
+    "version": "research-engine-1.2.0",
+    "why": "even at its claimed strength it expects t 2.711 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 2 independent instruments over those 15 years, tested as one book",
+    "why_new": "Salience theory has not been tested in this lab, and the country-ETF cross-section is a new application. It pools 30 instruments into one monthly book rather than testing a single ETF.",
+    "years_of_fresh_data": 15
+   }
+  ],
+  "total": 130
  },
- "generated": "2026-12-26T11:18:35.788671+00:00",
+ "generated": "2026-12-26T20:10:18.470974+00:00",
  "recent_verdicts": [
   {
    "evidence": {
