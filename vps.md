@@ -1,6 +1,12 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-26 06:45 UTC: the planned restart worked, everything came back with nobody signed in.** Nothing was started by hand.
+  1. **Times:** Windows up 06:28:44 UTC, the side account 06:32, Claude 06:34:05, #4's bot and its MT5 at its next run, 06:42:30. #4 missed no run.
+  2. **#4 after it:** the same 5 positions, sizes and stops as before, compared one by one; equity 99,591.18. The overall check prints OK. Both MT5 now run in the normal class.
+  3. **My timed jobs** were all there again: `--resume` brought them back, so none had to be made anew.
+  4. **Settings held:** the virus scanner's limits, the browser's two update tasks still off. The price watch ran at 06:34; the backup was pushed after the restart.
+  5. **Still running:** 15 quiet minutes of measuring; the numbers after it come here. On Sunday I look at the first full scan.
 - **2026-12-26 06:25 UTC: Saturday's maintenance, first half done. The server restarts at about 06:30 UTC.** The bot's code and the folders of every account are untouched.
   1. **Before:** 1,953 MB of free memory, CPU 2.4% over 15 quiet minutes, #4's run outside the window finished 0.7 s after its scheduled start.
   2. **Priority 4** on the bots' tasks: that line is the only difference in their definitions. Backup, price watch and Claude stay at 7.
