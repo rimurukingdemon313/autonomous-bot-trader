@@ -18,12 +18,14 @@ The owner (2026-12-19): save everything on GitHub so a move to another VPS keeps
 - **Task:** VPS_Backup, in the background (S4U), every hour at minute 16, `--auto`: once a day after 20:00 UTC, and within the hour after a change of a
   script, a task, one of these notes or a bot's version. Status: C:\Users\Administrator\backup_status.txt; check_all.py reports
   BACKUP: PROBLEMS when it failed or is older than 26 hours.
+- **A file or task that is gone here stays in the branch** until it is deleted in vps_backup_repo too: do that for tasks, or a restore brings them back.
 - **After changing something:** `python ClaudeBot\backup_vps.py`. A new file is only named (NEW) until I have read it and
   added it with `--add`.
 - **These notes are published by it, and so is the index MEMORY.md:** no line of it may sum up a private note. Anything private goes only into a note named `*-private.md` or `master-plan*`: those,
   every plan (`MASTER_PLAN*`), logins, passwords, .env files and ftmo_account.json are never taken. Names to mask:
   C:\Users\Administrator\backup_private.json (this user and SYSTEM only).
-- **Its folder:** C:\Users\Administrator\vps_backup_repo (never inside the 8.4 GB C:\trading_bot repo). README.md (the restore
+- **Its folder:** C:\Users\Administrator\vps_backup_repo (never inside the 8.4 GB C:\trading_bot repo), a clone of the one branch, 1 MB. On 2026-12-24 a bare `git fetch origin` of mine loaded the
+  whole repository into it (9.5 GB, removed on 2026-12-26): clone with `--single-branch`, and name the branch in every fetch. README.md (the restore
   guide), HANDOFF_FOR_CLAUDE.md and claude/crons.md are written there by hand; the next backup takes them along. Keep them
   true when an account, a task or a cron changes.
 - After `git am` of account #1's 5 patches the tree is d8610ade; the VPS's own branch is 0443682b, and the only difference is

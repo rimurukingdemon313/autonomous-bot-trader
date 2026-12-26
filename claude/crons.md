@@ -1,7 +1,7 @@
-# Session crons (CronCreate) as of 2026-12-24
+# Session crons (CronCreate) as of 2026-12-26
 
 They live only inside a running Claude session and expire after 30 days: recreate them after a move or a restart
-when they are gone, and before they expire. Times below are for the old VPS, whose clock is US Pacific. The daily
+when they are gone (since 2026-12-24 the first message of `start_claude.ps1` asks the session for it), and before they expire. Times below are for the old VPS, whose clock is US Pacific. The daily
 report must fire at 09:00 UTC (12:00 Baghdad); the scheduler adds about 30 minutes to a recurring job, hence 00:30
 Pacific in winter. After US daylight saving starts in March, move it one hour (01:30 Pacific). On a VPS in another
 timezone, convert from UTC.

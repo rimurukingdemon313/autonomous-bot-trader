@@ -8,7 +8,9 @@ metadata:
 The owner, 2026-12-23: "أنا ما اريد ادخل على اي ويندوز انت سوي كل شي ولك كامل الصلاحيات". So nothing here may depend on a Remote Desktop sign-in, and the owner is never asked for one.
 
 - **How it runs now:** `FTMO_Demo_Bot_fp1`, `VPS_Backup` and `VPS_Signal_Watch` are S4U tasks (no password stored, session 0). The bot opens its MT5 itself when it is closed, so
-  `Exness_MT5_Watchdog_fp1` and `Claude_NoLogon_Fallback_4` are disabled. The old task: C:\Users\Administrator\archive\FTMO_Demo_Bot_fp1_before_background.xml.
+  the old watchdog and fallback tasks were deleted on 2026-12-26 (their XML: C:\Users\Administrator\archive\tasks_deleted_2026-12-26). The task as it was before: archive\FTMO_Demo_Bot_fp1_before_background.xml.
+- **Priority (2026-12-26, the owner's yes):** the bots' tasks run at 4 (normal), the backup, the price watch and Claude at 7 (below normal, what Windows takes when a task's XML has no `<Priority>`). An MT5 gets
+  the class of the task that opens it.
 - **One MT5 per task:** a background task has 768 KB for windows, enough for one MT5 without charts. With the four default charts it hangs before it signs in ("MDI create failed" in its log):
   move `MQL5\Profiles\Charts\Default\*.chr` away.
 - **The password must be saved in MT5:** a sign-in through the Python API alone does not keep it, and an MT5 without a saved sign-in makes no window at all in the background: the API only times

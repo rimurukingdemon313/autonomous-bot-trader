@@ -13,7 +13,7 @@ is on. Nothing here trades; nothing here is read by the bots.
 ## What is here
 | Folder | Goes to (on the VPS) | What it is |
 |---|---|---|
-| `ClaudeBot/` | `C:\Users\Administrator\ClaudeBot` | hourly check, daily report, no-logon fallback, Claude start script, this backup's own script, 2026 backtest, equity history, registry backups |
+| `ClaudeBot/` | `C:\Users\Administrator\ClaudeBot` | hourly check, daily report, price watch, Claude start script, this backup's own script, equity history; of the 2026 backtest and the registry exports this branch holds the only copy since 2026-12-26 |
 | `claude/memory/` | `C:\Users\Administrator\.claude\projects\C--Users-Administrator\memory\` | Claude's memory (also copy it to the project folder of wherever Claude is started, e.g. `C--trading-bot`) |
 | `claude/settings.json` | `C:\Users\Administrator\.claude\settings.json` | Claude Code settings (no secret) |
 | `claude/crons.md` | (recreate with CronCreate) | the exact prompts of the session crons |
@@ -25,7 +25,7 @@ is on. Nothing here trades; nothing here is read by the bots.
 | `MT5_ACCOUNT2/account2.env.example` | `C:\MT5_ACCOUNT2\account2.env` | keys only |
 | `trading_bot_fp1/live/accounts/fp1/` | `C:\trading_bot_fp1\live\accounts\fp1` | account #4 state and its copy, start record, journal, log, terminal.txt |
 | `MT5_fp1/` | `C:\MT5_fp1` | account #4 health check and watchdog; the `[Experts]` lines for `config\common.ini` |
-| `scheduled_tasks/*.xml` | Task Scheduler | every bot, watchdog, fallback and Claude task (user name instead of this machine's SID) |
+| `scheduled_tasks/*.xml` | Task Scheduler | the tasks in use: account #4's bot, the backup, the price watch and Claude's two (user name instead of this machine's SID) |
 | `system/` | | `bots.txt` (commit and version of each account's folder), `pip freeze`, Windows settings |
 
 ## What is NOT here, and why
@@ -36,13 +36,12 @@ The repository is public. These hold a login number, a password, or something th
 - Claude's conversation transcripts, prompt history and credentials (`~\.claude\projects\*.jsonl`, `history.jsonl`,
   `.credentials.json`): they contain login numbers and a password typed in chat.
 - The two `.env` lines of `ClaudeBot/accounts_baseline.txt` (the hash of a file that holds a login).
-- `ClaudeBot/work_tightguard` (a plain clone; its one commit is already on GitHub, branch `aegis-profiles`).
 - **Plans, and Claude's notes about them:** the owner's order is that they stay on the server. So do Claude's
   notes named `*-private.md`. Copy them, and the folders they name, privately.
 - `backup_private.json` (the names to mask) and `ftmo_account.json` of each account (a salted hash of its number): the
   first run on a new server writes a new one, and a `--live-account` token then has to be printed again (`--lock-account`).
 - Names that belong to a plan read `<firm>` and `<profile>`. **On a new server account #4's profile has to be written back**,
-  in its task, in `ClaudeBot\nologon_fallback.py` and in its `ftmo_state.json`, before its bot runs: the owner knows it.
+  in its task and in its `ftmo_state.json`, before its bot runs: the owner knows it.
 - Masked where they appeared: the broker server name reads `<broker-server>` in the journals' first entry, the
   `.env.example` files, `vps/README.md` and its patch, and the memory; the owner fills in the real one on the VPS. The
   task XML names the user `Administrator` only, without this VPS's machine name. (Cleaned on 2026-12-19, one
@@ -56,9 +55,9 @@ each MT5 password into its terminal with "Save password" ticked, and a new Claud
 **Never let one account's bot run on two VPSs at once.** Disable the bot tasks on the old VPS first (outside the
 15:00-19:30 UTC window), copy the state folders from it fresh, then enable them on the new one.
 
-1. **Windows:** user `Administrator`. Apply `system/windows_settings.md` (updates, RDP limits, power).
+1. **Windows:** user `Administrator`. Apply `system/windows_settings.md` (updates, RDP limits, power, virus scan, browser tasks).
 2. **Python 3.11** for all users at `C:\Program Files\Python311`; `python -m pip install -r system\pip_freeze.txt`.
-3. **Git for Windows**, then (the repository is about 8 GB with all branches; a partial clone is enough):
+3. **Git for Windows**, then (the repository is about 10 GB with all branches: a partial clone is enough, and every small clone gets `--single-branch`, or its first bare `git fetch` loads all of it):
    ```
    git clone --filter=blob:none https://github.com/rimurukingdemon313/autonomous-bot-trader C:\trading_bot
    git -C C:\trading_bot config core.autocrlf false
@@ -74,7 +73,7 @@ each MT5 password into its terminal with "Save password" ticked, and a new Claud
 4. **MT5:** install Exness MT5 to `C:\Program Files\MetaTrader 5 EXNESS` (account #1). For accounts #2 and #4 copy that
    folder to `C:\MT5_ACCOUNT2` and `C:\MT5_fp1`, copy `Config\servers.dat` and `terminal.lic` into each copy's config
    folder, and start each with `/portable`. Sign in to each in MT5's own window ("Save password"
-   ticked), and move `MQL5\Profiles\Charts\Default\*.chr` away: with charts it does not start in the background. Accounts #1 and #2 are stopped: leave their tasks disabled. Algo Trading on: add `MT5_fp1/common_ini_Experts_section.txt` to `config\common.ini` (UTF-16) of each copy.
+   ticked), and move `MQL5\Profiles\Charts\Default\*.chr` away: with charts it does not start in the background. Accounts #1 and #2 are stopped and their tasks deleted: they need no MT5. Algo Trading on: add `MT5_fp1/common_ini_Experts_section.txt` to `config\common.ini` (UTF-16) of each copy.
 5. **Secrets back in place, by the owner:** `C:\trading_bot\.env` from `trading_bot/.env.example`
    (`EXNESS_LOGIN_SHA256` = SHA-256 of the login, computed on the VPS) and `C:\MT5_ACCOUNT2\account2.env` from
    `MT5_ACCOUNT2/account2.env.example` (ACL: Administrator and SYSTEM only).
@@ -86,7 +85,9 @@ each MT5 password into its terminal with "Save password" ticked, and a new Claud
    `backup_private.json` again (`{"mask": {"<owner>": ["..."], "<city>": ["..."]}}`): without it nothing is backed up.
    Clone the branch `signal-kick` to `C:\Users\Administrator\signal_kick_repo` in the same way: `VPS_Signal_Watch` pushes from there.
 8. **Tasks:** `Register-ScheduledTask -TaskName <name> -Xml (Get-Content -Raw scheduled_tasks\<name>.xml)` from an
-   elevated PowerShell, for each file. Start the bot tasks only after steps 4-6.
+   elevated PowerShell, for each file. Start the bot's task only after steps 4-6. Its `<Priority>4</Priority>` matters on one CPU: without
+   that line a task runs below everything else. Eleven old tasks (accounts #1 and #2, the old watchdogs and fallbacks) were deleted on
+   2026-12-26; they stand in this branch's history (0f5a58b) and may not come back without the owner's word.
 9. **Claude Code:** install; restore `claude/memory` and `claude/settings.json`; start it in `C:\trading_bot`, answer
    the trust question once, turn on remote control; give it `HANDOFF_FOR_CLAUDE.md`; recreate the crons from
    `claude/crons.md`; put the new session id in `ClaudeBot\start_claude.ps1` (`$Session`).

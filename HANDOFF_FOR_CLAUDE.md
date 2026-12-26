@@ -1,4 +1,4 @@
-# Handoff for a new Claude session (state on 2026-12-24)
+# Handoff for a new Claude session (state on 2026-12-26)
 
 Read `claude/memory/MEMORY.md` and every memory file it lists first: they are the detailed notes. This page is the
 short version.
@@ -31,9 +31,11 @@ One account follows one strategy for good. Never pull `main` into `C:\trading_bo
 
 ## Monitoring
 - Session crons (texts in `claude/crons.md`): the hourly silent check `ClaudeBot\check_all.py` and the noon report
-  `ClaudeBot\daily_report.py`. Crons last 30 days: recreate them before they expire.
-- Account #4's bot and its MT5 run in the background (an S4U task, nobody signed in to Windows); the bot opens its MT5 itself. The older watchdog and no-logon fallback tasks are
-  disabled. What an MT5 needs for that: the note `mt5-background.md`.
+  `ClaudeBot\daily_report.py`. Crons last 30 days and die with the process: recreate them before they expire and after every restart.
+- Account #4's bot and its MT5 run in the background (an S4U task, nobody signed in to Windows); the bot opens its MT5 itself, and runs at normal
+  priority (4) since 2026-12-26, before everything else here. The older watchdog and no-logon fallback tasks were deleted that day. What an MT5 needs for that: the
+  note `mt5-background.md`.
+- After a restart `Claude_Remote_Watchdog` opens this conversation again and `start_claude.ps1` hands it a first message: make the timed jobs again, look at the account.
 - The task `VPS_Backup` keeps this branch up to date (README, "How this backup is made"). `check_all.py` watches it.
 - The task `VPS_Signal_Watch` (`ClaudeBot\signal_watch.py`, every 10 minutes) starts the two paper books on GitHub again when their prices
   arrive late. `check_all.py` watches it too. A price that never comes is not filled in by hand: the note `signal-watch.md` says why.

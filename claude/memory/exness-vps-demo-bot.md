@@ -9,7 +9,7 @@ metadata:
 ---
 
 **2026-12-23, by the owner's order: Demo #1 and #2 are stopped** (nine tasks disabled, both MT5 closed, folders kept; 5 demo positions left open at the broker without a stop). Archive:
-C:\Users\Administrator\archive\demo1_demo2_2026-12-23. What follows on #1 and #2 is history.
+C:\Users\Administrator\archive\demo1_demo2_2026-12-23. What follows on #1 and #2 is history. **On 2026-12-26 every task named `Exness_*` and `Claude_NoLogon_Fallback_*` was deleted** by the owner's yes (XML in archive\tasks_deleted_2026-12-26).
 **Since 2026-12-23 23:43 UTC #4 and its MT5 run in the background**, with nobody signed in ([[mt5-background]]); a stopped MT5 or bot: `Start-ScheduledTask FTMO_Demo_Bot_fp1` does both.
 
 
