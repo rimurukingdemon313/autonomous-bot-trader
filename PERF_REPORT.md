@@ -4,7 +4,7 @@
 
 **بالعربي:** مكتب TRND-1: الرصيد $196,948.53، المحقّق -$3,352.65، غير المحقّق +$301.18، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.74% من رأس ماله الورقي، 519 صفقة مسكّرة، الرابح منها 100. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-26 10:17 UTC · perf-1.0.1 · cycles so far: 183
+Updated 2026-12-26 10:52 UTC · perf-1.0.1 · cycles so far: 184
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -167,15 +167,15 @@ Earlier part 2026-11-07 22:00 UTC to 2026-12-02 00:00 UTC; later part to 2026-12
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
+| `all-three` | entry_now_apr=0.3, entry_trailing_apr=0.5, exit_now_apr=-1.0, trailing_entry_h=24 | -0.1988% | 83 | 1.1489% | 119 | 117 | 1.86 | 1.3121% | 2.16 |
 | `original` | nothing: the registered rules | -1.5503% | 150 | -0.1632% | 191 | 190 | -0.17 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -1.5205% | 163 | 0.8872% | 210 | 208 | 0.53 | 1.0504% | 0.71 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | -0.0958% | 58 | 1.1700% | 111 | 111 | 1.55 | 1.3333% | 3.44 |
 | `patient-exit` | exit_now_apr=-1.0 | -1.2473% | 133 | 0.4155% | 165 | 163 | 0.48 | 0.5787% | 1.53 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.1988% | 83 | 1.1489% | 119 | 117 | 1.86 | 1.3121% | 2.16 |
+| `same-window` | trailing_entry_h=24 | -1.5205% | 163 | 0.8872% | 210 | 208 | 0.53 | 1.0504% | 0.71 |
+| `thick-entry` | entry_now_apr=0.3, entry_trailing_apr=0.5 | -0.0958% | 58 | 1.1700% | 111 | 111 | 1.55 | 1.3333% | 3.44 |
 
 Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 25 days and 111 closed positions: 30 and 30 are needed before anything is judged.
 
-Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 yes, without best coin yes.
+Gates on the later part: beats the original yes, costs x1.5 yes, enough days no, enough positions yes, excess over cash no, without best coin yes.
 
 A variant is proposed as a registered challenger only when every gate holds. A proposal is a request for a preregistered forward test, never a replacement of the original.
 
