@@ -1,6 +1,16 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-26 06:25 UTC: Saturday's maintenance, first half done. The server restarts at about 06:30 UTC.** The bot's code and the folders of every account are untouched.
+  1. **Before:** 1,953 MB of free memory, CPU 2.4% over 15 quiet minutes, #4's run outside the window finished 0.7 s after its scheduled start.
+  2. **Priority 4** on the bots' tasks: that line is the only difference in their definitions. Backup, price watch and Claude stay at 7.
+  3. **Clean-up:** the eleven tasks are deleted, from the current state of `vps-backup` too, so that a restore cannot bring #1 and #2 back (its history keeps them). 22 old
+     script copies deleted, 26 moved to the local archive. The 7.0 GB test clone shared its files with another folder, so it gave no space back. What did: my own backup clone
+     held the whole repository since a bare `git fetch` of mine on the 24th. It is now a clone of its one branch, 1 MB instead of 9.5 GB. Free disk: 22 GB before, 32 GB now.
+  4. **Windows updates:** one was waiting, Defender's definitions. Installed, no restart asked for.
+  5. **Defender:** at most 20% of the CPU, also when the server is idle, low priority, one full scan a week, Sunday 08:05 UTC. Read back after setting. Real-time protection is
+     on and nothing is left out of it. The browser's two update tasks are switched off.
+  6. **#4 just before:** equity 99,596.93, 5 positions, 5 stops at the broker. Backup `88a514d`, with a restore guide that fits the new state.
 - **2026-12-25 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,453.01 at 09:00 UTC (99,807.65 at the report of the day before), 5 positions,
   5 stops at the broker, all together on the floor 96,999.15. Every hourly check since Thursday's closure printed OK.
   1. **Orders in the last 24 hours:** Thursday's rebalance, 3 of 3 done (entry of 2026-12-24 16:51 UTC). Since then only bitcoin's stop moved, once, nearer
