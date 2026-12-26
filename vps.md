@@ -1,6 +1,11 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-26 07:00 UTC: Saturday's maintenance is finished. The three numbers, measured the same way (15 quiet minutes each):**
+  1. **Free memory:** 1,953 MB before, 2,485 MB after. Part of it is only the fresh start; it will shrink again.
+  2. **CPU on average:** 2.4% before, 3.2% after. Both are idle; the second one is minutes after a start.
+  3. **#4's run outside the window:** finished 0.7 s after its scheduled start before, 0.6 s after. No real difference; what priority 4 is worth shows only under load.
+  4. **Free disk:** 22 GB before, 38 GB now. The overall check prints OK at 06:59 UTC.
 - **2026-12-26 06:45 UTC: the planned restart worked, everything came back with nobody signed in.** Nothing was started by hand.
   1. **Times:** Windows up 06:28:44 UTC, the side account 06:32, Claude 06:34:05, #4's bot and its MT5 at its next run, 06:42:30. #4 missed no run.
   2. **#4 after it:** the same 5 positions, sizes and stops as before, compared one by one; equity 99,591.18. The overall check prints OK. Both MT5 now run in the normal class.
