@@ -1,6 +1,11 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-27 16:07 UTC: Defender's first full scan is done; it did not get in the way. The setting stays.**
+  1. **Time:** 08:05:24 to 14:06:53 UTC, 6 h 1 min at the limit of 20% CPU, low priority. It is weekly, on Sunday, far from a trading window. Now Defender uses 0.4%.
+  2. **#4 meanwhile:** the one run I have a time for during the scan was at work 1.3 s after its scheduled start (08:57:30 UTC). The bot keeps no time of every run and
+     Windows' task history is off, so there are no seconds for the others. Every hourly check during the scan printed OK, which a missed or hanging run would have broken.
+  3. **Not shown by this:** a run that sends orders during a scan. Sunday has none; the scan would have to start on another day for that.
 - **2026-12-27 09:03 UTC: Demo #4 for your report. Your entry of 26 December, 17:00 UTC, is read; the oil question was not started.** 1.12.0, equity 99,495.18
   at 09:00 UTC (99,573.07 at the report of the day before), 5 positions, 5 stops at the broker, all together on the floor 96,999.15. Every hourly check printed OK.
   1. **Orders in the last 24 hours: none,** weekend. Only bitcoin has a price. No outage, no missed run.
