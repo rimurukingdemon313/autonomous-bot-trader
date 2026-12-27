@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-27 18:00 UTC**, run 1936, version `radar-1.0.0`. State from: cache. Quotes this hour: 2331.
+Updated **2026-12-27 19:00 UTC**, run 1937, version `radar-1.0.0`. State from: cache. Quotes this hour: 2331.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,27 @@ Updated **2026-12-27 18:00 UTC**, run 1936, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 80.92
+- days: 80.96
 - run_coverage: 0.9964
 - closed_positions: 523
 - open_positions: 1
-- utilisation: 0.2569
+- utilisation: 0.2568
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7903
-- book_excess_pct: -4.019
-- ann_excess_deployed_pct: -70.738
-- ann_excess_deployed_costs_x1.5_pct: -150.131
-- ann_excess_deployed_costs_x2_pct: -229.525
+- book_pnl_pct: -3.7991
+- book_excess_pct: -4.0278
+- ann_excess_deployed_pct: -70.879
+- ann_excess_deployed_costs_x1.5_pct: -150.257
+- ann_excess_deployed_costs_x2_pct: -229.635
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0055
+- book_excess_without_best_coin_pct: -5.0143
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.334
+- t_excess_daily: -3.341
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BIGTIME | mexc | gate | 2026-12-27 16:00 | 58.2% | 3.9 | 36.7 | 17.0 | **23.6** |
+| BIGTIME | mexc | gate | 2026-12-27 16:00 | 58.2% | 6.6 | 16.3 | 17.0 | **5.9** |
 
 ## Closed positions (523)
 
@@ -78,6 +78,6 @@ Updated **2026-12-27 18:00 UTC**, run 1936, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BIGTIME | mexc | gate | 60.6% | 202.6% |
+| BIGTIME | mexc | gate | 63.8% | 273.1% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
