@@ -475,11 +475,11 @@
   "built": [],
   "by_decision": {
    "DROPPED_POWER": 44,
-   "QUEUED_FOR_BUILD": 25,
-   "REJECTED_BY_CRITIC": 61
+   "QUEUED_FOR_BUILD": 26,
+   "REJECTED_BY_CRITIC": 63
   },
   "integrity": {
-   "at": "2026-12-27T11:28:45.990013+00:00",
+   "at": "2026-12-27T20:42:57.069688+00:00",
    "cycle": "2026-12-27",
    "detail": null,
    "status": "OK",
@@ -487,7 +487,7 @@
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-27T11:28:45.990013+00:00",
+   "at": "2026-12-27T20:42:57.069688+00:00",
    "cycle": "2026-12-27",
    "detail": {
     "attempts": [
@@ -497,39 +497,22 @@
       "status": "OK"
      },
      {
-      "model": "z-ai/glm-5.3:free",
+      "model": "prime-intellect/intellect-4:free",
       "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "~recursive/flint-latest:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "~z-ai/glm-latest:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "role": "critic",
-      "status": "BUDGET"
-     },
-     {
-      "model": "scaledown/toolcall:free",
-      "role": "critic",
-      "status": "BUDGET"
+      "status": "OK"
      }
     ],
-    "ideas": [],
-    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
+    "ideas": [
+     "76699f5c18a11ad0b6d3",
+     "caa020ac1644b43f6c11",
+     "294097c32b4d7130cad8"
+    ]
    },
-   "status": "FAILED",
+   "status": "OK",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
-  "last_ok": "2026-12-26T20:10:18.470974+00:00",
+  "last_ok": "2026-12-27T20:42:57.069688+00:00",
   "queued": [
    {
     "at": "2026-11-17T00:17:15.024042+00:00",
@@ -1430,12 +1413,145 @@
     "why": "at its claimed strength it expects t 3.098 against 3.0 (passes 54% of the time); the claim must be verified at its source before it is built",
     "why_new": "em-fx-daily has zero tests here, and quarter-end regulatory window dressing in EM FX spot has not been proposed. It uses many currencies as one book rather than a single-pair calendar rule.",
     "years_of_fresh_data": 15
+   },
+   {
+    "at": "2026-12-27T20:42:57.069688+00:00",
+    "claimed_sharpe_annual": 1.2,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": null,
+    "critic_reason": "The family was dropped for lack of power ONLY, and its stated open version was exactly this: the same mechanism on about 8 independent currencies tested as one book. This proposal answers that lack (8 currencies as one book, 10 fresh years, claimed Sharpe 1.2 gives ample t against the 3.0 bar on em-fx). The mechanism (central-bank reserve operations forcing short-term FX moves, common across EM currencies) is a structural/regulatory mechanism that survives publication scrutiny; short sales are allowed and the swap-free account needs no financing. Data: intervention announcements are news-dated events, not the daily intervention amounts the earlier engine note flagged as the harder half, so the book is buildable from public announcement records.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-27",
+    "data_source": "none: a new idea",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "76699f5c18a11ad0b6d3",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Central banks intervene in EM FX by buying or selling foreign exchange reserves, forcing short-term price moves in the currency; the effect persists after the intervention, and the persistence is stronger across many EM FX currencies because the mechanism is common.",
+    "mechanism_class": "structural or regulatory",
+    "needs_short_or_leverage": "short",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 1.2,
+     "expected_t": 3.795,
+     "p_pass": 0.787,
+     "years": 10
+    },
+    "proposer": "recursive/flint-v1.1:free",
+    "rule": "Entry: on the bar after a confirmed central bank intervention announcement for a currency, enter long if the intervention is a reserve purchase (appreciating the currency) and short if it is a reserve sale; exit after 10 bars (about 2 weeks) or at the next intervention announcement. The strategy is applied equally to all 8 currencies in the book, with no leverage.",
+    "source": "engine",
+    "title": "EM FX central bank intervention follow-through as a pooled book",
+    "universe": "new:em-fx",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.795 against 3.0 (passes 79% of the time); the claim must be verified at its source before it is built",
+    "why_new": "Re-proposed from the dropped-for-lack-of-power family with 8 EM FX currencies tested as one book, answering the power lack by multiplying the sample size.",
+    "years_of_fresh_data": 10
    }
   ],
-  "today": [],
-  "total": 130
+  "today": [
+   {
+    "at": "2026-12-27T20:42:57.069688+00:00",
+    "claimed_sharpe_annual": 1.2,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": null,
+    "critic_reason": "The family was dropped for lack of power ONLY, and its stated open version was exactly this: the same mechanism on about 8 independent currencies tested as one book. This proposal answers that lack (8 currencies as one book, 10 fresh years, claimed Sharpe 1.2 gives ample t against the 3.0 bar on em-fx). The mechanism (central-bank reserve operations forcing short-term FX moves, common across EM currencies) is a structural/regulatory mechanism that survives publication scrutiny; short sales are allowed and the swap-free account needs no financing. Data: intervention announcements are news-dated events, not the daily intervention amounts the earlier engine note flagged as the harder half, so the book is buildable from public announcement records.",
+    "critic_verdict": "PASS",
+    "cycle": "2026-12-27",
+    "data_source": "none: a new idea",
+    "decision": "QUEUED_FOR_BUILD",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "76699f5c18a11ad0b6d3",
+    "horizon": "swing",
+    "idea_class": "UNTESTED_HYPOTHESIS",
+    "mechanism": "Central banks intervene in EM FX by buying or selling foreign exchange reserves, forcing short-term price moves in the currency; the effect persists after the intervention, and the persistence is stronger across many EM FX currencies because the mechanism is common.",
+    "mechanism_class": "structural or regulatory",
+    "needs_short_or_leverage": "short",
+    "power": {
+     "bar": 3.0,
+     "claimed_sharpe": 1.2,
+     "expected_t": 3.795,
+     "p_pass": 0.787,
+     "years": 10
+    },
+    "proposer": "recursive/flint-v1.1:free",
+    "rule": "Entry: on the bar after a confirmed central bank intervention announcement for a currency, enter long if the intervention is a reserve purchase (appreciating the currency) and short if it is a reserve sale; exit after 10 bars (about 2 weeks) or at the next intervention announcement. The strategy is applied equally to all 8 currencies in the book, with no leverage.",
+    "source": "engine",
+    "title": "EM FX central bank intervention follow-through as a pooled book",
+    "universe": "new:em-fx",
+    "version": "research-engine-1.2.0",
+    "why": "at its claimed strength it expects t 3.795 against 3.0 (passes 79% of the time); the claim must be verified at its source before it is built",
+    "why_new": "Re-proposed from the dropped-for-lack-of-power family with 8 EM FX currencies tested as one book, answering the power lack by multiplying the sample size.",
+    "years_of_fresh_data": 10
+   },
+   {
+    "at": "2026-12-27T20:42:57.069688+00:00",
+    "claimed_sharpe_annual": 0.9,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": "repeats_closed_family",
+    "critic_reason": "This re-proposes the IPO lockup-expiry forced-selling family, dropped for lack of power ONLY, but does not answer the stated lack. The registry's open version required about 4 independent instruments over those 9 years tested as one book (or 36 fresh years); this proposal offers only 2 IPOs over 10 years as one book \u2014 roughly 20 instrument-years against the ~36 needed at the claimed Sharpe 0.9, and the proposal itself concedes '2 is small'. It repeats the family without genuinely new evidence or a version that answers the power lack.",
+    "critic_verdict": "REJECT",
+    "cycle": "2026-12-27",
+    "data_source": "none: a new idea",
+    "decision": "REJECTED_BY_CRITIC",
+    "duplicate_of": "IPO lockup-expiry forced selling",
+    "evidence": "none: a new idea",
+    "fingerprint": "caa020ac1644b43f6c11",
+    "horizon": "swing",
+    "idea_class": "REPEATS_CLOSED_FAMILY",
+    "mechanism": "Lockup expirations force holders of IPO shares to sell, creating forced selling pressure in the IPO stock; the price effect is stronger across many IPOs because the mechanism is common.",
+    "mechanism_class": "forced flows",
+    "needs_short_or_leverage": "short",
+    "power": null,
+    "proposer": "recursive/flint-v1.1:free",
+    "rule": "Entry: on the day of an IPO lockup expiration, enter short the IPO stock; exit after 5 days. The strategy is applied equally to all 2 IPOs in the book, with no leverage.",
+    "source": "engine",
+    "title": "IPO lockup-expiry forced selling as a pooled book",
+    "universe": "new:ipo",
+    "version": "research-engine-1.2.0",
+    "why": "This re-proposes the IPO lockup-expiry forced-selling family, dropped for lack of power ONLY, but does not answer the stated lack. The registry's open version required about 4 independent instruments over those 9 years tested as one book (or 36 fresh years); this proposal offers only 2 IPOs over 10 years as one book \u2014 roughly 20 instrument-years against the ~36 needed at the claimed Sharpe 0.9, and the proposal itself concedes '2 is small'. It repeats the family without genuinely new evidence or a version that answers the power lack.",
+    "why_new": "Re-proposed from the dropped-for-lack-of-power family with 2 IPOs tested as one book, answering the power lack by multiplying the sample size (though 2 is small).",
+    "years_of_fresh_data": 10
+   },
+   {
+    "at": "2026-12-27T20:42:57.069688+00:00",
+    "claimed_sharpe_annual": 1.0,
+    "conditions_flag": null,
+    "critic": "prime-intellect/intellect-4:free",
+    "critic_category": "implausible_claim",
+    "critic_reason": "The claimed net Sharpe of 1.0 is an intraday same-day reversal at retail CFD costs across energy futures, and the record is explicit: a retail CFD's spread and slippage took the whole gross edge of every intraday family tested here, and the earlier same-day EIA reversal engine was dropped noting exactly this cost problem alongside its power lack. Claiming a net 1.0 Sharpe intraday at retail costs claims more than this market's cost structure could support. (The power lack itself is answered by the 5-instrument book over 20 years, but the cost gate and the intraday edge record make the net claim implausible.)",
+    "critic_verdict": "REJECT",
+    "cycle": "2026-12-27",
+    "data_source": "none: a new idea",
+    "decision": "REJECTED_BY_CRITIC",
+    "duplicate_of": null,
+    "evidence": "none: a new idea",
+    "fingerprint": "294097c32b4d7130cad8",
+    "horizon": "intraday",
+    "idea_class": "IMPLAUSIBLE_CLAIM",
+    "mechanism": "The EIA crude inventory report is an information shock about supply; the market overreacts to the surprise, and prices reverse the same day.",
+    "mechanism_class": "behavioural bias",
+    "needs_short_or_leverage": "short",
+    "power": null,
+    "proposer": "recursive/flint-v1.1:free",
+    "rule": "Entry: immediately after the EIA inventory report is released, enter long if the report shows a larger-than-expected draw and short if it shows a smaller-than-expected draw; exit at the close of the release day. The strategy is applied equally to all 5 energy futures in the book, with no leverage.",
+    "source": "engine",
+    "title": "Same-day reversal after the EIA crude inventory report as a pooled book",
+    "universe": "new:energy-futures",
+    "version": "research-engine-1.2.0",
+    "why": "The claimed net Sharpe of 1.0 is an intraday same-day reversal at retail CFD costs across energy futures, and the record is explicit: a retail CFD's spread and slippage took the whole gross edge of every intraday family tested here, and the earlier same-day EIA reversal engine was dropped noting exactly this cost problem alongside its power lack. Claiming a net 1.0 Sharpe intraday at retail costs claims more than this market's cost structure could support. (The power lack itself is answered by the 5-instrument book over 20 years, but the cost gate and the intraday edge record make the net claim implausible.)",
+    "why_new": "Re-proposed from the dropped-for-lack-of-power family with 5 energy futures tested as one book, answering the power lack by multiplying the sample size.",
+    "years_of_fresh_data": 20
+   }
+  ],
+  "total": 133
  },
- "generated": "2026-12-27T11:28:45.990013+00:00",
+ "generated": "2026-12-27T20:42:57.069688+00:00",
  "recent_verdicts": [
   {
    "evidence": {
