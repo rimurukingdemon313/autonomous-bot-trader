@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-26 20:10 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-27 11:28 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-26, UTC)
+## Today (2026-12-27, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-26 20:10 UTC, OK
+- Last cycle: 2026-12-27 11:28 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-26 20:10 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 130 ideas: DROPPED_POWER 44, QUEUED_FOR_BUILD 25, REJECTED_BY_CRITIC 61
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Quarter-end Basel leverage-ratio window dressing in EM FX spot (em-fx-daily, swing). at its claimed strength it expects t 3.098 against 3.0 (passes 54% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **REJECTED_BY_CRITIC**: Local-holiday liquidity premium in EM FX (em-fx-daily, swing). The stated premium is a discount that appears while the onshore market is shut (wider offshore CFD quotes, hedgers trading at worse prices) and reverses when onshore participants return. But the rule enters at the pre-holiday close and exits at the second post-holiday close; it never trades across the widened holiday quotes, so it never pays or collects the gap-risk spread the mechanism prices, and buying before the holiday at the pre-holiday price does not capture a discount that materialises during the closure. The -1.5% three-day dip filter is not implied by the gap-risk mechanism (which predicts the premium regardless of a prior dip) and reads as dip-buying selection; with evidence 'none: a new idea' there is no mechanism left that produces the claimed edge. (critic: prime-intellect/intellect-4:free) Class: NO_MECHANISM.
-- **DROPPED_POWER**: Salience theory in country equity ETFs (us-equity-etf, position). even at its claimed strength it expects t 2.711 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 2 independent instruments over those 15 years, tested as one book Class: INSUFFICIENT_POWER.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
