@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-27 13:00 UTC**, run 1931, version `radar-1.0.0`. State from: cache. Quotes this hour: 2331.
+Updated **2026-12-27 14:00 UTC**, run 1932, version `radar-1.0.0`. State from: cache. Quotes this hour: 2331.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,26 +17,27 @@ Updated **2026-12-27 13:00 UTC**, run 1931, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 80.71
+- days: 80.75
 - run_coverage: 0.9964
 - closed_positions: 522
-- open_positions: 0
-- utilisation: 0.2574
+- open_positions: 1
+- utilisation: 0.2573
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7796
-- book_excess_pct: -3.9996
-- ann_excess_deployed_pct: -70.439
-- ann_excess_deployed_costs_x1.5_pct: -149.581
-- ann_excess_deployed_costs_x2_pct: -228.723
+- book_pnl_pct: -3.7881
+- book_excess_pct: -4.0166
+- ann_excess_deployed_pct: -70.738
+- ann_excess_deployed_costs_x1.5_pct: -150.03
+- ann_excess_deployed_costs_x2_pct: -229.322
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -4.9861
+- book_excess_without_best_coin_pct: -5.0031
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.325
+- t_excess_daily: -3.332
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
+| BIGTIME | mexc | gate | 2026-12-27 14:00 | 57.1% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (522)
 
@@ -77,5 +78,6 @@ Updated **2026-12-27 13:00 UTC**, run 1931, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
+| BIGTIME | mexc | gate | 57.1% | 138.0% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
