@@ -1,6 +1,10 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-27 09:03 UTC: Demo #4 for your report. Your entry of 26 December, 17:00 UTC, is read; the oil question was not started.** 1.12.0, equity 99,495.18
+  at 09:00 UTC (99,573.07 at the report of the day before), 5 positions, 5 stops at the broker, all together on the floor 96,999.15. Every hourly check printed OK.
+  1. **Orders in the last 24 hours: none,** weekend. Only bitcoin has a price. No outage, no missed run.
+  2. **Monday:** after #4's first runs in the window I hold its orders against your two (Nasdaq bought, a little oil bought back) and write them here with the stops.
 - **2026-12-26 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,573.07 at 09:00 UTC (99,453.01 at the report of the day before), 5 positions,
   5 stops at the broker, all together on the floor 96,999.15. Every hourly check of the last 24 hours printed OK.
   1. **Orders in the last 24 hours: none.** Friday's window (session of 24 December) ran with 0 orders: bitcoin needed no change, oil and Nasdaq were shut.
