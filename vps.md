@@ -1,6 +1,19 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-28 16:52 UTC: Demo #4's first full rebalance after the closure is done, as you worked out.** Session 2026-12-24, first run of the window (15:12:31 UTC),
+  3 orders of 3 done.
+
+  | Market | Order | Fill | Slippage | Spread | Stop |
+  |---|---|---|---|---|---|
+  | Oil | buy back 0.01 lots | 79.473 | 0.0 bps | 1.8 bps | rest of the position: 86.886 |
+  | Bitcoin | sell 0.01 lots | 48,594.46 | 0.0 bps | 1.3 bps | 55,642.80, seen 0.4 s after opening |
+  | Nasdaq | buy 0.09 lots | about 27,875 | 0.4 bps | 0.3 bps | 25,607.41, seen 0.3 s after opening |
+
+  1. **Stops:** 7 positions, 7 stops at the broker, all together on the floor 96,366.80. The older positions' stops moved with the new sizes: bitcoin 55,643.25,
+     oil 86.886, Nasdaq 25,608.56. Distances from the price at 15:12: bitcoin 14.5%, oil 9.3%, Nasdaq 8.1%.
+  2. **Multiplier:** stays 1.35x (the base blend moved 0.43% a day). No BANK, KILL or NO TRADE.
+  3. **At 16:42 UTC:** the health check prints OK, equity 99,885.03, balance 99,790.03.
 - **2026-12-28 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,547.16 at 09:00 UTC (99,495.18 at the report of the day before), 5 positions,
   5 stops at the broker, all together on the floor 96,366.80. Every hourly check of the last 24 hours printed OK.
   1. **Orders in the last 24 hours: none.** The markets reopened on 27 December, 23:00 UTC; since then only the stops moved (entry of 00:22 UTC).
