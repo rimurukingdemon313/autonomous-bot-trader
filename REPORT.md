@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-28 22:00 UTC**, run 1964, version `radar-1.0.0`. State from: cache. Quotes this hour: 2329.
+Updated **2026-12-28 23:00 UTC**, run 1965, version `radar-1.0.0`. State from: cache. Quotes this hour: 2329.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,35 +17,35 @@ Updated **2026-12-28 22:00 UTC**, run 1964, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 82.08
-- run_coverage: 0.9964
-- closed_positions: 529
-- open_positions: 4
-- utilisation: 0.2549
+- days: 82.12
+- run_coverage: 0.9965
+- closed_positions: 530
+- open_positions: 3
+- utilisation: 0.255
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.8714
-- book_excess_pct: -4.1269
-- ann_excess_deployed_pct: -72.202
-- ann_excess_deployed_costs_x1.5_pct: -152.458
-- ann_excess_deployed_costs_x2_pct: -232.715
+- book_pnl_pct: -3.8913
+- book_excess_pct: -4.1385
+- ann_excess_deployed_pct: -72.347
+- ann_excess_deployed_costs_x1.5_pct: -152.539
+- ann_excess_deployed_costs_x2_pct: -232.731
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.1134
+- book_excess_without_best_coin_pct: -5.125
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.401
+- t_excess_daily: -3.417
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 1.1 | -7.0 | 17.0 | **-23.0** |
-| MAGMA | mexc | gate | 2026-12-28 19:00 | 94.5% | 2.9 | 22.4 | 17.0 | **8.2** |
-| KORU | gate | mexc | 2026-12-28 21:00 | 76.6% | 0.4 | -4.9 | 17.0 | **-21.5** |
-| SOXS | gate | mexc | 2026-12-28 21:00 | 25.9% | 1.8 | -5.6 | 17.0 | **-20.7** |
+| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 1.4 | -6.0 | 17.0 | **-21.6** |
+| MAGMA | mexc | gate | 2026-12-28 19:00 | 94.5% | 4.3 | 6.3 | 17.0 | **-6.5** |
+| SOXS | gate | mexc | 2026-12-28 21:00 | 25.9% | 3.9 | -5.5 | 17.0 | **-18.6** |
 
-## Closed positions (529)
+## Closed positions (530)
 
 | Coin | Short | Long | Days | Reason | Net bp |
 |---|---|---|---|---|---|
+| KORU | gate | mexc | 0.1 | spread_reversed | -50.1 |
 | KORU | gate | mexc | 0.2 | spread_reversed | 10.9 |
 | BTW | mexc | gate | 0.4 | spread_reversed | 18.6 |
 | BTW | mexc | gate | 0.1 | spread_reversed | -18.2 |
@@ -75,13 +75,12 @@ Updated **2026-12-28 22:00 UTC**, run 1964, version `radar-1.0.0`. State from: c
 | BTW | gate | mexc | 0.1 | spread_decayed | 0.2 |
 | BTW | gate | mexc | 0.1 | spread_reversed | -55.0 |
 | SKYAI | mexc | gate | 0.2 | rebalance | -20.3 |
-| INIT | gate | hyperliquid | 0.1 | rebalance | -185.8 |
 
 ## Top opportunities this hour (passing the entry rule)
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| MAGMA | mexc | gate | 98.3% | 104.2% |
-| SOXS | gate | mexc | 28.1% | 155.4% |
+| MAGMA | mexc | gate | 100.3% | 137.9% |
+| SOXS | gate | mexc | 31.1% | 220.3% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
