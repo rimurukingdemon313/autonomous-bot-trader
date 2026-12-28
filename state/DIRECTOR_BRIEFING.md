@@ -1,6 +1,6 @@
 # The research director's briefing
 
-Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-27 19:59 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
+Written by the lab's worker (lab-cycle-1.1.0, dlab-1.2.0) at 2026-12-28 00:59 UTC, for the model that directs the research (docs/RESEARCH_INSTITUTION.md). Everything here is computed from the committed record. The director reads it, decides what is worth testing, and writes: a hypothesis as rules into `research/director/inbox/`, and each decision into `research/director/log.jsonl`. It approves nothing.
 
 ## 1. Results waiting for a review
 
@@ -66,20 +66,20 @@ The map covers one declared space only: each ranking a cross-sectional book may 
 
 ## 6. Sources
 
-399 on file; 399 are UNREAD (a title and an abstract are not a finding). The newest:
+458 on file; 458 are UNREAD (a title and an abstract are not a finding). The newest:
 
-- 2026-12-17 · AFPA: Alternating FBSDE--PINN Algorithm for Structural Carbon Allowance Pricing (http://arxiv.org/abs/2612.29093v1)
-- 2026-12-17 · Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests (http://arxiv.org/abs/2612.28838v1)
-- 2026-12-17 · Conic Reformulations and Lagrangian Decomposition for the Multiproduct Newsvendor Problem with a Fixed-Cost Budget Constraint (http://arxiv.org/abs/2612.28446v1)
-- 2026-12-17 · Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators (http://arxiv.org/abs/2612.28139v1)
-- 2026-12-16 · On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy (http://arxiv.org/abs/2612.26674v1)
-- 2026-12-16 · TickSSM 3: Nested Multi-Horizon Order-Flow Forecasting with Fused Continuous-Time Scans (http://arxiv.org/abs/2612.26164v1)
-- 2026-12-16 · Sequential Admission and Predictive Participation of Symbolic Rules in Self-Evolving Agents under Delayed Feedback (http://arxiv.org/abs/2612.26143v1)
-- 2026-12-16 · Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility (http://arxiv.org/abs/2612.25661v1)
-- 2026-12-16 · Bar construction, triple-barrier labelling and robust machine-learning prediction in cryptocurrency futures (https://doi.org/10.1080/23322039.2026.2749158)
-- 2026-12-15 · Field theory and intrinsic metric of the implied volatility surface (http://arxiv.org/abs/2612.25552v1)
-- 2026-12-15 · Real options with endogenous technical expiry: a hybrid numerical approach to LPG conversion (http://arxiv.org/abs/2612.24839v1)
-- 2026-12-14 · LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction (http://arxiv.org/abs/2612.23417v1)
+- 2026-12-24 · Collective Dynamics and Transitions of Market States in Eigen-Entropy Space (http://arxiv.org/abs/2612.41379v1)
+- 2026-12-24 · Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds (http://arxiv.org/abs/2612.41277v1)
+- 2026-12-24 · Thermodynamics of Asset Allocation (http://arxiv.org/abs/2612.41262v1)
+- 2026-12-24 · How Fair Can Auto-Deleveraging Be Without Increasing Risk? (http://arxiv.org/abs/2612.40535v1)
+- 2026-12-24 · The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (http://arxiv.org/abs/2612.40434v1)
+- 2026-12-24 · Which Covariance Errors Matter for Interest Rate Hedging? Evidence from Yield Curve Reconstruction (http://arxiv.org/abs/2612.40368v1)
+- 2026-12-24 · Maximum-Likelihood Value: A Currency-Independent Standard of Value from Relative Market Prices (http://arxiv.org/abs/2612.40219v1)
+- 2026-12-23 · Non-Conservative Sinkhorn: Optimal Transport with Dissipation (http://arxiv.org/abs/2612.40052v1)
+- 2026-12-23 · Store of Value or Settlement Asset? Stablecoin Use Among Highly Active Ethereum Wallets (http://arxiv.org/abs/2612.39882v1)
+- 2026-12-23 · Kernel conditional factor models (http://arxiv.org/abs/2612.39817v1)
+- 2026-12-23 · Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with Constant-Function Market Makers (http://arxiv.org/abs/2612.39489v1)
+- 2026-12-23 · Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking (http://arxiv.org/abs/2612.39081v1)
 
 ## 7. How a hypothesis is submitted
 

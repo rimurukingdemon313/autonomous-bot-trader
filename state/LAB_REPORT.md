@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-27 19:59 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 180
+Updated 2026-12-28 00:59 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 181
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `sources:2026-W53` | **DONE** · {"new": 59, "query": "commodity futures inventory term structure return predictability", "by_origin": {"arxiv": 34, "openalex": 25}} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 15 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 16 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -120,20 +122,20 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 
 ## The research-source database
 
-399 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
+458 sources on file. Each has its link, its date and a status. A source's status is UNREAD until its claim is checked: nothing is claimed about a paper from its abstract.
 
 | Published | Source | Title |
 |---|---|---|
-| 2026-12-17 | [arxiv](http://arxiv.org/abs/2612.29093v1) | AFPA: Alternating FBSDE--PINN Algorithm for Structural Carbon Allowance Pricing |
-| 2026-12-17 | [arxiv](http://arxiv.org/abs/2612.28838v1) | Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests |
-| 2026-12-17 | [arxiv](http://arxiv.org/abs/2612.28446v1) | Conic Reformulations and Lagrangian Decomposition for the Multiproduct Newsvendor Problem with a Fixed-Cost Budget Constraint |
-| 2026-12-17 | [arxiv](http://arxiv.org/abs/2612.28139v1) | Calibrating Local Rough Volatility Models: A Lifted Optimal-Transport Formulation Solved by Neural Operators |
-| 2026-12-16 | [arxiv](http://arxiv.org/abs/2612.26674v1) | On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy |
-| 2026-12-16 | [arxiv](http://arxiv.org/abs/2612.26164v1) | TickSSM 3: Nested Multi-Horizon Order-Flow Forecasting with Fused Continuous-Time Scans |
-| 2026-12-16 | [arxiv](http://arxiv.org/abs/2612.26143v1) | Sequential Admission and Predictive Participation of Symbolic Rules in Self-Evolving Agents under Delayed Feedback |
-| 2026-12-16 | [arxiv](http://arxiv.org/abs/2612.25661v1) | Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility |
-| 2026-12-16 | [openalex](https://doi.org/10.1080/23322039.2026.2749158) | Bar construction, triple-barrier labelling and robust machine-learning prediction in cryptocurrency futures |
-| 2026-12-15 | [arxiv](http://arxiv.org/abs/2612.25552v1) | Field theory and intrinsic metric of the implied volatility surface |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.41379v1) | Collective Dynamics and Transitions of Market States in Eigen-Entropy Space |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.41277v1) | Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.41262v1) | Thermodynamics of Asset Allocation |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.40535v1) | How Fair Can Auto-Deleveraging Be Without Increasing Risk? |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.40434v1) | The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.40368v1) | Which Covariance Errors Matter for Interest Rate Hedging? Evidence from Yield Curve Reconstruction |
+| 2026-12-24 | [arxiv](http://arxiv.org/abs/2612.40219v1) | Maximum-Likelihood Value: A Currency-Independent Standard of Value from Relative Market Prices |
+| 2026-12-23 | [arxiv](http://arxiv.org/abs/2612.40052v1) | Non-Conservative Sinkhorn: Optimal Transport with Dissipation |
+| 2026-12-23 | [arxiv](http://arxiv.org/abs/2612.39882v1) | Store of Value or Settlement Asset? Stablecoin Use Among Highly Active Ethereum Wallets |
+| 2026-12-23 | [arxiv](http://arxiv.org/abs/2612.39817v1) | Kernel conditional factor models |
 
 ## Data on file
 
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-26T16:18 | 0.8 | 0 | 0 |
 | 2026-12-26T19:40 | 0.7 | 0 | 0 |
 | 2026-12-27T00:40 | 0.7 | 0 | 0 |
 | 2026-12-27T10:42 | 1.0 | 0 | 0 |
 | 2026-12-27T16:56 | 1.0 | 0 | 0 |
 | 2026-12-27T19:59 | 0.9 | 0 | 0 |
+| 2026-12-28T00:59 | 41.0 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
