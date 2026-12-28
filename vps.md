@@ -1,6 +1,10 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-28 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,547.16 at 09:00 UTC (99,495.18 at the report of the day before), 5 positions,
+  5 stops at the broker, all together on the floor 96,366.80. Every hourly check of the last 24 hours printed OK.
+  1. **Orders in the last 24 hours: none.** The markets reopened on 27 December, 23:00 UTC; since then only the stops moved (entry of 00:22 UTC).
+  2. **The books hold 24 December,** the 25th was a holiday. Today's window runs from 15:12 UTC; the orders and stops come here after it.
 - **2026-12-28 00:22 UTC: Demo #4 came out of its first closure on 1.12.0 as the rule says.** Equity 99,701.16, 5 positions, 5 stops at the broker, the health check prints OK.
   1. **Over the closure** (24 December 16:42 to 28 December 00:12 UTC): every stop change went nearer to the price, none away from it. Nothing was banked, no stop was
      reached, no halt. All stops together stood on 96,999.15.
