@@ -4,13 +4,11 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-28 00:59 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 181
+Updated 2026-12-28 12:25 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 182
 
 ## This cycle
 
-| Task | Result |
-|---|---|
-| `sources:2026-W53` | **DONE** · {"new": 59, "query": "commodity futures inventory term structure return predictability", "by_origin": {"arxiv": 34, "openalex": 25}} |
+No task ran: nothing was due, or nothing could run yet (see the queue).
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -150,11 +148,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-26T19:40 | 0.7 | 0 | 0 |
 | 2026-12-27T00:40 | 0.7 | 0 | 0 |
 | 2026-12-27T10:42 | 1.0 | 0 | 0 |
 | 2026-12-27T16:56 | 1.0 | 0 | 0 |
 | 2026-12-27T19:59 | 0.9 | 0 | 0 |
 | 2026-12-28T00:59 | 41.0 | 1 | 0 |
+| 2026-12-28T12:25 | 0.8 | 0 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
