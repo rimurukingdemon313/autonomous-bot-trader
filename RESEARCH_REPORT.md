@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-27 20:42 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-28 13:44 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-27, UTC)
+## Today (2026-12-28, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-27 20:42 UTC, OK
-- Last successful idea step: 2026-12-27 20:42 UTC
+- Last cycle: 2026-12-28 13:44 UTC, OK
+- Last successful idea step: 2026-12-28 13:44 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 133 ideas: DROPPED_POWER 44, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 63
+- All time: 136 ideas: DROPPED_POWER 45, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 65
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: EM FX central bank intervention follow-through as a pooled book (new:em-fx, swing). at its claimed strength it expects t 3.795 against 3.0 (passes 79% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **REJECTED_BY_CRITIC**: IPO lockup-expiry forced selling as a pooled book (new:ipo, swing). This re-proposes the IPO lockup-expiry forced-selling family, dropped for lack of power ONLY, but does not answer the stated lack. The registry's open version required about 4 independent instruments over those 9 years tested as one book (or 36 fresh years); this proposal offers only 2 IPOs over 10 years as one book — roughly 20 instrument-years against the ~36 needed at the claimed Sharpe 0.9, and the proposal itself concedes '2 is small'. It repeats the family without genuinely new evidence or a version that answers the power lack. (critic: prime-intellect/intellect-4:free) Class: REPEATS_CLOSED_FAMILY.
-- **REJECTED_BY_CRITIC**: Same-day reversal after the EIA crude inventory report as a pooled book (new:energy-futures, intraday). The claimed net Sharpe of 1.0 is an intraday same-day reversal at retail CFD costs across energy futures, and the record is explicit: a retail CFD's spread and slippage took the whole gross edge of every intraday family tested here, and the earlier same-day EIA reversal engine was dropped noting exactly this cost problem alongside its power lack. Claiming a net 1.0 Sharpe intraday at retail costs claims more than this market's cost structure could support. (The power lack itself is answered by the 5-instrument book over 20 years, but the cost gate and the intraday edge record make the net claim implausible.) (critic: prime-intellect/intellect-4:free) Class: IMPLAUSIBLE_CLAIM.
+- **DROPPED_POWER**: EM FX central bank intervention follow-through as one book (em-fx-daily, swing). even at its claimed strength it expects t 2.263 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 14 years of fresh data at the claimed strength, against the 8 it has; or the same mechanism on about 2 independent instruments over those 8 years, tested as one book Class: INSUFFICIENT_POWER.
+- **REJECTED_BY_CRITIC**: Same-day reversal after the EIA crude inventory report as a pooled book (energy-futures-eia, intraday). An intraday same-day reversal of a few basis points after the 10:30 ET EIA release, entered at the next bar and exited within two bars or at the close, cannot survive a retail CFD's spread and slippage: the record shows costs took the whole gross edge of every intraday family tested here (ID-2, IX-2, FT-1), and the earlier single-instrument version of this exact rule was dropped for that reason. Pooling five energy instruments multiplies the number of trades, not the per-trade edge, so the claimed net Sharpe of 0.6 is not supportable. (critic: particle-ai/particle-1:free) Class: IMPLAUSIBLE_CLAIM.
+- **REJECTED_BY_CRITIC**: Volatility-managed country equity ETFs as one book (multi-asset-etf, swing). Volatility-managed exposure is a closed family: VOLM-1 tested the return-to-volatility relation on the S&P 500 and judged it, and the record has repeatedly dropped volatility-managed country ETF variants (including a thirty-ETF volatility sort) on the same ground. This version adds nothing new: two ETFs, the same 20-day realized-volatility rule, and at a claimed Sharpe of 0.7 over 8 years it would not even reach the bar of 3.0. (critic: particle-ai/particle-1:free) Class: REPEATS_CLOSED_FAMILY.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
