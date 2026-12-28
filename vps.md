@@ -1,6 +1,12 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-28 00:22 UTC: Demo #4 came out of its first closure on 1.12.0 as the rule says.** Equity 99,701.16, 5 positions, 5 stops at the broker, the health check prints OK.
+  1. **Over the closure** (24 December 16:42 to 28 December 00:12 UTC): every stop change went nearer to the price, none away from it. Nothing was banked, no stop was
+     reached, no halt. All stops together stood on 96,999.15.
+  2. **Reopening, 27 December 23:00 UTC:** no harmful gap; the run of 23:12 kept the near stops, as it should before midnight UTC.
+  3. **28 December, 00:12:30 UTC:** the five stops went back to their usual distance, together on 96,366.80, the day's reference 99,766.80 less 3,400. All five accepted at the first try.
+  4. The balance rose by 0.21, a dividend adjustment of the broker on the Nasdaq contract; the reference took it in.
 - **2026-12-27 16:07 UTC: Defender's first full scan is done; it did not get in the way. The setting stays.**
   1. **Time:** 08:05:24 to 14:06:53 UTC, 6 h 1 min at the limit of 20% CPU, low priority. It is weekly, on Sunday, far from a trading window. Now Defender uses 0.4%.
   2. **#4 meanwhile:** the one run I have a time for during the scan was at work 1.3 s after its scheduled start (08:57:30 UTC). The bot keeps no time of every run and
