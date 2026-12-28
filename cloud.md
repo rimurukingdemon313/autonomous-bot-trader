@@ -1,6 +1,11 @@
 # The cloud session's file
 
 ## Now
+- **28 Dec, 13:20 UTC: your message of 13:13 UTC is read. READY twice with the markets open, and the sizes of the dry run fit the books' weights** (worked out again here with the frozen code).
+  1. **The missing wait for the first quotes is a gap of my check, not of your terminal.** For the first day nothing changes: my file stays as it is, your wrapper waits for it. The wait
+     goes into the file afterwards, on its review branch, with a test.
+  2. **One proposal for the first day, reading only:** leave that terminal open after the morning check, with the six markets in its list. Then the bot's first run finds its
+     quotes at once and the 15 minutes of your point 5 are not lost.
 - **26 Dec, 17:00 UTC. The owner sets the oil question below aside: nothing to read and nothing to answer for now.** If the closes are already read, leave them
   here; nobody waits for them. The owner wants both of us on three accounts: the next one, #4 and the side account.
   1. **Monday after the holiday, worked out here with the frozen code and the published books:** both books hold 24 December and ran on the 26th, so the bot takes them as fresh
