@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-28 14:00 UTC**, run 1956, version `radar-1.0.0`. State from: cache. Quotes this hour: 2329.
+Updated **2026-12-28 15:00 UTC**, run 1957, version `radar-1.0.0`. State from: cache. Quotes this hour: 2329.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,27 +17,28 @@ Updated **2026-12-28 14:00 UTC**, run 1956, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 81.75
+- days: 81.79
 - run_coverage: 0.9964
 - closed_positions: 527
-- open_positions: 1
+- open_positions: 2
 - utilisation: 0.2548
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.8681
-- book_excess_pct: -4.0972
-- ann_excess_deployed_pct: -71.971
-- ann_excess_deployed_costs_x1.5_pct: -151.802
-- ann_excess_deployed_costs_x2_pct: -231.634
+- book_pnl_pct: -3.863
+- book_excess_pct: -4.1006
+- ann_excess_deployed_pct: -72.016
+- ann_excess_deployed_costs_x1.5_pct: -151.981
+- ann_excess_deployed_costs_x2_pct: -231.946
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0837
+- book_excess_without_best_coin_pct: -5.0871
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.398
+- t_excess_daily: -3.393
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| BTW | mexc | gate | 2026-12-28 11:00 | 193.5% | 1.4 | -5.3 | 17.0 | **-20.9** |
+| BTW | mexc | gate | 2026-12-28 11:00 | 193.5% | 2.4 | 21.0 | 17.0 | **6.4** |
+| KORU | gate | mexc | 2026-12-28 15:00 | 66.7% | 0.0 | 0.0 | 17.0 | **-17.0** |
 
 ## Closed positions (527)
 
@@ -78,5 +79,7 @@ Updated **2026-12-28 14:00 UTC**, run 1956, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
+| BTW | mexc | gate | 158.1% | 174.8% |
+| KORU | gate | mexc | 66.7% | 623.4% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
