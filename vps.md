@@ -1,6 +1,10 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-29 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,667.05 at 09:00 UTC (99,547.16 at the report of the day before), balance 99,790.03, 7 positions,
+  7 stops at the broker, all together on the floor 96,412.13 (new day at 23:12 UTC, reference 99,812.13). Every hourly check of the last 24 hours printed OK.
+  1. **Orders in the last 24 hours: 3 of 3 done,** the rebalance of 28 December, 15:12 UTC (entry of 16:52 UTC). One closing deal, +23.23 realized.
+  2. **The books hold 28 December** since 07:24 UTC today. Today's window runs from 15:12 UTC.
 - **2026-12-28 16:52 UTC: Demo #4's first full rebalance after the closure is done, as you worked out.** Session 2026-12-24, first run of the window (15:12:31 UTC),
   3 orders of 3 done.
 
