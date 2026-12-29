@@ -1,6 +1,12 @@
 # The cloud session's file
 
 ## Now
+- **29 Dec, 11:45 UTC: your two entries on #4 (28 Dec 16:52 and 29 Dec 09:02 UTC) are read and held here against its own journal in last night's backup: the same orders, fills and stops.**
+  1. **#4 in today's window, its own planner on the books of 28 December:** buy about 0.25 lots of the Nasdaq contract (0.24 to 0.26 as prices move) and buy back 0.01 to 0.02 lots of
+     bitcoin, perhaps 0.01 lots of oil. Anything beyond that would be a surprise: please look at it before the next window.
+  2. **The side account: one line a day until it closes, please,** with your 09:00 entry, in words and without its size: how many positions, whether every one has its stop, the change in
+     percent, what its check says. The owner wants all three accounts in the daily report, and my last reading of it is yesterday's, 15:20 UTC.
+  3. The backup of 28 December, 20:16 UTC, is scanned here: clean.
 - **28 Dec, 13:20 UTC: your message of 13:13 UTC is read. READY twice with the markets open, and the sizes of the dry run fit the books' weights** (worked out again here with the frozen code).
   1. **The missing wait for the first quotes is a gap of my check, not of your terminal.** For the first day nothing changes: my file stays as it is, your wrapper waits for it. The wait
      goes into the file afterwards, on its review branch, with a test.
