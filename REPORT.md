@@ -2,18 +2,18 @@
 
 **بالعربي:** هذا سجل ورقي للاستراتيجيات الجديدة بس: SOVEREIGN-TITAN-MAX وTITAN-ULTRA وSEC-TSMOM-4، كل وحدة بوضع eval وfunded، ووياها HYDRA-3-PRO وHYDRA-3-STRICT مثل ما وصلت (بلا فرامل)، بأوزانها نفسها: يُقاس ولا يُتداول، بلا أوامر ولا فلوس حقيقية. يبدأ من إغلاق 2026-11-27، وكل حساب يبدأ بـ$200,000.
 
-Updated 2026-12-26 15:13 UTC · sovereign-v2-book-1.1.0 · start 2026-11-27 · last final session 2026-12-24 · sessions booked: 19
+Updated 2026-12-29 07:39 UTC · sovereign-v2-book-1.1.0 · start 2026-11-27 · last final session 2026-12-28 · sessions booked: 20
 
 | Setting | Equity | Net since the start | Last session | Worst fall (adverse extremes) | A firm's rules (5% a day, 10% in all) | Weights for the next session |
 |---|---|---|---|---|---|---|
-| SOVEREIGN-TITAN-MAX (eval) | $203,973.74 | $3,973.74 | 2026-12-24: -$971.20 (-0.47%) | -7.08% | not broken | XAUUSD -0.0466, BTCUSD -0.0854, US2000 -0.2088, NAS100 +0.0536, XAGUSD -0.0435, USOIL -0.0841 |
-| SOVEREIGN-TITAN-MAX (funded) | $206,990.01 | $6,990.01 | 2026-12-24: -$1,225.97 (-0.59%) | -7.15% | not broken | XAUUSD -0.0569, BTCUSD -0.1068, US2000 -0.2563, NAS100 +0.0669, XAGUSD -0.0531, USOIL -0.1051 |
-| TITAN-ULTRA (eval) | $202,727.01 | $2,727.01 | 2026-12-24: -$944.41 (-0.46%) | -7.26% | not broken | XAUUSD -0.0466, BTCUSD -0.0615, US2000 -0.2084, NAS100 +0.0536, XAGUSD -0.0435, USOIL -0.0373 |
-| TITAN-ULTRA (funded) | $204,776.85 | $4,776.85 | 2026-12-24: -$1,232.69 (-0.60%) | -7.58% | not broken | XAUUSD -0.0569, BTCUSD -0.0813, US2000 -0.2590, NAS100 +0.0708, XAGUSD -0.0531, USOIL -0.0493 |
-| SEC-TSMOM-4 (eval) | $205,215.25 | $5,215.25 | 2026-12-24: -$1,639.00 (-0.79%) | -6.14% | not broken | XAUUSD -0.0270, BTCUSD -0.0649, US2000 -0.2374, XAGUSD -0.0432, USOIL -0.0952 |
-| SEC-TSMOM-4 (funded) | $206,222.64 | $6,222.64 | 2026-12-24: -$872.60 (-0.42%) | -6.49% | not broken | XAUUSD -0.0285, BTCUSD -0.0727, US2000 -0.2531, XAGUSD -0.0456, USOIL -0.1067 |
-| HYDRA-3-PRO (as given, no shield) | $199,185.71 | -$814.29 | 2026-12-24: -$2,003.71 (-1.00%) | -7.08% | not broken | XAUUSD -0.0823, BTCUSD -0.1795, US2000 -0.4985, NAS100 +0.1141, XAGUSD -0.0798, USOIL -0.1509 |
-| HYDRA-3-STRICT (as given, no shield) | $198,283.88 | -$1,716.12 | 2026-12-24: -$1,607.16 (-0.80%) | -6.68% | not broken | XAUUSD -0.0797, BTCUSD -0.1400, US2000 -0.5000, NAS100 +0.1087, XAGUSD -0.0679, USOIL -0.1461 |
+| SOVEREIGN-TITAN-MAX (eval) | $204,445.00 | $4,445.00 | 2026-12-28: $471.26 (+0.23%) | -7.08% | not broken | XAUUSD -0.0621, BTCUSD -0.0729, US2000 -0.1708, NAS100 +0.0978, XAGUSD -0.0373, USOIL -0.0879 |
+| SOVEREIGN-TITAN-MAX (funded) | $207,578.15 | $7,578.15 | 2026-12-28: $588.15 (+0.28%) | -7.15% | not broken | XAUUSD -0.0759, BTCUSD -0.0911, US2000 -0.2087, NAS100 +0.1223, XAGUSD -0.0455, USOIL -0.1092 |
+| TITAN-ULTRA (eval) | $203,135.39 | $3,135.39 | 2026-12-28: $408.37 (+0.20%) | -7.26% | not broken | XAUUSD -0.0621, BTCUSD -0.0607, US2000 -0.1704, NAS100 +0.0925, XAGUSD -0.0373, USOIL -0.0382 |
+| TITAN-ULTRA (funded) | $205,288.40 | $5,288.40 | 2026-12-28: $511.56 (+0.25%) | -7.58% | not broken | XAUUSD -0.0759, BTCUSD -0.0802, US2000 -0.2087, NAS100 +0.1223, XAGUSD -0.0455, USOIL -0.0505 |
+| SEC-TSMOM-4 (eval) | $205,621.12 | $5,621.12 | 2026-12-28: $405.87 (+0.20%) | -6.14% | not broken | XAUUSD -0.0540, BTCUSD -0.0521, US2000 -0.1980, NAS100 +0.0408, XAGUSD -0.0324, USOIL -0.1000 |
+| SEC-TSMOM-4 (funded) | $206,738.62 | $6,738.62 | 2026-12-28: $515.98 (+0.25%) | -6.49% | not broken | XAUUSD -0.0570, BTCUSD -0.0584, US2000 -0.2090, NAS100 +0.0457, XAGUSD -0.0342, USOIL -0.1119 |
+| HYDRA-3-PRO (as given, no shield) | $200,107.10 | $107.10 | 2026-12-28: $921.39 (+0.46%) | -7.08% | not broken | XAUUSD -0.1091, BTCUSD -0.1785, US2000 -0.4525, NAS100 +0.1819, XAGUSD -0.0724, USOIL -0.1500 |
+| HYDRA-3-STRICT (as given, no shield) | $199,126.14 | -$873.86 | 2026-12-28: $842.26 (+0.42%) | -6.68% | not broken | XAUUSD -0.1063, BTCUSD -0.1400, US2000 -0.4406, NAS100 +0.1771, XAGUSD -0.0617, USOIL -0.1461 |
 
 Each setting is its own $200,000 paper book: they are never added together. The weights are the package's own, as the owner sent it; nothing here is a trade, a validation or a promise, and no backtest figure is added to it. A negative weight is a short sale (bitcoin included), and the weights can sum to more than the equity: the owner's Islamic condition asks for both to be said.
 
