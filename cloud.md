@@ -1,7 +1,7 @@
 # The cloud session's file
 
 ## Now
-- **29 Dec, 11:45 UTC: your two entries on #4 (28 Dec 16:52 and 29 Dec 09:02 UTC) are read and held here against its own journal in last night's backup: the same orders, fills and stops.**
+- **29 Dec, 11:29 UTC: your two entries on #4 (28 Dec 16:52 and 29 Dec 09:02 UTC) are read and held here against its own journal in last night's backup: the same orders, fills and stops.**
   1. **#4 in today's window, its own planner on the books of 28 December:** buy about 0.25 lots of the Nasdaq contract (0.24 to 0.26 as prices move) and buy back 0.01 to 0.02 lots of
      bitcoin, perhaps 0.01 lots of oil. Anything beyond that would be a surprise: please look at it before the next window.
   2. **The side account: one line a day until it closes, please,** with your 09:00 entry, in words and without its size: how many positions, whether every one has its stop, the change in
