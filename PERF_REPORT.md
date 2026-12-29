@@ -2,9 +2,9 @@
 
 **PAPER ONLY · NOT REAL MONEY · NOTHING HERE IS A PROFIT CLAIM.** Written by the performance cycle on GitHub's runner (`scripts/perf_cycle.py`), with no person in the loop. It reads the paper systems' own ledgers, recomputes every figure by a second route, and changes neither system.
 
-**بالعربي:** مكتب TRND-1: الرصيد $197,015.50، المحقّق -$3,352.65، غير المحقّق +$368.15، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.85% من رأس ماله الورقي، 530 صفقة مسكّرة، الرابح منها 102. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
+**بالعربي:** مكتب TRND-1: الرصيد $197,015.50، المحقّق -$3,352.65، غير المحقّق +$368.15، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.86% من رأس ماله الورقي، 530 صفقة مسكّرة، الرابح منها 102. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-29 07:24 UTC · perf-1.0.1 · cycles so far: 200
+Updated 2026-12-29 08:17 UTC · perf-1.0.1 · cycles so far: 201
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -62,15 +62,15 @@ Concentration: 2 positions, the largest 50.2% of the gross; by size that is 2.0 
 
 **Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-29 07:00 UTC (82.46 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+Marks from 2026-10-07 20:00 UTC to 2026-12-29 08:00 UTC (82.50 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
 | | In bp of N | In % of the book | On a $100,000 book (illustration) |
 |---|---|---|---|
 | **Realized** (closed positions, after every fill) | -7,736.0 | -3.8680% | -$3,867.99 |
-| **Unrealized** (open positions at their marks, entry fills paid) | 32.3 | 0.0161% | +$16.14 |
-| The book if every open position were closed now | -7,788.7 | -3.8944% | -$3,894.35 |
+| **Unrealized** (open positions at their marks, entry fills paid) | 24.4 | 0.0122% | +$12.18 |
+| The book if every open position were closed now | -7,796.6 | -3.8983% | -$3,898.31 |
 
 | | |
 |---|---|
@@ -80,13 +80,13 @@ Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar 
 | Profit factor | 0.57 |
 | Mean net a position | -14.6 bp (t -3.35) |
 | Open positions | 5 of 10 slots; on average 25.6% of the capital was deployed |
-| Book P&L | -3.8519% |
-| Book excess over cash (3.875%/yr on the capital in use) | -4.1175% |
+| Book P&L | -3.8558% |
+| Book excess over cash (3.875%/yr on the capital in use) | -4.1216% |
 | Annualised excess on the capital deployed | -71.5%/yr |
-| The same with costs x1.5 / x2 | -151.5% / -231.4% |
+| The same with costs x1.5 / x2 | -151.4% / -231.3% |
 | Maximum drawdown of the book (hourly marks) | 4.7451% |
 | t of the daily excess | -3.38 |
-| Best coin, and the book's excess without it | INIT: -5.1040% |
+| Best coin, and the book's excess without it | INIT: -5.1081% |
 
 ### Where it came from
 
@@ -147,11 +147,11 @@ Concentration: the most traded coin (EVAA) is 13.1% of the positions; by count t
 
 | Open now | Short / long | Opened | Entry spread | Funding | Price | Fills paid | Net at the marks | Net if closed now |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate / mexc | 2026-12-28 18:00 UTC | 25.3%/yr | 3.0 | 0.8 | 17.0 | -13.2 bp | -30.2 bp |
-| MAGMA | mexc / gate | 2026-12-28 19:00 UTC | 94.5%/yr | 12.7 | -8.4 | 17.0 | -12.7 bp | -29.7 bp |
-| SOXS | gate / mexc | 2026-12-28 21:00 UTC | 25.9%/yr | 25.1 | -8.2 | 17.0 | -0.0 bp | -17.0 bp |
-| KORU | gate / mexc | 2026-12-29 01:00 UTC | 99.0%/yr | 99.6 | -8.7 | 17.0 | 73.9 bp | 56.9 bp |
-| SOXL | gate / mexc | 2026-12-29 04:00 UTC | 25.6%/yr | 1.3 | 0.0 | 17.0 | -15.7 bp | -32.7 bp |
+| PEPE | gate / mexc | 2026-12-28 18:00 UTC | 25.3%/yr | 3.3 | -6.5 | 17.0 | -20.2 bp | -37.2 bp |
+| MAGMA | mexc / gate | 2026-12-28 19:00 UTC | 94.5%/yr | 13.2 | -4.2 | 17.0 | -8.1 bp | -25.1 bp |
+| SOXS | gate / mexc | 2026-12-28 21:00 UTC | 25.9%/yr | 25.1 | -10.9 | 17.0 | -2.8 bp | -19.8 bp |
+| KORU | gate / mexc | 2026-12-29 01:00 UTC | 99.0%/yr | 101.0 | -10.3 | 17.0 | 73.6 bp | 56.6 bp |
+| SOXL | gate / mexc | 2026-12-29 04:00 UTC | 25.6%/yr | 1.3 | -2.5 | 17.0 | -18.2 bp | -35.2 bp |
 
 ## 3. The weakness, the hypothesis and the experiment
 
@@ -163,23 +163,23 @@ Concentration: the most traded coin (EVAA) is 13.1% of the positions; by count t
 
 ### The replay: the radar's frozen rules and the declared variants on the same stored quotes
 
-Stored hours in hand: 1297 (2026-11-04 23:00 UTC to 2026-12-29 03:00 UTC); days archived: 55; added this cycle: none.
+Stored hours in hand: 1302 (2026-11-04 23:00 UTC to 2026-12-29 08:00 UTC); days archived: 55; added this cycle: none.
 
-Fidelity: the replay of the original rules reproduces 349 of the radar's 353 real positions opened in these hours to the hundredth of a basis point (353 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 354 of the radar's 354 real positions opened in these hours to the hundredth of a basis point (354 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
-Earlier part 2026-11-07 22:00 UTC to 2026-12-03 00:00 UTC; later part to 2026-12-29 04:00 UTC. Excess over cash in % of the book.
+Earlier part 2026-11-07 22:00 UTC to 2026-12-03 00:00 UTC; later part to 2026-12-29 09:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
-| `all-three` | entry_now_apr=0.3, entry_trailing_apr=0.5, exit_now_apr=-1.0, trailing_entry_h=24 | -0.2727% | 91 | 1.0895% | 124 | 119 | 1.73 | 1.1852% | 1.96 |
-| `original` | nothing: the registered rules | -1.7656% | 166 | -0.0958% | 189 | 185 | -0.10 | 0.0000% | n/a |
-| `patient-exit` | exit_now_apr=-1.0 | -1.4815% | 148 | 0.5273% | 162 | 158 | 0.64 | 0.6231% | 1.66 |
-| `same-window` | trailing_entry_h=24 | -1.5897% | 174 | 0.7555% | 220 | 212 | 0.45 | 0.8513% | 0.57 |
-| `thick-entry` | entry_now_apr=0.3, entry_trailing_apr=0.5 | -0.1074% | 66 | 1.0423% | 116 | 113 | 1.35 | 1.1381% | 3.14 |
+| `original` | nothing: the registered rules | -1.7656% | 166 | -0.0712% | 190 | 185 | -0.08 | 0.0000% | n/a |
+| `same-window` | trailing_entry_h=24 | -1.5897% | 174 | 1.0145% | 220 | 212 | 0.60 | 1.0857% | 0.73 |
+| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | -0.1074% | 66 | 1.0792% | 116 | 113 | 1.41 | 1.1504% | 3.19 |
+| `patient-exit` | exit_now_apr=-1.0 | -1.4815% | 148 | 0.5519% | 163 | 158 | 0.67 | 0.6231% | 1.66 |
+| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.2727% | 91 | 1.3466% | 124 | 119 | 2.04 | 1.4177% | 2.26 |
 
 Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 27 days and 113 closed positions: 30 and 30 are needed before anything is judged.
 
-Gates on the later part: beats the original yes, costs x1.5 no, enough days no, enough positions yes, excess over cash no, without best coin yes.
+Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 no, without best coin yes.
 
 A variant is proposed as a registered challenger only when every gate holds. A proposal is a request for a preregistered forward test, never a replacement of the original.
 
