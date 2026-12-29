@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-29 14:00 UTC**, run 1980, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
+Updated **2026-12-29 15:00 UTC**, run 1981, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,30 +17,30 @@ Updated **2026-12-29 14:00 UTC**, run 1980, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 82.75
+- days: 82.79
 - run_coverage: 0.9965
 - closed_positions: 533
 - open_positions: 4
 - utilisation: 0.2565
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7715
-- book_excess_pct: -4.0301
-- ann_excess_deployed_pct: -69.523
-- ann_excess_deployed_costs_x1.5_pct: -149.243
-- ann_excess_deployed_costs_x2_pct: -228.964
+- book_pnl_pct: -3.7785
+- book_excess_pct: -4.0373
+- ann_excess_deployed_pct: -69.593
+- ann_excess_deployed_costs_x1.5_pct: -149.251
+- ann_excess_deployed_costs_x2_pct: -228.909
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0166
+- book_excess_without_best_coin_pct: -5.0238
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.289
+- t_excess_daily: -3.297
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 4.8 | 1.3 | 17.0 | **-10.8** |
-| SOXS | gate | mexc | 2026-12-28 21:00 | 25.9% | 25.1 | -8.6 | 17.0 | **-0.5** |
-| KORU | gate | mexc | 2026-12-29 01:00 | 99.0% | 101.1 | -8.4 | 17.0 | **75.7** |
-| SOXL | gate | mexc | 2026-12-29 04:00 | 25.6% | 1.3 | -2.5 | 17.0 | **-18.2** |
+| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 5.0 | -0.0 | 17.0 | **-12.0** |
+| SOXS | gate | mexc | 2026-12-28 21:00 | 25.9% | 25.1 | -8.6 | 17.0 | **-0.4** |
+| KORU | gate | mexc | 2026-12-29 01:00 | 99.0% | 101.1 | -16.4 | 17.0 | **67.7** |
+| SOXL | gate | mexc | 2026-12-29 04:00 | 25.6% | 1.3 | -7.5 | 17.0 | **-23.2** |
 
 ## Closed positions (533)
 
