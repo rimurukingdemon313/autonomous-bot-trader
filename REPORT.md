@@ -1,24 +1,24 @@
 # TRINITY DESK · TRINITY-MASTER on paper · PAPER ONLY · NOT REAL MONEY · NOT VALIDATED
 
-**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $202,461، يعني من البداية $2,461. الماسكهم هسه: NAS100، US500. إعادة التوازن الجاية: 2027-01-06. هذا ورق، مو فلوس حقيقية.
+**بالعربي:** حساب ورقي بـ$200,000 يتداول بيه النظام قاعدة TRINITY-MASTER اللي بعثها المالك. القاعدة تجريبية ما انعتمدت، فمحرك المخاطر يحدد حجم كل صفقة بحد 0.25% من الرصيد. الرصيد الحالي $202,304، يعني من البداية $2,304. الماسكهم هسه: NAS100، US500. إعادة التوازن الجاية: 2027-01-06. هذا ورق، مو فلوس حقيقية.
 
 **What this is.** The owner's TRINITY-MASTER (research/external/trinity/), traded on paper so its record starts now. It is **EXPERIMENTAL**: its 20-year figures come from a backtest on 288 dates its author chose, and on real daily prices they did not hold as stated (research/results/TRINITY-MASTER-redteam.json, docs/TRINITY.md). The risk engine sizes every position as it sizes any unvalidated rule: at most 0.25% of the starting balance lost at its stop. No DEMO, no live account, no real money.
 
 | | |
 |---|---|
 | Account | TRINITY-PAPER-200K: $200,000 paper, from 2026-11-23 |
-| Equity | $202,461 (P/L $2,461); balance $200,000 |
+| Equity | $202,304 (P/L $2,304); balance $200,000 |
 | Risk | ACTIVE (ACTIVE) |
 | Rule | TRINITY-MASTER promoted for PAPER as EXPERIMENTAL on 2026-11-21 |
-| Last session | 2026-12-28; next rebalance about 2027-01-06 |
-| Updated | 2026-12-29T15:28:30.228526+00:00 |
+| Last session | 2026-12-29; next rebalance about 2027-01-06 |
+| Updated | 2026-12-30T03:01:31.674494+00:00 |
 
 ## Positions
 
 | Instrument | Qty | Entry | Last close | Stop | P/L | Notional |
 |---|---|---|---|---|---|---|
-| NAS100 | 0.6 | 25,729.33 | 27,923.88 | 24,905.17 | $1,317 | $16,754 |
-| US500 | 2.18 | 6,893.81 | 7,418.72 | 6,672.87 | $1,144 | $16,173 |
+| NAS100 | 0.6 | 25,729.33 | 27,755.02 | 24,905.17 | $1,215 | $16,653 |
+| US500 | 2.18 | 6,893.81 | 7,393.15 | 6,672.87 | $1,089 | $16,117 |
 
 ## Rebalances (the last twelve)
 
@@ -29,7 +29,12 @@
 
 ## The design book: the package's weights at their own size (measured, never traded)
 
-From 2026-11-23: equity $213,062 (P/L $13,062), worst fall at the lows -$4,069. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
+From 2026-11-23: equity $212,252 (P/L $12,252), worst fall at the lows -$4,069. A firm's 10% maximum loss: not reached; its 5% daily loss: not reached. This is what the package claims to do, measured on the four funds it was written for. It is kept apart from the account above and never added to it.
+
+## Data problems
+
+- CL=F 2026-12-29: a second row for the same day; the first is kept
+- GC=F 2026-12-29: a second row for the same day; the first is kept
 
 ## How it trades
 
