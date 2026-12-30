@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-30 10:00 UTC**, run 2000, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
+Updated **2026-12-30 11:00 UTC**, run 2001, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2026-12-30 10:00 UTC**, run 2000, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 83.58
+- days: 83.62
 - run_coverage: 0.9965
 - closed_positions: 538
 - open_positions: 3
-- utilisation: 0.2576
+- utilisation: 0.2577
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7808
-- book_excess_pct: -4.0357
-- ann_excess_deployed_pct: -68.594
-- ann_excess_deployed_costs_x1.5_pct: -147.742
-- ann_excess_deployed_costs_x2_pct: -226.891
+- book_pnl_pct: -3.7861
+- book_excess_pct: -4.0412
+- ann_excess_deployed_pct: -68.646
+- ann_excess_deployed_costs_x1.5_pct: -147.749
+- ann_excess_deployed_costs_x2_pct: -226.851
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0222
+- book_excess_without_best_coin_pct: -5.0277
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.306
+- t_excess_daily: -3.311
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 8.4 | 1.0 | 17.0 | **-7.6** |
-| MAGMA | mexc | gate | 2026-12-30 02:00 | 197.8% | 62.5 | 49.8 | 17.0 | **95.2** |
-| BTC | dydx | gate | 2026-12-30 09:00 | 27.5% | 0.4 | -0.1 | 20.0 | **-19.6** |
+| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 8.5 | -3.0 | 17.0 | **-11.6** |
+| MAGMA | mexc | gate | 2026-12-30 02:00 | 197.8% | 66.7 | 38.5 | 17.0 | **88.2** |
+| BTC | dydx | gate | 2026-12-30 09:00 | 27.5% | 0.7 | 0.1 | 20.0 | **-19.2** |
 
 ## Closed positions (538)
 
@@ -80,7 +80,6 @@ Updated **2026-12-30 10:00 UTC**, run 2000, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| MAGMA | mexc | gate | 250.8% | 364.0% |
-| BTC | dydx | gate | 27.8% | 33.4% |
+| MAGMA | mexc | gate | 252.7% | 371.7% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
