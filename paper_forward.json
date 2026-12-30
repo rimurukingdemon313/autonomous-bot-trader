@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "AUDUSD",
+   "decision": "NO_TRADE",
+   "t": 1798600447,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "USDJPY",
    "decision": "NO_TRADE",
    "t": 1798599616,
@@ -2721,16 +2728,9 @@
    "data_flags": [
     "latest bar closed 120 minutes ago"
    ]
-  },
-  {
-   "symbol": "AUDJPY",
-   "decision": "NO_TRADE",
-   "t": 1798587926,
-   "reason": "risk engine: quiet_hours (18:45 New York: no new position from 16:00 to 20:00 New York (the rollover to the Tokyo open: the thinnest liquidity of the day)): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 14658,
+ "decisions_total": 14659,
  "shift": {
   "started": "2026-12-30 01:00 UTC",
   "decision_mode": "dual_ai",
@@ -2755,25 +2755,25 @@
    "paid_trial_off": false,
    "version": "openrouter-1.15.0",
    "status": "READY",
-   "calls_today": 41,
+   "calls_today": 43,
    "last_call": {
-    "t": 1798600499,
-    "role": "vision",
-    "model": "particle-ai/particle-1:free",
-    "status": "OK",
-    "ok": true,
+    "t": 1798601114,
+    "role": "judge",
+    "model": "recursive/flint-v1.1:free",
+    "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+    "ok": false,
     "error": null,
-    "request_id": "f1573c8828d9471f99c210baabfcae27",
-    "provider_id": "gen-1798600452-JuMznAZg3pV0nlq5jas9",
+    "request_id": "0a5b7363acae464cb1ba25abb66244cf",
+    "provider_id": "gen-1798600499-9BQuUiAasU5do5toq7nG",
     "attempts": 1,
-    "latency_ms": 47651.2,
+    "latency_ms": 615222.8,
     "cached": false,
-    "tokens": 17876,
+    "tokens": 34884,
     "cost": 0.0,
     "tried": []
    },
    "key": {
-    "checked": 1798598940,
+    "checked": 1798601421,
     "ok": true,
     "is_free_tier": false,
     "usage_at_start": 9.559150864,
@@ -2786,7 +2786,7 @@
    "data_policy": null,
    "vision_model": "particle-ai/particle-1:free",
    "judge_model": "prime-intellect/intellect-4:free",
-   "verifier_model": "z-ai/glm-5.3:free",
+   "verifier_model": "recursive/flint-v1.1:free",
    "selection": {
     "vision": [
      {
@@ -2813,6 +2813,19 @@
       "structured": true,
       "reasoning": true,
       "family": "particle-ai",
+      "expires": null
+     },
+     {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "score": 33.0,
+      "context": 1000000,
+      "image": true,
+      "intelligence_index": 13.0,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "nvidia",
       "expires": null
      },
      {
@@ -2843,6 +2856,73 @@
      }
     ],
     "judge": [
+     {
+      "id": "prime-intellect/intellect-4:free",
+      "name": "Prime Intellect: INTELLECT-4 (free)",
+      "score": 27.0,
+      "context": 1048576,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "prime-intellect",
+      "expires": null
+     },
+     {
+      "id": "recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
+      "score": 27.0,
+      "context": 262144,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "recursive",
+      "expires": null
+     },
+     {
+      "id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "score": 27.0,
+      "context": 1048576,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "z-ai",
+      "expires": null
+     },
+     {
+      "id": "~recursive/flint-latest:free",
+      "name": "Recursive: Flint Latest (free)",
+      "score": 27.0,
+      "context": 262144,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "~recursive",
+      "expires": null
+     },
+     {
+      "id": "~z-ai/glm-latest:free",
+      "name": "Z.ai: GLM Latest (free)",
+      "score": 27.0,
+      "context": 1048576,
+      "image": false,
+      "intelligence_index": null,
+      "params_b": null,
+      "structured": true,
+      "reasoning": true,
+      "family": "~z-ai",
+      "expires": null
+     }
+    ],
+    "verifier": [
      {
       "id": "recursive/flint-v1.1:free",
       "name": "Recursive: Flint 1.1 (free)",
@@ -2898,60 +2978,6 @@
      {
       "id": "particle-ai/particle-1:free",
       "name": "Particle AI: Particle-1 (free)",
-      "score": 25.71,
-      "context": 1048576,
-      "image": true,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "particle-ai",
-      "expires": null
-     }
-    ],
-    "verifier": [
-     {
-      "id": "z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "score": 27.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "z-ai",
-      "expires": null
-     },
-     {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
-      "score": 27.0,
-      "context": 262144,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "~recursive",
-      "expires": null
-     },
-     {
-      "id": "~z-ai/glm-latest:free",
-      "name": "Z.ai: GLM Latest (free)",
-      "score": 27.0,
-      "context": 1048576,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": true,
-      "reasoning": true,
-      "family": "~z-ai",
-      "expires": null
-     },
-     {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
       "score": 26.71,
       "context": 1048576,
       "image": true,
@@ -2961,36 +2987,17 @@
       "reasoning": true,
       "family": "particle-ai",
       "expires": null
-     },
-     {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
-      "score": 21.0,
-      "context": 1000000,
-      "image": false,
-      "intelligence_index": null,
-      "params_b": null,
-      "structured": false,
-      "reasoning": false,
-      "family": "scaledown",
-      "expires": null
      }
     ],
     "free_total": 12,
     "catalog_total": 491,
-    "refreshed": 1798600499.5565634,
+    "refreshed": 1798601421.2368376,
     "error": null,
     "record_excluded": {
      "nvidia/nemotron-3-ultra-550b-a55b:free": "dual_ai forward record, 2026-10-12 to 2026-10-23: 125 agreements as Trader 2 followed forward, 30% won, -0.35 R each, against 175 with another model in that seat, 50% won, +0.09 R; within 3 h of the others -0.39 R (standard error 0.15), worse on 6 of the 8 days both sat"
     },
     "version": "free-models-1.4.0",
-    "cooldown": {
-     "nvidia/nemotron-3.5-super-vl:free": {
-      "until": 1798600659,
-      "why": "failing",
-      "in_a_row": 3
-     }
-    },
+    "cooldown": {},
     "excluded": {},
     "seat_excluded": {
      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "stated 65 or more in 53 of its 53 answers as a trader"
@@ -3042,7 +3049,7 @@
     },
     "recursive/flint-v1.1:free": {
      "ok": 0,
-     "failed": 1
+     "failed": 2
     }
    }
   },
@@ -3113,19 +3120,19 @@
     "last_bar_available": 1798599600
    },
    "USDCAD": {
-    "t": 1798595120,
-    "decision_id": "94448e0c7cf1d803e3cb3ace",
+    "t": 1798601417,
+    "decision_id": "6c8e629d9dcf53519e6804ca",
     "version": "chart-render-1.0.0",
     "annotate_version": "chart-annotate-1.0.0",
     "width": 1280,
     "height": 1000,
-    "bytes": 29170,
-    "sha256": "82efec85b284762f567a6d0c18f636daadee2a6ebdee309a48a715c49305a6a5",
-    "as_of": 1798595120,
+    "bytes": 29203,
+    "sha256": "557c3c42840fcb56c6ce09e0e2b2a90d09869d79447e6e8a7542a1cad8b6eb62",
+    "as_of": 1798601417,
     "execution_timeframe": "H1",
     "higher_timeframe": "H4",
-    "last_bar_open": 1798588800,
-    "last_bar_available": 1798592400
+    "last_bar_open": 1798596000,
+    "last_bar_available": 1798599600
    },
    "USDCHF": {
     "t": 1798595135,
@@ -3234,9 +3241,9 @@
    }
   },
   "last_analysis": {
-   "decision_id": "159bc581873541befa139933",
-   "symbol": "USDJPY",
-   "t": 1798599616,
+   "decision_id": "4a440686e5f7a4d64a31d5ec",
+   "symbol": "AUDUSD",
+   "t": 1798600447,
    "decision": "NO_TRADE",
    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
@@ -3249,32 +3256,32 @@
     "trader2": "recursive/flint-v1.1:free"
    },
    "trader1": {
-    "confidence": 58,
+    "confidence": 56,
     "direction": "SELL",
-    "entry": 162.743,
-    "invalidation": 162.875,
-    "liquidity": "Buy-side EQH sits just above at 162.775 and 162.802, and the last two bars swept 162.770 and closed back below (bearish sweeps); sell-side liquidity is the PDL/range low 162.545 (3 touches), with EQL 161.685/161.714 far below.",
-    "market_structure": "H1 is a contracting range 162.545-162.857 with lower highs (162.857, 162.802, 162.770/162.775) and flat lows (162.546, 162.591, 162.609); H4 is labelled DOWN (LH+LL) with price at the top of its range; D1 is still in an uptrend near its highs, so the timeframes conflict.",
-    "momentum": "Low volatility (ATR percentile 24); M15/M5 ground up from 162.635 but H1 is stalling at 162.774 with upper wicks, and the recent displacement is old (45-49 bars ago).",
-    "reason": "Price is at the top of the H1 range right under the EQH pool at 162.775/162.802, with the last bars sweeping 162.770 and closing back below while H4 remains LH+LL - a fade toward the PDL/range low at 162.545. The stop at 162.875 sits beyond the PDH/range high, giving 1.5R with costs at 0.14R, so the trade needs about 46% and the range-top rejection plus H4 lower highs give a modest edge. The desk's USDJPY SELLs have lost (-0.185R, 32% win) and the 55-60 confidence bucket is a strong loser, so this is low conviction; the D1 uptrend and H4 bullish BOS are the main risk, and a break above 162.857",
-    "reversal_probability": 38,
-    "risk_reward": 1.5,
-    "stop_loss": 162.875,
-    "take_profit": 162.545,
-    "trend": "H1 RANGE (mixed swings), H4 DOWN (LH+LL), D1 up - the immediate structure favours a fade at the range top, while the daily uptrend is the main counter-risk."
+    "entry": 0.64955,
+    "invalidation": 0.65075,
+    "liquidity": "EQH at 0.65096 sits above as resistance; EQL at 0.6480 and the prior-week low 0.6480 are the downside liquidity pool. Immediate support is 0.64921 and 0.64889.",
+    "market_structure": "H1 is bearish with LH+LL, a bearish CHoCH at 0.65091 and BOS at 0.6502; price is below the 0.64971 support and testing the 0.64921 area. H4 remains a mixed range.",
+    "momentum": "Bearish displacement 4 bars ago and weak M5/M1 closes show sellers still control the short-term flow, though the move is stretched near support.",
+    "reason": "H1 structure and momentum favor a continuation lower after the bearish CHoCH/BOS, with the stop above the tested supply block and recent high. The target is placed just above the 0.6480 EQL/PWL support so it can be reached without requiring a full range breakdown. Desk memory warns that H1/ASIA/high-vol SELLs have lost, and price is near support, so confidence is only moderate. A move above 0.65075 proves the bearish continuation wrong.",
+    "reversal_probability": 42,
+    "risk_reward": 1.21,
+    "stop_loss": 0.65075,
+    "take_profit": 0.6481,
+    "trend": "H1 DOWN, H4 RANGE; the stronger side is lower, but the H4 range and nearby support cap the target."
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1798599616,
-    "bytes": 29587,
+    "as_of": 1798600447,
+    "bytes": 30235,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1798599600,
     "last_bar_open": 1798596000,
-    "sha256": "3ebf45c19dc68ad355e4a7a94b8fa6d70e44e54c6e51517a0ab1e60108f2a4b6",
+    "sha256": "d62687545efde8966a649db92262ea81b01fcd58323f2053324a3cbb621a7a3d",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
@@ -3284,14 +3291,14 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 307069.0,
+     "latency_ms": 47651.2,
      "model": "particle-ai/particle-1:free",
      "ok": true,
-     "provider_id": "gen-1798599621-mhEyurAHSJMq1Lkb6GIR",
-     "request_id": "b3db8dc5a74f456c83ecf1b52fbfef46",
+     "provider_id": "gen-1798600452-JuMznAZg3pV0nlq5jas9",
+     "request_id": "f1573c8828d9471f99c210baabfcae27",
      "role": "vision",
      "status": "OK",
-     "tokens": 31632,
+     "tokens": 17876,
      "tried": []
     },
     {
@@ -3299,20 +3306,15 @@
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 516182.2,
+     "latency_ms": 615222.8,
      "model": "recursive/flint-v1.1:free",
      "ok": false,
-     "provider_id": "gen-1798599931-JtP6bjtxRI4LhZVC6aBm",
-     "request_id": "c9598b46c9504f178fb802ef0a92383a",
+     "provider_id": "gen-1798600499-9BQuUiAasU5do5toq7nG",
+     "request_id": "0a5b7363acae464cb1ba25abb66244cf",
      "role": "judge",
      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-     "tokens": 34668,
-     "tried": [
-      {
-       "model": "prime-intellect/intellect-4:free",
-       "status": "RATE_LIMITED"
-      }
-     ]
+     "tokens": 34884,
+     "tried": []
     }
    ],
    "trader1_input": "image",
@@ -3323,6 +3325,90 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "4a440686e5f7a4d64a31d5ec",
+    "symbol": "AUDUSD",
+    "t": 1798600447,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "particle-ai/particle-1:free",
+     "trader2": "recursive/flint-v1.1:free"
+    },
+    "trader1": {
+     "confidence": 56,
+     "direction": "SELL",
+     "entry": 0.64955,
+     "invalidation": 0.65075,
+     "liquidity": "EQH at 0.65096 sits above as resistance; EQL at 0.6480 and the prior-week low 0.6480 are the downside liquidity pool. Immediate support is 0.64921 and 0.64889.",
+     "market_structure": "H1 is bearish with LH+LL, a bearish CHoCH at 0.65091 and BOS at 0.6502; price is below the 0.64971 support and testing the 0.64921 area. H4 remains a mixed range.",
+     "momentum": "Bearish displacement 4 bars ago and weak M5/M1 closes show sellers still control the short-term flow, though the move is stretched near support.",
+     "reason": "H1 structure and momentum favor a continuation lower after the bearish CHoCH/BOS, with the stop above the tested supply block and recent high. The target is placed just above the 0.6480 EQL/PWL support so it can be reached without requiring a full range breakdown. Desk memory warns that H1/ASIA/high-vol SELLs have lost, and price is near support, so confidence is only moderate. A move above 0.65075 proves the bearish continuation wrong.",
+     "reversal_probability": 42,
+     "risk_reward": 1.21,
+     "stop_loss": 0.65075,
+     "take_profit": 0.6481,
+     "trend": "H1 DOWN, H4 RANGE; the stronger side is lower, but the H4 range and nearby support cap the target."
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1798600447,
+     "bytes": 30235,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1798599600,
+     "last_bar_open": 1798596000,
+     "sha256": "d62687545efde8966a649db92262ea81b01fcd58323f2053324a3cbb621a7a3d",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 47651.2,
+      "model": "particle-ai/particle-1:free",
+      "ok": true,
+      "provider_id": "gen-1798600452-JuMznAZg3pV0nlq5jas9",
+      "request_id": "f1573c8828d9471f99c210baabfcae27",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 17876,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 615222.8,
+      "model": "recursive/flint-v1.1:free",
+      "ok": false,
+      "provider_id": "gen-1798600499-9BQuUiAasU5do5toq7nG",
+      "request_id": "0a5b7363acae464cb1ba25abb66244cf",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 34884,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "159bc581873541befa139933",
     "symbol": "USDJPY",
@@ -4100,60 +4186,6 @@
     "senior": null,
     "senior_shadow": null,
     "risk": null
-   },
-   {
-    "decision_id": "5ad910c0de8eaed5a9f62710",
-    "symbol": "AUDUSD",
-    "t": 1798594224,
-    "decision": "NO_TRADE",
-    "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 3 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "Trader 1's model gave no usable answer (SEAT_RESTING: the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 3 s more; no other model stands in for it): nobody stands in for it, and there is no decision on one trader alone",
-     "rule": "TRADER1_UNAVAILABLE"
-    },
-    "models": {
-     "trader1": "nvidia/nemotron-3.5-super-vl:free"
-    },
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": {
-     "annotate_version": "chart-annotate-1.0.0",
-     "as_of": 1798594224,
-     "bytes": 29949,
-     "execution_timeframe": "H1",
-     "height": 1000,
-     "higher_timeframe": "H4",
-     "last_bar_available": 1798592400,
-     "last_bar_open": 1798588800,
-     "sha256": "8dfd40bde00a97a5aa7f540793f617379d2e039801c8a76588ce4e2cd14890b3",
-     "version": "chart-render-1.0.0",
-     "width": 1280
-    },
-    "calls": [
-     {
-      "attempts": 0,
-      "cached": false,
-      "cost": null,
-      "error": "the seat's model nvidia/nemotron-3.5-super-vl:free is resting (failing) for 3 s more; no other model stands in for it",
-      "latency_ms": 0.0,
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "ok": false,
-      "provider_id": null,
-      "request_id": null,
-      "role": "vision",
-      "status": "SEAT_RESTING",
-      "tokens": null,
-      "tried": []
-     }
-    ],
-    "trader1_input": "image",
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
    }
   ],
   "open_positions": [],
@@ -4854,7 +4886,7 @@
     "NOT_ASKED": 8288,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 625,
-    "TRADER2_UNAVAILABLE": 1098
+    "TRADER2_UNAVAILABLE": 1099
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4865,7 +4897,7 @@
    },
    "agreement_rate": 0.142,
    "decisions_with_both_traders": 3425,
-   "unavailable": 10898
+   "unavailable": 10899
   },
   "recent_trades": [
    {
@@ -5592,8 +5624,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1798598717,
+  "last_cycle": 1798599615,
   "last_cycle_error": null,
-  "cycles": 7
+  "cycles": 8
  }
 }
