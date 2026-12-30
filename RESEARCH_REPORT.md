@@ -4,7 +4,7 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-30 12:21 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-30 22:11 UTC from the committed record · research-report-1.1.0
 
 ## Today (2026-12-30, UTC)
 
@@ -37,14 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-30 12:21 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
-- Last successful idea step: 2026-12-29 00:38 UTC
+- Last cycle: 2026-12-30 22:11 UTC, OK
+- Last successful idea step: 2026-12-30 22:11 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 139 ideas: DROPPED_POWER 45, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 68
+- All time: 142 ideas: DROPPED_POWER 48, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 68
 
 **Today:**
 
-- none
+- **DROPPED_POWER**: Cross-sectional value premium across US sector ETFs (us-etf-broad-daily, position). even at its claimed strength it expects t 1.565 against a bar of 3.9398: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 127 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 7 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Quarter-end leverage-ratio window dressing in EM FX (em-fx-daily, swing). even at its claimed strength it expects t 1.039 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 100 years of fresh data at the claimed strength, against the 12 it has; or the same mechanism on about 9 independent instruments over those 12 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Crypto airdrop-claim selling pressure (crypto-binance-spot, swing). even at its claimed strength it expects t 0.894 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 56 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 12 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
