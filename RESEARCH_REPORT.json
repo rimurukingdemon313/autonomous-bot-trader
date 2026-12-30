@@ -470,7 +470,7 @@
   "trials": 100,
   "verdicts": 88
  },
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "engine": {
   "built": [],
   "by_decision": {
@@ -479,16 +479,16 @@
    "REJECTED_BY_CRITIC": 68
   },
   "integrity": {
-   "at": "2026-12-29T22:15:22.081724+00:00",
-   "cycle": "2026-12-29",
+   "at": "2026-12-30T12:21:12.185730+00:00",
+   "cycle": "2026-12-30",
    "detail": null,
    "status": "OK",
    "step": "integrity",
    "version": "research-engine-1.2.0"
   },
   "last": {
-   "at": "2026-12-29T00:38:23.884329+00:00",
-   "cycle": "2026-12-29",
+   "at": "2026-12-30T12:21:12.185730+00:00",
+   "cycle": "2026-12-30",
    "detail": {
     "attempts": [
      {
@@ -499,16 +499,33 @@
      {
       "model": "recursive/flint-v1.1:free",
       "role": "critic",
-      "status": "OK"
+      "status": "TIMEOUT"
+     },
+     {
+      "model": "~recursive/flint-latest:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "~z-ai/glm-latest:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "role": "critic",
+      "status": "BUDGET"
+     },
+     {
+      "model": "scaledown/toolcall:free",
+      "role": "critic",
+      "status": "BUDGET"
      }
     ],
-    "ideas": [
-     "3bb3744e83cdd844dbfe",
-     "c2b1afad0cf78c753b25",
-     "b5dc572132d1563fc44d"
-    ]
+    "ideas": [],
+    "why": "FAILED: the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed"
    },
-   "status": "OK",
+   "status": "FAILED",
    "step": "ideas",
    "version": "research-engine-1.2.0"
   },
@@ -1451,101 +1468,10 @@
     "years_of_fresh_data": 10
    }
   ],
-  "today": [
-   {
-    "at": "2026-12-29T00:38:23.884329+00:00",
-    "claimed_sharpe_annual": 0.8,
-    "conditions_flag": "needs_overnight_financing",
-    "critic": "recursive/flint-v1.1:free",
-    "critic_category": "repeats_closed_family",
-    "critic_reason": "It repeats the weekend/overnight premium family already tested and dropped (e.g., gold's overnight drift, ORW-1, US overnight drift), without genuinely new evidence.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-29",
-    "data_source": "Daily EM FX spot rates from Yahoo Finance/FRED for 20 currencies, 2005-2026; local holiday calendars from central banks.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": "overnight premium",
-    "evidence": "none: a new idea",
-    "fingerprint": "3bb3744e83cdd844dbfe",
-    "horizon": "swing",
-    "idea_class": "REPEATS_CLOSED_FAMILY",
-    "mechanism": "EM FX market makers and carry traders reduce inventory before the weekend because they cannot hedge gap risk when local markets are closed. The compensation for bearing that weekend inventory risk appears as a systematic Monday open premium in liquid EM currencies, paid by hedgers who must transact before the weekend. The effect persists because the weekend gap risk is real and cannot be diversified away by the liquidity providers.",
-    "mechanism_class": "liquidity provision",
-    "needs_short_or_leverage": "No short needed; long-only book. Leverage not required.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "For each of 20 liquid EM currencies versus USD, enter long at Friday's New York close and exit at Monday's New York close. Trade all 20 currencies as one equal-weighted book. Skip weekends with a local holiday or a scheduled central-bank meeting. No look-ahead: use only the Friday close and the known calendar.",
-    "source": "engine",
-    "title": "Weekend liquidity premium in EM FX",
-    "universe": "em-fx-daily",
-    "version": "research-engine-1.2.0",
-    "why": "It repeats the weekend/overnight premium family already tested and dropped (e.g., gold's overnight drift, ORW-1, US overnight drift), without genuinely new evidence.",
-    "why_new": "No test here has isolated the weekend liquidity premium in EM FX. The FX majors are sealed, but EM FX daily data are fresh and the 20-currency book gives the power that single-currency weekend tests lacked.",
-    "years_of_fresh_data": 10
-   },
-   {
-    "at": "2026-12-29T00:38:23.884329+00:00",
-    "claimed_sharpe_annual": 0.7,
-    "conditions_flag": "needs_overnight_financing",
-    "critic": "recursive/flint-v1.1:free",
-    "critic_category": "repeats_closed_family",
-    "critic_reason": "It repeats the volatility-targeting de-risking family already rejected as a repeat.",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-29",
-    "data_source": "Daily metals futures prices from Yahoo Finance/Quandl; VIX daily closes from CBOE.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": "volatility-targeting de-risking shock",
-    "evidence": "none: a new idea",
-    "fingerprint": "c2b1afad0cf78c753b25",
-    "horizon": "swing",
-    "idea_class": "REPEATS_CLOSED_FAMILY",
-    "mechanism": "When US equity volatility rises, risk-parity and volatility-targeting funds mechanically cut exposure across all risk assets, including metals. Their selling is forced and price-insensitive, so metals become temporarily cheap relative to their fundamental demand. The premium is earned by liquidity providers who buy the forced selling and hold until volatility normalizes. The effect persists because the funds' rebalancing rules are known and slow to adjust.",
-    "mechanism_class": "cross-asset linkage",
-    "needs_short_or_leverage": "No short needed; long-only book. Leverage not required.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "For each of six metals (gold, silver, copper, platinum, palladium, aluminum), if the VIX index closes above its 20-day average by more than 20% and the metal's 5-day return is negative, enter long at the next daily close and exit after 10 trading days or when VIX falls back below its 20-day average. Trade all six metals as one equal-weighted book. No look-ahead: signals use only data available at the close.",
-    "source": "engine",
-    "title": "Cross-asset risk-premium spillover from US equity volatility to metals",
-    "universe": "metals-futures-daily",
-    "version": "research-engine-1.2.0",
-    "why": "It repeats the volatility-targeting de-risking family already rejected as a repeat.",
-    "why_new": "The lab has tested volatility-managed equity exposure and commodity term-structure premiums, but not the cross-asset forced-deleveraging spillover from equity volatility into metals. The six-metal book provides breadth and the mechanism is distinct from the closed volatility-managed families.",
-    "years_of_fresh_data": 12
-   },
-   {
-    "at": "2026-12-29T00:38:23.884329+00:00",
-    "claimed_sharpe_annual": 0.6,
-    "conditions_flag": "needs_overnight_financing",
-    "critic": "recursive/flint-v1.1:free",
-    "critic_category": "data_cannot_be_had",
-    "critic_reason": "The required daily ETF price/NAV history does not exist in the available data sources (Yahoo has none).",
-    "critic_verdict": "REJECT",
-    "cycle": "2026-12-29",
-    "data_source": "Daily ETF prices from Yahoo Finance; MSCI rebalance calendars from MSCI publications.",
-    "decision": "REJECTED_BY_CRITIC",
-    "duplicate_of": null,
-    "evidence": "none: a new idea",
-    "fingerprint": "b5dc572132d1563fc44d",
-    "horizon": "swing",
-    "idea_class": "INSUFFICIENT_DATA",
-    "mechanism": "Country equity index funds must rebalance at the close of the rebalancing day, creating predictable price pressure in the underlying country ETFs. The pressure is temporary because arbitrageurs and liquidity providers absorb the flow and reverse it over the next few days. The effect persists because the rebalancing dates are known in advance but the funds' trades are large relative to the ETFs' daily volume.",
-    "mechanism_class": "market microstructure",
-    "needs_short_or_leverage": "No short needed; long-only book. Leverage not required.",
-    "power": null,
-    "proposer": "particle-ai/particle-1:free",
-    "rule": "For each of 30 country equity ETFs, on the day after a scheduled MSCI country index rebalance, if the ETF's return on the rebalance day was in the bottom quintile of its trailing 60-day returns, enter long at the next open and exit at the close 5 trading days later. Trade all qualifying ETFs as one equal-weighted book. No look-ahead: rebalance dates are known from the index provider's calendar.",
-    "source": "engine",
-    "title": "Index rebalancing liquidity provision in country ETFs",
-    "universe": "us-etf-broad-daily",
-    "version": "research-engine-1.2.0",
-    "why": "The required daily ETF price/NAV history does not exist in the available data sources (Yahoo has none).",
-    "why_new": "The lab has tested ETF NAV premium/discount and sector lead-lag, but not the temporary price pressure from scheduled country-index rebalancing. The 30-ETF book gives the breadth needed for power, and the mechanism is a known forced flow rather than a chart pattern.",
-    "years_of_fresh_data": 15
-   }
-  ],
+  "today": [],
   "total": 139
  },
- "generated": "2026-12-29T22:15:22.081724+00:00",
+ "generated": "2026-12-30T12:21:12.185730+00:00",
  "recent_verdicts": [
   {
    "evidence": {

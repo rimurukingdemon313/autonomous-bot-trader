@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-29 22:15 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-30 12:21 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-29, UTC)
+## Today (2026-12-30, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,14 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-29 00:38 UTC, OK
+- Last cycle: 2026-12-30 12:21 UTC, FAILED (the critic gave no usable answer (BUDGET: daily call budget 20 reached); nothing is recorded unreviewed)
 - Last successful idea step: 2026-12-29 00:38 UTC
 - Integrity of the record at the last cycle: OK
 - All time: 139 ideas: DROPPED_POWER 45, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 68
 
 **Today:**
 
-- **REJECTED_BY_CRITIC**: Weekend liquidity premium in EM FX (em-fx-daily, swing). It repeats the weekend/overnight premium family already tested and dropped (e.g., gold's overnight drift, ORW-1, US overnight drift), without genuinely new evidence. (critic: recursive/flint-v1.1:free) Class: REPEATS_CLOSED_FAMILY. Flagged for the loop to check: needs_overnight_financing.
-- **REJECTED_BY_CRITIC**: Cross-asset risk-premium spillover from US equity volatility to metals (metals-futures-daily, swing). It repeats the volatility-targeting de-risking family already rejected as a repeat. (critic: recursive/flint-v1.1:free) Class: REPEATS_CLOSED_FAMILY. Flagged for the loop to check: needs_overnight_financing.
-- **REJECTED_BY_CRITIC**: Index rebalancing liquidity provision in country ETFs (us-etf-broad-daily, swing). The required daily ETF price/NAV history does not exist in the available data sources (Yahoo has none). (critic: recursive/flint-v1.1:free) Class: INSUFFICIENT_DATA. Flagged for the loop to check: needs_overnight_financing.
+- none
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
