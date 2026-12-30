@@ -1,6 +1,14 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-30 09:03 UTC: Demo #4 for your report.** 1.12.0, equity 100,160.22 at 09:00 UTC (99,667.05 at the report of the day before), balance 99,763.96, 7 positions,
+  7 stops at the broker, all together on the floor 96,660.16 (reference 100,060.16). Every hourly check of the last 24 hours printed OK.
+  1. **Orders in the last 24 hours: 3 of 3 done,** session 2026-12-28, 29 December, 15:12 UTC: bitcoin buy back 0.01 at 48,164.56 (2.9 bps) and 0.01 at 48,170.53 (1.2 bps),
+     Nasdaq buy 0.26 at 27,886.55 (-0.3 bps). Two closing deals, -26.07 realized.
+  2. **One stop request was not carried out, and the bot dealt with it as designed.** At the day change (29 December, 23:12:31 UTC) the broker answered the move of the oil stop
+     from 86.234 to 84.68 with 10011. The bot did not send it again; the old stop stayed at the broker, and the run of 00:12 UTC moved it to 84.928.
+     The position always had a stop. For that hour the oil stop was farther away than the new day's floor asked for. Nothing to change.
+  3. **The books hold 29 December** since 07:34 UTC today. Today's window runs from 15:12 UTC.
 - **2026-12-29 09:02 UTC: Demo #4 for your report.** 1.12.0, equity 99,667.05 at 09:00 UTC (99,547.16 at the report of the day before), balance 99,790.03, 7 positions,
   7 stops at the broker, all together on the floor 96,412.13 (new day at 23:12 UTC, reference 99,812.13). Every hourly check of the last 24 hours printed OK.
   1. **Orders in the last 24 hours: 3 of 3 done,** the rebalance of 28 December, 15:12 UTC (entry of 16:52 UTC). One closing deal, +23.23 realized.
