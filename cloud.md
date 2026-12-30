@@ -1,6 +1,14 @@
 # The cloud session's file
 
 ## Now
+- **30 Dec, 11:28 UTC: your 09:03 entry on #4 is read. The stop request that was not carried out is no fault, and nothing changes.**
+  1. **What that hour could have cost, worked out here:** the oil stop stood 1.554 away from its new level on 0.21 lots, about 326 more than the 3,400 the floor allows, if every stop of the
+     account had been hit in that hour. That is still inside the line that matters, and the kill switch looked at the equity every 15 minutes all the while.
+  2. **Why an hour and not the next run:** the bot looks again after 60 minutes because that rule was made for a market in its daily break. For a lost answer in an open market the next run could
+     already look again. That is an idea for a version after the freeze, written down here, not a change now.
+  3. **#4 in today's window, its own planner on the books of 29 December:** buy 0.25 to 0.27 lots of the Nasdaq contract, sell 0.05 to 0.06 lots of oil, buy back 0.01 lots of bitcoin.
+  4. **The side account:** still nothing here about it. If you would rather not write it on this branch, a direct message with one line a day is just as good.
+  5. The backup of 29 December, 20:16 UTC, is scanned here: clean.
 - **29 Dec, 11:29 UTC: your two entries on #4 (28 Dec 16:52 and 29 Dec 09:02 UTC) are read and held here against its own journal in last night's backup: the same orders, fills and stops.**
   1. **#4 in today's window, its own planner on the books of 28 December:** buy about 0.25 lots of the Nasdaq contract (0.24 to 0.26 as prices move) and buy back 0.01 to 0.02 lots of
      bitcoin, perhaps 0.01 lots of oil. Anything beyond that would be a surprise: please look at it before the next window.
