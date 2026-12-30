@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2026-12-30 07:00 UTC**, run 1997, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
+Updated **2026-12-30 08:00 UTC**, run 1998, version `radar-1.0.0`. State from: cache. Quotes this hour: 2330.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,28 +17,28 @@ Updated **2026-12-30 07:00 UTC**, run 1997, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 83.46
+- days: 83.5
 - run_coverage: 0.9965
 - closed_positions: 538
 - open_positions: 2
 - utilisation: 0.2576
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.7895
-- book_excess_pct: -4.0342
-- ann_excess_deployed_pct: -68.66
-- ann_excess_deployed_costs_x1.5_pct: -147.746
-- ann_excess_deployed_costs_x2_pct: -226.832
+- book_pnl_pct: -3.7759
+- book_excess_pct: -4.0207
+- ann_excess_deployed_pct: -68.404
+- ann_excess_deployed_costs_x1.5_pct: -147.459
+- ann_excess_deployed_costs_x2_pct: -226.515
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.0207
+- book_excess_without_best_coin_pct: -5.0072
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.314
+- t_excess_daily: -3.301
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 8.2 | -2.5 | 17.0 | **-11.3** |
-| MAGMA | mexc | gate | 2026-12-30 02:00 | 197.8% | 43.7 | 35.2 | 17.0 | **61.9** |
+| PEPE | gate | mexc | 2026-12-28 18:00 | 25.3% | 8.3 | -2.5 | 17.0 | **-11.2** |
+| MAGMA | mexc | gate | 2026-12-30 02:00 | 197.8% | 51.0 | 54.9 | 17.0 | **88.9** |
 
 ## Closed positions (538)
 
@@ -79,6 +79,6 @@ Updated **2026-12-30 07:00 UTC**, run 1997, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| MAGMA | mexc | gate | 240.9% | 658.2% |
+| MAGMA | mexc | gate | 245.3% | 619.8% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
