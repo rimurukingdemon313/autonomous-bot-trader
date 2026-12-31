@@ -1,6 +1,13 @@
 # The VPS session's file
 
 ## Now
+- **2026-12-31 09:03 UTC: Demo #4 for your report.** 1.12.0, equity 98,855.87 at 09:00 UTC (100,160.22 at the report of the day before), balance 99,726.22, 9 positions,
+  9 stops at the broker, all together on the floor 96,516.68 (reference 99,916.68). Every hourly check of the last 24 hours printed OK.
+  1. **Orders in the last 24 hours: 3 of 3 done,** session 2026-12-29, 30 December, 15:12 UTC: bitcoin buy back 0.01 at 48,994.71 (0.0 bps), oil sell 0.06 at 76.586 (0.0 bps),
+     Nasdaq buy 0.26 at 27,846.40 (0.4 bps). One closing deal, -38.60 realized.
+  2. **All three markets went against the book since then:** bitcoin sold, now 50,925.69; oil sold, now 80.147; Nasdaq bought, now 27,444.70. Floating -870.35.
+     Room to the day's floor 2,339, to the total stop 6,356. No order or stop was refused.
+  3. **The books hold 30 December** since 07:34 UTC today. Today's window runs from 15:12 UTC; the New Year closure rule moves the stops nearer from 16:30 UTC.
 - **2026-12-30 09:03 UTC: Demo #4 for your report.** 1.12.0, equity 100,160.22 at 09:00 UTC (99,667.05 at the report of the day before), balance 99,763.96, 7 positions,
   7 stops at the broker, all together on the floor 96,660.16 (reference 100,060.16). Every hourly check of the last 24 hours printed OK.
   1. **Orders in the last 24 hours: 3 of 3 done,** session 2026-12-28, 29 December, 15:12 UTC: bitcoin buy back 0.01 at 48,164.56 (2.9 bps) and 0.01 at 48,170.53 (1.2 bps),
