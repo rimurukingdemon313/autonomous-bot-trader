@@ -2546,6 +2546,13 @@
  ],
  "last_decisions": [
   {
+   "symbol": "EURGBP",
+   "decision": "NO_TRADE",
+   "t": 1798733247,
+   "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on on",
+   "data_flags": []
+  },
+  {
    "symbol": "NZDUSD",
    "decision": "NO_TRADE",
    "t": 1798732819,
@@ -2705,16 +2712,9 @@
    "t": 1798722917,
    "reason": "risk engine: trading_calendar (Thursday 13:15 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
    "data_flags": []
-  },
-  {
-   "symbol": "EURGBP",
-   "decision": "NO_TRADE",
-   "t": 1798722022,
-   "reason": "risk engine: trading_calendar (Thursday 13:00 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-   "data_flags": []
   }
  ],
- "decisions_total": 14931,
+ "decisions_total": 14932,
  "shift": {
   "started": "2026-12-31 10:39 UTC",
   "decision_mode": "dual_ai",
@@ -2741,18 +2741,18 @@
    "status": "READY",
    "calls_today": 36,
    "last_call": {
-    "t": 1798733330,
-    "role": "vision",
-    "model": "particle-ai/particle-1:free",
-    "status": "OK",
-    "ok": true,
+    "t": 1798733635,
+    "role": "judge",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+    "ok": false,
     "error": null,
-    "request_id": "9dc888c4d3d64e7fad42b049549c99fb",
-    "provider_id": "gen-1798733254-lIo6N1U6oWsO69J3VCgE",
-    "attempts": 4,
-    "latency_ms": 78932.6,
+    "request_id": "7d8217deca4f47caace3a4e10fbcdb6e",
+    "provider_id": "gen-1798733330-euqr2xpstHs4ejwuoJOP",
+    "attempts": 1,
+    "latency_ms": 305040.7,
     "cached": false,
-    "tokens": 18477,
+    "tokens": 39480,
     "cost": 0.0,
     "tried": []
    },
@@ -2769,7 +2769,7 @@
    "paid_usage": null,
    "data_policy": null,
    "vision_model": "particle-ai/particle-1:free",
-   "judge_model": "nvidia/nemotron-3.5-lightning:free",
+   "judge_model": "prime-intellect/intellect-4:free",
    "verifier_model": "prime-intellect/intellect-4:free",
    "selection": {
     "vision": [
@@ -3022,7 +3022,7 @@
     },
     "nvidia/nemotron-3.5-lightning:free": {
      "ok": 0,
-     "failed": 2
+     "failed": 3
     }
    }
   },
@@ -3184,9 +3184,9 @@
    }
   },
   "last_analysis": {
-   "decision_id": "23e64f6f028ae05f9143a7b9",
-   "symbol": "NZDUSD",
-   "t": 1798732819,
+   "decision_id": "e4cb6d540cf44e9da7e50991",
+   "symbol": "EURGBP",
+   "t": 1798733247,
    "decision": "NO_TRADE",
    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
    "consensus": {
@@ -3199,69 +3199,64 @@
     "trader2": "nvidia/nemotron-3.5-lightning:free"
    },
    "trader1": {
-    "confidence": 56,
+    "confidence": 60,
     "direction": "SELL",
-    "entry": 0.533725,
-    "invalidation": 0.5348,
-    "liquidity": "Lows at 0.53325 and 0.53242 were swept and reclaimed, leaving downside liquidity below 0.53242; equal highs at 0.53542 sit above as the upside draw.",
-    "market_structure": "H1 is a mixed range with a bearish BOS at 0.53465, a lower high at 0.53473 and a higher low at 0.53348; H4 has bearish BOS at 0.53525 and 0.53427 with price in the lower part of its range.",
-    "momentum": "The last H1 bar rejected the 0.53470 supply area and closed near its low; M5 and M15 are drifting lower after the failed bounce.",
-    "reason": "Selling the retest of the tested supply block and lower high at 0.53473 aligns with the H4 bearish BOS and the desk's NZDUSD record, where SELLs are positive and BUYs strongly negative. The stop sits just above the lower high that would prove the bearish thesis wrong, and the target below today's low gives a reward:risk above the minimum. Confidence is only modest because H1 high-volatility/transition conditions and recent NZDUSD SELLs have stopped out, and price is near the bottom of the range rather than at its top.",
-    "reversal_probability": 40,
-    "risk_reward": 1.51,
-    "stop_loss": 0.5348,
-    "take_profit": 0.5321,
-    "trend": "H4 bias is bearish within a range; H1 is mixed but the most recent structure break and supply rejection favour the downside."
+    "entry": 0.83234,
+    "invalidation": 0.83372,
+    "liquidity": "The 0.83338 lows were swept twice (bullish signals) and then broken by the bearish BOS, so that sweep failed and the stops below are now fuel for continuation; EQH clusters sit far above at 0.83477, 0.83742, 0.83810 and 0.83891, leaving the downside thin of resting liquidity. The untested supply block 0.83435-0.83477 and the 0.83480 resistance (5 touches) cap any bounce.",
+    "market_structure": "H1 and H4 both print bearish BOS (H1 0.83338 five bars ago; H4 0.83446 and 0.83372) after a bearish CHoCH at 0.83424; the sequence of LH/LL from 0.83477 is intact and the last H1 bar swept the 0.83345/0.83350 highs and closed back at 0.83230, a bearish rejection. Price is at the bottom of the 20-bar range (position 0.02) and below the prior-day low 0.83352 and the 20-day D1 low 0.83276, so the range floor has already given way.",
+    "momentum": "M1, M5, M15 and H1 all show negative change-ATR (M5 -1.2, M15 -0.53, H1 -1.2) with price pinned at the low of each range; the 15:00 H1 candle displaced from 0.83350 to 0.83226 and closed near its low, confirming sellers control the last hour.",
+    "reason": "Selling with the fresh H1 bearish BOS and the failed sweep of the 0.83338 lows, with the last bar rejecting the 0.83350 high and closing at the range floor. The stop sits above the 0.83366 resistance and the sweep high, so a reclaim there proves the continuation wrong; the target is a measured move of the broken range, about 1.4 H4 ATR away and reachable in the holding window. The desk's EURGBP H1 SELL record is poor (29.6% win, -0.39R) and the 'last H1 break with' and 'regime trend with' buckets lost, but the cause there was entries chased into exhausted moves and stops inside noise; here the",
+    "reversal_probability": 38,
+    "risk_reward": 1.22,
+    "stop_loss": 0.83372,
+    "take_profit": 0.83065,
+    "trend": "H1 and H4 are labelled range/mixed, but the regime is TRENDING_DOWN and both timeframes' most recent structure breaks are bearish, with the H4 series of lower highs from 0.83740 and lower lows; the higher-timeframe bias is down."
    },
    "trader2": null,
    "verifier": null,
    "chart": {
     "annotate_version": "chart-annotate-1.0.0",
-    "as_of": 1798732819,
-    "bytes": 30711,
+    "as_of": 1798733247,
+    "bytes": 30136,
     "execution_timeframe": "H1",
     "height": 1000,
     "higher_timeframe": "H4",
     "last_bar_available": 1798732800,
     "last_bar_open": 1798729200,
-    "sha256": "7d59c2b917a6ce0f6d14a259b5b775ed7815681d11bd9f37de5736eed6eecd04",
+    "sha256": "a02092b659d1bc61f8b2e0b33ca88d4ca17a577bd7bca536fb6bb7ab5b339535",
     "version": "chart-render-1.0.0",
     "width": 1280
    },
    "calls": [
     {
-     "attempts": 3,
+     "attempts": 4,
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 55149.3,
+     "latency_ms": 78932.6,
      "model": "particle-ai/particle-1:free",
      "ok": true,
-     "provider_id": "gen-1798732825-KTAeZqS5yopvvuuj7ehN",
-     "request_id": "d26239fc864441e68c8c13b8a8cf9401",
+     "provider_id": "gen-1798733254-lIo6N1U6oWsO69J3VCgE",
+     "request_id": "9dc888c4d3d64e7fad42b049549c99fb",
      "role": "vision",
      "status": "OK",
-     "tokens": 17861,
-     "tried": [
-      {
-       "model": "google/gemma-4-26b-a4b-it:free",
-       "status": "RATE_LIMITED"
-      }
-     ]
+     "tokens": 18477,
+     "tried": []
     },
     {
      "attempts": 1,
      "cached": false,
      "cost": 0.0,
      "error": null,
-     "latency_ms": 369052.7,
+     "latency_ms": 305040.7,
      "model": "nvidia/nemotron-3.5-lightning:free",
      "ok": false,
-     "provider_id": "gen-1798732878-JgM09UHZsNBNA2ur3uy9",
-     "request_id": "29188139723f44ecb0613c89bf1529fc",
+     "provider_id": "gen-1798733330-euqr2xpstHs4ejwuoJOP",
+     "request_id": "7d8217deca4f47caace3a4e10fbcdb6e",
      "role": "judge",
      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
-     "tokens": 39321,
+     "tokens": 39480,
      "tried": []
     }
    ],
@@ -3273,6 +3268,90 @@
    "risk": null
   },
   "analyses": [
+   {
+    "decision_id": "e4cb6d540cf44e9da7e50991",
+    "symbol": "EURGBP",
+    "t": 1798733247,
+    "decision": "NO_TRADE",
+    "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+    "consensus": {
+     "outcome": "NO_TRADE",
+     "reason": "Trader 2's model gave no usable answer (INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)): nobody stands in for it, and there is no decision on one trader alone",
+     "rule": "TRADER2_UNAVAILABLE"
+    },
+    "models": {
+     "trader1": "particle-ai/particle-1:free",
+     "trader2": "nvidia/nemotron-3.5-lightning:free"
+    },
+    "trader1": {
+     "confidence": 60,
+     "direction": "SELL",
+     "entry": 0.83234,
+     "invalidation": 0.83372,
+     "liquidity": "The 0.83338 lows were swept twice (bullish signals) and then broken by the bearish BOS, so that sweep failed and the stops below are now fuel for continuation; EQH clusters sit far above at 0.83477, 0.83742, 0.83810 and 0.83891, leaving the downside thin of resting liquidity. The untested supply block 0.83435-0.83477 and the 0.83480 resistance (5 touches) cap any bounce.",
+     "market_structure": "H1 and H4 both print bearish BOS (H1 0.83338 five bars ago; H4 0.83446 and 0.83372) after a bearish CHoCH at 0.83424; the sequence of LH/LL from 0.83477 is intact and the last H1 bar swept the 0.83345/0.83350 highs and closed back at 0.83230, a bearish rejection. Price is at the bottom of the 20-bar range (position 0.02) and below the prior-day low 0.83352 and the 20-day D1 low 0.83276, so the range floor has already given way.",
+     "momentum": "M1, M5, M15 and H1 all show negative change-ATR (M5 -1.2, M15 -0.53, H1 -1.2) with price pinned at the low of each range; the 15:00 H1 candle displaced from 0.83350 to 0.83226 and closed near its low, confirming sellers control the last hour.",
+     "reason": "Selling with the fresh H1 bearish BOS and the failed sweep of the 0.83338 lows, with the last bar rejecting the 0.83350 high and closing at the range floor. The stop sits above the 0.83366 resistance and the sweep high, so a reclaim there proves the continuation wrong; the target is a measured move of the broken range, about 1.4 H4 ATR away and reachable in the holding window. The desk's EURGBP H1 SELL record is poor (29.6% win, -0.39R) and the 'last H1 break with' and 'regime trend with' buckets lost, but the cause there was entries chased into exhausted moves and stops inside noise; here the",
+     "reversal_probability": 38,
+     "risk_reward": 1.22,
+     "stop_loss": 0.83372,
+     "take_profit": 0.83065,
+     "trend": "H1 and H4 are labelled range/mixed, but the regime is TRENDING_DOWN and both timeframes' most recent structure breaks are bearish, with the H4 series of lower highs from 0.83740 and lower lows; the higher-timeframe bias is down."
+    },
+    "trader2": null,
+    "verifier": null,
+    "chart": {
+     "annotate_version": "chart-annotate-1.0.0",
+     "as_of": 1798733247,
+     "bytes": 30136,
+     "execution_timeframe": "H1",
+     "height": 1000,
+     "higher_timeframe": "H4",
+     "last_bar_available": 1798732800,
+     "last_bar_open": 1798729200,
+     "sha256": "a02092b659d1bc61f8b2e0b33ca88d4ca17a577bd7bca536fb6bb7ab5b339535",
+     "version": "chart-render-1.0.0",
+     "width": 1280
+    },
+    "calls": [
+     {
+      "attempts": 4,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 78932.6,
+      "model": "particle-ai/particle-1:free",
+      "ok": true,
+      "provider_id": "gen-1798733254-lIo6N1U6oWsO69J3VCgE",
+      "request_id": "9dc888c4d3d64e7fad42b049549c99fb",
+      "role": "vision",
+      "status": "OK",
+      "tokens": 18477,
+      "tried": []
+     },
+     {
+      "attempts": 1,
+      "cached": false,
+      "cost": 0.0,
+      "error": null,
+      "latency_ms": 305040.7,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "ok": false,
+      "provider_id": "gen-1798733330-euqr2xpstHs4ejwuoJOP",
+      "request_id": "7d8217deca4f47caace3a4e10fbcdb6e",
+      "role": "judge",
+      "status": "INVALID: the reply was cut at max_tokens before its JSON (a reasoning model spent the budget thinking)",
+      "tokens": 39480,
+      "tried": []
+     }
+    ],
+    "trader1_input": "image",
+    "version": "dual-ai-1.21.0",
+    "time_machine": null,
+    "senior": null,
+    "senior_shadow": null,
+    "risk": null
+   },
    {
     "decision_id": "23e64f6f028ae05f9143a7b9",
     "symbol": "NZDUSD",
@@ -3587,30 +3666,6 @@
     "consensus": {
      "outcome": "NO_TRADE",
      "reason": "risk engine: trading_calendar (Thursday 14:45 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-     "rule": "NOT_ASKED"
-    },
-    "models": {},
-    "trader1": null,
-    "trader2": null,
-    "verifier": null,
-    "chart": null,
-    "calls": [],
-    "trader1_input": null,
-    "version": "dual-ai-1.21.0",
-    "time_machine": null,
-    "senior": null,
-    "senior_shadow": null,
-    "risk": null
-   },
-   {
-    "decision_id": "3c34bb8fd4af42db56d361a2",
-    "symbol": "EURGBP",
-    "t": 1798727420,
-    "decision": "NO_TRADE",
-    "reason": "risk engine: trading_calendar (Thursday 14:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
-    "consensus": {
-     "outcome": "NO_TRADE",
-     "reason": "risk engine: trading_calendar (Thursday 14:30 UTC: no new position from 12:00 to 16:00 UTC): the model was not consulted",
      "rule": "NOT_ASKED"
     },
     "models": {},
@@ -4325,7 +4380,7 @@
     "NOT_ASKED": 8385,
     "SENIOR_VETO": 11,
     "TRADER1_UNAVAILABLE": 689,
-    "TRADER2_UNAVAILABLE": 1172
+    "TRADER2_UNAVAILABLE": 1173
    },
    "senior_shadow_reviews": {
     "approved": 0,
@@ -4336,7 +4391,7 @@
    },
    "agreement_rate": 0.14,
    "decisions_with_both_traders": 3463,
-   "unavailable": 11133
+   "unavailable": 11134
   },
   "recent_trades": [
    {
@@ -5063,8 +5118,8 @@
   ]
  },
  "health": {
-  "last_cycle": 1798731917,
+  "last_cycle": 1798732817,
   "last_cycle_error": null,
-  "cycles": 21
+  "cycles": 22
  }
 }
