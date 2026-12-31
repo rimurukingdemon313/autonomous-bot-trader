@@ -2,9 +2,9 @@
 
 **PAPER ONLY · NOT REAL MONEY · NOTHING HERE IS A PROFIT CLAIM.** Written by the performance cycle on GitHub's runner (`scripts/perf_cycle.py`), with no person in the loop. It reads the paper systems' own ledgers, recomputes every figure by a second route, and changes neither system.
 
-**بالعربي:** مكتب TRND-1: الرصيد $197,200.45، المحقّق -$3,352.65، غير المحقّق +$553.11، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.82% من رأس ماله الورقي، 541 صفقة مسكّرة، الرابح منها 105. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
+**بالعربي:** مكتب TRND-1: الرصيد $197,200.45، المحقّق -$3,352.65، غير المحقّق +$553.11، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.81% من رأس ماله الورقي، 541 صفقة مسكّرة، الرابح منها 105. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-30 23:47 UTC · perf-1.0.1 · cycles so far: 208
+Updated 2026-12-31 00:30 UTC · perf-1.0.1 · cycles so far: 209
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -62,15 +62,15 @@ Concentration: 2 positions, the largest 50.0% of the gross; by size that is 2.0 
 
 **Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-30 23:00 UTC (84.12 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+Marks from 2026-10-07 20:00 UTC to 2026-12-31 00:00 UTC (84.17 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
 | | In bp of N | In % of the book | On a $100,000 book (illustration) |
 |---|---|---|---|
 | **Realized** (closed positions, after every fill) | -7,619.4 | -3.8097% | -$3,809.71 |
-| **Unrealized** (open positions at their marks, entry fills paid) | -30.3 | -0.0151% | -$15.13 |
-| The book if every open position were closed now | -7,742.7 | -3.8713% | -$3,871.33 |
+| **Unrealized** (open positions at their marks, entry fills paid) | -6.0 | -0.0030% | -$2.98 |
+| The book if every open position were closed now | -7,718.4 | -3.8592% | -$3,859.18 |
 
 | | |
 |---|---|
@@ -80,13 +80,13 @@ Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar 
 | Profit factor | 0.58 |
 | Mean net a position | -14.1 bp (t -3.28) |
 | Open positions | 5 of 10 slots; on average 25.8% of the capital was deployed |
-| Book P&L | -3.8248% |
-| Book excess over cash (3.875%/yr on the capital in use) | -4.1013% |
-| Annualised excess on the capital deployed | -69.1%/yr |
-| The same with costs x1.5 / x2 | -148.3% / -227.6% |
+| Book P&L | -3.8127% |
+| Book excess over cash (3.875%/yr on the capital in use) | -4.0894% |
+| Annualised excess on the capital deployed | -68.8%/yr |
+| The same with costs x1.5 / x2 | -148.0% / -227.2% |
 | Maximum drawdown of the book (hourly marks) | 4.7451% |
-| t of the daily excess | -3.35 |
-| Best coin, and the book's excess without it | INIT: -5.0878% |
+| t of the daily excess | -3.34 |
+| Best coin, and the book's excess without it | INIT: -5.0759% |
 
 ### Where it came from
 
@@ -147,11 +147,11 @@ Concentration: the most traded coin (EVAA) is 12.8% of the positions; by count t
 
 | Open now | Short / long | Opened | Entry spread | Funding | Price | Fills paid | Net at the marks | Net if closed now |
 |---|---|---|---|---|---|---|---|---|
-| PEPE | gate / mexc | 2026-12-28 18:00 UTC | 25.3%/yr | 10.8 | -0.9 | 17.0 | -7.1 bp | -24.1 bp |
-| BTC | dydx / gate | 2026-12-30 09:00 UTC | 27.5%/yr | 2.1 | 1.7 | 20.0 | -16.2 bp | -36.2 bp |
-| MAGMA | mexc / gate | 2026-12-30 20:00 UTC | 301.5%/yr | 38.5 | 22.1 | 17.0 | 43.6 bp | 26.6 bp |
-| BANANA | gate / hyperliquid | 2026-12-30 21:00 UTC | 26.3%/yr | 3.5 | -18.9 | 19.5 | -34.9 bp | -54.4 bp |
-| STRK | hyperliquid / gate | 2026-12-30 21:00 UTC | 25.3%/yr | 0.9 | 3.0 | 19.5 | -15.7 bp | -35.2 bp |
+| PEPE | gate / mexc | 2026-12-28 18:00 UTC | 25.3%/yr | 10.9 | 5.0 | 17.0 | -1.1 bp | -18.1 bp |
+| BTC | dydx / gate | 2026-12-30 09:00 UTC | 27.5%/yr | 2.3 | 5.8 | 20.0 | -11.9 bp | -31.9 bp |
+| MAGMA | mexc / gate | 2026-12-30 20:00 UTC | 301.5%/yr | 44.8 | 35.4 | 17.0 | 63.2 bp | 46.2 bp |
+| BANANA | gate / hyperliquid | 2026-12-30 21:00 UTC | 26.3%/yr | 5.0 | -27.7 | 19.5 | -42.2 bp | -61.7 bp |
+| STRK | hyperliquid / gate | 2026-12-30 21:00 UTC | 25.3%/yr | 1.4 | 4.2 | 19.5 | -13.9 bp | -33.4 bp |
 
 ## 3. The weakness, the hypothesis and the experiment
 
@@ -163,21 +163,21 @@ Concentration: the most traded coin (EVAA) is 12.8% of the positions; by count t
 
 ### The replay: the radar's frozen rules and the declared variants on the same stored quotes
 
-Stored hours in hand: 1337 (2026-11-04 23:00 UTC to 2026-12-30 19:00 UTC); days archived: 56; added this cycle: none.
+Stored hours in hand: 1342 (2026-11-04 23:00 UTC to 2026-12-31 00:00 UTC); days archived: 57; added this cycle: 2026-12-30.
 
-Fidelity: the replay of the original rules reproduces 359 of the radar's 362 real positions opened in these hours to the hundredth of a basis point (362 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 365 of the radar's 365 real positions opened in these hours to the hundredth of a basis point (365 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
-Earlier part 2026-11-07 22:00 UTC to 2026-12-04 00:00 UTC; later part to 2026-12-30 20:00 UTC. Excess over cash in % of the book.
+Earlier part 2026-11-07 22:00 UTC to 2026-12-04 00:00 UTC; later part to 2026-12-31 01:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
-| `original` | nothing: the registered rules | -2.1139% | 182 | 0.2571% | 182 | 179 | 0.30 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -1.9972% | 190 | 1.4401% | 217 | 211 | 0.88 | 1.1830% | 0.79 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | -0.3622% | 76 | 1.3508% | 111 | 110 | 1.91 | 1.0937% | 3.06 |
-| `patient-exit` | exit_now_apr=-1.0 | -1.8161% | 161 | 0.9028% | 157 | 153 | 1.20 | 0.6457% | 1.72 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.5119% | 101 | 1.6831% | 124 | 119 | 2.65 | 1.4260% | 2.22 |
+| `original` | nothing: the registered rules | -2.1139% | 182 | 0.3134% | 185 | 180 | 0.37 | 0.0000% | n/a |
+| `same-window` | trailing_entry_h=24 | -1.9972% | 190 | 1.4582% | 218 | 214 | 0.90 | 1.1449% | 0.77 |
+| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | -0.3622% | 76 | 1.4316% | 112 | 111 | 2.03 | 1.1182% | 3.10 |
+| `patient-exit` | exit_now_apr=-1.0 | -1.8161% | 161 | 0.9437% | 160 | 155 | 1.26 | 0.6303% | 1.67 |
+| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.5119% | 101 | 1.6754% | 126 | 122 | 2.62 | 1.3620% | 2.10 |
 
-Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 27 days and 110 closed positions: 30 and 30 are needed before anything is judged.
+Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 28 days and 111 closed positions: 30 and 30 are needed before anything is judged.
 
 Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 yes, without best coin yes.
 
