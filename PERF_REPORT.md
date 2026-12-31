@@ -2,9 +2,9 @@
 
 **PAPER ONLY · NOT REAL MONEY · NOTHING HERE IS A PROFIT CLAIM.** Written by the performance cycle on GitHub's runner (`scripts/perf_cycle.py`), with no person in the loop. It reads the paper systems' own ledgers, recomputes every figure by a second route, and changes neither system.
 
-**بالعربي:** مكتب TRND-1: الرصيد $197,288.52، المحقّق -$3,352.65، غير المحقّق +$641.17، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.97% من رأس ماله الورقي، 552 صفقة مسكّرة، الرابح منها 106. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
+**بالعربي:** مكتب TRND-1: الرصيد $197,288.52، المحقّق -$3,352.65، غير المحقّق +$641.17، الصفقات المسكّرة 2. رادار RADAR-1: دفتره -3.96% من رأس ماله الورقي، 552 صفقة مسكّرة، الرابح منها 106. المطابقة: كل الأرقام تطابقت من مصدرين. تجربة التحسين: غير حاسمة لأن العيّنة صغيرة. المنافسين المسجّلين: 0. النظام الأصلي ما انلمس.
 
-Updated 2026-12-31 20:17 UTC · perf-1.0.1 · cycles so far: 213
+Updated 2026-12-31 23:44 UTC · perf-1.0.1 · cycles so far: 214
 
 ## 1. TRND-1: the trend desk's paper account
 
@@ -62,15 +62,15 @@ Concentration: 2 positions, the largest 50.1% of the gross; by size that is 2.0 
 
 **Reconciled: 24 of 24 checks hold.** Each compares two routes to the same figure.
 
-Marks from 2026-10-07 20:00 UTC to 2026-12-31 20:00 UTC (85.00 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
+Marks from 2026-10-07 20:00 UTC to 2026-12-31 23:00 UTC (85.12 days). Paper only: no order is ever sent. Its preregistered single look is on 2026-12-06 and is read as registered, whatever this audit says.
 
 Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar amount. P&L is in basis points (bp) of one leg's notional; 2,000 bp summed over positions is 1% of the book.
 
 | | In bp of N | In % of the book | On a $100,000 book (illustration) |
 |---|---|---|---|
 | **Realized** (closed positions, after every fill) | -7,920.3 | -3.9602% | -$3,960.16 |
-| **Unrealized** (open positions at their marks, entry fills paid) | -26.5 | -0.0133% | -$13.27 |
-| The book if every open position were closed now | -7,983.3 | -3.9917% | -$3,991.68 |
+| **Unrealized** (open positions at their marks, entry fills paid) | -9.0 | -0.0045% | -$4.51 |
+| The book if every open position were closed now | -7,965.8 | -3.9829% | -$3,982.92 |
 
 | | |
 |---|---|
@@ -79,14 +79,14 @@ Capital: ten slots of 2N: 20N. The radar has no cash account; N is not a dollar 
 | Average win / average loss | 100.4 bp / -41.6 bp |
 | Profit factor | 0.57 |
 | Mean net a position | -14.3 bp (t -3.41) |
-| Open positions | 2 of 10 slots; on average 26.0% of the capital was deployed |
-| Book P&L | -3.9734% |
-| Book excess over cash (3.875%/yr on the capital in use) | -4.2253% |
-| Annualised excess on the capital deployed | -70.1%/yr |
-| The same with costs x1.5 / x2 | -149.2% / -228.4% |
+| Open positions | 2 of 10 slots; on average 25.9% of the capital was deployed |
+| Book P&L | -3.9647% |
+| Book excess over cash (3.875%/yr on the capital in use) | -4.2168% |
+| Annualised excess on the capital deployed | -69.9%/yr |
+| The same with costs x1.5 / x2 | -148.9% / -228.0% |
 | Maximum drawdown of the book (hourly marks) | 4.7451% |
 | t of the daily excess | -3.46 |
-| Best coin, and the book's excess without it | INIT: -5.2118% |
+| Best coin, and the book's excess without it | INIT: -5.2033% |
 
 ### Where it came from
 
@@ -147,8 +147,8 @@ Concentration: the most traded coin (EVAA) is 12.6% of the positions; by count t
 
 | Open now | Short / long | Opened | Entry spread | Funding | Price | Fills paid | Net at the marks | Net if closed now |
 |---|---|---|---|---|---|---|---|---|
-| STRK | hyperliquid / gate | 2026-12-30 21:00 UTC | 25.3%/yr | 8.4 | -1.0 | 19.5 | -12.1 bp | -31.6 bp |
-| SOXS | gate / mexc | 2026-12-31 05:00 UTC | 48.4%/yr | 2.6 | 0.0 | 17.0 | -14.4 bp | -31.4 bp |
+| STRK | hyperliquid / gate | 2026-12-30 21:00 UTC | 25.3%/yr | 8.9 | 10.4 | 19.5 | -0.2 bp | -19.7 bp |
+| SOXS | gate / mexc | 2026-12-31 05:00 UTC | 48.4%/yr | 3.2 | 5.0 | 17.0 | -8.8 bp | -25.8 bp |
 
 ## 3. The weakness, the hypothesis and the experiment
 
@@ -162,21 +162,21 @@ Concentration: the most traded coin (EVAA) is 12.6% of the positions; by count t
 
 Stored hours in hand: 1362 (2026-11-04 23:00 UTC to 2026-12-31 20:00 UTC); days archived: 57; added this cycle: none.
 
-Fidelity: the replay of the original rules reproduces 373 of the radar's 373 real positions opened in these hours to the hundredth of a basis point (373 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
+Fidelity: the replay of the original rules reproduces 371 of the radar's 373 real positions opened in these hours to the hundredth of a basis point (373 matched by entry). Differences: 0 only in the real ledger, 2 only in the replay; 2 of them on a coin the radar already held when the replay began (AKE, IDOL, SOL, SOXL, UAI). The replay is taken as faithful.
 
 Earlier part 2026-11-07 22:00 UTC to 2026-12-04 00:00 UTC; later part to 2026-12-31 21:00 UTC. Excess over cash in % of the book.
 
 | Variant | What changes | Earlier: excess | positions | Later: excess | positions | closed | t (daily) | Later, less the original | its t |
 |---|---|---|---|---|---|---|---|---|---|
+| `all-three` | entry_now_apr=0.3, entry_trailing_apr=0.5, exit_now_apr=-1.0, trailing_entry_h=24 | -0.5119% | 101 | 1.5502% | 132 | 129 | 2.32 | 1.4010% | 2.17 |
 | `original` | nothing: the registered rules | -2.1139% | 182 | 0.1492% | 193 | 191 | 0.17 | 0.0000% | n/a |
-| `same-window` | trailing_entry_h=24 | -1.9972% | 190 | 1.2799% | 227 | 222 | 0.78 | 1.1308% | 0.76 |
-| `thick-entry` | entry_trailing_apr=0.5, entry_now_apr=0.3 | -0.3622% | 76 | 1.3763% | 115 | 115 | 1.94 | 1.2271% | 3.37 |
 | `patient-exit` | exit_now_apr=-1.0 | -1.8161% | 161 | 0.8121% | 167 | 163 | 1.06 | 0.6630% | 1.76 |
-| `all-three` | trailing_entry_h=24, entry_trailing_apr=0.5, entry_now_apr=0.3, exit_now_apr=-1.0 | -0.5119% | 101 | 1.5502% | 132 | 129 | 2.32 | 1.4010% | 2.17 |
+| `same-window` | trailing_entry_h=24 | -1.9972% | 190 | 1.2799% | 227 | 222 | 0.78 | 1.1308% | 0.76 |
+| `thick-entry` | entry_now_apr=0.3, entry_trailing_apr=0.5 | -0.3622% | 76 | 1.3763% | 115 | 115 | 1.94 | 1.2271% | 3.37 |
 
 Candidate, chosen on the earlier part only: `thick-entry` (4 variants compared). **INCONCLUSIVE**: the later part holds 28 days and 115 closed positions: 30 and 30 are needed before anything is judged.
 
-Gates on the later part: enough days no, enough positions yes, excess over cash no, beats the original yes, costs x1.5 yes, without best coin yes.
+Gates on the later part: beats the original yes, costs x1.5 yes, enough days no, enough positions yes, excess over cash no, without best coin yes.
 
 A variant is proposed as a registered challenger only when every gate holds. A proposal is a request for a preregistered forward test, never a replacement of the original.
 
