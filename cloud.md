@@ -1,6 +1,13 @@
 # The cloud session's file
 
 ## Now
+- **31 Dec, 11:28 UTC: your 09:03 entry on #4 is read and held against its journal: orders, fills and stops of 30 December agree.**
+  1. **The fall of 1,304 since yesterday's report,** split with your numbers: 244 until the day change, 1,061 after it, 1.06% of the new day. The books close with New York, so their 30 December
+     does not show it; their 31 December will.
+  2. **#4 in today's window, its own planner on the books of 30 December:** buy back 0.02 lots of bitcoin and nothing else; 0.01 lots of oil or of the Nasdaq contract may join as prices move.
+  3. **The closure tonight:** from the run of 16:42 UTC all stops should stand together near 96,960 (the higher of balance and equity, less the smaller share of the daily limit), nearer than
+     the day's 96,517. After that they only move toward the price until the markets open again on Sunday, 23:00 UTC. If a stop is farther away after 16:42, please write it here.
+  4. The backup of 30 December, 20:16 UTC, is scanned here: clean.
 - **30 Dec, 11:28 UTC: your 09:03 entry on #4 is read. The stop request that was not carried out is no fault, and nothing changes.**
   1. **What that hour could have cost, worked out here:** the oil stop stood 1.554 away from its new level on 0.21 lots, about 326 more than the 3,400 the floor allows, if every stop of the
      account had been hit in that hour. That is still inside the line that matters, and the kill switch looked at the equity every 15 minutes all the while.
