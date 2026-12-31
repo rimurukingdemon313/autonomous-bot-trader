@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-30 22:11 UTC from the committed record · research-report-1.1.0
+Generated 2026-12-31 12:45 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-30, UTC)
+## Today (2026-12-31, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-30 22:11 UTC, OK
-- Last successful idea step: 2026-12-30 22:11 UTC
+- Last cycle: 2026-12-31 12:45 UTC, OK
+- Last successful idea step: 2026-12-31 12:45 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 142 ideas: DROPPED_POWER 48, QUEUED_FOR_BUILD 26, REJECTED_BY_CRITIC 68
+- All time: 145 ideas: DROPPED_POWER 50, QUEUED_FOR_BUILD 27, REJECTED_BY_CRITIC 68
 
 **Today:**
 
-- **DROPPED_POWER**: Cross-sectional value premium across US sector ETFs (us-etf-broad-daily, position). even at its claimed strength it expects t 1.565 against a bar of 3.9398: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 127 years of fresh data at the claimed strength, against the 20 it has; or the same mechanism on about 7 independent instruments over those 20 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Quarter-end leverage-ratio window dressing in EM FX (em-fx-daily, swing). even at its claimed strength it expects t 1.039 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 100 years of fresh data at the claimed strength, against the 12 it has; or the same mechanism on about 9 independent instruments over those 12 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Crypto airdrop-claim selling pressure (crypto-binance-spot, swing). even at its claimed strength it expects t 0.894 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 56 years of fresh data at the claimed strength, against the 5 it has; or the same mechanism on about 12 independent instruments over those 5 years, tested as one book Class: INSUFFICIENT_POWER.
+- **QUEUED_FOR_BUILD**: Election-uncertainty vol-crush rebound across country index CFDs as one book (equity-index-daily, swing). at its claimed strength it expects t 3.578 against 3.0 (passes 72% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
+- **DROPPED_POWER**: Onshore-offshore renminbi spread reversion in USDCNH around the daily fixing (em-fx-daily, swing). even at its claimed strength it expects t 2.425 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 12 it has; or the same mechanism on about 2 independent instruments over those 12 years, tested as one book Class: INSUFFICIENT_POWER.
+- **DROPPED_POWER**: Korea's advance export release diffuses into Asian export-linked index CFDs as one book (equity-index-daily, swing). even at its claimed strength it expects t 2.324 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 2 independent instruments over those 15 years, tested as one book Class: INSUFFICIENT_POWER.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -76,6 +76,7 @@ A proposer model suggests hypotheses; a critic on another model can only reject;
 - Cross-sectional short-term reversal in a broad EM FX book (em-fx-daily; queued 2026-12-23; claimed net Sharpe 0.7 over 20 fresh years): none: a new idea
 - Quarter-end Basel leverage-ratio window dressing in EM FX spot (em-fx-daily; queued 2026-12-26; claimed net Sharpe 0.8 over 15 fresh years): Du, Tepper & Verdelhan (2018, Journal of Finance) document quarter-end CIP deviations linked to bank leverage-ratio window dressing; they measured the funding-pressure mechanism, not this EM FX spot rule.
 - EM FX central bank intervention follow-through as a pooled book (new:em-fx; queued 2026-12-27; claimed net Sharpe 1.2 over 10 fresh years): none: a new idea
+- Election-uncertainty vol-crush rebound across country index CFDs as one book (equity-index-daily; queued 2026-12-31; claimed net Sharpe 0.8 over 20 fresh years): none: a new idea. The mechanism follows Kelly, Pastor & Veronesi (2016, 'The price of political uncertainty', JFE): implied volatility and equity premia rise before elections and revert after; the pooled cross-country book is the new evidence this lab has not read.
 
 ## Validation status
 
