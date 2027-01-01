@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2027-01-01 04:00 UTC**, run 2042, version `radar-1.0.0`. State from: cache. Quotes this hour: 2328.
+Updated **2027-01-01 05:00 UTC**, run 2043, version `radar-1.0.0`. State from: cache. Quotes this hour: 2328.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,29 +17,29 @@ Updated **2027-01-01 04:00 UTC**, run 2042, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 85.33
+- days: 85.38
 - run_coverage: 0.9966
 - closed_positions: 552
 - open_positions: 3
 - utilisation: 0.2596
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -3.9578
-- book_excess_pct: -4.219
-- ann_excess_deployed_pct: -69.707
-- ann_excess_deployed_costs_x1.5_pct: -148.695
-- ann_excess_deployed_costs_x2_pct: -227.683
+- book_pnl_pct: -3.9523
+- book_excess_pct: -4.2138
+- ann_excess_deployed_pct: -69.581
+- ann_excess_deployed_costs_x1.5_pct: -148.524
+- ann_excess_deployed_costs_x2_pct: -227.467
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.2055
+- book_excess_without_best_coin_pct: -5.2003
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.449
+- t_excess_daily: -3.444
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| STRK | hyperliquid | gate | 2026-12-30 21:00 | 25.3% | 10.8 | -0.3 | 19.5 | **-9.0** |
+| STRK | hyperliquid | gate | 2026-12-30 21:00 | 25.3% | 11.1 | 1.0 | 19.5 | **-7.4** |
 | SOXS | gate | mexc | 2026-12-31 05:00 | 48.4% | 3.2 | 2.5 | 17.0 | **-11.3** |
-| BTW | mexc | gate | 2027-01-01 00:00 | 34.3% | 26.9 | 15.2 | 17.0 | **25.1** |
+| BTW | mexc | gate | 2027-01-01 00:00 | 34.3% | 32.9 | 18.4 | 17.0 | **34.3** |
 
 ## Closed positions (552)
 
@@ -80,7 +80,7 @@ Updated **2027-01-01 04:00 UTC**, run 2042, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| BTW | mexc | gate | 126.9% | 574.0% |
-| STRK | hyperliquid | gate | 34.4% | 27.7% |
+| BTW | mexc | gate | 138.8% | 479.1% |
+| STRK | hyperliquid | gate | 34.3% | 27.2% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
