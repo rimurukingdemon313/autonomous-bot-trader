@@ -1,6 +1,6 @@
 # PAPER FORWARD TEST — NOT REAL MONEY
 
-Updated 2027-01-01 22:00 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2027-01-01 20:15 UTC · decision system `dual_ai`
+Updated 2027-01-01 22:15 UTC · mode `PAPER_FORWARD` · profile `PAPER-FORWARD-200K` · shift started 2027-01-01 20:15 UTC · decision system `dual_ai`
 
 Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical research; this test measures forward)**. This run measures the system forward; it is not evidence of an edge until it has a sample and the forward-eligibility rules say so.
 
@@ -8,7 +8,7 @@ Research status (historical, unchanged): **NO EDGE — DO NOT TRADE (historical 
 
 - الحساب الجديد (من 2026-11-01 22:00 UTC): الرصيد $199,242.50، الربح أو الخسارة $-757.50، صفقات مسكّرة 4 ($-757.50)، مفتوحة 0.
 - الحساب الكامل من البداية: $191,827.51.
-- آخر قرار: GBPUSD لا صفقة (ما انسألوا: قاعدة منعت قبلها).
+- آخر قرار: AUDUSD لا صفقة (ما انسألوا: قاعدة منعت قبلها).
 - المتداول الكبير (‎claude-opus-5.5‎، مدفوع): رفض 11، ما جاوب 0؛ حكم بالظل على 71 اتفاق تحت الحد ووافق على 0؛ صرف ما ينقرى هسه من $95.00.
 - حساب ورقي للاختبار، مو فلوس حقيقية. التفاصيل الكاملة بالإنكليزي تحت.
 
@@ -71,8 +71,10 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 10-30 01:00 EURGBP SELL: AI DECISION → RISK APPROVED → PAPER EXECUTED
 - 10-29 17:02 GBPJPY BUY: AI DECISION → RISK APPROVED → PAPER EXECUTED
 
-## Latest decisions, NO TRADE included (15168 so far)
+## Latest decisions, NO TRADE included (15170 so far)
 
+- 01-01 22:15 AUDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body
+- 01-01 22:15 USDJPY NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 980s old
 - 01-01 22:00 GBPUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 1020 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 62977s old [data: latest bar closed 1020 minutes ago]
 - 01-01 22:00 EURUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 1020 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 63033s old [data: latest bar closed 1020 minutes ago]
 - 01-01 21:45 AUDJPY NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body
@@ -83,8 +85,6 @@ The 4 trade(s) taken out of the account, checked the same way: 4 ours (DESK: not
 - 01-01 21:15 NZDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body
 - 01-01 21:00 USDCHF NO_TRADE: blocked before consulting the model: DATA_QUALITY: latest bar closed 1020 minutes ago; DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 62104s old [data: latest bar closed 1020 minutes ago]
 - 01-01 21:00 USDCAD NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body
-- 01-01 20:45 AUDUSD NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 938s old
-- 01-01 20:45 USDJPY NO_TRADE: blocked before consulting the model: DATA_QUALITY: features missing: bar_body; STALE_DATA: quote is 306s old
 
 ## Open paper positions
 
@@ -130,7 +130,7 @@ Exits in shadow (the same trades, followed again; measured, never traded): break
 
 Trader 2's own levels in shadow (a trade is on Trader 1's since dual-ai 1.10.0; measured, never traded): -0.309R vs -0.334R as taken (34, adequate)
 
-Agreements below the confidence floor (both traders at 65 or more since dual-ai 1.12.0; not traded, followed forward as the trades they would have been): 2338 · if taken: 2296 resolved (adequate), expectancy -0.072R
+Agreements below the confidence floor (both traders at 65 or more since dual-ai 1.12.0; not traded, followed forward as the trades they would have been): 2338 · if taken: 2328 resolved (adequate), expectancy -0.067R
 
 Trades taken by session (UTC): ASIA 61 resolved (adequate), expectancy -0.270R · LONDON 45 resolved (adequate), expectancy -0.100R · OVERLAP 8 resolved (insufficient), expectancy -0.382R · NEW_YORK 28 resolved (insufficient), expectancy +0.050R · LATE 3 resolved (insufficient), expectancy -1.106R
 
@@ -138,6 +138,8 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 
 | Time | Symbol | Trader 1 | Trader 2 | Debate (shadow) | Senior | Rule | Final | Risk | Time machine |
 |---|---|---|---|---|---|---|---|---|---|
+| 01-01 22:15 | AUDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
+| 01-01 22:15 | USDJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 01-01 22:00 | GBPUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 01-01 22:00 | EURUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 01-01 21:45 | AUDJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
@@ -148,8 +150,6 @@ Agreements the senior trader did not approve (dual-ai 1.18.0; vetoed, or no usab
 | 01-01 21:15 | NZDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 01-01 21:00 | USDCHF | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 | 01-01 21:00 | USDCAD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 01-01 20:45 | AUDUSD | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
-| 01-01 20:45 | USDJPY | -  | -  | - | -  | NOT_ASKED | NO_TRADE | - | - |
 
 The chart Trader 1 read last: `last_chart.png`. (numbers): until dual-ai 1.17.0, when no free vision model answered, Trader 1 read the same chart from its numbers on another model.
 
