@@ -4,11 +4,13 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2026-12-31 21:30 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 196
+Updated 2027-01-01 01:53 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 197
 
 ## This cycle
 
-No task ran: nothing was due, or nothing could run yet (see the queue).
+| Task | Result |
+|---|---|
+| `data:etf_daily:2027-01` | **DONE** · {"feed": "etf_daily", "instruments": 31, "usable_in_the_fit_rows": {"etf-daily": 31}, "last_day": "2026-12-31", "missing_days": 6524, "moves_beyond_50pct": 8, "not_served": [], "fetched_now": null} |
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -23,7 +25,7 @@ No task ran: nothing was due, or nothing could run yet (see the queue).
 |---|---|---|---|---|
 | (empty) | | | | |
 
-Done so far: 16 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
+Done so far: 17 tasks. A task is known by its id and never runs twice. A failed task is retried by later cycles, three times at most; a new version of the worker gives a failed task its attempts back, once.
 
 ## Discovery scans
 
@@ -138,7 +140,7 @@ None: no rule has passed its validation. Nothing is traded, on paper or otherwis
 ## Data on file
 
 - `crypto_daily`: 55 instruments, to 2026-11-30; 95 missing days in all; 63 one-day moves beyond 50% (flagged, never removed); retrieved 2026-12-10T00:52 UTC; 44 priced and funded on the last day, 10 delisted before it (their later prices make no return)
-- `etf_daily`: 32 instruments, to 2026-11-30; 6492 missing days in all; 8 one-day moves beyond 50% (flagged, never removed); retrieved 2026-12-01T06:05 UTC
+- `etf_daily`: 32 instruments, to 2026-12-31; 6524 missing days in all; 8 one-day moves beyond 50% (flagged, never removed); retrieved 2027-01-01T01:53 UTC
 
 ## Alerts
 
@@ -148,11 +150,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-30T17:39 | 0.9 | 0 | 0 |
 | 2026-12-30T21:39 | 0.9 | 0 | 0 |
 | 2026-12-31T01:41 | 1.0 | 0 | 0 |
 | 2026-12-31T11:33 | 1.0 | 0 | 0 |
 | 2026-12-31T17:51 | 1.0 | 0 | 0 |
 | 2026-12-31T21:30 | 1.0 | 0 | 0 |
+| 2027-01-01T01:53 | 24.6 | 1 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
