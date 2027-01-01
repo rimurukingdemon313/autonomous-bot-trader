@@ -4,9 +4,9 @@
 
 **بالعربي:** هذا تقرير البحث وحده: اختبارات أفكار على بيانات تاريخية، مو أرباح تداول، وما بيه ولا رقم من الحساب الورقي. اليوم ما صار شي جديد بالبحث. المجموع من البداية: 100 فرضية مسجلة، 75 فشلت. المعتمد (VALIDATED): TRND-1.
 
-Generated 2026-12-31 21:53 UTC from the committed record · research-report-1.1.0
+Generated 2027-01-01 13:15 UTC from the committed record · research-report-1.1.0
 
-## Today (2026-12-31, UTC)
+## Today (2027-01-01, UTC)
 
 Nothing new today: no idea checked, no test registered, no verdict.
 
@@ -37,16 +37,16 @@ Nothing new today: no idea checked, no test registered, no verdict.
 
 A proposer model suggests hypotheses; a critic on another model can only reject; arithmetic drops any that cannot reach their market's bar even at the strength claimed. A queued idea is built only after its claim is checked at the source, then preregistered and judged once. The engine itself registers, tests and approves nothing.
 
-- Last cycle: 2026-12-31 12:45 UTC, OK
-- Last successful idea step: 2026-12-31 12:45 UTC
+- Last cycle: 2027-01-01 13:15 UTC, OK
+- Last successful idea step: 2027-01-01 13:15 UTC
 - Integrity of the record at the last cycle: OK
-- All time: 145 ideas: DROPPED_POWER 50, QUEUED_FOR_BUILD 27, REJECTED_BY_CRITIC 68
+- All time: 148 ideas: DROPPED_POWER 50, QUEUED_FOR_BUILD 27, REJECTED_BY_CRITIC 71
 
 **Today:**
 
-- **QUEUED_FOR_BUILD**: Election-uncertainty vol-crush rebound across country index CFDs as one book (equity-index-daily, swing). at its claimed strength it expects t 3.578 against 3.0 (passes 72% of the time); the claim must be verified at its source before it is built Class: UNTESTED_HYPOTHESIS.
-- **DROPPED_POWER**: Onshore-offshore renminbi spread reversion in USDCNH around the daily fixing (em-fx-daily, swing). even at its claimed strength it expects t 2.425 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 18 years of fresh data at the claimed strength, against the 12 it has; or the same mechanism on about 2 independent instruments over those 12 years, tested as one book Class: INSUFFICIENT_POWER.
-- **DROPPED_POWER**: Korea's advance export release diffuses into Asian export-linked index CFDs as one book (equity-index-daily, swing). even at its claimed strength it expects t 2.324 against a bar of 3.0: as it stands it cannot pass, so it is not built as it stands. It is kept with a plan: about 25 years of fresh data at the claimed strength, against the 15 it has; or the same mechanism on about 2 independent instruments over those 15 years, tested as one book Class: INSUFFICIENT_POWER.
+- **REJECTED_BY_CRITIC**: Crypto perpetual funding-rate risk premium in a cross-sectional book of altcoin perps on OKX (new:okx-perps, swing). The rule is exactly CR-3's family — cross-sectional funding carry, ranked long low-funding / short high-funding, rebalanced daily on a point-in-time perpetual universe — moved to OKX's ticker. CR-3 (and CR-1/CR-2 before it) tested and judged this mechanism on Binance USDT-M perpetuals; a different venue's listing set does not change the mechanism, the signal construction, or the book shape, so it repeats a closed family without genuinely new evidence. (It also cannot reach the bar on its own numbers: a claimed net Sharpe of 0.7 over 4 fresh years expects t about 1.4 against 3.0.) (critic: prime-intellect/intellect-4:free) Class: REPEATS_CLOSED_FAMILY.
+- **REJECTED_BY_CRITIC**: Closed-end fund discount mean reversion as a liquidity-provision premium (new:us-cef, swing). The rule needs each fund's daily historical NAV series for the whole US closed-end universe (~300 funds) to compute discounts point-in-time. The stated sources do not carry it: the lab's record already found Yahoo Finance has no NAV history (the ETF NAV family was dropped for exactly this), and CEFConnect's free history is unverified and typically current NAVs only; full daily NAV archives are paid feeds. Without the NAV history the discount cannot be computed, and the stale-NAV filter cannot be applied. (Power also fails on its own numbers: Sharpe 0.6 over 10 fresh years expects t about 1.9 against 3.0.) (critic: prime-intellect/intellect-4:free) Class: INSUFFICIENT_DATA.
+- **REJECTED_BY_CRITIC**: Crypto realized-volatility spillover into country equity index CFDs (equity-index-daily, swing). The claim cannot be supported by its evidence. First, power: a claimed net Sharpe of 0.5 over 5 fresh years expects t about 1.1 against a bar of 3.0, far short even pooled across ~20 indices at that strength. Second, the mechanism as traded captures none of its own story: the spillover is supposed to be absorbed 'at the next open', but the rule enters at that open, after the gap has already happened, and exits at the following close — the overnight information the mechanism names is priced before the entry, leaving only an unstated intraday continuation that the lab's CFD cost record (every intraday family's gross edge taken by spread and slippage) contradicts. A one-day CFD round trip at retail spreads on top leaves nothing. (critic: prime-intellect/intellect-4:free) Class: IMPLAUSIBLE_CLAIM.
 
 **Queued for building** (each waits for its claim to be checked at the source):
 
@@ -115,13 +115,13 @@ Bonferroni over every test already counted on the rows a new test would read, an
 | us-etf-broad-daily | 0 | 612 | 3.940 | 0 | 3.000 |
 | energy-futures-eia | 1 | 400 | 3.837 | 0 | 3.000 |
 | fx-majors | 151 | 25 | 3.631 | 16 | 3.000 |
-| index-cfd-intraday | 10 | 22 | 3.172 | 6 | 3.000 |
+| index-cfd-intraday | 10 | 22 | 3.172 | 2 | 3.000 |
 | multi-asset-etf | 12 | 0 | 2.890 | 2 | 3.000 |
 | crypto-binance-usdtm | 1 | 10 | 2.865 | 11 | 3.000 |
 | multi-asset-long | 10 | 0 | 2.838 | 0 | 3.000 |
 | crypto-xvenue-hl-binance | 2 | 6 | 2.773 | 8 | 3.000 |
 | crypto-binance-spot | 7 | 0 | 2.734 | 7 | 3.000 |
-| us-equity-etf | 6 | 0 | 2.690 | 3 | 3.000 |
+| us-equity-etf | 6 | 0 | 2.690 | 0 | 3.000 |
 | crypto-binance-usdtm-all | 0 | 5 | 2.638 | 5 | 3.000 |
 | crypto-perp-funding-settlements | 4 | 0 | 2.576 | 4 | 3.000 |
 | crypto-perp-live-xvenue | 3 | 0 | 2.498 | 3 | 3.000 |
@@ -138,7 +138,7 @@ Bonferroni over every test already counted on the rows a new test would read, an
 | equity-index-b | 2 | 0 | 2.394 | 2 | 3.000 |
 | hydra-v2-8-forward | 2 | 0 | 2.394 | 2 | 3.000 |
 | us-treasury-daily | 2 | 0 | 2.394 | 0 | 3.000 |
-| us-vol-etp | 2 | 0 | 2.394 | 2 | 3.000 |
+| us-vol-etp | 2 | 0 | 2.394 | 0 | 3.000 |
 | crypto-perp-new-listings | 1 | 0 | 2.241 | 1 | 3.000 |
 | em-fx-daily | 1 | 0 | 2.241 | 0 | 3.000 |
 | equity-index-daily | 1 | 0 | 2.241 | 0 | 3.000 |
