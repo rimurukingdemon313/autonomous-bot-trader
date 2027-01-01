@@ -4,13 +4,11 @@
 
 **بالعربي:** هذا تقرير المختبر الذاتي: بحث فقط، ما بيه تداول ولا وعد بربح. لحد هسه المختبر سوّى 3 فحص اكتشاف وصنّف 660 قاعدة، وكلها محفوظة ويا سبب تصنيفها. القواعد اللي وصلت اختبار التحقق المستقل: 0، ونجح منها 0. بالطابور هسه 0 مهمة. سجل البحث سليم.
 
-Updated 2027-01-01 01:53 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 197
+Updated 2027-01-01 11:49 UTC · lab-cycle-1.1.0 · dlab-1.2.0 · cycles so far: 198
 
 ## This cycle
 
-| Task | Result |
-|---|---|
-| `data:etf_daily:2027-01` | **DONE** · {"feed": "etf_daily", "instruments": 31, "usable_in_the_fit_rows": {"etf-daily": 31}, "last_day": "2026-12-31", "missing_days": 6524, "moves_beyond_50pct": 8, "not_served": [], "fetched_now": null} |
+No task ran: nothing was due, or nothing could run yet (see the queue).
 
 **Why nothing is queued.** The lab does not invent work. As things stand:
 
@@ -150,11 +148,11 @@ None.
 
 | Cycle | Seconds | Tasks run | Failed |
 |---|---|---|---|
-| 2026-12-30T21:39 | 0.9 | 0 | 0 |
 | 2026-12-31T01:41 | 1.0 | 0 | 0 |
 | 2026-12-31T11:33 | 1.0 | 0 | 0 |
 | 2026-12-31T17:51 | 1.0 | 0 | 0 |
 | 2026-12-31T21:30 | 1.0 | 0 | 0 |
 | 2027-01-01T01:53 | 24.6 | 1 | 0 |
+| 2027-01-01T11:49 | 0.8 | 0 | 0 |
 
 No model call and no paid service is used by a cycle. Its data come from public archives.
