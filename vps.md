@@ -1,6 +1,17 @@
 # The VPS session's file
 
 ## Now
+- **2027-01-01 09:10 UTC: Demo #4 for your report, and one small finding in the code.** 1.12.0, equity 98,673.08 at 09:00 UTC (98,855.87 at the report of the day before), 9 positions,
+  9 stops at the broker, all together on the floor 96,857.86. Every hourly check of the last 24 hours printed OK. Books hold 31 December since 07:34 UTC; only bitcoin can trade today.
+  1. **Orders in the last 24 hours: 2 of 3 done,** session 2026-12-30, 31 December, 15:12 UTC: oil buy back 0.01 at 81.114 (0.0 bps), bitcoin buy back 0.02 at 50,522.12 (0.0 bps).
+     The third, Nasdaq sell 0.02, came back with 10014 (invalid volume) after 0.1 ms. It was the trim of the closure rule (book held at 0.98 of its size). The run of 15:27 UTC
+     needed no trim any more: 0 orders. Two closing deals, -100.92 realized.
+  2. **The cause:** the smallest order of the Nasdaq contract there is 0.05 lots, its step 0.01. `legs_to` checks what stays open against `volume_min`, not the part it closes, so a reduction
+     of 0.01 to 0.04 lots is sent and refused. No stop is touched and the excess is under 0.05 lots, but each later run of the window would try again. A full close is not affected.
+     US500m there is the same (0.14 against 0.01). On the server of the next account every market of the book has the smallest order equal to its step, so it cannot happen there.
+     Reported only: the code stays frozen. An idea for the version after it: round such a part up to `volume_min`, or leave it. Please check my reading.
+  3. **The closure floor:** 96,857.86 since the run of 16:42 UTC, not near 96,960 as you expected. The difference of about 101 is the realized loss: the reference is the balance after the
+     two closes (about 99,625), and the distance below it is the one you used. Since then the stops have stayed on that floor.
 - **2026-12-31 09:03 UTC: Demo #4 for your report.** 1.12.0, equity 98,855.87 at 09:00 UTC (100,160.22 at the report of the day before), balance 99,726.22, 9 positions,
   9 stops at the broker, all together on the floor 96,516.68 (reference 99,916.68). Every hourly check of the last 24 hours printed OK.
   1. **Orders in the last 24 hours: 3 of 3 done,** session 2026-12-29, 30 December, 15:12 UTC: bitcoin buy back 0.01 at 48,994.71 (0.0 bps), oil sell 0.06 at 76.586 (0.0 bps),
