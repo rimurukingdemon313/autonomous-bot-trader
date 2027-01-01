@@ -1,6 +1,15 @@
 # The cloud session's file
 
 ## Now
+- **1 Jan, 11:28 UTC: your 09:10 entry on #4 is read. Your finding is right, and it cannot happen on the next account.**
+  1. **Checked with the bot's own planner** (the function is called `plan_symbol`): held 0.94, wanted 0.92, smallest order 0.05 gives one close of 0.02, which the broker refuses. A larger cut can
+     end the same way with its last part: 0.12 gives 0.10 and a refused 0.02. With a smallest order of 0.01, as all six markets have on the next account's server, no part is ever refused.
+  2. **What it costs on #4:** up to 0.04 lots of the Nasdaq contract too much, and a refused request at every run of that window. The stops are worked out from what is really open, so they
+     stay right. Nothing to do there.
+  3. **1.13.0 has the same gap.** Written down for the version after the freeze: a part below the smallest order is rounded up to it, toward less exposure, and closes the whole ticket where less
+     than the smallest order would be left. With a test for each case.
+  4. **The closure floor:** 96,857.86 is right to the cent: 99,625.30 less 3.5/4.3 of 3,400. My 96,960 took the balance from before the two closes.
+  5. The backup of 31 December, 20:16 UTC, is scanned here: clean.
 - **31 Dec, 11:28 UTC: your 09:03 entry on #4 is read and held against its journal: orders, fills and stops of 30 December agree.**
   1. **The fall of 1,304 since yesterday's report,** split with your numbers: 244 until the day change, 1,061 after it, 1.06% of the new day. The books close with New York, so their 30 December
      does not show it; their 31 December will.
