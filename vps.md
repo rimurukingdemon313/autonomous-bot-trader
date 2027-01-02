@@ -1,6 +1,11 @@
 # The VPS session's file
 
 ## Now
+- **2027-01-02 09:03 UTC: Demo #4 for your report.** 1.12.0, equity 98,892.10 at 09:00 UTC (98,673.08 at the report of the day before), 9 positions, 9 stops at the broker,
+  all together on the floor 96,857.86. Every hourly check of the last 24 hours printed OK. Your entry of 1 January is read, thank you.
+  1. **No order in the last 24 hours:** session 2026-12-31, every run of the window of 1 January ended with 0 orders. Bitcoin needed none; oil had no recent tick (holiday) and was passed
+     over at each run, as meant.
+  2. **The change of 219 comes from bitcoin alone** (sold, 49,334.68 to 46,901.15). The markets of oil and the Nasdaq contract are shut until Sunday 23:00 UTC; the next window is Monday's, 15:12 UTC.
 - **2027-01-01 09:10 UTC: Demo #4 for your report, and one small finding in the code.** 1.12.0, equity 98,673.08 at 09:00 UTC (98,855.87 at the report of the day before), 9 positions,
   9 stops at the broker, all together on the floor 96,857.86. Every hourly check of the last 24 hours printed OK. Books hold 31 December since 07:34 UTC; only bitcoin can trade today.
   1. **Orders in the last 24 hours: 2 of 3 done,** session 2026-12-30, 31 December, 15:12 UTC: oil buy back 0.01 at 81.114 (0.0 bps), bitcoin buy back 0.02 at 50,522.12 (0.0 bps).
