@@ -1,6 +1,6 @@
 # Funding radar: live paper ledger
 
-Updated **2027-01-02 05:00 UTC**, run 2067, version `radar-1.0.0`. State from: cache. Quotes this hour: 2321.
+Updated **2027-01-02 06:00 UTC**, run 2068, version `radar-1.0.0`. State from: cache. Quotes this hour: 2321.
 
 **PAPER ONLY.** No order is ever sent. Every number is computed from public live quotes. Positions are short the perpetual on the venue paying more funding and long it on the other, on the same coin. Costs are each venue's taker fee plus 5 bp per fill.
 
@@ -17,30 +17,30 @@ Updated **2027-01-02 05:00 UTC**, run 2067, version `radar-1.0.0`. State from: c
 
 ## Performance (paper; capital = 2N per slot x 10 slots; excess = net P&L minus cash on 2N while open)
 
-- days: 86.38
+- days: 86.42
 - run_coverage: 0.9966
 - closed_positions: 561
 - open_positions: 4
 - utilisation: 0.2607
 - rf_apr_pct_declared: 3.875
-- book_pnl_pct: -4.0937
-- book_excess_pct: -4.3685
-- ann_excess_deployed_pct: -71.025
-- ann_excess_deployed_costs_x1.5_pct: -150.175
-- ann_excess_deployed_costs_x2_pct: -229.324
+- book_pnl_pct: -4.0847
+- book_excess_pct: -4.3597
+- ann_excess_deployed_pct: -70.829
+- ann_excess_deployed_costs_x1.5_pct: -149.92
+- ann_excess_deployed_costs_x2_pct: -229.011
 - best_coin: INIT
-- book_excess_without_best_coin_pct: -5.355
+- book_excess_without_best_coin_pct: -5.3462
 - max_dd_pct: 4.7451
-- t_excess_daily: -3.567
+- t_excess_daily: -3.559
 
 ## Open positions
 
 | Coin | Short | Long | Opened | Entry spread APR | Funding bp | Basis bp | Cost bp | Net bp |
 |---|---|---|---|---|---|---|---|---|
-| STRK | hyperliquid | gate | 2026-12-30 21:00 | 25.3% | 18.4 | 7.2 | 19.5 | **6.1** |
-| BTW | mexc | gate | 2027-01-01 17:00 | 465.2% | 22.9 | -38.3 | 17.0 | **-32.4** |
-| MAGMA | mexc | gate | 2027-01-01 19:00 | 328.9% | 4.4 | 11.9 | 17.0 | **-0.7** |
-| FARTCOIN | hyperliquid | gate | 2027-01-02 01:00 | 25.4% | 0.4 | -7.5 | 19.5 | **-26.6** |
+| STRK | hyperliquid | gate | 2026-12-30 21:00 | 25.3% | 19.2 | 3.3 | 19.5 | **3.0** |
+| BTW | mexc | gate | 2027-01-01 17:00 | 465.2% | 25.4 | -51.2 | 17.0 | **-42.8** |
+| MAGMA | mexc | gate | 2027-01-01 19:00 | 328.9% | 4.8 | 28.1 | 17.0 | **15.9** |
+| FARTCOIN | hyperliquid | gate | 2027-01-02 01:00 | 25.4% | 0.4 | 7.4 | 19.5 | **-11.6** |
 
 ## Closed positions (561)
 
@@ -81,7 +81,7 @@ Updated **2027-01-02 05:00 UTC**, run 2067, version `radar-1.0.0`. State from: c
 
 | Coin | Short | Long | 72 h spread APR | Now APR |
 |---|---|---|---|---|
-| MAGMA | mexc | gate | 227.0% | 17.6% |
-| STRK | hyperliquid | gate | 36.5% | 42.2% |
+| MAGMA | mexc | gate | 217.7% | 46.1% |
+| STRK | hyperliquid | gate | 36.3% | 90.5% |
 
 Rules and success criteria: `research/preregistrations/RADAR-1.md` on main.
